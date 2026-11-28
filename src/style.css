@@ -67,6 +67,17 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .ic.pressed,.ic:active,.chip.pressed,.chip:active,.ic.pressed,.ic:active{background:rgba(127,127,127,.18)}
 .row.pressed{transform:scale(.98)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+/* another round with the same words: one button per way to explain */
+.again{display:flex;flex-direction:column;gap:6px;flex:none}
+.again .lbl{margin-top:0}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:6px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:800;line-height:1.1;text-align:center;min-width:0;transition:transform .08s}
+.mode .e{font-size:24px}
+.mode span{overflow-wrap:anywhere}
+.mode.next{background:#FCEBC0;border:3px solid var(--gold-d)} /* the suggested next way; a pale fill keeps yellow emoji visible */
+.foot .pair{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.foot .pair .btn{min-height:58px;font-size:15px;padding:6px 8px;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.foot .pair .btn small{font-size:11px;white-space:normal}
 /* deletable saves on the start screen: swipe on touch screens, ✕ with a mouse */
 .swipe{position:relative;flex:none;display:flex;flex-direction:column}
 .swipe-bg{position:absolute;inset:0 0 5px 0;border-radius:20px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-inline-end:20px;font-weight:800;font-size:16px;letter-spacing:.02em;opacity:0;transition:opacity .12s}

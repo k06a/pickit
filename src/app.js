@@ -10,6 +10,19 @@ const E = {
   BOOKS: '\u{1F4DA}', HAT: '\u{1F3A9}', HANDS: '\u{1F91D}', TRASH: '\u{1F5D1}️', LOOP: '\u{1F501}',
   SCROLL: '\u{1F4DC}', SEARCH: '\u{1F50D}',
 };
+// Ways to explain. The first game explains in words; another round with the same words may go another way
+const MODES = {
+  words: { e: E.SPEAK, name: 'modeWords', st: 'talks', rule: 'rulesLine' },
+  gestures: { e: '\u{1F450}', name: 'modeGestures', st: 'stShows', rule: 'ruleGestures' },
+  oneword: { e: '☝️', name: 'modeOneWord', st: 'modeOneWord', rule: 'ruleOneWord' },
+  drawing: { e: '✏️', name: 'modeDrawing', st: 'stDraws', rule: 'ruleDrawing' },
+};
+const MODE_ORDER = ['words', 'gestures', 'oneword', 'drawing'];
+const modeOf = g => MODES[(g && g.mode) || 'words'] || MODES.words;
+const exE = g => modeOf(g).e; // the explainer's face in this game
+// Under the title of game screens in another round: round, same words, and how they are explained
+const roundSub = g => (g && g.round > 1 ? `${t('roundSub', { n: g.round })} · ${emo(exE(g))} ${t(modeOf(g).name)}` : '');
+
 // The double signal is drawn as two overlapping bells so it never looks like the single one
 const BELL2 = '<span class="b2"><i>\u{1F514}</i><i>\u{1F514}</i></span>';
 
@@ -421,9 +434,9 @@ function band(color, icon, title, clock, rib, extraCls) {
 }
 // How a turn goes, in the turn bar itself: the same bar that runs during the turn, with the bells where they
 // ring and, under each part, who may speak (the explainer's face first, the guesser's second) and how long
-function flowCaps(mainS, extraS) {
+function flowCaps(mainS, extraS, face) {
   const cap = (cls, face, sec) => `<span class="fc ${cls}"><span class="fe">${emo(face)}${emo(E.HAND)}</span><b>${t('secs', { s: sec })}</b></span>`;
-  return `<div class="fcap">${cap('g', E.SPEAK, mainS)}${extraS ? cap('o', E.ZIP, extraS) : ''}</div>`;
+  return `<div class="fcap">${cap('g', face || E.SPEAK, mainS)}${extraS ? cap('o', E.ZIP, extraS) : ''}</div>`;
 }
 const flow = (mainS, extraS) => `<div class="flow" id="flow">${ribbon(mainS, extraS, 0, { nocur: true })}${flowCaps(mainS, extraS)}</div>`;
 // The hat upside down with the words of the hat sticking out of it as paper slips; the count is written on it
@@ -650,10 +663,10 @@ const SCREENS = {
     // who explains and who guesses stand on both sides of the hat; the bar is the turn ahead, with who may speak when
     const side = (cls, icon, name, motto) => `<div class="side ${cls}">${emo(icon)}<b class="nm">${esc(name)}</b><small>${esc(motto)}</small></div>`;
     return `<div class="scr dark handoff">
-      ${top(iconBtn('back-setup', BACK, t('back')), t('turn', { n: turnNo(g) }))}
-      ${band('grey legend', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), ribbon(g.explainSec, g.extraSec, 0) + flowCaps(g.explainSec, g.extraSec))}
-      <div class="duo">${side('ex', E.SPEAK, P[e].name, t('pickIt'))}<div class="spot"><div class="circle">${hatOfWords(g.hat.length)}</div></div>${side('gu', E.HAND, P[gu].name, t('getIt'))}</div>
-      <p class="ruleline">${emo(E.NO)} ${t('rulesLine')}</p>
+      ${top(iconBtn('back-setup', BACK, t('back')), t('turn', { n: turnNo(g) }), roundSub(g))}
+      ${band('grey legend', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), ribbon(g.explainSec, g.extraSec, 0) + flowCaps(g.explainSec, g.extraSec, exE(g)))}
+      <div class="duo">${side('ex', exE(g), P[e].name, t('pickIt'))}<div class="spot"><div class="circle">${hatOfWords(g.hat.length)}</div></div>${side('gu', E.HAND, P[gu].name, t('getIt'))}</div>
+      <p class="ruleline">${emo(g.mode && g.mode !== 'words' ? exE(g) : E.NO)} ${t(modeOf(g).rule)}</p>
       <button class="btn gold" data-act="start-turn">${esc(t('imStart', { name: up(P[e].name) }))}</button>
       ${S.skipUndo ? `<div class="toast" role="status"><span>${t('skipped', { name: esc(S.skipUndo.name) })}</span><button data-act="unskip">${t('undo')}</button></div>`
         : `<button class="link mut" data-act="skip-turn">${t('skipTurn')}</button>`}
@@ -666,9 +679,9 @@ const SCREENS = {
     if (tr.paused) {
       const note = S.autoPause ? `<p class="ruleline">${t(S.autoPause === 'back' ? 'autoBack' : 'autoHidden')}</p>` : '';
       return `<div class="scr turn dark paused">
-        ${top(SP, t('turn', { n: tr.no }))}
+        ${top(SP, t('turn', { n: tr.no }), roundSub(g))}
         ${band('grey', E.PAUSE, t('paused'), untilNext(g, ph), ribbon(g.explainSec, g.extraSec, pos))}
-        <p class="answer">${t('resumeTo')} ${emo(E.SPEAK)} <b>${esc(up(ex))}</b> → ${emo(E.HAND)} <b>${esc(up(gu))}</b></p>
+        <p class="answer">${t('resumeTo')} ${emo(exE(g))} <b>${esc(up(ex))}</b> → ${emo(E.HAND)} <b>${esc(up(gu))}</b></p>
         ${note}
         <div class="wordcard closed">${HAT()}<p>${t('wordHidden')}</p></div>
         <div class="acts"><button class="btn gold" data-act="resume">${t('resumeTurn')}</button>
@@ -687,9 +700,9 @@ const SCREENS = {
     if (ph.phase === 'main') {
       const hurry = key === 'main-h';
       return `<div class="scr turn">
-        ${top(iconBtn('pause', PAUSE_ICON, t('pauseBtn')), t('turn', { n: tr.no }))}
-        ${band('green', E.SPEAK, t('explainNow'), fmt(ph.left), ribbon(g.explainSec, g.extraSec, pos, { pulse: hurry }), (hurry ? 'hurry ' : '') + flash)}
-        ${roles(role('ok', E.SPEAK, ex, t('talks')), role('ok', E.HAND, gu, t('answers')))}
+        ${top(iconBtn('pause', PAUSE_ICON, t('pauseBtn')), t('turn', { n: tr.no }), roundSub(g))}
+        ${band('green', exE(g), t('explainNow'), fmt(ph.left), ribbon(g.explainSec, g.extraSec, pos, { pulse: hurry }), (hurry ? 'hurry ' : '') + flash)}
+        ${roles(role('ok', exE(g), ex, t(modeOf(g).st)), role('ok', E.HAND, gu, t('answers')))}
         ${cardHtml(w, langs, pop)}
         <div class="meta"><span>${t('guessedN', { n: guessed })}</span>${hatMeta(g.hat.length)}</div>
         <div class="actions"><button class="btn ok" data-act="guess">${t('gotIt')}</button></div>
@@ -697,7 +710,7 @@ const SCREENS = {
     }
     if (ph.phase === 'extra') {
       return `<div class="scr turn t-orange">
-        ${top(iconBtn('pause', PAUSE_ICON, t('pauseBtn')), t('turn', { n: tr.no }))}
+        ${top(iconBtn('pause', PAUSE_ICON, t('pauseBtn')), t('turn', { n: tr.no }), roundSub(g))}
         ${band('orange', E.BELL, t('quietAnswer'), fmt(ph.left), ribbon(g.explainSec, g.extraSec, pos), flash)}
         ${roles(role('no', E.ZIP, ex, t('noTalk')), role('ok', E.HAND, gu, t('answers')))}
         ${cardHtml(w, langs, pop)}
@@ -706,7 +719,7 @@ const SCREENS = {
       </div>`;
     }
     return `<div class="scr turn t-red">
-      ${top(SP, t('turn', { n: tr.no }))}
+      ${top(SP, t('turn', { n: tr.no }), roundSub(g))}
       ${band('red', BELL2, t('timeUp'), fmt(0), ribbon(g.explainSec, g.extraSec, g.explainSec + g.extraSec, { stop: true }), flash)}
       ${roles(role('no', E.ZIP, ex, t('noTalk')), role('no', E.ZIP, gu, t('noAnswer')))}
       ${cardHtml(w, langs, pop)}
@@ -736,15 +749,15 @@ const SCREENS = {
         return `<span class="tk ${cls}">${mark}${esc(P[i].name)}</span>`;
       }).join('<b>→</b>') + '<b>↩</b>';
       next = `<div class="round"><h4>${t('nextTurn')}</h4>
-        ${roles(role('wait nx', E.SPEAK, P[np.e].name, t('explains')), role('wait na', E.HAND, P[np.g].name, t('answers')))}
+        ${roles(role('wait nx', exE(g), P[np.e].name, t('explains')), role('wait na', E.HAND, P[np.g].name, t('answers')))}
         <div class="track">${chain}</div>
         <p class="trk">${t('roundLine', { r: Math.floor(nt / n) + 1, d: nt % n, n, h: hatN })}</p></div>`;
       btn = `<button class="btn ink" data-act="confirm">${esc(t('passTo', { name: up(P[np.e].name) }))}</button>`;
     }
     return `<div class="scr">
-      ${top(SP, t('summaryTitle', { n: tr.no }))}
+      ${top(SP, t('summaryTitle', { n: tr.no }), roundSub(g))}
       ${band('ink', E.DONE, t('turnOver'))}
-      ${roles(`<div class="role pts">${emo(E.SPEAK)}<div><div class="nm">${esc(P[tr.e].name)}</div><div class="st">+${ok}</div></div></div>`,
+      ${roles(`<div class="role pts">${emo(exE(g))}<div><div class="nm">${esc(P[tr.e].name)}</div><div class="st">+${ok}</div></div></div>`,
               `<div class="role pts">${emo(E.HAND)}<div><div class="nm">${esc(P[tr.g].name)}</div><div class="st">+${ok}</div></div></div>`)}
       <div class="body">
         ${rows ? `<div class="list">${rows}</div><p class="fnote">${t('fixHint')}</p>` : `<p class="fnote">${t('noWords')}</p>`}
@@ -773,12 +786,16 @@ const SCREENS = {
     }
     const hard = hardWords(g, 5);
     const hardHtml = hard.length ? `<div class="card" id="hard"><h4>${t('hardWords')}</h4>${hard.map(h => `<div class="hw"><span class="hw1">${wordLine(g, g.words[h.w])}</span><span class="mut">${t('hardLine', { t: pl(h.tries, 'triesForms'), p: pl(h.people, 'playersForms') })}</span><span class="pill ${h.ok ? 'ok' : 'back'}">${h.ok ? '✓' : '↩'}</span></div>`).join('')}</div>` : '';
-    const sub = t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') });
+    const sub = [roundSub(g), t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') })].filter(Boolean).join(' · ');
+    // another round with the same words: one button per way to explain, the next one in the classic order lit
+    const nextMode = MODE_ORDER[(MODE_ORDER.indexOf(g.mode || 'words') + 1) % MODE_ORDER.length];
+    const again = `<div class="again"><div class="lbl">${emo(E.LOOP)} ${t('againTitle')}</div><div class="modes">${MODE_ORDER.map(m =>
+      `<button class="mode${m === nextMode ? ' next' : ''}" data-act="replay" data-v="${m}">${emo(MODES[m].e)}<span>${t(MODES[m].name)}</span></button>`).join('')}</div></div>`;
     return `<div class="scr">
       ${top(iconBtn('go', '<svg><use href="#home"/></svg>', t('toMenu'), 'start'), t('gameOver'), sub)}
       <div class="body">
         <div class="grow col win">${HAT()}${head}</div>
-        <div class="table"><div class="tr h"><i></i><b class="tl">${t('player')}</b><span>${emo(E.SPEAK)}</span><span>${emo(E.HAND)}</span><span class="tl">${t('total')}</span></div>${rows}</div>
+        <div class="table"><div class="tr h"><i></i><b class="tl">${t('player')}</b><span>${emo(exE(g))}</span><span>${emo(E.HAND)}</span><span class="tl">${t('total')}</span></div>${rows}</div>
         ${fair ? `<p class="tnote">${fair}</p>` : ''}
         <p class="tnote">${t('legend')}${g.hat.length ? ' · ' + t('leftInHat', { n: g.hat.length }) : ''}</p>
         ${movesHtml(g)}
@@ -786,8 +803,9 @@ const SCREENS = {
         <button class="btn sm ghost" data-act="go" data-v="history">${emo(E.SCROLL)} ${t('historyBtn')}</button>
       </div>
       <div class="foot">
-        <button class="btn ink" data-act="repeat">${t('repeat')}<small>${t('repeatSame')}</small></button>
-        <button class="btn ghost" data-act="new">${t('newGame')}</button>
+        ${again}
+        <div class="pair"><button class="btn ink" data-act="repeat">${t('repeat')}<small>${t('repeatSame')}</small></button>
+        <button class="btn ghost" data-act="new">${t('newGame')}</button></div>
       </div>
     </div>`;
   },
@@ -798,7 +816,7 @@ const SCREENS = {
     const turns = g.history.map(h => {
       const ok = h.res.filter(r => r.ok).length;
       const rows = h.res.map(r => `<div class="hrow"><span class="hw1">${wordLine(g, g.words[r.w])}</span><span class="hs">${r.ms != null ? t('secs', { s: Math.max(1, Math.round(r.ms / 1000)) }) : '—'}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.ok ? '✓' : '↩'}</span></div>`).join('');
-      return `<div class="hturn"><div class="hhead"><b>${t('historyTurn', { n: h.no })}</b><span>${emo(E.SPEAK)} ${esc(P[h.e].name)} → ${emo(E.HAND)} ${esc(P[h.g].name)}</span><strong>+${ok}</strong></div>${rows || `<p class="fnote">${t('noWords')}</p>`}</div>`;
+      return `<div class="hturn"><div class="hhead"><b>${t('historyTurn', { n: h.no })}</b><span>${emo(exE(g))} ${esc(P[h.e].name)} → ${emo(E.HAND)} ${esc(P[h.g].name)}</span><strong>+${ok}</strong></div>${rows || `<p class="fnote">${t('noWords')}</p>`}</div>`;
     }).join('');
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), 'results'), t('historyTitle'), t('gameSub', { w: pl(guessedCount(g), 'wordForms'), t: pl(g.history.length, 'turnForms') }))}
@@ -1306,6 +1324,17 @@ const ACTIONS = {
   'rename-ok': () => finishRename(),
   'rename-cancel': () => { S.renaming = null; render(); },
   // the ratings open from the home screen or from the results of a game, and "back" returns there
+  // another round with the same words, explained another way
+  replay: d => {
+    const prev = S.game;
+    if (!prev || !prev.over || !MODES[d.v]) return;
+    const g = replayGame(prev, d.v, newSeed());
+    g.id = g.seed;
+    g.setup = prev.setup;
+    S.game = g;
+    saveGame();
+    go('handoff');
+  },
   'open-ratings': () => { S.ratingsFrom = S.screen === 'results' ? 'results' : 'start'; go('ratings'); },
   tag: d => { S.setup.names = withTrailingRow(toggleName(S.setup.names, d.n)); render(); },
   'ask-del-player': d => openSheet({ type: 'delplayer', name: d.n }),
@@ -1414,7 +1443,7 @@ function toggleMany(ids) {
 }
 
 // ---------- events ----------
-const PRESSABLE = '.btn,.ic,.chip,.bx,.th,.agecol,.row,.x,.link,.ntag .tx,.ntag .xx,.del,.toast button,.lrow';
+const PRESSABLE = '.btn,.ic,.chip,.mode,.bx,.th,.agecol,.row,.x,.link,.ntag .tx,.ntag .xx,.del,.toast button,.lrow';
 let pressed = null;
 root.addEventListener('pointerdown', e => {
   const el = e.target.closest(PRESSABLE);
@@ -1606,6 +1635,13 @@ function Demo(which) {
     case 'summary':
       playTurns(4, () => 1);
       turnAt(1000, 'секрет'); g.turn.shownAt = 0; guess(g, now, rng); g.turn.shownAt = 0; guess(g, now, rng); g.turn.shownAt = 0; endTurnEarly(g, now); S.screen = 'summary'; break;
+    case 'replay': {
+      playTurns(9, i => [4, 2, 3, 1, 4, 0, 2, 3, 1][i]);
+      endGame(g, now);
+      S.game = replayGame(g, 'gestures', 9);
+      S.screen = 'handoff';
+      break;
+    }
     case 'results': case 'history': case 'ratings': case 'rename': {
       playTurns(9, i => [4, 2, 3, 1, 4, 0, 2, 3, 1][i]);
       endGame(g, now);

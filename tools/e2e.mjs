@@ -354,11 +354,24 @@ try {
   check('rules: the first step has its text', (await text('.step.w')).includes(await js(`document.documentElement.lang === 'en' ? 'Only you' : 'Слово видишь'`)) || (await text('.step.w')).includes('Слово видишь'));
   check('no JavaScript errors', errors.length === 0, errors.join(' | '));
 
+  console.log('Another round with the same words');
+  await open(`${url}?r=1#demo=results&lang=ru`);
+  const wordsBefore = await js(`document.querySelectorAll('.tr:not(.h)').length`) && await js(`(() => { const s = document.querySelector('.tt small'); return s ? s.textContent : ''; })()`);
+  check('the results offer another round in four ways, the next one in the classic order lit', await count('[data-act="replay"]') === 4
+    && await count('[data-act="replay"].next[data-v="gestures"]') === 1 && (await text('.again .lbl')).includes('теми же словами'));
+  await click('[data-act="replay"][data-v="gestures"]');
+  check('another round: the handoff says round 2, the same words, gestures', await screen() === 'handoff'
+    && (await text('.tt small')).includes('раунд 2') && (await text('.ruleline')).includes('жест'));
+  check('…every word of the game is back in the hat', (await text('.duo svg text')) === '40');
+  check('…the explainer shows the way to explain', (await text('.side.ex')).includes('\u{1F450}'));
+  await click('[data-act="start-turn"]');
+  check('…and so does the turn', (await text('.role.ok .st')).includes('показывает') && (await text('.tt small')).includes('жестами'));
+
   // Nothing may be wider than its scroll area on any screen: a sideways scroll (or content cut off at the edge)
   // is a layout bug. Every demo screen, in languages with long words and right to left, narrow and wide, landscape.
   console.log('Nothing is wider than the screen');
   const SCREENS = ['start', 'uilang', 'players', 'tags', 'dicts', 'settings', 'wordlang', 'handoff', 'interrupt', 'main', 'hurry',
-    'extra', 'over', 'long', 'pause', 'summary', 'results', 'history', 'ratings', 'rename', 'rules'];
+    'extra', 'over', 'long', 'pause', 'summary', 'results', 'history', 'ratings', 'rename', 'rules', 'replay'];
   const PASSES = [[320, 640, ['ru', 'en', 'de', 'ta', 'ar']], [390, 844, ['ru', 'de', 'ta']], [844, 390, ['ru', 'de']]];
   const wide = [];
   let n = 0;

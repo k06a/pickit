@@ -85,10 +85,12 @@ export function pairFor(game, t) {
 }
 
 // ---------- game ----------
-export function newGame({ names, words, explainSec, extraSec, wordLang, wordLangs, seed }) {
+export function newGame({ names, words, explainSec, extraSec, wordLang, wordLangs, seed, mode, round }) {
   return {
     v: 1,
     seed: seed >>> 0,
+    mode: mode || 'words', // how words are explained: 'words' | 'gestures' | 'oneword' | 'drawing'
+    round: round || 1,     // 2, 3, …: another round with the same words as the game before
     players: names.map((name, id) => ({ id, name })),
     explainSec, extraSec, wordLang, wordLangs: wordLangs || null,
     words: words.map(w => Object.assign({}, w)), // each word keeps its texts in the card languages
@@ -290,6 +292,19 @@ export function ranking(game) {
 
 export const guessedCount = game => game.history.reduce((n, h) => n + h.res.filter(r => r.ok).length, 0);
 
+// Another round with the same words: the same players, settings and every word of the game back in the hat,
+// explained another way. The first explainer is the one after whoever explained last.
+export function replayGame(prev, mode, seed) {
+  const g = newGame({
+    names: prev.players.map(p => p.name), words: prev.words, explainSec: prev.explainSec, extraSec: prev.extraSec,
+    wordLang: prev.wordLang, wordLangs: prev.wordLangs, seed, mode, round: (prev.round || 1) + 1,
+  });
+  prev.players.forEach((p, i) => { if (p.anon) g.players[i].anon = true; });
+  const last = prev.history[prev.history.length - 1];
+  if (last) g.start = (last.e + 1) % g.players.length;
+  return g;
+}
+
 // ---------- remembered player names ----------
 const sameName = (a, b) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 
@@ -396,7 +411,7 @@ export function addGameToStats(stats, game) {
     const k = statKey(p.name);
     const s = st.players[k] || (st.players[k] = { name: p.name, elo: ELO_START, games: 0, wins: 0, ex: 0, gu: 0, exTurns: 0, guTurns: 0, pairs: {} });
     const tm = time[p.id];
-    if (tm.exS + tm.guS > 0) {
+    if (tm.exS + tm.guS > 0 && !(game.round > 1)) { // a round with known words would look like sudden progress
       s.hist = (s.hist || []).concat({ ex: tm.ex, exS: Math.round(tm.exS), gu: tm.gu, guS: Math.round(tm.guS) }).slice(-HIST_MAX);
     }
     s.name = p.name;
@@ -532,7 +547,9 @@ export function playerTable(stats) {
 //     words: [{ k, c, t: { ru: 'вулкан', en: 'volcano' } }],   every word put in the hat: key, deck, texts
 //     turns: [{ e, g, res: [{ w, ok, ms }] }],                  explainer and guesser (player indexes) and the
 //                                              words shown, in order: index in words, guessed, ms on the card
-//     left: [w, ...] }                          words still in the hat at the end
+//     left: [w, ...],                           words still in the hat at the end
+//     mode, round }                             how words were explained ('words' | 'gestures' | 'oneword' |
+//                                               'drawing'); round 2, 3, … replays the words of the game before
 //   { t: 'rename', v: 1, at, from, to }         a player got a new name; earlier entries keep the old one
 //   { t: 'baseline', v: 1, at, stats }          statistics of versions before the log, kept once, first
 //
@@ -549,13 +566,14 @@ export function gameEntry(game, at) {
     words: game.words.map(w => ({ k: w.k, c: w.c || null, t: Object.assign({}, w.t || { ru: w.ru, en: w.en }) })),
     turns: game.history.map(h => ({ e: h.e, g: h.g, res: h.res.map(r => ({ w: r.w, ok: !!r.ok, ms: Number.isFinite(r.ms) ? r.ms : null })) })),
     left: game.hat.slice(),
+    mode: game.mode || 'words', round: game.round || 1,
   };
 }
 
 // The shape of a game that the statistics code reads, rebuilt from a log entry
 export function gameOfEntry(e) {
   return {
-    id: e.id, explainSec: e.explainSec, extraSec: e.extraSec,
+    id: e.id, explainSec: e.explainSec, extraSec: e.extraSec, mode: e.mode || 'words', round: e.round || 1,
     players: e.players.map((name, id) => ({ id, name: name || `#${id + 1}`, anon: !name })),
     history: e.turns.map((tr, i) => ({ no: i + 1, e: tr.e, g: tr.g, res: tr.res.map(r => (r.ms == null ? { w: r.w, ok: r.ok } : r)) })),
   };
@@ -608,7 +626,7 @@ export function logTimeline(log) {
       if (p && !people.has(statKey(e.to))) { people.delete(statKey(e.from)); p.name = e.to; p.key = statKey(e.to); people.set(p.key, p); }
       continue;
     }
-    if (e.t !== 'game' || !e.players.some(Boolean)) continue;
+    if (e.t !== 'game' || !e.players.some(Boolean) || e.round > 1) continue; // speed: rounds with fresh words only
     n++;
     const g = gameOfEntry(e), time = e.players.map(() => ({ ex: 0, exS: 0, gu: 0, guS: 0 }));
     for (const h of g.history) {

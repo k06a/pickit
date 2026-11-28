@@ -439,7 +439,9 @@ test('a game log entry has a fixed format', () => {
   const g = logGame(['Аня', 'Боря', '#3'], [[0, 1, [true, false]]], 7);
   g.words[0].c = 'nature.7';
   const e = C.gameEntry(g, '2026-11-28T18:03:11.000Z');
-  assert.deepEqual(Object.keys(e), ['t', 'v', 'id', 'at', 'explainSec', 'extraSec', 'langs', 'players', 'words', 'turns', 'left']);
+  assert.deepEqual(Object.keys(e), ['t', 'v', 'id', 'at', 'explainSec', 'extraSec', 'langs', 'players', 'words', 'turns', 'left', 'mode', 'round']);
+  assert.equal(e.mode, 'words');
+  assert.equal(e.round, 1);
   assert.equal(e.t, 'game');
   assert.equal(e.v, 1);
   assert.equal(e.at, '2026-11-28T18:03:11.000Z');
@@ -494,4 +496,35 @@ test('deleting a player erases her from the whole log, following renames back in
   assert.equal(noNew.length, 4);
   assert.equal(C.foldLog(noNew).players['анна'].games, 2);
   assert.equal(log[1].players[0], 'Аня', 'the original log is not changed');
+});
+
+test('another round: the same words back in the hat, the same players, explained another way', () => {
+  const g = logGame(['Аня', 'Боря', '#3'], [[0, 1, [true, true]], [1, 2, [true]], [2, 0, [false, true]]], 5);
+  g.hat = [9, 10, 11];
+  g.over = true;
+  const r = C.replayGame(g, 'gestures', 77);
+  assert.equal(r.mode, 'gestures');
+  assert.equal(r.round, 2);
+  assert.equal(r.words.length, g.words.length);
+  assert.equal(r.hat.length, g.words.length, 'every word is back in the hat');
+  assert.deepEqual(r.words.map(w => w.k), g.words.map(w => w.k));
+  assert.notEqual(r.words[0], g.words[0], 'words are copies');
+  assert.deepEqual(r.players.map(p => p.name), ['Аня', 'Боря', '#3']);
+  assert.equal(r.players[2].anon, true);
+  assert.equal(r.history.length, 0);
+  assert.equal(C.pairFor(r, 0).e, 0, 'the one after the last explainer (2) starts');
+  assert.equal(C.replayGame(r, 'oneword', 78).round, 3);
+});
+
+test('a round with known words counts for the rating but not for the speed history', () => {
+  const g1 = logGame(['Аня', 'Боря', 'Вика'], [[0, 1, [true]], [1, 2, [true]], [2, 0, [true]]], 1);
+  const g2 = C.replayGame(g1, 'gestures', 2);
+  g2.history = [{ no: 1, e: 0, g: 1, res: [{ w: 0, ok: true, ms: 5000 }] }, { no: 2, e: 1, g: 2, res: [{ w: 1, ok: false, ms: 5000 }] }, { no: 3, e: 2, g: 0, res: [{ w: 2, ok: true, ms: 5000 }] }];
+  const s1 = C.addGameToStats(null, g1).stats, s2 = C.addGameToStats(s1, g2).stats;
+  assert.equal(s2.players['аня'].games, 2);
+  assert.equal(s2.players['аня'].hist.length, 1);
+  const log = [C.gameEntry(g1, 'a'), C.gameEntry(g2, 'b')];
+  assert.equal(log[1].round, 2);
+  assert.deepEqual(C.foldLog(log), s2);
+  assert.equal(C.logTimeline(log)[0].points.length, 1);
 });

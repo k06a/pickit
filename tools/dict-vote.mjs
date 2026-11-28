@@ -9,7 +9,7 @@
 //   compare NN lang...     a/<lang>.NN.tsv + b/<lang>.NN.tsv → final/<lang>.NN.tsv, retry/<lang>.NN.tsv (like in/)
 //   decide NN lang...      c/<lang>.NN.tsv → final; three different → judge/<lang>.NN.tsv "ru en cell a b c"
 //   settle NN lang...      judged/<lang>.NN.tsv "russian<TAB>translation" → final
-//   assemble               final/* → dicts/tr/<lang>.tsv for every language
+//   assemble [lang...]     final/* → dicts/tr/<lang>.tsv (every language, or the given ones)
 //   status                 per language: final / total words, and what is still pending
 // Translation files: "russian<TAB>translation", one line per word of the chunk.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
@@ -124,10 +124,10 @@ function words() {
   return set;
 }
 
-function assemble() {
+function assemble(only) {
   const known = words();
   mkdirSync(TR, { recursive: true });
-  for (const lang of LANGS) {
+  for (const lang of only && only.length ? only : LANGS) {
     const map = new Map();
     for (const f of (existsSync(D('final')) ? readdirSync(D('final')) : []).filter(f => f.startsWith(lang + '.')).sort()) {
       for (const [ru, v] of tsvMap(D(`final/${f}`))) if (known.has(ru) && valid(lang, v)) map.set(ru, v);
@@ -156,7 +156,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   else if (cmd === 'compare' && id && langs.length) compare(id, langs);
   else if (cmd === 'decide' && id && langs.length) decide(id, langs);
   else if (cmd === 'settle' && id && langs.length) settle(id, langs);
-  else if (cmd === 'assemble') assemble();
+  else if (cmd === 'assemble') assemble(args);
   else if (cmd === 'status') status();
   else { console.log('usage: node tools/dict-vote.mjs split [--size N] | compare|decide|settle NN lang... | assemble | status'); process.exit(2); }
 }
