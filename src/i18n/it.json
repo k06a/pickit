@@ -282,5 +282,10 @@
  "cancel": "ANNULLA",
  "skipped": "Turno saltato: {name}",
  "topic": "tema",
- "translating": "traduzione in corso"
+ "translating": "traduzione in corso",
+ "allowSkip": "Si possono saltare parole: −1 punto a chi spiega",
+ "skipWord": "Salta",
+ "customGroup": "I miei dizionari",
+ "uploadDict": "Carica un dizionario da un file",
+ "customEmpty": "Nessuna parola trovata nel file"
 }

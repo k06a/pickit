@@ -272,5 +272,10 @@
  "cancel": "VAZGEÇ",
  "skipped": "Tur atlandı: {name}",
  "topic": "konu",
- "translating": "çeviri sürüyor"
+ "translating": "çeviri sürüyor",
+ "allowSkip": "Kelime geçilebilir: anlatana −1 puan",
+ "skipWord": "Geç",
+ "customGroup": "Kendi sözlüklerim",
+ "uploadDict": "Dosyadan sözlük yükle",
+ "customEmpty": "Dosyada kelime bulunamadı"
 }

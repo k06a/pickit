@@ -272,5 +272,10 @@
  "cancel": "KANSELAHIN",
  "skipped": "Nilaktawan ang turno: {name}",
  "topic": "paksa",
- "translating": "isinasalin pa"
+ "translating": "isinasalin pa",
+ "allowSkip": "Puwedeng laktawan ang salita: −1 puntos sa nagpapaliwanag",
+ "skipWord": "Laktawan",
+ "customGroup": "Sariling diksiyonaryo",
+ "uploadDict": "Mag-load ng diksiyonaryo mula sa file",
+ "customEmpty": "Walang salitang nakita sa file"
 }

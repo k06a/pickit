@@ -272,5 +272,10 @@
  "cancel": "GHAIRI",
  "skipped": "Zamu imerukwa: {name}",
  "topic": "mada",
- "translating": "tafsiri inaandaliwa"
+ "translating": "tafsiri inaandaliwa",
+ "allowSkip": "Maneno yanaweza kurukwa: anayeeleza −1 alama",
+ "skipWord": "Ruka",
+ "customGroup": "Kamusi zangu",
+ "uploadDict": "Pakia kamusi kutoka faili",
+ "customEmpty": "Hakuna maneno kwenye faili"
 }

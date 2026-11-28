@@ -597,3 +597,22 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 
 .ver{text-align:center;font-size:12.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 .ver a{color:inherit;text-underline-offset:2px}
+
+/* word skipping: the skip button on the start side, "got it" on the end side */
+.actions.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:8px}
+.btn.skip{background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:16px;min-height:96px;flex-direction:column}
+.btn.skip small{color:var(--red);font-weight:900;font-size:15px}
+.plus.minus{color:var(--red)}
+.chip.tgl{justify-content:flex-start;gap:10px;height:auto;min-height:46px;padding:8px 14px;text-align:start;font-size:15px;white-space:normal}
+.chip.tgl .box{width:24px;height:24px;border-radius:7px;border:2px solid #CDBF9F;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.chip.tgl.on .box{background:var(--gold);border-color:var(--ink)}
+/* custom dictionaries in the deck grid */
+.gr.my .th{display:flex;align-items:center;gap:5px;min-width:0;grid-column:1 / -2}
+.gr.my .th .tn{flex:0 1 auto;min-width:0}
+.gr.my .th small{flex:none;font-size:11.5px}
+.gr.my .x{width:30px;height:30px;flex:none;font-size:13px;color:var(--muted)}
+.gr.my .x.ed .e{font-size:14px}
+.gr.my .rn{height:32px;font-size:15px;padding:0 8px}
+.gr.up{display:flex;align-items:center;gap:10px;padding:6px 10px 8px;min-height:40px}
+.gr.up .link{font-size:14.5px;white-space:normal;text-align:start;min-width:0;flex:0 1 auto;overflow-wrap:anywhere}
+.gr.up .err{text-align:start;font-size:13px}

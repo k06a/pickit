@@ -439,7 +439,7 @@ test('a game log entry has a fixed format', () => {
   const g = logGame(['Аня', 'Боря', '#3'], [[0, 1, [true, false]]], 7);
   g.words[0].c = 'nature.7';
   const e = C.gameEntry(g, '2026-11-28T18:03:11.000Z');
-  assert.deepEqual(Object.keys(e), ['t', 'v', 'id', 'at', 'explainSec', 'extraSec', 'langs', 'players', 'words', 'turns', 'left', 'mode', 'round']);
+  assert.deepEqual(Object.keys(e), ['t', 'v', 'id', 'at', 'explainSec', 'extraSec', 'langs', 'players', 'words', 'turns', 'left', 'mode', 'round', 'skips']);
   assert.equal(e.mode, 'words');
   assert.equal(e.round, 1);
   assert.equal(e.t, 'game');
@@ -548,4 +548,28 @@ test('the chart follows a rename of letter case only, and starts with the speed 
   const tl = C.logTimeline([base, C.gameEntry(g1, 'c')]);
   const anya = tl.find(p => p.key === 'аня');
   assert.deepEqual(anya.points.map(p => p.n), [1, 2, 3], 'two games from before the log, then the logged one');
+});
+
+test('skipping a word: back to the hat, a point off the explainer, nothing for the guesser, averages untouched', () => {
+  const g = C.newGame({ names: ['Аня', 'Боря', 'Вика'], words: W(6), explainSec: 60, extraSec: 10, seed: 3, skips: true });
+  const rng = C.makeRng(1);
+  C.startTurn(g, 0, rng);
+  const first = g.turn.word;
+  assert.equal(C.skipWord(g, 100, rng), 'ignored', 'not right after the word appeared');
+  assert.equal(C.skipWord(g, 2000, rng), 'next');
+  assert.equal(g.turn.log[0].skip, true);
+  C.guess(g, 4000, rng);
+  C.endTurnEarly(g, 5000);
+  C.confirmTurn(g);
+  assert.ok(g.hat.includes(first), 'the skipped word is back in the hat');
+  const sc = C.scores(g), e = g.history[0].e;
+  assert.equal(sc[e].ex, 0, '1 guessed − 1 skipped');
+  assert.equal(sc[g.history[0].g].gu, 1);
+  const st = C.addGameToStats(null, g).stats;
+  assert.equal(st.players[C.statKey(g.players[e].name)].ex, 1, 'statistics count guessed words, without the penalty');
+  assert.equal(st.players[C.statKey(g.players[e].name)].skips, 1);
+  assert.equal(C.gameEntry(g, 'x').turns[0].res[0].skip, true, 'the log keeps the skip');
+  const no = C.newGame({ names: ['А', 'Б'], words: W(3), explainSec: 60, extraSec: 10, seed: 1 });
+  C.startTurn(no, 0, rng);
+  assert.equal(C.skipWord(no, 5000, rng), 'ignored', 'off unless the game allows it');
 });

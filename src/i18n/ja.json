@@ -262,5 +262,10 @@
  "cancel": "キャンセル",
  "skipped": "ターンをスキップ：{name}",
  "topic": "テーマ",
- "translating": "翻訳中"
+ "translating": "翻訳中",
+ "allowSkip": "単語をスキップできる：説明する人は−1点",
+ "skipWord": "スキップ",
+ "customGroup": "自分の辞書",
+ "uploadDict": "ファイルから辞書を読み込む",
+ "customEmpty": "ファイルに単語が見つかりません"
 }

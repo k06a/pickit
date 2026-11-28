@@ -262,5 +262,10 @@
  "cancel": "ยกเลิก",
  "skipped": "ข้ามตาแล้ว: {name}",
  "topic": "หัวข้อ",
- "translating": "กำลังแปล"
+ "translating": "กำลังแปล",
+ "allowSkip": "ข้ามคำได้: คนอธิบายเสีย 1 คะแนน",
+ "skipWord": "ข้าม",
+ "customGroup": "พจนานุกรมของฉัน",
+ "uploadDict": "โหลดพจนานุกรมจากไฟล์",
+ "customEmpty": "ไม่พบคำในไฟล์"
 }

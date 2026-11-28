@@ -85,12 +85,13 @@ export function pairFor(game, t) {
 }
 
 // ---------- game ----------
-export function newGame({ names, words, explainSec, extraSec, wordLang, wordLangs, seed, mode, round }) {
+export function newGame({ names, words, explainSec, extraSec, wordLang, wordLangs, seed, mode, round, skips }) {
   return {
     v: 1,
     seed: seed >>> 0,
     mode: mode || 'words', // how words are explained: 'words' | 'gestures' | 'oneword' | 'drawing'
     round: round || 1,     // 2, 3, …: another round with the same words as the game before
+    skips: !!skips,        // a word may be skipped for a point of the explainer
     players: names.map((name, id) => ({ id, name })),
     explainSec, extraSec, wordLang, wordLangs: wordLangs || null,
     words: words.map(w => Object.assign({}, w)), // each word keeps its texts in the card languages
@@ -172,6 +173,19 @@ export function guess(game, now, rng) {
   return 'next';
 }
 
+// Skip (only when the game allows it, only in the main time): the word goes back to the hat, the explainer loses a
+// point, the guesser nothing; the next word comes up
+export function skipWord(game, now, rng) {
+  const tr = game.turn;
+  if (!game.skips || !tr || tr.done || tr.paused || tr.word == null) return 'ignored';
+  if (now - tr.shownAt < GUARD_MS || phaseOf(game, now).phase !== 'main') return 'ignored';
+  tr.log.push({ w: tr.word, ok: false, skip: true, ms: wordMs(tr, now) });
+  tr.word = null;
+  if (!game.hat.length) { finishTurn(game, now); return 'ended'; }
+  drawWord(game, now, rng);
+  return 'next';
+}
+
 // Time is up: "Guessed in time?" yes / no
 export function answer(game, ok, now) {
   const tr = game.turn;
@@ -229,7 +243,7 @@ export function confirmTurn(game) {
   const back = tr.log.filter(r => !r.ok).map(r => r.w);
   game.hat.push(...back);
   game.lastReturned = back;
-  game.history.push({ no: tr.no, e: tr.e, g: tr.g, res: tr.log.map(r => ({ w: r.w, ok: r.ok, ms: r.ms })) });
+  game.history.push({ no: tr.no, e: tr.e, g: tr.g, res: tr.log.map(r => (r.skip ? { w: r.w, ok: false, skip: true, ms: r.ms } : { w: r.w, ok: r.ok, ms: r.ms })) });
   game.turn = null;
   game.t++;
   if (!game.hat.length) game.over = true;
@@ -272,10 +286,11 @@ export function unskipTurn(game) {
 
 // ---------- scores ----------
 export function scores(game) {
-  const s = game.players.map(p => ({ id: p.id, name: p.name, ex: 0, gu: 0, turns: 0 }));
+  const s = game.players.map(p => ({ id: p.id, name: p.name, ex: 0, gu: 0, turns: 0, sk: 0 }));
   for (const h of game.history) {
-    const ok = h.res.filter(r => r.ok).length;
-    s[h.e].ex += ok;
+    const ok = h.res.filter(r => r.ok).length, sk = h.res.filter(r => r.skip).length;
+    s[h.e].ex += ok - sk;
+    s[h.e].sk += sk;
     s[h.g].gu += ok;
     s[h.e].turns++;
   }
@@ -297,7 +312,7 @@ export const guessedCount = game => game.history.reduce((n, h) => n + h.res.filt
 export function replayGame(prev, mode, seed) {
   const g = newGame({
     names: prev.players.map(p => p.name), words: prev.words, explainSec: prev.explainSec, extraSec: prev.extraSec,
-    wordLang: prev.wordLang, wordLangs: prev.wordLangs, seed, mode, round: (prev.round || 1) + 1,
+    wordLang: prev.wordLang, wordLangs: prev.wordLangs, seed, mode, round: (prev.round || 1) + 1, skips: prev.skips,
   });
   prev.players.forEach((p, i) => { if (p.anon) g.players[i].anon = true; });
   const last = prev.history[prev.history.length - 1];
@@ -416,7 +431,8 @@ export function addGameToStats(stats, game) {
     }
     s.name = p.name;
     s.games++;
-    s.ex += sc[p.id].ex; s.gu += sc[p.id].gu;
+    s.ex += sc[p.id].ex + sc[p.id].sk; s.gu += sc[p.id].gu; // averages without the skip penalty
+    s.skips = (s.skips || 0) + sc[p.id].sk;
     s.exTurns += turnsAs[p.id].ex; s.guTurns += turnsAs[p.id].gu;
     if (rank.find(r => r.id === p.id).place === topPlace && game.players.length > 2) s.wins++;
   }
@@ -548,7 +564,7 @@ export function playerTable(stats) {
 //     turns: [{ e, g, res: [{ w, ok, ms }] }],                  explainer and guesser (player indexes) and the
 //                                              words shown, in order: index in words, guessed, ms on the card
 //     left: [w, ...],                           words still in the hat at the end
-//     mode, round }                             how words were explained ('words' | 'gestures' | 'oneword' |
+//     mode, round, skips }                      skips: skipping was allowed (a skipped result has skip: true); how words were explained ('words' | 'gestures' | 'oneword' |
 //                                               'drawing'); round 2, 3, … replays the words of the game before
 //   { t: 'rename', v: 1, at, from, to }         a player got a new name; earlier entries keep the old one
 //   { t: 'baseline', v: 1, at, stats }          statistics of versions before the log, kept once, first
@@ -564,9 +580,9 @@ export function gameEntry(game, at) {
     explainSec: game.explainSec, extraSec: game.extraSec, langs: (game.wordLangs || []).slice(),
     players: game.players.map(p => (p.anon ? null : p.name)),
     words: game.words.map(w => ({ k: w.k, c: w.c || null, t: Object.assign({}, w.t || { ru: w.ru, en: w.en }) })),
-    turns: game.history.map(h => ({ e: h.e, g: h.g, res: h.res.map(r => ({ w: r.w, ok: !!r.ok, ms: Number.isFinite(r.ms) ? r.ms : null })) })),
+    turns: game.history.map(h => ({ e: h.e, g: h.g, res: h.res.map(r => Object.assign({ w: r.w, ok: !!r.ok, ms: Number.isFinite(r.ms) ? r.ms : null }, r.skip ? { skip: true } : {})) })),
     left: game.hat.slice(),
-    mode: game.mode || 'words', round: game.round || 1,
+    mode: game.mode || 'words', round: game.round || 1, skips: !!game.skips,
   };
 }
 
@@ -575,7 +591,7 @@ export function gameOfEntry(e) {
   return {
     id: e.id, explainSec: e.explainSec, extraSec: e.extraSec, mode: e.mode || 'words', round: e.round || 1,
     players: e.players.map((name, id) => ({ id, name: name || `#${id + 1}`, anon: !name })),
-    history: e.turns.map((tr, i) => ({ no: i + 1, e: tr.e, g: tr.g, res: tr.res.map(r => (r.ms == null ? { w: r.w, ok: r.ok } : r)) })),
+    history: e.turns.map((tr, i) => ({ no: i + 1, e: tr.e, g: tr.g, res: tr.res.map(r => (r.ms == null ? Object.assign({ w: r.w, ok: r.ok }, r.skip ? { skip: true } : {}) : r)) })),
   };
 }
 

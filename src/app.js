@@ -39,7 +39,29 @@ const Dict = {
   text(lang, i) { const c = this.col(lang); return (c && c[i]) || ''; },
 };
 for (const [id, n] of DICT_INDEX.cells) { Dict.cells.set(id, { start: Dict.total, n }); Dict.total += n; }
-const hasCell = id => Dict.cells.has(id);
+// Custom dictionaries: words taken from a text file the player loads, kept on this phone. Their words are shown in
+// one language only (whatever the file is written in — it is not guessed), so they are an exception to the card
+// languages. A deck id "my:<id>"; in the grid they get a box in the 25+ column only.
+const MY = 'my:';
+function customDicts() {
+  if (S.demo) return S.demo.custom || [];
+  const l = Store.get('custom', []);
+  return Array.isArray(l) ? l.filter(d => d && d.id && Array.isArray(d.words) && d.words.length) : [];
+}
+const customOf = id => customDicts().find(d => MY + d.id === id);
+const hasCell = id => (String(id).startsWith(MY) ? !!customOf(id) : Dict.cells.has(id));
+// All the words of a text: runs of letters (any alphabet; inner apostrophes and hyphens allowed), each word once
+function wordsOfText(text) {
+  const seen = new Set(), out = [];
+  for (const m of String(text).matchAll(/\p{L}[\p{L}\p{M}'’-]*/gu)) {
+    const w = m[0].replace(/['’-]+$/, '');
+    const k = w.toLocaleLowerCase();
+    if (w.length < 2 || w.length > 30 || seen.has(k)) continue;
+    seen.add(k); out.push(w);
+    if (out.length >= 20000) break;
+  }
+  return out;
+}
 
 // ---------- storage (may be unavailable — then the game just remembers nothing) ----------
 const Store = {
@@ -57,7 +79,7 @@ const RNG = cryptoRng();
 const newSeed = () => Math.floor(RNG() * 4294967296) >>> 0;
 
 // ---------- state ----------
-const DEFAULT_SETUP = { names: [''], sel: null, wordLangs: null, words: 40, explain: 60, extra: 10 };
+const DEFAULT_SETUP = { names: [''], sel: null, wordLangs: null, words: 40, explain: 60, extra: 10, skips: false };
 const PRESETS = { words: [20, 30, 40, 60, 100], explain: [20, 30, 45, 60, 90], extra: [0, 5, 10, 15, 20] };
 const RANGE = { words: [5, 300, 5], explain: [5, 300, 5], extra: [0, 60, 1] };
 const MAX_GAMES = 5, MAX_SETUPS = 10, MAX_WORD_LANGS = 3;
@@ -108,6 +130,7 @@ function normalizeSetup(src) {
   s.wordLangs = [...new Set(s.wordLangs)].filter(l => Dict.langs.includes(l)).slice(0, MAX_WORD_LANGS);
   if (!s.wordLangs.length) s.wordLangs = defaultWordLangs();
   delete s.wordLang;
+  s.skips = !!s.skips;
   for (const k of ['words', 'explain', 'extra']) {
     const [lo, hi] = RANGE[k];
     if (!Number.isFinite(s[k])) s[k] = DEFAULT_SETUP[k];
@@ -133,7 +156,7 @@ function nameMemory() {
 const filledNames = names => names.map(n => n.trim().slice(0, LIMITS.maxName)).filter(Boolean);
 
 // ---------- saves: several unfinished games and previous setups ----------
-const setupSig = s => JSON.stringify([filledNames(s.names), s.sel.slice().sort(), s.wordLangs, s.words, s.explain, s.extra]);
+const setupSig = s => JSON.stringify([filledNames(s.names), s.sel.slice().sort(), s.wordLangs, s.words, s.explain, s.extra, !!s.skips]);
 // A saved game must be complete enough to show, otherwise it is dropped
 const validGame = g => !!(g && g.v === 1 && Array.isArray(g.players) && g.players.length >= 2
   && g.players.every(p => p && typeof p.name === 'string') && Array.isArray(g.words) && Array.isArray(g.hat) && g.hat.every(i => g.words[i])
@@ -214,6 +237,11 @@ function pool(sel, langs) {
   const ru = Dict.col('ru'), en = Dict.col('en'), seen = new Set(), out = [];
   const cols = (langs || cardLangs()).filter(l => l !== 'ru' && l !== 'en').map(l => Dict.col(l)).filter(Boolean);
   for (const id of sel) {
+    if (String(id).startsWith(MY)) {
+      const d = customOf(id);
+      for (const w of (d ? d.words : [])) { const k = '~' + w.toLocaleLowerCase(); if (!seen.has(k)) { seen.add(k); out.push({ k, c: id, own: w }); } }
+      continue;
+    }
     const c = Dict.cells.get(id);
     if (!c) continue;
     for (let i = c.start; i < c.start + c.n; i++) {
@@ -231,7 +259,7 @@ function poolSize(sel, langs) {
 }
 // Texts of a game word in a card language; older saves keep ru/en directly on the word
 const gameLangs = g => (Array.isArray(g.wordLangs) && g.wordLangs.length ? g.wordLangs : g.wordLang === 'both' ? ['ru', 'en'] : [g.wordLang || 'ru']);
-const wordText = (w, lang) => (w.t && w.t[lang]) || w[lang] || (w.t && w.t.en) || w.en || (w.t && w.t.ru) || w.ru || '';
+const wordText = (w, lang) => (w.t && w.t['*']) || (w.t && w.t[lang]) || w[lang] || (w.t && w.t.en) || w.en || (w.t && w.t.ru) || w.ru || '';
 
 // Expected length of a game for the settings screen. The pace (words per minute of explaining)
 // is learned from finished games on this phone; 4 per minute until then.
@@ -293,39 +321,49 @@ function recordStats(g) {
 function vib(p) { if (S.ui.sound) try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } }
 const Snd = {
   ctx: null,
-  unlock() {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!this.ctx) this.ctx = new AC();
-      if (this.ctx.state !== 'running') this.ctx.resume();
-    } catch (e) { }
+  // the audio context is (re)created and woken before every sound: iOS may suspend or close it between turns,
+  // after a call, a lock of the screen or a switch to another app — the sound must never drop out
+  ensure() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!this.ctx || this.ctx.state === 'closed') this.ctx = new AC();
+    if (this.ctx.state !== 'running') { try { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
+    return this.ctx;
   },
+  unlock() { try { this.ensure(); } catch (e) { } },
   tone(f, d, v = 0.3, at = 0, type = 'sine') {
-    if (!S.ui.sound || !this.ctx) return;
+    if (!S.ui.sound) return;
     try {
-      const c = this.ctx, t0 = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+      const c = this.ensure();
+      if (!c) return;
+      const t0 = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
       o.type = type;
       o.frequency.setValueAtTime(f, t0);
       g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(v, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(v, t0 + 0.008);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
       o.connect(g); g.connect(c.destination);
       o.start(t0); o.stop(t0 + d + 0.05);
     } catch (e) { }
   },
-  // iOS: the default (ambient) audio session is muted by the Ring/Silent switch, but turn signals must be heard.
-  // 'playback' pauses other apps' music, so it is used only while a turn is running.
+  // a struck bell: inharmonic partials that die away at different speeds
+  bell(f, at, v, d) {
+    for (const [k, a, dk] of [[1, 1, 1], [2, 0.6, 0.75], [2.76, 0.45, 0.6], [5.4, 0.25, 0.4], [8.93, 0.12, 0.25]]) this.tone(f * k, d * dk, v * a, at);
+  },
+  // iOS: a short-sounds session ("transient") instead of media playback, so no speaker appears in the Dynamic Island;
+  // used only while a turn is running
   session(on) {
-    try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch (e) { }
-    if (!on && this.ctx && this.ctx.state === 'running') try { this.ctx.suspend(); } catch (e) { }
+    try { if (navigator.audioSession) navigator.audioSession.type = on ? 'transient' : 'auto'; } catch (e) { }
+    if (on) this.unlock();
   },
   start() { this.tone(523, 0.14, 0.25); this.tone(784, 0.22, 0.25, 0.12); },
-  tick() { this.tone(1400, 0.05, 0.12, 0, 'square'); },
+  tick(extra) { this.tone(extra ? 1050 : 1400, 0.06, extra ? 0.16 : 0.13, 0, 'square'); },
   guessed() { this.tone(988, 0.1, 0.25); this.tone(1319, 0.18, 0.25, 0.08); },
-  signal() { this.tone(880, 0.6, 0.5, 0, 'triangle'); this.tone(1760, 0.4, 0.12); vib(300); },
-  double() { this.tone(700, 0.15, 0.5, 0, 'triangle'); this.tone(700, 0.2, 0.5, 0.18, 'triangle'); vib([120, 70, 120]); },
+  skip() { this.tone(330, 0.12, 0.25, 0, 'triangle'); this.tone(220, 0.2, 0.25, 0.09, 'triangle'); },
+  signal() { this.bell(880, 0, 0.32, 1.8); vib(300); },
+  double() { this.bell(1175, 0, 0.3, 0.8); this.bell(1175, 0.17, 0.32, 1.3); vib([120, 70, 120]); },
 };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.ui.sound && S.screen === 'turn') Snd.unlock(); });
 const Wake = {
   lock: null, want: false, pending: false,
   async sync(want) {
@@ -497,6 +535,7 @@ const role = (kind, icon, name, status) =>
   `<div class="role ${kind}">${emo(icon)}<div><div class="nm">${esc(name)}</div><div class="st">${status}</div></div></div>`;
 const roles = (a, b) => `<div class="roles">${a}${b}</div>`;
 function cardHtml(w, langs, pop) {
+  if (w.t && w.t['*']) langs = [langs[0]]; // a word of a custom dictionary: one language
   return `<div class="wordcard ${pop ? 'pop' : ''} n${langs.length}" id="card">${langs.map(l =>
     `<div class="lang">${langs.length > 1 ? `<span class="lg"><i class="e">${langFlag(l)}</i> ${l.toUpperCase()}</span>` : ''}<div class="word" lang="${l}" dir="auto">${esc(wordText(w, l))}</div></div>`).join('')}</div>`;
 }
@@ -692,14 +731,28 @@ const SCREENS = {
       }).join('');
       return `<div class="grp"><div class="gr gh"><button class="th" data-act="group" data-group="${gr.id}">${emo(gr.emoji)}${esc(groupName(gr))}</button></div>${rows}</div>`;
     }).join('');
-    // the summary of the choice sits next to the "next" button: topics, ages, words
+    const myCol = cols.includes(25) ? 25 : cols[cols.length - 1];
+    const mine = customDicts().map((d, i, all) => {
+      const id = MY + d.id, ren = S.renamingDict && S.renamingDict.id === d.id;
+      const name = ren ? `<input class="rn" id="rnd" value="${esc(S.renamingDict.value)}" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="${esc(t('renameQ', { name: d.name }))}">`
+        : `<span class="tn">${esc(d.name)}</span><small class="mut">${d.words.length}</small>`;
+      const tools = ren ? `<button class="x ok" data-act="rename-dict-ok" aria-label="${esc(t('saveName'))}">✓</button>`
+        : `<button class="x ed" data-act="rename-dict" data-id="${esc(d.id)}" aria-label="${esc(t('renameQ', { name: d.name }))}">${emo('✏️')}</button><button class="x" data-act="ask-del-dict" data-id="${esc(d.id)}" aria-label="${esc(t('deleteQ', { name: d.name }))}">✕</button>`;
+      // the name spreads over the empty age columns: the only box is the last one (25+)
+      const cells = `<button class="bx ${sel.has(id) ? 'on' : ''}" data-act="cell" data-id="${esc(id)}" aria-label="${esc(d.name)}"></button>`;
+      return `<div class="gr tree my ${i === all.length - 1 ? 'last' : ''}"><div class="th">${emo('📄')}${name}${tools}</div>${cells}</div>`;
+    }).join('');
+    const myGroup = `<div class="grp"><div class="gr gh"><span class="th">${emo('📂')}${t('customGroup')}</span></div>${mine}`
+      + `<div class="gr up"><button class="link" data-act="upload-dict">＋ ${t('uploadDict')}</button>${S.custErr ? `<span class="err">${t('customEmpty')}</span>` : ''}</div></div>`
+      + '<input type="file" id="dictfile" accept=".txt,.csv,.tsv,.md,.json,text/plain" hidden>';
+    // the summary of the choice sits next to the "next" button: topics, ages, words (a custom dictionary counts as 25+)
     const ids = S.setup.sel.filter(hasCell);
     const topics = new Set(ids.map(id => id.split('.')[0])).size;
-    const ages = [...new Set(ids.map(id => +id.split('.')[1]))].sort((a, b) => a - b).map(a => a + '+').join(' ');
+    const ages = [...new Set(ids.map(id => (String(id).startsWith(MY) ? 25 : +id.split('.')[1])))].sort((a, b) => a - b).map(a => a + '+').join(' ');
     const summary = ids.length ? t('dictsFoot', { t: pl(topics, 'topicForms'), a: ages, w: pl(poolSize(ids), 'wordForms') }) : t('noneSelected');
     return `<div class="scr" style="--ages:${cols.length}">
       ${top(iconBtn('go', BACK, t('back'), 'players'), t('dictsTitle'), t('step', { a: 2 }))}
-      <div class="body dbody">${head}<div class="dgrid">${groups}</div></div>
+      <div class="body dbody">${head}<div class="dgrid">${groups}${myGroup}</div></div>
       <div class="foot">
         <div class="sum" id="dsel"><span>${summary}</span>${ids.length ? `<button class="link" data-act="clear">${t('clear')}</button>` : ''}</div>
         <button class="btn ink" data-act="go" data-v="settings" ${ids.length ? '' : 'disabled'}>${ids.length ? t('nextSettings') : t('needDict')}</button>
@@ -735,6 +788,7 @@ const SCREENS = {
         ${chips('explain')}
         <div class="lbl"><span class="dot o"></span>${emo(E.BELL)}${t('extraTime')}</div>
         ${chips('extra')}
+        <button class="chip tgl ${st.skips ? 'on' : ''}" data-act="skips" aria-pressed="${!!st.skips}"><span class="box">${st.skips ? '✓' : ''}</span>⏭ ${t('allowSkip')}</button>
         <div class="gap"></div>
         <div class="lbl">${t('flowTitle')}</div>
         ${flow(st.explain, st.extra)}
@@ -750,6 +804,7 @@ const SCREENS = {
     return `<div class="scr dark handoff">
       ${top(iconBtn('back-setup', BACK, t('back')), t('turn', { n: turnNo(g) }), roundSub(g))}
       ${band('grey legend', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), ribbon(g.explainSec, g.extraSec, 0) + flowCaps(g.explainSec, g.extraSec, exE(g)))}
+      <p class="over">${emo(E.PHONE)}${t('phoneTo')} <b>${esc(up(P[e].name))}</b></p>
       <div class="duo">${side('ex', exE(g), P[e].name, t('pickIt'))}<div class="spot"><div class="circle">${hatOfWords(g.hat.length)}</div></div>${side('gu', E.HAND, P[gu].name, t('getIt'))}</div>
       <p class="ruleline">${emo(g.mode && g.mode !== 'words' ? exE(g) : E.NO)} ${t(modeOf(g).rule)}</p>
       <button class="btn gold" data-act="start-turn">${esc(t('imStart', { name: up(P[e].name) }))}</button>
@@ -790,7 +845,7 @@ const SCREENS = {
         ${roles(role('ok', exE(g), ex, t(modeOf(g).st)), role('ok', E.HAND, gu, t('answers')))}
         ${cardHtml(w, langs, pop)}
         <div class="meta"><span>${t('guessedN', { n: guessed })}</span>${hatMeta(g.hat.length)}</div>
-        <div class="actions"><button class="btn ok" data-act="guess">${t('gotIt')}</button></div>
+        <div class="actions${g.skips ? ' sk' : ''}">${g.skips ? `<button class="btn skip" data-act="skipword">⏭ ${t('skipWord')}<small>−1</small></button>` : ''}<button class="btn ok" data-act="guess">${t('gotIt')}</button></div>
       </div>`;
     }
     if (ph.phase === 'extra') {
@@ -815,34 +870,19 @@ const SCREENS = {
 
   summary() {
     const g = S.game, tr = g.turn, P = g.players, n = P.length;
-    const ok = tr.log.filter(r => r.ok).length;
+    const ok = tr.log.filter(r => r.ok).length, sk = tr.log.filter(r => r.skip).length;
     const hatN = hatAfterTurn(g);
-    const rows = tr.log.map((r, i) => `<button class="row" data-act="toggle" data-i="${i}"><span>${wordLine(g, g.words[r.w])}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.ok ? t('okPill') : t('backPill')}</span></button>`).join('');
-    let next, btn;
-    if (hatN === 0) {
-      next = `<p class="next"><b>${t('hatEmpty')}</b></p>`;
-      btn = `<button class="btn ink" data-act="confirm">${t('toResults')}</button>`;
-    } else {
-      // Who is next, in the same role cards as on the phone handoff, and the round as a chain
-      const nt = g.t + 1, np = pairFor(g, nt), start = nt - (nt % n);
-      const done = new Set();
-      for (let k = start; k < nt; k++) done.add(pairFor(g, k).e);
-      const first = pairFor(g, start).e;
-      const chain = Array.from({ length: n }, (_, i) => (first + i) % n).map(i => {
-        const cls = i === np.e ? 'next' : done.has(i) ? 'done' : '';
-        const mark = i === np.e ? `${E.PHONE} ` : done.has(i) ? '✓ ' : '';
-        return `<span class="tk ${cls}">${mark}${esc(P[i].name)}</span>`;
-      }).join('<b>→</b>') + '<b>↩</b>';
-      next = `<div class="round"><h4>${t('nextTurn')}</h4>
-        ${roles(role('wait nx', exE(g), P[np.e].name, t('explains')), role('wait na', E.HAND, P[np.g].name, t('answers')))}
-        <div class="track">${chain}</div>
-        <p class="trk">${t('roundLine', { r: Math.floor(nt / n) + 1, d: nt % n, n, h: hatN })}</p></div>`;
-      btn = `<button class="btn ink" data-act="confirm">${esc(t('passTo', { name: up(P[np.e].name) }))}</button>`;
-    }
+    const rows = tr.log.map((r, i) => r.skip ? `<div class="row"><span>${wordLine(g, g.words[r.w])}</span><span class="pill back">⏭ −1</span></div>`
+      : `<button class="row" data-act="toggle" data-i="${i}"><span>${wordLine(g, g.words[r.w])}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.ok ? t('okPill') : t('backPill')}</span></button>`).join('');
+    // Who is next is not shown here: this screen may still show the last word, so it must not be handed on.
+    // The next screen (the handoff) says who takes the phone.
+    const next = hatN === 0 ? `<p class="next"><b>${t('hatEmpty')}</b></p>` : '';
+    const btn = hatN === 0 ? `<button class="btn ink" data-act="confirm">${t('toResults')}</button>`
+      : `<button class="btn ink" data-act="confirm">${esc(up(t('endTurn')))}<small>${t('leftInHat', { n: hatN })}</small></button>`;
     return `<div class="scr">
       ${top(SP, t('summaryTitle', { n: tr.no }), roundSub(g))}
       ${band('ink', E.DONE, t('turnOver'))}
-      ${roles(`<div class="role pts">${emo(exE(g))}<div><div class="nm">${esc(P[tr.e].name)}</div><div class="st">+${ok}</div></div></div>`,
+      ${roles(`<div class="role pts">${emo(exE(g))}<div><div class="nm">${esc(P[tr.e].name)}</div><div class="st">${ok - sk < 0 ? '−' + (sk - ok) : '+' + (ok - sk)}</div></div></div>`,
               `<div class="role pts">${emo(E.HAND)}<div><div class="nm">${esc(P[tr.g].name)}</div><div class="st">+${ok}</div></div></div>`)}
       <div class="body">
         ${rows ? `<div class="list">${rows}</div><p class="fnote">${t('fixHint')}</p>` : `<p class="fnote">${t('noWords')}</p>`}
@@ -900,7 +940,7 @@ const SCREENS = {
     const g = S.game, P = g.players;
     const turns = g.history.map(h => {
       const ok = h.res.filter(r => r.ok).length;
-      const rows = h.res.map(r => `<div class="hrow"><span class="hw1">${wordLine(g, g.words[r.w])}</span><span class="hs">${r.ms != null ? t('secs', { s: Math.max(1, Math.round(r.ms / 1000)) }) : '—'}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.ok ? '✓' : '↩'}</span></div>`).join('');
+      const rows = h.res.map(r => `<div class="hrow"><span class="hw1">${wordLine(g, g.words[r.w])}</span><span class="hs">${r.ms != null ? t('secs', { s: Math.max(1, Math.round(r.ms / 1000)) }) : '—'}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.ok ? '✓' : r.skip ? '⏭' : '↩'}</span></div>`).join('');
       return `<div class="hturn"><div class="hhead"><b>${t('historyTurn', { n: h.no })}</b><span>${emo(exE(g))} ${esc(P[h.e].name)} → ${emo(E.HAND)} ${esc(P[h.g].name)}</span><strong>+${ok}</strong></div>${rows || `<p class="fnote">${t('noWords')}</p>`}</div>`;
     }).join('');
     return `<div class="scr">
@@ -993,6 +1033,9 @@ function sheetHtml() {
     <button class="btn ghost" data-act="sheet-close">${t('backToGame')}</button>`;
   else if (sh.type === 'delplayer') inner = `<h3>${esc(t('deleteQ', { name: sh.name }))}</h3><p class="fnote">${t('deleteSub')}</p>
     <button class="btn red" data-act="del-player-yes">${t('deleteYes')}</button>
+    <button class="btn ghost" data-act="sheet-close">${t('cancel')}</button>`;
+  else if (sh.type === 'deldict') inner = `<h3>${esc(t('deleteQ', { name: sh.name }))}</h3>
+    <button class="btn red" data-act="del-dict-yes">${t('deleteYes')}</button>
     <button class="btn ghost" data-act="sheet-close">${t('cancel')}</button>`;
   else if (sh.type === 'uilang') inner = `<h3>${t('uiLangTitle')}</h3>${langListHtml('ui')}`;
   else if (sh.type === 'wordlang') inner = `<h3>${t('wordLangTitle')}</h3><p class="fnote">${t('wordLangNote')}</p>${langListHtml('word')}<button class="btn ink" data-act="sheet-close">${t('done')}</button>`;
@@ -1095,6 +1138,8 @@ function render() {
   if (body && keepBody) body.scrollTop = keepBody;
   if (scr && keepScr) scr.scrollTop = keepScr; // phones held sideways scroll the whole screen
   if (list) { list.scrollTop = keepList; filterLangs(S.sheet && S.sheet.q); }
+  const rnd = S.renamingDict && S.renamingDict.focus && root.querySelector('#rnd');
+  if (rnd) { S.renamingDict.focus = false; rnd.focus(); rnd.select(); }
   const rn = S.renaming && root.querySelector('#rn');
   if (rn && S.renaming.focus) { S.renaming.focus = false; rn.focus(); rn.setSelectionRange(rn.value.length, rn.value.length); }
   fitWords();
@@ -1114,6 +1159,7 @@ function go(screen) {
   if (screen !== 'start') S.undo = null;
   S.order = {};
   S.chartN = null;
+  S.renamingDict = null;
   S.renaming = null;
   if (screen !== 'handoff') S.skipUndo = null;
   S.screen = screen;
@@ -1194,7 +1240,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fi
 // ---------- turn timer ----------
 const hurryMs = g => Math.min(5000, mainMs(g) / 3);
 function phaseKey(g, ph) { return ph.phase === 'main' && ph.left <= hurryMs(g) ? 'main-h' : ph.phase; }
-let timer = 0, tickSec = -1;
+let timer = 0, tickSec = '';
 // 10 updates per second: accurate enough, and easier on the battery than 60 fps
 function schedule() { if (!timer && S.screen === 'turn') timer = setTimeout(loop, 100); }
 function loop() {
@@ -1216,9 +1262,9 @@ function loop() {
   const cur = document.getElementById('cur'), past = document.getElementById('past');
   if (cur) cur.style.left = p;
   if (past) past.style.width = p;
-  if (ph.phase === 'main') {
-    const s = Math.ceil(ph.left / 1000);
-    if (s >= 1 && s <= 5 && s !== tickSec) { tickSec = s; Snd.tick(); }
+  if (ph.phase === 'main' || ph.phase === 'extra') { // the last 5 seconds of both parts tick (the extra ones lower)
+    const s = Math.ceil(ph.left / 1000), k = ph.phase + s;
+    if (s >= 1 && s <= 5 && k !== tickSec) { tickSec = k; Snd.tick(ph.phase === 'extra'); }
   }
   timer = setTimeout(loop, 100);
 }
@@ -1362,11 +1408,12 @@ function startGame() {
   const chosen = pickWords(picked, Math.min(st.words, picked.length), Array.isArray(recent) ? recent : [], RNG);
   if (!S.demo) Store.set('recent', rememberWords(Array.isArray(recent) ? recent : [], chosen));
   const langs = [...new Set(['ru', 'en', ...st.wordLangs])];
-  const words = chosen.map(p => ({ k: p.k, c: p.c, t: Object.fromEntries(langs.map(l => [l, Dict.text(l, p.i)])) })); // c: the deck (theme.age) the word came from
-  S.game = newGame({ names, words, explainSec: st.explain, extraSec: st.extra, wordLangs: st.wordLangs.slice(), seed: newSeed() });
+  const words = chosen.map(p => (p.own ? { k: p.k, c: p.c, t: { '*': p.own } } // a custom word: one language, as written
+    : { k: p.k, c: p.c, t: Object.fromEntries(langs.map(l => [l, Dict.text(l, p.i)])) })); // c: the deck (theme.age) the word came from
+  S.game = newGame({ names, words, explainSec: st.explain, extraSec: st.extra, wordLangs: st.wordLangs.slice(), seed: newSeed(), skips: st.skips });
   S.game.players.forEach((p, i) => { if (i >= filled.length) p.anon = true; }); // default "Player N" names are not rated
   S.game.id = S.game.seed;
-  S.game.setup = { names: filled, sel: st.sel.slice(), wordLangs: st.wordLangs.slice(), words: st.words, explain: st.explain, extra: st.extra };
+  S.game.setup = { names: filled, sel: st.sel.slice(), wordLangs: st.wordLangs.slice(), words: st.words, explain: st.explain, extra: st.extra, skips: st.skips };
   rememberSetup(S.game.setup);
   saveGame();
   go('handoff');
@@ -1440,6 +1487,29 @@ function chartKey(from, to) {
   Store.set('ui', S.ui);
 }
 // Deleting a person deletes their analytics too: their name is erased from the whole log (see forgetInLog)
+function putCustom(list) { if (S.demo) S.demo.custom = list; else Store.set('custom', list); poolCache = { key: '', size: 0 }; }
+function finishDictRename() {
+  const r = S.renamingDict;
+  if (!r) return;
+  const name = r.value.trim().slice(0, 40);
+  if (name) putCustom(customDicts().map(d => (d.id === r.id ? Object.assign({}, d, { name }) : d)));
+  S.renamingDict = null;
+  render();
+}
+// A text file becomes a custom dictionary named after the file; it is chosen right away
+async function loadDictFile(file) {
+  let text = '';
+  try { text = await file.text(); } catch (e) { text = ''; }
+  const words = wordsOfText(text);
+  if (!words.length) { S.custErr = true; return render(); }
+  const id = Date.now().toString(36), name = file.name.replace(/\.[^.]+$/, '').slice(0, 40) || 'dictionary';
+  putCustom(customDicts().concat({ id, name, words }));
+  S.setup.sel = S.setup.sel.concat(MY + id);
+  S.custErr = false;
+  render();
+}
+root.addEventListener('change', e => { if (e.target.id === 'dictfile' && e.target.files && e.target.files[0]) loadDictFile(e.target.files[0]); });
+
 function forgetPlayerEverywhere(name) {
   writeLog(forgetInLog(readLog(), name, GONE + ':' + Date.now()));
   chartKey(name, null);
@@ -1608,6 +1678,29 @@ const ACTIONS = {
     if (card) { const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+1'; card.appendChild(p); setTimeout(() => p.remove(), 800); }
   },
   answer: d => { if (answer(S.game, d.v === '1', Date.now())) { saveGame(); go('summary'); } },
+  // skip the word (when the game allows it): back to the hat, a point off the explainer
+  skipword: () => {
+    const res = skipWord(S.game, Date.now(), RNG);
+    if (res === 'ignored') return;
+    Snd.skip();
+    vib(15);
+    saveGame();
+    if (res === 'ended') return go('summary');
+    render();
+    const card = document.getElementById('card');
+    if (card) { const p = document.createElement('div'); p.className = 'plus minus'; p.textContent = '−1'; card.appendChild(p); setTimeout(() => p.remove(), 800); }
+  },
+  skips: () => { S.setup.skips = !S.setup.skips; render(); },
+  'upload-dict': () => { S.custErr = false; const f = document.getElementById('dictfile'); if (f) f.click(); },
+  'rename-dict': d => { const c = customOf(MY + d.id); if (c) { S.renamingDict = { id: c.id, value: c.name, focus: true }; render(); } },
+  'rename-dict-ok': () => finishDictRename(),
+  'ask-del-dict': d => { const c = customOf(MY + d.id); if (c) openSheet({ type: 'deldict', id: c.id, name: c.name }); },
+  'del-dict-yes': () => {
+    const id = S.sheet && S.sheet.id;
+    S.sheet = null;
+    if (id) { putCustom(customDicts().filter(d => d.id !== id)); S.setup.sel = S.setup.sel.filter(x => x !== MY + id); }
+    render();
+  },
   pause: () => { if (pause(S.game, Date.now())) { S.autoPause = ''; saveGame(); render(); } },
   resume: () => { if (resume(S.game, Date.now())) { S.autoPause = ''; tickSec = -1; saveGame(); render(); } },
   'end-turn': () => { if (endTurnEarly(S.game, Date.now())) { saveGame(); go('summary'); } },
@@ -1654,6 +1747,7 @@ root.addEventListener('click', e => {
 root.addEventListener('input', e => {
   const el = e.target;
   if (el.id === 'lsearch') { if (S.sheet) S.sheet.q = el.value; filterLangs(el.value); return; }
+  if (el.id === 'rnd' && S.renamingDict) { S.renamingDict.value = el.value; return; }
   if (el.id === 'rn' && S.renaming) {
     S.renaming.value = el.value;
     if (S.renaming.err) { S.renaming.err = ''; el.classList.remove('bad'); const e2 = el.closest('.pcard').querySelector('.err'); if (e2) e2.remove(); }
@@ -1707,6 +1801,11 @@ root.addEventListener('keydown', e => {
   e.preventDefault();
   const cur = box.dataset.n ? +box.dataset.n : (S.chart ? S.chart.N : 1);
   pickGame(cur + ((e.key === 'ArrowRight') !== rtl() ? 1 : -1)); // the arrow follows the time axis, which flips in RTL
+});
+root.addEventListener('keydown', e => {
+  if (e.target.id !== 'rnd' || !S.renamingDict) return;
+  if (e.key === 'Enter') { e.preventDefault(); finishDictRename(); }
+  else if (e.key === 'Escape') { e.preventDefault(); S.renamingDict = null; render(); }
 });
 root.addEventListener('keydown', e => {
   if (e.target.id !== 'rn' || !S.renaming) return;
@@ -1783,6 +1882,7 @@ function Demo(which) {
   const names = isRu ? ['Маша', 'Петя', 'Оля', 'Папа'] : ['Anna', 'Ben', 'Chloe', 'Dad'];
   const g = newGame({ names, words, explainSec: 60, extraSec: 10, wordLangs, seed: 4 });
   g.id = 4;
+  g.skips = true; // the demo shows the skip button
   const now = Date.now();
   const setupA = normalizeSetup({ names: names.slice(), sel: defaultSel(), words: 40, wordLangs });
   const someCells = [...Dict.cells.keys()];
@@ -1791,6 +1891,7 @@ function Demo(which) {
   S.demo = {
     names: names.concat(isRu ? ['Бабушка', 'Дядя Ваня', 'Лиза', 'Тимур'] : ['Grandma', 'Uncle Bob', 'Lisa', 'Tim']),
     games: [], setups: [setupA, setupB, setupC].map(s => Object.assign(s, { id: setupSig(s) })), stats: null,
+    custom: [{ id: 'demo', name: isRu ? 'Слова нашей семьи' : 'Our family words', words: (isRu ? 'дача бабушка самовар баня пирожок' : 'cottage grandma kettle sauna pie').split(' ') }],
   };
   g.setup = setupA;
   S.game = g;

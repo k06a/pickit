@@ -262,5 +262,10 @@
  "cancel": "HỦY",
  "skipped": "Đã bỏ lượt: {name}",
  "topic": "chủ đề",
- "translating": "đang dịch"
+ "translating": "đang dịch",
+ "allowSkip": "Được bỏ qua từ: người giải thích bị −1 điểm",
+ "skipWord": "Bỏ qua",
+ "customGroup": "Từ điển của tôi",
+ "uploadDict": "Tải từ điển từ tệp",
+ "customEmpty": "Không tìm thấy từ nào trong tệp"
 }

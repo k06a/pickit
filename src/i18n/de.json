@@ -272,5 +272,10 @@
  "cancel": "ABBRECHEN",
  "skipped": "Zug übersprungen: {name}",
  "topic": "Thema",
- "translating": "wird übersetzt"
+ "translating": "wird übersetzt",
+ "allowSkip": "Wörter dürfen übersprungen werden: −1 Punkt für den Erklärer",
+ "skipWord": "Überspringen",
+ "customGroup": "Eigene Wörterbücher",
+ "uploadDict": "Wörterbuch aus Datei laden",
+ "customEmpty": "In der Datei wurden keine Wörter gefunden"
 }

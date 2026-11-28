@@ -262,5 +262,10 @@
  "cancel": "BATAL",
  "skipped": "Giliran dilewati: {name}",
  "topic": "topik",
- "translating": "sedang diterjemahkan"
+ "translating": "sedang diterjemahkan",
+ "allowSkip": "Kata boleh dilewati: −1 poin untuk yang menjelaskan",
+ "skipWord": "Lewati",
+ "customGroup": "Kamus saya",
+ "uploadDict": "Muat kamus dari berkas",
+ "customEmpty": "Tidak ada kata di berkas ini"
 }

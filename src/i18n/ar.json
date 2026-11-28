@@ -312,5 +312,10 @@
  "cancel": "إلغاء",
  "skipped": "تم تخطي الدور: {name}",
  "topic": "الموضوع",
- "translating": "جارٍ الترجمة"
+ "translating": "جارٍ الترجمة",
+ "allowSkip": "يمكن تخطي الكلمات: −1 نقطة للشارح",
+ "skipWord": "تخطَّ",
+ "customGroup": "قواميسي",
+ "uploadDict": "تحميل قاموس من ملف",
+ "customEmpty": "لم يُعثر على كلمات في الملف"
 }

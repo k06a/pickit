@@ -282,5 +282,10 @@
  "cancel": "CANCELAR",
  "skipped": "Turno pulado: {name}",
  "topic": "tema",
- "translating": "tradução em andamento"
+ "translating": "tradução em andamento",
+ "allowSkip": "Pode pular palavras: −1 ponto para quem explica",
+ "skipWord": "Pular",
+ "customGroup": "Meus dicionários",
+ "uploadDict": "Carregar um dicionário de um arquivo",
+ "customEmpty": "Nenhuma palavra encontrada no arquivo"
 }

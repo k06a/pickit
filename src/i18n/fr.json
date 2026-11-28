@@ -282,5 +282,10 @@
  "cancel": "ANNULER",
  "skipped": "Tour passé : {name}",
  "topic": "thème",
- "translating": "traduction en cours"
+ "translating": "traduction en cours",
+ "allowSkip": "On peut passer des mots : −1 point pour qui explique",
+ "skipWord": "Passer",
+ "customGroup": "Mes dictionnaires",
+ "uploadDict": "Charger un dictionnaire depuis un fichier",
+ "customEmpty": "Aucun mot trouvé dans le fichier"
 }

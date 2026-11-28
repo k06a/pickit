@@ -176,8 +176,8 @@ try {
   check('mark can be corrected', (await text('.role.pts .st')).trim() === '+1');
   await click('[data-act="toggle"][data-i="0"]');
   check('no overall leaderboard in the summary', await count('.table') === 0);
-  check('summary shows who is next', await count('.round .role.nx') === 1 && await count('.round .role.na') === 1);
-  check('…and the round as a chain', await count('.track .tk') === 3);
+  check('the summary does not say who is next (the screen may show the last word)', await count('.round') === 0 && !(await text('.foot')).includes('ПЕРЕДАТЬ'));
+  check('…its button says it ends the turn', (await text('[data-act="confirm"]')).includes('ЗАКОНЧИТЬ ХОД'));
   await click('[data-act="confirm"]');
   check('next turn', await screen() === 'handoff' && (await text('.tt b')).includes('2'));
 
@@ -398,6 +398,27 @@ try {
   check('…and is gone after the animation', await js(`document.querySelectorAll('.flip-out').length`) === 0);
   check('the tags keep their places while the screen is open', await js(`[...document.querySelectorAll('.ntag')].filter(e => !e.closest('.flip-out')).map(e => e.dataset.n).join()`) === tags0);
 
+
+  console.log('Skipping words, custom dictionaries');
+  await open(`${url}?r=sk#demo=main&lang=ru`);
+  const skWord = await text('.wordcard .word');
+  await adv(2000);
+  await sleep(500); // a tap right after a screen opens belongs to the screen before (double-tap guard)
+  await click('[data-act="skipword"]');
+  check('a skipped word shows −1 and brings the next word', await count('.plus.minus') === 1 && (await text('.wordcard .word')) !== skWord);
+  await click('[data-act="pause"]');
+  await click('[data-act="end-turn"]');
+  check('the summary marks the skipped word and gives the explainer −1', (await text('.list')).includes('−1') && (await text('.role.pts .st')).trim().startsWith('−1'));
+  await open(`${url}?r=hd#demo=handoff&lang=ru`);
+  check('the handoff says who takes the phone', (await text('.over')).includes('ТЕЛЕФОН БЕРЁТ'));
+  await open(`${url}?r=cd#demo=dicts&lang=ru`);
+  await js(`(() => { const dt = new DataTransfer(); dt.items.add(new File(['Кот, пёс; «Hello» world — 42 кот!'], 'Мои слова.txt', { type: 'text/plain' })); const i = document.getElementById('dictfile'); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await sleep(300);
+  check('a text file becomes a custom dictionary named after the file, words found by letters, chosen at once', await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Мои слова')`)
+    && await count('.gr.my .bx.on') >= 1 && await js(`[...document.querySelectorAll('.gr.my')].some(r => r.textContent.includes('Мои слова') && r.textContent.includes('4'))`));
+  await click('[data-act="rename-dict"]');
+  await js(`(() => { const el = document.getElementById('rnd'); el.value = 'Наши'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); })()`);
+  check('✏️ renames a custom dictionary', await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Наши')`));
 
   console.log('Another round with the same words');
   await open(`${url}?r=1#demo=results&lang=ru`);
