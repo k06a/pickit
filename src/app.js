@@ -211,13 +211,13 @@ function dupIndexes(names) {
 // (yet, or at all) is simply left out, so a language can be played while its translation is still growing
 const cardLangs = () => (S.setup && S.setup.wordLangs) || [];
 function pool(sel, langs) {
-  const ru = Dict.col('ru'), seen = new Set(), out = [];
+  const ru = Dict.col('ru'), en = Dict.col('en'), seen = new Set(), out = [];
   const cols = (langs || cardLangs()).filter(l => l !== 'ru' && l !== 'en').map(l => Dict.col(l)).filter(Boolean);
   for (const id of sel) {
     const c = Dict.cells.get(id);
     if (!c) continue;
     for (let i = c.start; i < c.start + c.n; i++) {
-      const k = wordKey(ru[i] || '');
+      const k = wordKey(ru[i] || '') || (en[i] ? '=' + en[i].toLowerCase() : ''); // a concept without Russian: keyed by its English
       if (k && !seen.has(k) && cols.every(col => col[i])) { seen.add(k); out.push({ i, k, c: id }); }
     }
   }

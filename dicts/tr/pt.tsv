@@ -23,7 +23,7 @@
 аватар	avatar
 авгур	áugure
 август	agosto
-авеню	alameda
+авеню	avenida
 авиакомпания	companhia aérea
 авиалайнер	avião de passageiros
 авиалиния	linha aérea
@@ -43,6 +43,7 @@
 автоклав	autoclave
 автократия	autocracia
 автокресло	cadeirinha
+автомагистраль	rodovia
 автоматизация	automação
 автоматон	autômato
 автомеханик	mecânico
@@ -475,6 +476,7 @@
 барельеф	baixo-relevo
 баржа	barcaça
 бариста	barista
+баритон	barítono
 баркас	lancha
 бармен	barman
 барокамера	câmara hiperbárica
@@ -488,7 +490,7 @@
 бархан	duna
 бархат	veludo
 барьер	barreira
-бас	contrabaixo
+бас	baixo
 баскетбол	basquete
 баскетболист	jogador de basquete
 бассейн	piscina
@@ -653,7 +655,7 @@
 благоразумие	prudência
 благородство	nobreza
 благословение	bênção
-благосостояние	riqueza
+благосостояние	bem-estar
 благотворитель	filantropo
 блаженство	êxtase
 бланк	formulário
@@ -737,6 +739,7 @@
 бортпроводник	comissário de bordo
 борщ	borscht
 борьба	luta
+босоножка	sandália
 босс	chefão
 ботаник	botânico
 ботаника	botânica
@@ -910,7 +913,7 @@
 вафельница	máquina de waffle
 вафля	waffle
 вахтёр	porteiro
-введение	prefácio
+введение	introdução
 вдова	viúva
 вдовец	viúvo
 вдох	inspiração
@@ -1154,6 +1157,7 @@
 волокно	fibra
 волонтёр	voluntário
 волонтёрство	voluntariado
+волосок	fibra
 волосы	cabelo
 волчанка	lúpus
 волчок	pião
@@ -1172,7 +1176,7 @@
 вор	ladrão
 воркаут	calistenia
 воробей	pardal
-воровство	furto
+воровство	roubo
 ворон	corvo
 ворона	corvo
 воронка	funil
@@ -1644,7 +1648,7 @@
 грузоперевозка	frete
 грузоподъёмность	capacidade de carga
 грузчик	carregador
-группа	grupo
+группа	banda
 грусть	tristeza
 груша	pera
 грыжа	hérnia
@@ -1692,7 +1696,6 @@
 двигатель	motor
 движение	movimento
 двойник	sósia
-двор	pátio
 дворец	palácio
 дворецкий	mordomo
 дворняга	vira-lata
@@ -1782,7 +1785,6 @@
 десантник	paraquedista
 десерт	sobremesa
 десна	gengiva
-деспот	déspota
 десятиборье	decatlo
 десятилетие	década
 десятка	dez
@@ -1805,6 +1807,7 @@
 джаз	jazz
 джеб	jab
 джекпот	jackpot
+джемпер	suéter
 дженерик	genérico
 джентльмен	cavalheiro
 джентрификация	gentrificação
@@ -2151,6 +2154,7 @@
 забава	passatempo
 забастовка	greve
 забвение	esquecimento
+забег	corrida
 заблуждение	equívoco
 заболеваемость	incidência
 заболевание	doença
@@ -2400,7 +2404,7 @@
 иероглиф	hieróglifo
 иждивенец	dependente
 изба	cabana de troncos
-избавление	remédio
+избавление	cura
 избиратель	eleitor
 избыточность	redundância
 извержение	erupção
@@ -2605,6 +2609,7 @@
 истерика	birra
 истерия	histeria
 истина	verdade
+истинность	verdade
 исток	nascente
 историк	historiador
 история	história
@@ -2621,7 +2626,7 @@
 йога	ioga
 йогурт	iogurte
 йод	iodo
-кабак	taberna
+кабак	boteco
 кабан	javali
 кабаре	cabaré
 кабачок	abobrinha
@@ -2800,7 +2805,7 @@
 катышки	bolinhas
 каучук	borracha
 кафе	café
-кафетерий	cafeteria
+кафетерий	lanchonete
 кафтан	cafetã
 качели	balanço
 качество	qualidade
@@ -3125,6 +3130,7 @@
 константа	constante
 конституция	constituição
 конструктивизм	construtivismo
+конструкция	construção
 консул	cônsul
 консульство	consulado
 консультант	consultor
@@ -3621,6 +3627,7 @@
 литосфера	litosfera
 литр	litro
 лифт	elevador
+лихорадка	febre
 лицемер	hipócrita
 лицемерие	hipocrisia
 лицензия	licença
@@ -3653,7 +3660,7 @@
 ложь	mentira
 лоза	videira
 лозоходство	radiestesia
-лозунг	lema
+лозунг	slogan
 локаут	locaute
 локация	locação
 локдаун	lockdown
@@ -3919,7 +3926,7 @@
 мемориал	memorial
 мемуары	memórias
 менеджер	gerente
-менеджмент	administração
+менеджмент	gestão
 менестрель	menestrel
 мензурка	copo medidor
 менингит	meningite
@@ -4024,7 +4031,7 @@
 микшер	batedeira
 милкшейк	milk-shake
 миллениал	millennial
-миллениум	milénio
+миллениум	milênio
 миллиард	bilhão
 миллиардер	bilionário
 миллион	milhão
@@ -4317,7 +4324,7 @@
 нарколепсия	narcolepsia
 наркология	dependência química
 народ	povo
-народность	nacionalidade
+народность	etnia
 нарратив	narrativa
 нарты	trenó
 наручники	algemas
@@ -4704,7 +4711,7 @@
 окраина	periferia
 окрас	coloração
 окрестности	arredores
-округ	condado
+округ	distrito
 окружение	cerco
 окружность	circunferência
 окситоцин	ocitocina
@@ -4961,6 +4968,7 @@
 па	passo
 паб	pub
 павлин	pavão
+паводок	cheia
 пагода	pagode
 падение	queda
 падуб	azevinho
@@ -5294,7 +5302,7 @@
 пещера	caverna
 пианино	piano
 пианист	pianista
-пивная	bar
+пивная	cervejaria
 пиво	cerveja
 пивовар	cervejeiro
 пивоварение	fabricação de cerveja
@@ -5392,7 +5400,7 @@
 плен	cativeiro
 плёнка	filme
 пленник	prisioneiro
-пленница	preso
+пленница	prisioneira
 пленэр	pintura ao ar livre
 плесень	mofo
 плечо	ombro
@@ -5442,7 +5450,7 @@
 поводья	rédeas
 повозка	carroça
 поворот	curva
-повреждение	dano
+повреждение	lesão
 повстанец	insurgente
 повторение	repetição
 повышение	promoção
@@ -5478,7 +5486,6 @@
 поддон	palete
 подёнщик	diarista
 поджог	incêndio criminoso
-подзаголовок	subtítulo
 подземелье	masmorra
 подиум	trilho
 подкаблучник	pau-mandado
@@ -5535,7 +5542,7 @@
 подсолнух	girassol
 подстанция	subestação
 подстрочник	tradução literal
-подсудимый	acusado
+подсудимый	réu
 подталкивание	empurrãozinho
 подтекст	subtexto
 подтягивание	flexão na barra
@@ -5620,6 +5627,7 @@
 полотенце	toalha
 полтергейст	poltergeist
 полубог	semideus
+полугодие	semestre
 полузащитник	meio-campista
 полумесяц	meia-lua
 полуостров	península
@@ -5773,7 +5781,7 @@
 правда	verdade
 правдоподобие	verossimilhança
 правило	regra
-правитель	régua
+правитель	governante
 правительство	governo
 правление	diretoria
 правнучка	bisneta
@@ -5867,7 +5875,7 @@
 префект	monitor
 прецедент	precedente
 прибавка	aumento
-прибежище	esconderijo
+прибежище	abrigo
 приближение	aproximação
 прибой	arrebentação
 прибор	aparelho
@@ -5923,6 +5931,7 @@
 пример	exemplo
 примерочная	provador
 примета	presságio
+примечание	nota
 примирение	reconciliação
 приморье	litoral
 принадлежность	pertencimento
@@ -5945,7 +5954,7 @@
 присоска	ventosa
 приспешник	capanga
 пристав	oficial de justiça
-пристанище	esconderijo
+пристанище	refúgio
 пристройка	anexo
 присяга	juramento
 присяжные	júri
@@ -6161,7 +6170,7 @@
 пульсар	pulsar
 пульт	controle remoto
 пума	puma
-пункт	artigo
+пункт	cláusula
 пунктуальность	pontualidade
 пунш	ponche
 пуповина	cordão umbilical
@@ -6248,6 +6257,7 @@
 разговорник	guia de conversação
 разгром	goleada
 раздевалка	vestiário
+раздел	seção
 раздражение	irritação
 раздражитель	estímulo
 разложение	decomposição
@@ -6276,7 +6286,7 @@
 рай	paraíso
 район	distrito
 рак	lagostim
-рака	santuário
+рака	relicário
 ракета	foguete
 ракетка	raquete
 ракетница	sinalizador
@@ -6288,7 +6298,7 @@
 рамен	lámen
 рамка	moldura
 рана	ferida
-ранение	ferida
+ранение	ferimento
 ранец	mochila
 рантье	rentista
 ранчо	rancho
@@ -6656,7 +6666,7 @@
 самец	macho
 самиздат	samizdat
 самка	fêmea
-саммит	cima
+саммит	cúpula
 самобичевание	autoflagelação
 самовар	samovar
 самовнушение	autossugestão
@@ -6732,7 +6742,7 @@
 саспенс	suspense
 сатир	sátiro
 сатира	sátira
-сатисфакция	satisfação
+сатисфакция	reparação
 сауна	sauna
 саундтрек	trilha sonora
 сафари	safári
@@ -7059,7 +7069,7 @@
 служба	serviço
 слух	audição
 случайность	acaso
-слушание	audição
+слушание	audiência
 слушатель	ouvinte
 слэклайн	slackline
 слюна	saliva
@@ -7452,6 +7462,7 @@
 стритфуд	comida de rua
 строгость	rigor
 строитель	pedreiro
+строй	afinação
 стропила	caibros
 строптивость	teimosia
 строфа	estrofe
@@ -7615,6 +7626,7 @@
 таксономия	taxonomia
 такт	tato
 тактика	tática
+тактичность	tato
 таламус	tálamo
 талант	talento
 талисман	mascote
@@ -7672,7 +7684,6 @@
 тейпирование	bandagem
 текила	tequila
 текст	texto
-текстиль	pano
 текстура	textura
 тектоника	tectônica
 текучесть	rotatividade
@@ -7689,7 +7700,6 @@
 телеобъектив	teleobjetiva
 телепатия	telepatia
 телепортация	teletransporte
-телесериал	novela
 телескоп	telescópio
 телесность	corporeidade
 телетрап	ponte de embarque
@@ -7784,7 +7794,7 @@
 тираж	tiragem
 тирамису	tiramisu
 тиран	tirano
-тирания	ditadura
+тирания	tirania
 тираннозавр	tiranossauro
 тис	teixo
 тиски	morsa
@@ -7819,6 +7829,7 @@
 томагавк	tomahawk
 томография	tomografia
 тон	tom
+тональность	chave
 тоник	tônica
 тонна	tonelada
 тоннель	túnel
@@ -8072,6 +8083,7 @@
 удаление	expulsão
 удар	impacto
 ударение	ênfase
+ударник	baterista
 удача	sorte
 удвоение	duplicação
 удивление	surpresa
@@ -8089,6 +8101,7 @@
 уж	cobra-d'água
 ужас	horror
 ужин	jantar
+узда	brida
 уздечка	brida
 узел	nó
 узник	prisioneiro
@@ -8195,7 +8208,7 @@
 участник	participante
 учебник	livro didático
 ученик	aprendiz
-учения	furadeira
+учения	manobras
 учёный	cientista
 учитель	professor
 учредитель	fundador
@@ -8207,7 +8220,7 @@
 уют	aconchego
 уязвимость	vulnerabilidade
 фабрика	fábrica
-фабула	argumento
+фабула	enredo
 фавн	fauno
 фаворит	favorito
 фаворитизм	favoritismo
@@ -8466,7 +8479,7 @@
 халатность	negligência
 халва	halva
 халиф	califa
-халява	brinde
+халява	boca-livre
 халяль	halal
 хам	grosso
 хамам	banho turco
@@ -8478,6 +8491,7 @@
 хаос	caos
 характер	caráter
 хартия	carta
+хаус	casa
 хачапури	khachapuri
 хвала	louvor
 хвастовство	fanfarronice

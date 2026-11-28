@@ -101,6 +101,56 @@ for (const lang of LANGS) {
   writeFileSync(join(V, 'final', `${lang}.zz.tsv`), add.join('\n') + (add.length ? '\n' : ''));
   report.langs[lang] = { archiveWords: m.size, agreedWithOurs: vote, threeSources: three };
 }
+// 3. concepts the game has no Russian word for: they are played in the languages that have them (a card needs
+//    every chosen card language, so Russian players simply do not get them). dicts/more/<theme>.<age>.tsv lists the
+//    English concepts, dicts/more/tr/<lang>.tsv "english<TAB>word" their words (confidence ≥ 2, the right script)
+const STOP_EN = new Set(['bullshit', 'crap', 'shit', 'ass', 'arse', 'damn', 'bitch', 'bastard', 'sex', 'drug', 'drugs', 'porn', 'prostitute', 'brothel', 'rape', 'suicide', 'murder', 'whore', 'idiot', 'moron', 'fool']);
+const gameEn = new Set(words.map(w => w.en));
+const ruOf = new Map(rows.filter(r => r.language === 'ru').map(r => [r.english.trim().toLowerCase(), key(r.word)]));
+const MORE = join(ROOT, 'dicts', 'more');
+mkdirSync(join(MORE, 'tr'), { recursive: true });
+const moreCells = new Map(), moreTr = {};
+report.concepts = { added: 0, skipped: {} };
+const skipC = why => { report.concepts.skipped[why] = (report.concepts.skipped[why] || 0) + 1; };
+const seenC = new Set();
+for (const r of rows) {
+  if (r.language !== 'en') continue;
+  const en = r.english.trim().toLowerCase();
+  if (seenC.has(en)) continue;
+  seenC.add(en);
+  if (gameEn.has(en)) { skipC('already in the game'); continue; }
+  if (r.topic === 'countries') { skipC('country names'); continue; }
+  if (r.confidence === '1') { skipC('confidence 1'); continue; }
+  if (en.split(' ').length > 2 || !/^[a-z]+(?:[ '-][a-z]+)*$/.test(en) || en.length > 30) { skipC('format'); continue; }
+  if (STOP_EN.has(en) || (ruOf.has(en) && rejected.has(ruOf.get(en)))) { skipC('rejected'); continue; }
+  let th = MAP[r.topic];
+  if (!th) { skipC('unknown topic'); continue; }
+  if ((r.topic === 'nature' || r.topic === 'farm') && ANIMAL.has(r.group)) th = 'animals';
+  const age = themes[th].ages.filter(a => a >= +r.age).sort((a, b) => a - b)[0];
+  if (!age) { skipC('no such age'); continue; }
+  const cell = `${th}.${age}`;
+  if (!moreCells.has(cell)) moreCells.set(cell, []);
+  moreCells.get(cell).push(en);
+  report.concepts.added++;
+}
+const moreSet = new Set([...moreCells.values()].flat());
+for (const r of rows) {
+  const en = r.english.trim().toLowerCase();
+  if (!moreSet.has(en) || r.language === 'en' || r.language === 'ru' || +r.confidence < 2 || !LANGS.includes(r.language) || !valid(r.language, r.word.trim())) continue;
+  const m = moreTr[r.language] || (moreTr[r.language] = new Map());
+  if (!m.has(en) || +r.confidence > m.get(en)[1]) m.set(en, [r.word.trim(), +r.confidence]);
+}
+for (const f of readdirSync(MORE).filter(f => f.endsWith('.tsv'))) writeFileSync(join(MORE, f), '');
+for (const [cell, list] of moreCells) writeFileSync(join(MORE, cell + '.tsv'), [...new Set(list)].sort().join('\n') + '\n');
+report.concepts.perLang = {};
+for (const lang of LANGS) {
+  const m = moreTr[lang] || new Map();
+  writeFileSync(join(MORE, 'tr', lang + '.tsv'), [...m.entries()].sort().map(([en, [w]]) => `${en}\t${w}`).join('\n') + (m.size ? '\n' : ''));
+  report.concepts.perLang[lang] = m.size;
+}
+console.log(`Concepts without a Russian word: ${report.concepts.added} added, skipped ${JSON.stringify(report.concepts.skipped)}`);
+console.log(`  their words: ${Object.entries(report.concepts.perLang).map(([l, n]) => `${l} ${n}`).join(', ')}`);
+
 writeFileSync(join(B, 'archive-report.json'), JSON.stringify(report, null, 1));
 console.log(`Russian: ${report.ru.total}, already in the game ${report.ru.already}, new candidates ${report.ru.new}, skipped ${JSON.stringify(report.ru.skipped)}`);
 console.log(`Translations added: ${Object.entries(report.langs).map(([l, x]) => `${l} +${x.agreedWithOurs + x.threeSources}`).join(', ')}`);

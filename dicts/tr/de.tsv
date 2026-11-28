@@ -221,7 +221,7 @@
 аннотация	Klappentext
 аннуитет	Annuität
 аномалия	Anomalie
-анонс	Anzeige
+анонс	Ankündigung
 анорексия	Magersucht
 аносмия	Anosmie
 ансамбль	Ensemble
@@ -475,6 +475,7 @@
 бархат	Samt
 барьер	Hürde
 бас	Bassgitarre
+басист	Bassist
 баскетбол	Basketball
 бассейн	Schwimmbad
 бастион	Bastion
@@ -633,7 +634,7 @@
 благоразумие	Vernunft
 благородство	Edelmut
 благословение	Segen
-благосостояние	Reichtum
+благосостояние	Wohlstand
 блаженство	Glückseligkeit
 бланк	Formular
 бланширование	Blanchieren
@@ -696,7 +697,6 @@
 болото	Sumpf
 болт	Schraube
 болтливость	Geschwätzigkeit
-болтовня	Schwatz
 болтун	Plappermaul
 боль	Schmerz
 больница	Krankenhaus
@@ -718,6 +718,7 @@
 бортпроводник	Flugbegleiter
 борщ	Borschtsch
 борьба	Ringen
+босоножка	Sandale
 босс	Boss
 ботаник	Botaniker
 ботаника	Botanik
@@ -892,7 +893,7 @@
 вафля	Waffel
 вахта	Wache
 вахтёр	Pförtner
-введение	Vorwort
+введение	Einleitung
 ввод	Eingabe
 вдова	Witwe
 вдовец	Witwer
@@ -1128,6 +1129,7 @@
 волокно	Faser
 волонтёр	Freiwilliger
 волонтёрство	Ehrenamt
+волосок	Faser
 волосы	Haare
 волчанка	Lupus
 волчок	Kreisel
@@ -1446,7 +1448,7 @@
 гликоген	Glykogen
 глина	Ton
 глинтвейн	Glühwein
-глиссер	Schnellboot
+глиссер	Rennboot
 глобтроттер	Weltenbummler
 глобус	Globus
 глоток	Schluck
@@ -1475,7 +1477,7 @@
 гол	Tor
 голем	Golem
 голень	Schienbein
-голкипер	Torhüter
+голкипер	Torwart
 голова	Kopf
 головастик	Kaulquappe
 головокружение	Schwindel
@@ -1533,7 +1535,7 @@
 гортань	Kehlkopf
 горчица	Senf
 горшок	Töpfchen
-горючее	Brennstoff
+горючее	Treibstoff
 господин	Herr
 госпожа	Dame
 гостеприимство	Gastfreundschaft
@@ -1616,7 +1618,6 @@
 грузоподъёмность	Tragfähigkeit
 грузчик	Möbelpacker
 грунтовка	Grundierung
-группа	Gruppe
 грусть	Traurigkeit
 груша	Birne
 грыжа	Bruch
@@ -1755,7 +1756,6 @@
 десантник	Fallschirmjäger
 десерт	Nachtisch
 десна	Zahnfleisch
-деспот	Despot
 десятиборье	Zehnkampf
 десятилетие	Jahrzehnt
 десятка	Zehn
@@ -1784,7 +1784,7 @@
 джингл	Jingle
 джинн	Dschinn
 джинсы	Jeans
-джип	Jeep
+джип	Geländewagen
 джоггинг	Jogging
 джокер	Joker
 джонка	Dschunke
@@ -1991,7 +1991,7 @@
 дряхлость	Gebrechlichkeit
 дуализм	Dualismus
 дуб	Eiche
-дубинка	Taktstock
+дубинка	Schlagstock
 дублёнка	Lammfellmantel
 дублон	Dublone
 дубрава	Eichenwald
@@ -2564,6 +2564,7 @@
 истерия	Hysterie
 истец	Kläger
 истина	Wahrheit
+истинность	Wahrheit
 исток	Quelle
 историк	Historiker
 история	Geschichte
@@ -3006,7 +3007,7 @@
 комитет	Komitee
 комментарий	Kommentar
 комментатор	Kommentator
-коммерция	Kommerz
+коммерция	Handel
 коммуна	Kommune
 коммунизм	Kommunismus
 коммуникации	Versorgungsleitungen
@@ -3536,6 +3537,7 @@
 литография	Lithografie
 литосфера	Lithosphäre
 лифт	Aufzug
+лихорадка	Fieber
 лицемер	Heuchler
 лицемерие	Heuchelei
 лицо	Gesicht
@@ -3566,7 +3568,7 @@
 ложь	Lüge
 лоза	Weinrebe
 лозоходство	Wünschelrutengehen
-лозунг	Motto
+лозунг	Parole
 локаут	Aussperrung
 локация	Drehort
 локдаун	Lockdown
@@ -3824,7 +3826,7 @@
 мемориал	Gedenkstätte
 мемуары	Memoiren
 менеджер	Manager
-менеджмент	Verwaltung
+менеджмент	Management
 менестрель	Spielmann
 мензурка	Messbecher
 менингит	Hirnhautentzündung
@@ -4216,7 +4218,7 @@
 нарколепсия	Narkolepsie
 наркология	Suchtmedizin
 народ	Volk
-народность	Nationalität
+народность	Volksgruppe
 нарратив	Narrativ
 нарты	Hundeschlitten
 нарукавники	Schwimmflügel
@@ -4599,6 +4601,7 @@
 окраина	Stadtrand
 окрас	Färbung
 окрестности	Umgebung
+округ	Bezirk
 окружение	Einkesselung
 окружность	Kreis
 окситоцин	Oxytocin
@@ -4839,6 +4842,7 @@
 па	Tanzschritt
 паб	Kneipe
 павлин	Pfau
+паводок	Überschwemmung
 пагода	Pagode
 падение	Sturz
 падуб	Stechpalme
@@ -5171,7 +5175,7 @@
 пещера	Höhle
 пианино	Klavier
 пианист	Pianist
-пивная	Kneipe
+пивная	Bierstube
 пиво	Bier
 пивовар	Brauer
 пивоварение	Bierbrauen
@@ -5313,7 +5317,7 @@
 поводья	Zügel
 повозка	Karren
 поворот	Kurve
-повреждение	Schaden
+повреждение	Verletzung
 повстанец	Aufständischer
 повтор	Wiederholung
 повторение	Wiederholung
@@ -5347,7 +5351,6 @@
 поддон	Palette
 подёнщик	Tagelöhner
 поджог	Brandstiftung
-подзаголовок	Untertitel
 подземелье	Verlies
 подкаблучник	Pantoffelheld
 подкаст	Podcast
@@ -5483,6 +5486,7 @@
 полотно	Leinen
 полтергейст	Poltergeist
 полубог	Halbgott
+полугодие	Semester
 полузащитник	Mittelfeldspieler
 полумесяц	Mondsichel
 полуостров	Halbinsel
@@ -5583,7 +5587,7 @@
 поставщик	Lieferant
 постамат	Packstation
 постановка	Inszenierung
-постановление	Resolution
+постановление	Beschluss
 постапокалипсис	Postapokalypse
 постель	Bettwäsche
 постер	Poster
@@ -5638,13 +5642,13 @@
 правда	Wahrheit
 правдоподобие	Glaubwürdigkeit
 правило	Regel
-правитель	Lineal
+правитель	Herrscher
 правительство	Regierung
 правка	Korrektur
 правнучка	Urenkelin
 право	Recht
 правонарушение	Rechtsverstoß
-правосудие	Gerechtigkeit
+правосудие	Justiz
 правша	Rechtshänder
 прагматизм	Pragmatismus
 прагматик	Pragmatiker
@@ -5778,7 +5782,6 @@
 пример	Beispiel
 примерочная	Umkleidekabine
 примета	Vorzeichen
-примечание	Fußnote
 примирение	Versöhnung
 приморье	Küste
 принадлежность	Zugehörigkeit
@@ -5789,7 +5792,7 @@
 принцип	Prinzip
 принципиальность	Prinzipientreue
 принятие	Akzeptanz
-приобретение	Aneignung
+приобретение	Erwerb
 приоритет	Priorität
 припарка	Wickel
 припасы	Vorräte
@@ -6136,7 +6139,7 @@
 рамен	Ramen
 рамка	Bilderrahmen
 рана	Wunde
-ранение	Wunde
+ранение	Verwundung
 ранец	Schulranzen
 рантье	Rentier
 ранчо	Ranch
@@ -6168,7 +6171,6 @@
 расставание	Trennung
 расстановка	Formation
 расстояние	Entfernung
-рассудок	Vernunft
 рассуждение	Überlegung
 растение	Pflanze
 растопка	Anzündholz
@@ -6612,6 +6614,7 @@
 сверчок	Grille
 свет	Licht
 светило	Gestirn
+светильник	Lampe
 светляк	Glühwürmchen
 светлячок	Glühwürmchen
 светоотражатель	Reflektor
@@ -7086,7 +7089,6 @@
 спаниель	Spaniel
 спаржа	Spargel
 спарринг	Sparring
-спасатель	Rettungsschwimmer
 спасение	Rettung
 спаситель	Retter
 спектр	Spektrum
@@ -7406,7 +7408,6 @@
 сыродел	Käser
 сыроедение	Rohkost
 сырость	Feuchtigkeit
-сырьё	Rohstoff
 сытость	Sättigung
 сыщик	Detektiv
 сэндвич	Sandwich
@@ -7444,6 +7445,7 @@
 таксономия	Taxonomie
 такт	Taktgefühl
 тактика	Taktik
+тактичность	Takt
 таламус	Thalamus
 талант	Talent
 талисман	Maskottchen
@@ -7498,7 +7500,6 @@
 тёзка	Namensvetter
 тейпирование	Tapen
 текила	Tequila
-текстиль	Gewebe
 текстура	Konsistenz
 тектоника	Tektonik
 текучесть	Fluktuation
@@ -7515,7 +7516,6 @@
 телеобъектив	Teleobjektiv
 телепатия	Telepathie
 телепортация	Teleportation
-телесериал	Seifenoper
 телескоп	Teleskop
 телесность	Leiblichkeit
 телетрап	Fluggastbrücke
@@ -7604,7 +7604,7 @@
 тираж	Auflage
 тирамису	Tiramisu
 тиран	Tyrann
-тирания	Diktatur
+тирания	Tyrannei
 тираннозавр	Tyrannosaurus
 тис	Eibe
 тиски	Schraubstock
@@ -7637,6 +7637,7 @@
 томагавк	Tomahawk
 томография	Tomografie
 тон	Ton
+тональность	Schlüssel
 тоник	Tonic
 тонна	Tonne
 тоннель	Tunnel
@@ -7876,6 +7877,7 @@
 удаление	Platzverweis
 удар	Aufprall
 ударение	Betonung
+ударник	Schlagzeuger
 удача	Glück
 удвоение	Verdopplung
 удивление	Überraschung
@@ -7893,6 +7895,7 @@
 уж	Ringelnatter
 ужас	Entsetzen
 ужин	Abendessen
+узда	Zaumzeug
 уздечка	Zaumzeug
 узел	Knoten
 узник	Gefangener
@@ -8272,6 +8275,7 @@
 хаос	Chaos
 характер	Charakter
 хартия	Charta
+хаус	Haus
 хафпайп	Halfpipe
 хачапури	Chatschapuri
 хвастовство	Angeberei

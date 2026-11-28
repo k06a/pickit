@@ -20,6 +20,7 @@
 автогонки	araba yarışı
 автозаправка	benzinlik
 автокресло	oto koltuğu
+автомагистраль	otoyol
 автономия	özerklik
 автоответчик	telesekreter
 автоотключение	otomatik kapanma
@@ -468,6 +469,7 @@
 бородавочник	siğilli domuz
 бортжурнал	seyir defteri
 борьба	güreş
+босоножка	sandalet
 босс	boss
 ботаник	botanikçi
 ботаника	botanik
@@ -1162,6 +1164,7 @@
 дверь	kapı
 двигатель	motor
 движение	hareket
+двор	avlu
 дворняга	sokak köpeği
 дворянство	soyluluk
 двуличие	ikiyüzlülük
@@ -1218,6 +1221,7 @@
 децибел	desibel
 джаз	caz
 джекпот	büyük ikramiye
+джемпер	süveter
 дженерик	jenerik ilaç
 джентльмен	centilmen
 джентрификация	soylulaştırma
@@ -1791,6 +1795,7 @@
 исследование	araştırma
 истерика	sinir krizi
 истина	hakikat
+истинность	gerçek
 исток	kaynak
 историк	tarihçi
 история	tarih
@@ -2130,6 +2135,7 @@
 консоме	konsome
 константа	sabit
 конституция	anayasa
+конструкция	inşaat
 консумент	tüketici
 консьерж	kapıcı
 контакт	temas
@@ -2533,6 +2539,7 @@
 люстра	avize
 лягушка	kurbağa
 маг	büyücü
+магистраль	otoyol
 магия	sihir
 магма	magma
 магнезия	magnezyum tozu
@@ -2791,7 +2798,6 @@
 молодожёны	yeni evliler
 молодость	gençlik
 молоко	süt
-молокозавод	mandıra
 молот	çekiç
 молоток	çekiç
 молчание	sessizlik
@@ -3372,6 +3378,7 @@
 ошибка	hata
 ощущение	his
 павлин	tavus kuşu
+паводок	sel
 падение	düşüş
 падчерица	üvey kız
 паёк	tayın
@@ -3662,7 +3669,6 @@
 племянница	yeğen
 плен	esaret
 плёнка	film
-пленник	esir
 пленница	esir
 плесень	küf
 плечо	omuz
@@ -4233,6 +4239,7 @@
 равнодушие	kayıtsızlık
 рагу	yahni
 радар	radar
+радиатор	radyatör
 радиация	radyasyon
 радикулит	siyatik
 радио	radyo
@@ -4258,6 +4265,7 @@
 разговор	sohbet
 разгром	bozgun
 раздевалка	soyunma odası
+раздел	bölüm
 раздражение	sinir
 раздражитель	uyaran
 разложение	bozunma
@@ -4847,6 +4855,7 @@
 смузи	smoothie
 смущение	mahcubiyet
 смысл	anlam
+смычок	yay
 смэш	smaç
 смягчитель	yumuşatıcı
 смятение	karmaşa
@@ -5075,6 +5084,7 @@
 столица	sermaye
 столкновение	çarpışma
 столовая	yemekhane
+столяр	marangoz
 стоматолог	diş hekimi
 стон	inilti
 стопа	ayak
@@ -5259,7 +5269,6 @@
 тёзка	adaş
 текила	tekila
 текст	metin
-текстиль	kumaş
 текстура	doku
 тектоника	tektonik
 телевидение	televizyon
@@ -5356,6 +5365,7 @@
 том	hacim
 томография	tomografi
 тон	ton
+тональность	anahtar
 тоник	tonik
 тонна	ton
 тонус	kas tonusu
@@ -5718,6 +5728,7 @@
 фол	faul
 фолиант	kalın kitap
 фолликул	folikül
+фольга	folyo
 фонарик	el feneri
 фонарь	fener
 фондю	fondü
@@ -5778,6 +5789,7 @@
 хамство	kabalık
 хаос	kaos
 характер	karakter
+хаус	hane
 хафпайп	halfpipe
 хачапури	haçapuri
 хвастун	övüngen

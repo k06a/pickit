@@ -647,7 +647,7 @@
 благоразумие	prudenza
 благородство	nobiltà
 благословение	benedizione
-благосостояние	ricchezza
+благосостояние	benessere
 благотворитель	filantropo
 блаженство	beatitudine
 бланк	modulo
@@ -728,6 +728,7 @@
 бортжурнал	diario di bordo
 борщ	borscht
 борьба	lotta
+босоножка	sandalo
 босс	boss
 ботаник	botanico
 ботаника	botanica
@@ -901,7 +902,7 @@
 вафельница	piastra per waffle
 вафля	cialda
 вахта	guardia
-введение	prefazione
+введение	introduzione
 вдова	vedova
 вдовец	vedovo
 вдох	inspirazione
@@ -1140,6 +1141,7 @@
 волокно	fibra
 волонтёр	volontario
 волонтёрство	volontariato
+волосок	fibra
 волосы	capelli
 волчанка	lupus
 волчок	trottola
@@ -1214,7 +1216,7 @@
 вулкан	vulcano
 вулканолог	vulcanologo
 вход	ingresso
-въезд	accesso
+въезд	ingresso
 выбоина	buca
 выбор	scelta
 выборка	campione
@@ -1250,7 +1252,7 @@
 выпечка	prodotti da forno
 выпускник	diplomato
 выражение	espressione
-выращивание	coltura
+выращивание	coltivazione
 вырубка	disboscamento
 выручка	incasso
 высадка	sbarco
@@ -1628,7 +1630,6 @@
 грузоперевозка	trasporto merci
 грузоподъёмность	portata
 грузчик	facchino
-группа	gruppo
 грусть	tristezza
 груша	pera
 грыжа	ernia
@@ -1709,7 +1710,7 @@
 деизм	deismo
 дейтерий	deuterio
 декабрь	dicembre
-декада	decade
+декада	decennio
 декаданс	decadentismo
 декан	preside
 деканат	presidenza
@@ -1759,16 +1760,15 @@
 деревня	villaggio
 дерево	albero
 деревообработка	falegnameria
-держава	stato
+держава	potenza
 дерзость	sfrontatezza
-дериватив	derivata
+дериватив	derivato
 дерматит	dermatite
 дерматолог	dermatologo
 десант	sbarco
 десантник	paracadutista
 десерт	dessert
 десна	gengiva
-деспот	despota
 десятиборье	decathlon
 десятилетие	decennio
 десятка	dieci
@@ -1791,6 +1791,7 @@
 джаз	jazz
 джеб	jab
 джекпот	jackpot
+джемпер	maglione
 дженерик	generico
 джентльмен	gentiluomo
 джентрификация	gentrificazione
@@ -2321,7 +2322,7 @@
 злоключение	disavventura
 злопамятность	rancore
 злорадство	gioia maligna
-злоумышленник	intruso
+злоумышленник	malintenzionato
 змей	serpente
 змея	serpente
 знак	cartello
@@ -2387,7 +2388,7 @@
 иероглиф	geroglifico
 иждивенец	persona a carico
 изба	baita
-избавление	rimedio
+избавление	guarigione
 избиратель	elettore
 избыточность	ridondanza
 извержение	eruzione
@@ -2448,7 +2449,7 @@
 имиджмейкер	consulente d'immagine
 имитация	imitazione
 имманентность	immanenza
-иммигрант	immigrante
+иммигрант	immigrato
 иммиграция	immigrazione
 иммунитет	immunità
 иммуноглобулин	immunoglobulina
@@ -2591,6 +2592,7 @@
 истерия	isteria
 истец	querelante
 истина	verità
+истинность	verità
 исток	sorgente
 историк	storico
 история	storia
@@ -2607,7 +2609,7 @@
 йога	yoga
 йогурт	yogurt
 йод	iodio
-кабак	taverna
+кабак	osteria
 кабан	cinghiale
 кабаре	cabaret
 кабачок	zucchina
@@ -2676,7 +2678,6 @@
 кандидат	candidato
 канистра	tanica
 канон	canone
-канотье	paglietta
 каноэ	canoa
 канун	vigilia
 канцлер	cancelliere
@@ -3112,6 +3113,7 @@
 константа	costante
 конституция	costituzione
 конструктивизм	costruttivismo
+конструкция	costruzione
 консул	console
 консульство	consolato
 консультант	consulente
@@ -3465,7 +3467,7 @@
 лагуна	laguna
 ладан	incenso
 ладонь	palmo
-лаз	tombino
+лаз	cunicolo
 лазанья	lasagna
 лазарет	infermeria
 лазейка	scappatoia
@@ -3610,6 +3612,7 @@
 литосфера	litosfera
 литр	litro
 лифт	ascensore
+лихорадка	febbre
 лицемер	ipocrita
 лицемерие	ipocrisia
 лицензия	licenza
@@ -3643,7 +3646,7 @@
 ложь	bugia
 лоза	vite
 лозоходство	rabdomanzia
-лозунг	motto
+лозунг	slogan
 локаут	serrata
 локация	location
 локдаун	lockdown
@@ -3905,19 +3908,19 @@
 мемориал	memoriale
 мемуары	memorie
 менеджер	manager
-менеджмент	amministrazione
+менеджмент	management
 менестрель	menestrello
 мензурка	misurino
 менингит	meningite
 мениск	menisco
 менталист	mentalista
 менуэт	minuetto
-меньшинство	minorità
+меньшинство	minoranza
 меню	menù
 меняла	cambiavalute
 мера	misura
 меренга	meringa
-мерзавец	canaglia
+мерзавец	mascalzone
 мерзлота	permafrost
 меридиан	meridiano
 меритократия	meritocrazia
@@ -4173,6 +4176,7 @@
 мудрость	saggezza
 муж	marito
 мужественность	virilità
+мужик	barbaro
 мужчина	uomo
 муза	musa
 музей	museo
@@ -4299,7 +4303,7 @@
 нарколепсия	narcolessia
 наркология	medicina delle dipendenze
 народ	popolo
-народность	nazionalità
+народность	etnia
 нарратив	narrazione
 нарты	slitta
 нарукавники	braccioli
@@ -4372,7 +4376,6 @@
 невидимость	invisibilità
 невинность	innocenza
 невиновность	innocenza
-невнимательность	negligenza
 невралгия	nevralgia
 неврастения	nevrastenia
 невроз	nevrosi
@@ -4697,7 +4700,7 @@
 окраина	periferia
 окрас	colorazione
 окрестности	dintorni
-округ	contea
+округ	distretto
 окружение	accerchiamento
 окружность	circonferenza
 окситоцин	ossitocina
@@ -4841,7 +4844,7 @@
 остров	isola
 остроумие	arguzia
 осуждение	condanna
-осуждённый	carcerato
+осуждённый	condannato
 осушитель	deumidificatore
 осциллограф	oscilloscopio
 осцилляция	oscillazione
@@ -4886,7 +4889,6 @@
 отлив	bassa marea
 отмель	banco di sabbia
 отмена	cancellazione
-отметка	voto
 отмывание	riciclaggio
 отмычка	grimaldello
 относительность	relatività
@@ -4960,6 +4962,7 @@
 па	passo
 паб	pub
 павлин	pavone
+паводок	allagamento
 пагода	pagoda
 падение	caduta
 падуб	agrifoglio
@@ -5067,7 +5070,7 @@
 парта	banco
 партеногенез	partenogenesi
 партизан	partigiano
-партитура	spartito
+партитура	partitura
 партия	lotto
 партнёрство	partnership
 парус	vela
@@ -5155,7 +5158,7 @@
 пентхаус	attico
 пень	ceppo
 пеньюар	négligé
-пеня	sovrapprezzo
+пеня	mora
 пепел	cenere
 пепельница	posacenere
 пепперони	salamino piccante
@@ -5392,7 +5395,7 @@
 плен	prigionia
 плёнка	film
 пленник	prigioniero
-пленница	prigioniero
+пленница	prigioniera
 пленэр	pittura all'aperto
 плесень	muffa
 плечо	spalla
@@ -5440,7 +5443,7 @@
 поводок	guinzaglio
 поводья	redini
 поворот	curva
-повреждение	danno
+повреждение	lesione
 повстанец	insorto
 повтор	replay
 повторение	ripetizione
@@ -5476,7 +5479,6 @@
 поддон	bancale
 подёнщик	bracciante
 поджог	incendio doloso
-подзаголовок	sottotitolo
 подземелье	sotterraneo
 подиум	rotaia
 подкаст	podcast
@@ -5615,6 +5617,7 @@
 полотно	lino
 полтергейст	poltergeist
 полубог	semidio
+полугодие	semestre
 полузащитник	centrocampista
 полумесяц	mezzaluna
 полуостров	penisola
@@ -5768,7 +5771,7 @@
 правда	verità
 правдоподобие	verosimiglianza
 правило	regola
-правитель	righello
+правитель	sovrano
 правительство	governo
 правка	correzione
 правление	consiglio di amministrazione
@@ -5784,6 +5787,7 @@
 праздность	ozio
 прайд	branco
 практика	pratica
+практикант	stagista
 пралине	pralina
 праноедение	respirianesimo
 прачечная	lavanderia
@@ -5858,14 +5862,14 @@
 престиж	prestigio
 престол	trono
 престолонаследие	successione
-преступление	crimine
+преступление	reato
 пресыщение	sazietà
 претендент	sfidante
 преувеличение	esagerazione
 префект	prefetto
 прецедент	precedente
 прибавка	aumento
-прибежище	nascondiglio
+прибежище	rifugio
 приближение	approssimazione
 прибой	risacca
 прибор	apparecchio
@@ -5922,6 +5926,7 @@
 примерочная	camerino
 примесь	impurità
 примета	presagio
+примечание	nota
 примирение	riconciliazione
 приморье	litorale
 принадлежность	appartenenza
@@ -5944,7 +5949,7 @@
 присоска	ventosa
 приспешник	scagnozzo
 пристав	ufficiale giudiziario
-пристанище	nascondiglio
+пристанище	rifugio
 пристройка	annesso
 присяга	giuramento
 присяжные	giuria
@@ -6161,7 +6166,7 @@
 пульсар	pulsar
 пульт	telecomando
 пума	puma
-пункт	articolo
+пункт	clausola
 пунктуальность	puntualità
 пунш	punch
 пуповина	cordone ombelicale
@@ -6218,6 +6223,7 @@
 равнодушие	indifferenza
 рагу	stufato
 радар	radar
+радиатор	termosifone
 радиация	radiazione
 радикулит	sciatica
 радио	radio
@@ -6253,6 +6259,7 @@
 разговор	conversazione
 разговорник	frasario
 раздевалка	spogliatoio
+раздел	sezione
 раздражение	irritazione
 раздражитель	stimolo
 разложение	decomposizione
@@ -6282,7 +6289,7 @@
 рай	paradiso
 район	zona
 рак	gambero di fiume
-рака	santuario
+рака	reliquiario
 ракета	razzo
 ракетка	racchetta
 ракетница	pistola lanciarazzi
@@ -6338,7 +6345,7 @@
 растяпа	imbranato
 расхламление	sgombero
 расход	spesa
-расходование	spendere
+расходование	spesa
 расходы	spese
 расцвет	apogeo
 расчёска	pettine
@@ -6666,7 +6673,7 @@
 самец	maschio
 самиздат	samizdat
 самка	femmina
-саммит	colmo
+саммит	vertice
 самобичевание	autoflagellazione
 самовар	samovar
 самовнушение	autosuggestione
@@ -6850,7 +6857,7 @@
 селезень	anatra maschio
 селекционер	selezionatore
 селекция	selezione
-село	borgo
+село	villaggio
 селфи	selfie
 сель	colata di fango
 сельва	giungla
@@ -7071,7 +7078,7 @@
 служба	servizio
 слух	udito
 случайность	caso
-слушание	udito
+слушание	udienza
 слушатель	ascoltatore
 слэклайн	slackline
 слюна	saliva
@@ -7257,7 +7264,6 @@
 спаниель	spaniel
 спаржа	asparago
 спарринг	sparring
-спасатель	bagnino
 спасение	salvataggio
 спаситель	salvatore
 спектакль	esibizione
@@ -7267,7 +7273,7 @@
 спекуляция	speculazione
 спелеолог	speleologo
 спелеология	speleologia
-спесь	arroganza
+спесь	superbia
 специализация	specializzazione
 специалист	specialista
 специи	spezie
@@ -7607,6 +7613,7 @@
 таблица	tavola
 табло	tabellone
 табу	tabù
+табун	mandria
 табурет	sgabello
 таверна	taverna
 таинство	sacramento
@@ -7685,7 +7692,6 @@
 тёзка	omonimo
 тейпирование	taping
 текила	tequila
-текстиль	panno
 текстура	consistenza
 тектоника	tettonica
 текучесть	turnover
@@ -7702,7 +7708,6 @@
 телеобъектив	teleobiettivo
 телепатия	telepatia
 телепортация	teletrasporto
-телесериал	telenovela
 телескоп	telescopio
 телесность	corporeità
 телетрап	finger
@@ -7796,7 +7801,7 @@
 тираж	tiratura
 тирамису	tiramisù
 тиран	tiranno
-тирания	dittatura
+тирания	tirannia
 тираннозавр	tirannosauro
 тис	tasso
 тиски	morsa
@@ -7831,6 +7836,7 @@
 томагавк	tomahawk
 томография	tomografia
 тон	tono
+тональность	chiave
 тоник	acqua tonica
 тонна	tonnellata
 тоннель	tunnel
@@ -7947,6 +7953,7 @@
 триатлон	triathlon
 трибуна	tribuna
 трибунал	tribunale
+трибьют	omaggio
 триггер	trigger
 триглицерид	trigliceride
 тригонометрия	trigonometria
@@ -8103,6 +8110,7 @@
 уж	biscia
 ужас	orrore
 ужин	cena
+узда	briglia
 уздечка	briglia
 узел	nodo
 узник	prigioniero
@@ -8210,7 +8218,7 @@
 участник	partecipante
 учебник	libro di testo
 ученик	apprendista
-учения	trapano
+учения	esercitazione
 учёный	scienziato
 учитель	insegnante
 учредитель	fondatore
@@ -8409,7 +8417,7 @@
 фортуна	fortuna
 форум	forum
 форхенд	diritto
-фото	fotografia
+фото	foto
 фотоальбом	album fotografico
 фотограф	fotografo
 фотография	foto
@@ -8499,6 +8507,7 @@
 хаос	caos
 характер	carattere
 хартия	carta
+хаус	casa
 хафпайп	halfpipe
 хачапури	khachapuri
 хвала	elogio
@@ -8535,7 +8544,7 @@
 хлам	cianfrusaglie
 хлеб	pane
 хлебница	portapane
-хлебопекарня	panetteria
+хлебопекарня	panificio
 хлебосольство	ospitalità
 хлебцы	gallette
 хлопок	cotone
