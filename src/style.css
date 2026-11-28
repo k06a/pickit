@@ -547,23 +547,27 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .prow1 .x{width:40px;height:40px;border-radius:50%;color:var(--muted);font-size:16px}
 .pcard .mut{font-size:13px;line-height:1.35}
 .pcard .e{font-size:14px;vertical-align:-1px}
-/* words per minute game after game: one axis from zero, explaining blue, guessing orange (validated pair) */
-.spd{--sp-ex:#2a78d6;--sp-gu:#eb6834;margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
-.spd-r{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:13px;min-height:22px}
-.spd-r b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;margin-inline-end:6px}
-.spd-r .mut{margin-inline-start:auto;font-size:12px}
-.lk{display:inline-block;width:14px;height:3px;border-radius:2px}
-.lk.ex{background:var(--sp-ex)} .lk.gu{background:var(--sp-gu)}
-.spd svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;outline-offset:2px}
-.spd .gl{stroke:var(--line);stroke-width:1}
-.spd svg{direction:ltr} /* the axis numbers are placed by hand on the correct side in RTL */
-.spd text{font-size:10px;fill:var(--muted);font-variant-numeric:tabular-nums}
-.spd .xh{stroke:var(--muted);stroke-width:1}
-.spd .tl{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.spd .tl.ex{stroke:var(--sp-ex)} .spd .tl.gu{stroke:var(--sp-gu)}
-.spd .dt{stroke:var(--card);stroke-width:2;opacity:.55}
-.spd .dt.ex{fill:var(--sp-ex)} .spd .dt.gu{fill:var(--sp-gu)}
-.spd .dt.on{opacity:1}
+/* words per minute for everybody: one axis from zero, a tag per person (tap to show or hide the line) */
+.tchart{display:flex;flex-direction:column;gap:6px}
+.tc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tc-head h4{margin:0}
+.tc-modes{display:flex;gap:6px}
+.tc-modes .chip{height:32px;font-size:13px;padding:0 10px}
+.tc-r{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:13px;min-height:20px}
+.tc-r .mut{font-size:12px;width:100%}
+.tc-r b{font-weight:900;font-variant-numeric:tabular-nums}
+.rv{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lk{display:inline-block;width:14px;height:4px;border-radius:2px;flex:none;border:1.5px solid transparent;box-sizing:content-box}
+.tchart svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;direction:ltr;outline-offset:2px}
+.tchart .gl{stroke:var(--line);stroke-width:1}
+.tchart text{font-size:10px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.tchart .xh{stroke:var(--muted);stroke-width:1}
+.tchart .tl{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tchart .dt{stroke:var(--card);stroke-width:2;opacity:.5}
+.tchart .dt.on{opacity:1}
+.tc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--muted);font-size:14px;font-weight:700}
+.ptag.on{color:var(--ink);border-color:var(--ink)}
 
 
 /* ---------- flags ---------- */

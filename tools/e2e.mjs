@@ -249,10 +249,18 @@ try {
     && await count('#moves .mv') === 3 && await count('#moves .ch.new') === 3 && !/\d{3,}/.test(await text('#moves')));
   await click('#moves [data-act="open-ratings"]');
   check('ratings open from the results', await screen() === 'ratings' && await count('.pcard') === 3);
-  check('every player has a words-per-minute chart with this game', await count('.spd svg') === 3
-    && await count('.spd .dt.ex') + await count('.spd .dt.gu') >= 4 && (await text('.spd-r')).includes('слов в минуту'));
+  check('one words-per-minute chart for everybody, a tag per person', await count('#tchart svg') === 1 && await count('#tchart .ptag.on') === 3
+    && await count('#tchart .dt') === 3 && (await text('.tc-r')).includes('слов в минуту'));
+  await click('#tchart .ptag');
+  check('a tag hides that person\'s dots and line, and stays off', await count('#tchart .dt') === 2 && await count('#tchart .ptag.on') === 2
+    && await js(`JSON.parse(localStorage.getItem('hat.v1.ui')).chart.off.length`) === 1);
+  await click('#tchart .ptag:not(.on)');
+  await click('[data-act="chart-mode"][data-v="gu"]');
+  check('the switch shows guessing instead of explaining', await count('[data-act="chart-mode"][data-v="gu"].on') === 1 && await count('#tchart .dt') === 3);
+  await click('[data-act="chart-mode"][data-v="ex"]');
+  check('the game goes into the append-only log with its date, words and turns', await js(`(() => { const l = JSON.parse(localStorage.getItem('hat.v1.log')); const g = l.filter(e => e.t === 'game'); return g.length === 1 && /^\\d{4}-\\d\\d-\\d\\dT/.test(g[0].at) && g[0].words.length === 20 && g[0].turns.length > 0 && g[0].v === 1; })()`));
   const tapChart = async () => {
-    const r = await js(`(() => { const b = document.querySelector('.spd svg').getBoundingClientRect(); return { x: b.x + b.width * 0.1, y: b.y + b.height / 2 }; })()`);
+    const r = await js(`(() => { const b = document.querySelector('#tchart svg').getBoundingClientRect(); return { x: b.x + b.width * 0.1, y: b.y + b.height / 2 }; })()`);
     await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: r.x, y: r.y, button: 'left', buttons: 1, clickCount: 1 });
     await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: r.x, y: r.y, button: 'left', buttons: 0, clickCount: 1 });
   };
@@ -277,7 +285,7 @@ try {
   await js(`document.getElementById('rn').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
   check('Escape cancels', await count('#rn') === 0 && 'аня' in await stNow());
   await tapChart();
-  check('a tap on the chart picks a game and keeps the screen', await screen() === 'ratings' && (await text('.spd-r')).includes('игра 1'));
+  check('a tap on the chart picks a game and keeps the screen', await screen() === 'ratings' && (await text('.tc-r')).includes('игра 1'));
   await click('[data-act="go"][data-v="results"]');
   check('"back" from the ratings returns to the results', await screen() === 'results');
   const statsBefore = await js(`localStorage.getItem('hat.v1.stats')`);

@@ -244,11 +244,37 @@ function learnPace(g) {
   const old = Number(Store.get('pace', pace)) || pace;
   Store.set('pace', Math.round((old * 0.5 + pace * 0.5) * 10) / 10);
 }
-// Statistics and Elo of every named player across games, updated once when a game ends
+// ---------- the analytics log (its format is described in core.js and never changes) ----------
+// Every finished game, rename and deletion goes into the log; statistics, ratings and charts are computed from it.
+// The statistics in storage are only a cache of what the log says, recomputed on every start, so a new way of
+// counting applies to all past games.
+function readLog() {
+  if (S.demo) return S.demo.log || [];
+  const l = Store.get('log', null);
+  return Array.isArray(l) ? l : [];
+}
+function writeLog(log) {
+  const st = foldLog(log);
+  if (S.demo) { S.demo.log = log; S.demo.stats = st; return; }
+  Store.set('log', log);
+  Store.set('stats', st);
+}
+const currentStats = () => (S.demo ? S.demo.stats : Store.get('stats', null));
+const nowIso = () => new Date().toISOString();
+// Versions before the log kept only the statistics: they go into the log once, as its first entry
+function migrateLog() {
+  if (S.demo) return;
+  const log = Store.get('log', null);
+  if (Array.isArray(log)) return Store.set('stats', foldLog(log));
+  const st = Store.get('stats', null);
+  writeLog(st && st.players && Object.keys(st.players).length ? [{ t: 'baseline', v: LOG_V, at: nowIso(), stats: st }] : []);
+}
+// A finished game goes into the log once; the rating moves of the results screen come from the same numbers
 function recordStats(g) {
   if (S.demo || g.statsDone) return;
-  const r = addGameToStats(Store.get('stats', null), g);
-  Store.set('stats', r.stats);
+  const log = readLog(), entry = gameEntry(g, nowIso());
+  const r = addGameToStats(foldLog(log), gameOfEntry(entry));
+  writeLog(log.concat(entry));
   g.elo = r.deltas;
   g.moves = r.moves;
   g.statsDone = true;
@@ -484,59 +510,95 @@ function movesHtml(g) {
     + `<button class="link" data-act="open-ratings">${t('allRatings')}</button></div>`;
 }
 
-// Words per minute game after game, as explainer (🗣️) and as guesser (🙋): a dot for every game and a line for
-// the average of the last games, which shows the progress through the noise. One axis from zero. A tap, a drag
-// or the arrow keys pick a game; the readout above always shows the numbers (the last game until then).
-const SPD = { W: 300, H: 84, l: 20, r: 8, t: 8, b: 4 };
+// Words per minute game after game for everybody on one chart. A tag per person shows or hides their line, a
+// switch chooses explaining 🗣️ or guessing 🙋. Each game is a dot, the line is the average of the person's last
+// games (the progress through the noise). One axis from zero, game numbers along the bottom (right to left in RTL).
+// A tap, a drag or the arrow keys pick a game; the readout above lists its date and everybody's numbers.
+// Colours follow the person (the order they first played), never the rank: categorical slots 1–8, validated
+// with the data-viz palette checker; from the 9th person on, grey.
+const CHART_COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];
+const CH = { W: 320, H: 150, l: 22, r: 10, t: 10, b: 20 };
 const niceTop = v => { const s = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100]; return s.find(x => x >= v) || Math.ceil(v / 50) * 50; };
-function speedGeom(rows) {
-  const n = rows.length, rt = rtl();
-  const top = niceTop(Math.max(1, ...rows.flatMap(r => [r.ex, r.gu]).filter(v => v != null)));
-  const x0 = rt ? SPD.r : SPD.l, x1 = SPD.W - (rt ? SPD.l : SPD.r);
-  const X = k => { const f = n === 1 ? 0.5 : k / (n - 1); return rt ? x1 - (x1 - x0) * f : x0 + (x1 - x0) * f; };
-  const Y = v => SPD.t + (SPD.H - SPD.t - SPD.b) * (1 - v / top);
-  return { n, top, X, Y, x0, x1, rt };
+const chartState = () => Object.assign({ mode: 'ex', off: [] }, S.ui.chart || {});
+function chartData() {
+  const people = logTimeline(readLog()).filter(p => p.points.length);
+  const dates = new Map();
+  let N = 0;
+  const rows = people.map((p, i) => {
+    p.points.forEach(q => { dates.set(q.n, q.at); N = Math.max(N, q.n); });
+    const series = speedSeries(p.points).map((r, j) => Object.assign(r, { n: p.points[j].n }));
+    return { name: p.name, key: p.key, color: CHART_COLORS[i] || '#8C8473', rows: series };
+  });
+  return { N, dates, people: rows };
 }
-function speedReadout(rows, k) {
-  const r = rows[k], v = x => (x == null ? '—' : num1(x));
-  return `<span class="lk ex"></span>${emo(E.SPEAK)}<b>${v(r.ex)}</b><span class="lk gu"></span>${emo(E.HAND)}<b>${v(r.gu)}</b>`
-    + `<span class="mut">${t('wpm')} · ${t('gameN', { n: r.n })}</span>`;
+function chartGeom(d) {
+  const st = chartState(), shown = d.people.filter(p => !st.off.includes(p.key)), rt = rtl();
+  const top = niceTop(Math.max(1, ...shown.flatMap(p => p.rows.map(r => r[st.mode])).filter(v => v != null)));
+  const x0 = rt ? CH.r : CH.l, x1 = CH.W - (rt ? CH.l : CH.r);
+  const X = n => { const f = d.N <= 1 ? 0.5 : (n - 1) / (d.N - 1); return rt ? x1 - (x1 - x0) * f : x0 + (x1 - x0) * f; };
+  const Y = v => CH.t + (CH.H - CH.t - CH.b) * (1 - v / top);
+  return { st, shown, top, X, Y, x0, x1, rt };
 }
-function speedChart(i, rows) {
-  if (!rows || !rows.length) return '';
-  const { n, top, X, Y, x0, x1, rt } = speedGeom(rows);
+function chartReadout(d, n) {
+  const { st, shown } = chartGeom(d);
+  const at = d.dates.get(n);
+  let day = '';
+  try { day = at ? new Date(at).toLocaleDateString(S.ui.lang, { day: 'numeric', month: 'short' }) : ''; } catch (e) { day = ''; }
+  const vals = shown.map(p => [p, p.rows.find(r => r.n === n)]).filter(([, r]) => r && r[st.mode] != null)
+    .map(([p, r]) => `<span class="rv"><i class="lk" style="background:${p.color}"></i>${esc(p.name)} <b>${num1(r[st.mode])}</b></span>`).join('');
+  return `<span class="mut">${t('gameN', { n })}${day ? ' · ' + esc(day) : ''} · ${t('wpm')}</span>${vals}`;
+}
+function teamChart() {
+  const d = chartData();
+  S.chart = d;
+  if (!d.N) return '';
+  const { st, shown, top, X, Y, x0, x1, rt } = chartGeom(d);
   const grid = [0, top / 2, top].map(v => `<line class="gl" x1="${x0}" x2="${x1}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`).join('');
-  const lab = v => `<text x="${rt ? SPD.W - 2 : 2}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="${rt ? 'end' : 'start'}">${num1(v)}</text>`;
-  const r = n > 40 ? 3 : 4;
-  const series = key => {
-    const pts = rows.map((row, k) => [k, row[key], row[key + 'T']]).filter(p => p[1] != null);
-    const line = pts.length > 1 ? `<polyline class="tl ${key}" points="${pts.map(p => `${X(p[0]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join(' ')}"/>` : '';
-    const dots = pts.map(p => `<circle class="dt ${key}" data-k="${p[0]}" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${r}"/>`).join('');
+  const lab = v => `<text x="${rt ? CH.W - 2 : 2}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="${rt ? 'end' : 'start'}">${num1(v)}</text>`;
+  const xlab = n => `<text x="${X(n).toFixed(1)}" y="${CH.H - 4}" text-anchor="middle">${n}</text>`;
+  const dotR = d.N > 40 ? 2.5 : 3.5;
+  const lines = shown.map(p => {
+    const pts = p.rows.filter(r => r[st.mode] != null);
+    const line = pts.length > 1 ? `<polyline class="tl" style="stroke:${p.color}" points="${pts.map(r => `${X(r.n).toFixed(1)},${Y(r[st.mode + 'T']).toFixed(1)}`).join(' ')}"/>` : '';
+    const dots = pts.map(r => `<circle class="dt" data-n="${r.n}" style="fill:${p.color}" cx="${X(r.n).toFixed(1)}" cy="${Y(r[st.mode]).toFixed(1)}" r="${dotR}"/>`).join('');
     return line + dots;
-  };
-  const list = key => rows.map(row => (row[key] == null ? '—' : num1(row[key]))).join(', ');
-  return `<div class="spd" data-i="${i}"><div class="spd-r" aria-live="polite">${speedReadout(rows, n - 1)}</div>`
-    + `<svg viewBox="0 0 ${SPD.W} ${SPD.H}" tabindex="0" role="img" aria-label="${esc(t('speedAria', { ex: list('ex'), gu: list('gu') }))}">`
-    + `${grid}${lab(0)}${lab(top)}<line class="xh" x1="${X(n - 1).toFixed(1)}" x2="${X(n - 1).toFixed(1)}" y1="${SPD.t}" y2="${SPD.H - SPD.b}"/>`
-    + `${series('gu')}${series('ex')}</svg></div>`;
+  }).join('');
+  const tags = d.people.map(p => {
+    const on = !st.off.includes(p.key);
+    return `<button class="ptag${on ? ' on' : ''}" data-act="chart-person" data-k="${esc(p.key)}" aria-pressed="${on}"><i class="lk" style="background:${on ? p.color : 'transparent'};border-color:${p.color}"></i>${esc(p.name)}</button>`;
+  }).join('');
+  const modes = ['ex', 'gu'].map(m => `<button class="chip sm${st.mode === m ? ' on' : ''}" data-act="chart-mode" data-v="${m}" aria-pressed="${st.mode === m}">${emo(m === 'ex' ? E.SPEAK : E.HAND)} ${t(m === 'ex' ? 'explains' : 'answers')}</button>`).join('');
+  const list = p => p.rows.filter(r => r[st.mode] != null).map(r => `${r.n}: ${num1(r[st.mode])}`).join(', ');
+  const aria = shown.map(p => `${p.name} — ${list(p)}`).join('; ');
+  return `<div class="card tchart" id="tchart"><div class="tc-head"><h4>${t('wpm')}</h4><div class="tc-modes">${modes}</div></div>`
+    + `<div class="tc-r" aria-live="polite">${chartReadout(d, d.N)}</div>`
+    + `<svg viewBox="0 0 ${CH.W} ${CH.H}" tabindex="0" role="img" aria-label="${esc(t('wpm') + ': ' + aria)}">${grid}${lab(0)}${lab(top)}${xlab(1)}${d.N > 1 ? xlab(d.N) : ''}`
+    + `<line class="xh" x1="${X(d.N).toFixed(1)}" x2="${X(d.N).toFixed(1)}" y1="${CH.t}" y2="${CH.H - CH.b}"/>${lines}</svg>`
+    + `<div class="tc-tags">${tags}</div></div>`;
 }
-// Picks game k on the chart of player card i: moves the hairline, lifts that game's dots, updates the readout
-function pickSpeed(box, k) {
-  const rows = (S.speedRows || [])[+box.dataset.i];
-  if (!rows || !rows.length) return;
-  k = Math.max(0, Math.min(rows.length - 1, k));
-  box.dataset.k = k;
-  const { X } = speedGeom(rows), x = X(k).toFixed(1), xh = box.querySelector('.xh');
+// The latest average speed of a player, as text in their card
+function speedLine(rows) {
+  const last = key => { for (let i = (rows || []).length - 1; i >= 0; i--) if (rows[i][key + 'T'] != null) return rows[i][key + 'T']; return null; };
+  const ex = last('ex'), gu = last('gu');
+  if (ex == null && gu == null) return '';
+  return `<p class="mut">${emo(E.SPEAK)} ${ex == null ? '—' : num1(ex)} · ${emo(E.HAND)} ${gu == null ? '—' : num1(gu)} · ${t('wpm')}</p>`;
+}
+// Picks game n on the chart: moves the hairline, lifts that game's dots, updates the readout
+function pickGame(n) {
+  const d = S.chart, box = root.querySelector('#tchart');
+  if (!d || !d.N || !box) return;
+  n = Math.max(1, Math.min(d.N, n));
+  box.dataset.n = n;
+  const x = chartGeom(d).X(n).toFixed(1), xh = box.querySelector('.xh');
   xh.setAttribute('x1', x); xh.setAttribute('x2', x);
-  box.querySelectorAll('.dt').forEach(d => d.classList.toggle('on', +d.dataset.k === k));
-  box.querySelector('.spd-r').innerHTML = speedReadout(rows, k);
+  box.querySelectorAll('.dt').forEach(c => c.classList.toggle('on', +c.dataset.n === n));
+  box.querySelector('.tc-r').innerHTML = chartReadout(d, n);
 }
-function speedAt(box, clientX) {
-  const rows = (S.speedRows || [])[+box.dataset.i], svg = box.querySelector('svg');
-  if (!rows || rows.length < 2) return rows && rows.length ? 0 : -1;
-  const b = svg.getBoundingClientRect(), { x0, x1, rt } = speedGeom(rows), sx = (clientX - b.left) * SPD.W / b.width;
-  const f = (sx - x0) / (x1 - x0);
-  return Math.round((rt ? 1 - f : f) * (rows.length - 1));
+function gameAt(clientX) {
+  const d = S.chart, svg = root.querySelector('#tchart svg');
+  if (!d || !d.N || !svg) return 1;
+  const b = svg.getBoundingClientRect(), { x0, x1, rt } = chartGeom(d), f = ((clientX - b.left) * CH.W / b.width - x0) / (x1 - x0);
+  return 1 + Math.round((rt ? 1 - f : f) * (d.N - 1));
 }
 
 // A word line for lists: the first card language big, the second one small
@@ -830,9 +892,8 @@ const SCREENS = {
 
   // Elo ratings and statistics of all players across all games on this phone
   ratings() {
-    const stats = S.demo ? S.demo.stats : Store.get('stats', null);
+    const stats = currentStats();
     const table = playerTable(stats);
-    S.speedRows = table.map(p => p.speed);
     const md = i => `<i class="md">${i < 3 ? MEDALS[i] : FLOWERS[i % FLOWERS.length]}</i>`;
     const head = (p, i) => S.renaming && statKey(S.renaming.from) === statKey(p.name)
       ? `<div class="prow1 edit">${md(i)}<input class="rn${S.renaming.err ? ' bad' : ''}" id="rn" value="${esc(S.renaming.value)}" maxlength="${LIMITS.maxName}" autocomplete="off" enterkeyhint="done" aria-label="${esc(t('renameQ', { name: p.name }))}">`
@@ -842,11 +903,11 @@ const SCREENS = {
         + `<strong>${p.elo}</strong><button class="x" data-act="ask-del-player" data-n="${esc(p.name)}" aria-label="${esc(t('deleteQ', { name: p.name }))}">✕</button></div>`;
     const cards = table.map((p, i) => `<div class="pcard" data-k="${esc(safeKey('r:' + statKey(p.name)))}">${head(p, i)}`
       + `<p class="mut">${pl(p.games, 'gameForms')} · ${pl(p.wins, 'winForms')} · ${emo(E.SPEAK)} ${t('perTurn', { n: num1(p.exAvg) })} · ${emo(E.HAND)} ${t('perTurn', { n: num1(p.guAvg) })}</p>`
-      + (p.best ? `<p class="mut">${emo(E.HANDS)} ${t('bestPair', { name: esc(p.best.name), n: num1(p.best.avg) })}</p>` : '') + speedChart(i, p.speed) + `</div>`).join('');
+      + (p.best ? `<p class="mut">${emo(E.HANDS)} ${t('bestPair', { name: esc(p.best.name), n: num1(p.best.avg) })}</p>` : '') + speedLine(p.speed) + `</div>`).join('');
     const sum = stats && stats.games ? t('ratingsSum', { g: pl(stats.games, 'gameForms'), w: pl(stats.words, 'guessedWordsForms') }) : '';
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), S.ratingsFrom || 'start'), t('ratingsTitle'), sum)}
-      <div class="body" data-kl="ratings">${cards || `<p class="fnote">${t('noStats')}</p>`}</div>
+      <div class="body" data-kl="ratings">${cards ? teamChart() + cards : `<p class="fnote">${t('noStats')}</p>`}</div>
     </div>`;
   },
 
@@ -1301,7 +1362,7 @@ function renameError(from, to) {
   const k = statKey(to);
   if (!to.trim()) return t('nameEmpty');
   if (k === statKey(from)) return '';
-  const stats = S.demo ? S.demo.stats : Store.get('stats', null);
+  const stats = currentStats();
   const taken = (stats && stats.players && stats.players[k]) || nameMemory().some(n => statKey(n) === k);
   return taken ? t('nameTaken') : '';
 }
@@ -1314,12 +1375,9 @@ function renameEverywhere(from, to) {
     for (const m of g.moves || []) if (statKey(m.name) === k) m.name = to;
     return g;
   };
-  if (S.demo) {
-    S.demo.stats = renamePlayer(S.demo.stats, from, to) || S.demo.stats;
-    S.demo.names = ren(S.demo.names);
-  } else {
-    const st = Store.get('stats', null), renamed = st && renamePlayer(st, from, to);
-    if (renamed) Store.set('stats', renamed);
+  writeLog(readLog().concat({ t: 'rename', v: LOG_V, at: nowIso(), from, to }));
+  if (S.demo) S.demo.names = ren(S.demo.names);
+  else {
     Store.set('names', ren(nameMemory()));
     putSetups(listSetups().map(x => { const n = Object.assign({}, x, { names: ren(x.names) }); n.id = setupSig(n); return n; }));
     const draft = Store.get('draft', null);
@@ -1341,11 +1399,11 @@ function finishRename() {
   render();
 }
 
+// Deleting a person deletes their analytics too: their name is erased from the whole log (see forgetInLog)
 function forgetPlayerEverywhere(name) {
-  if (S.demo) { S.demo.names = forgetName(S.demo.names, name); S.demo.stats = forgetPlayer(S.demo.stats, name); return; }
-  Store.set('names', forgetName(nameMemory(), name));
-  const st = Store.get('stats', null);
-  if (st) Store.set('stats', forgetPlayer(st, name));
+  writeLog(forgetInLog(readLog(), name));
+  if (S.demo) S.demo.names = forgetName(S.demo.names, name);
+  else Store.set('names', forgetName(nameMemory(), name));
 }
 
 const ACTIONS = {
@@ -1396,6 +1454,14 @@ const ACTIONS = {
   rename: d => { S.renaming = { from: d.n, value: d.n, err: '', focus: true }; render(); },
   'rename-ok': () => finishRename(),
   'rename-cancel': () => { S.renaming = null; render(); },
+  'chart-mode': d => { S.ui.chart = Object.assign(chartState(), { mode: d.v === 'gu' ? 'gu' : 'ex' }); Store.set('ui', S.ui); render(); },
+  'chart-person': d => {
+    const st = chartState(), off = new Set(st.off);
+    off.has(d.k) ? off.delete(d.k) : off.add(d.k);
+    S.ui.chart = Object.assign(st, { off: [...off] });
+    Store.set('ui', S.ui);
+    render();
+  },
   // the ratings open from the home screen or from the results of a game, and "back" returns there
   // another round with the same words, explained another way
   replay: d => {
@@ -1516,7 +1582,7 @@ function toggleMany(ids) {
 }
 
 // ---------- events ----------
-const PRESSABLE = '.btn,.ic,.chip,.mode,.bx,.th,.agecol,.row,.x,.link,.ntag .tx,.ntag .xx,.del,.toast button,.lrow';
+const PRESSABLE = '.btn,.ic,.chip,.mode,.ptag,.bx,.th,.agecol,.row,.x,.link,.ntag .tx,.ntag .xx,.del,.toast button,.lrow';
 let pressed = null;
 root.addEventListener('pointerdown', e => {
   const el = e.target.closest(PRESSABLE);
@@ -1575,26 +1641,24 @@ root.addEventListener('input', e => {
   if (count) count.textContent = t('playersFoot', { n: pl(normalizedNames(names).length, 'playersForms') });
   root.querySelectorAll('.ntag').forEach(tag => tag.classList.toggle('on', hasName(names, tag.dataset.n)));
 });
-// speed charts on the ratings screen
-const Spd = { box: null, id: 0 };
+// the speed chart on the ratings screen
+const Chart = { down: false, id: 0 };
 root.addEventListener('pointerdown', e => {
-  const box = e.target.closest('.spd');
-  if (!box || !e.target.closest('svg')) return;
-  Spd.box = box; Spd.id = e.pointerId;
-  pickSpeed(box, speedAt(box, e.clientX));
+  if (!e.target.closest('#tchart svg')) return;
+  Chart.down = true; Chart.id = e.pointerId;
+  pickGame(gameAt(e.clientX));
 }, { passive: true });
 root.addEventListener('pointermove', e => {
-  const box = Spd.box && e.pointerId === Spd.id ? Spd.box : e.pointerType === 'mouse' ? e.target.closest('.spd') : null;
-  if (box && e.target.closest('.spd svg')) pickSpeed(box, speedAt(box, e.clientX));
+  if (!e.target.closest('#tchart svg') || !((Chart.down && e.pointerId === Chart.id) || e.pointerType === 'mouse')) return;
+  pickGame(gameAt(e.clientX));
 }, { passive: true });
-['pointerup', 'pointercancel'].forEach(ev => root.addEventListener(ev, e => { if (e.pointerId === Spd.id) Spd.box = null; }, { passive: true }));
+['pointerup', 'pointercancel'].forEach(ev => root.addEventListener(ev, e => { if (e.pointerId === Chart.id) Chart.down = false; }, { passive: true }));
 root.addEventListener('keydown', e => {
-  const box = e.target.closest && e.target.closest('.spd');
-  if (!box || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+  const box = e.target.closest && e.target.closest('#tchart');
+  if (!box || !e.target.closest('svg') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
   e.preventDefault();
-  const rows = (S.speedRows || [])[+box.dataset.i] || [];
-  const cur = box.dataset.k != null ? +box.dataset.k : rows.length - 1;
-  pickSpeed(box, cur + ((e.key === 'ArrowRight') !== rtl() ? 1 : -1)); // the arrow follows the time axis, which flips in RTL
+  const cur = box.dataset.n ? +box.dataset.n : (S.chart ? S.chart.N : 1);
+  pickGame(cur + ((e.key === 'ArrowRight') !== rtl() ? 1 : -1)); // the arrow follows the time axis, which flips in RTL
 });
 root.addEventListener('keydown', e => {
   if (e.target.id !== 'rn' || !S.renaming) return;
@@ -1629,6 +1693,7 @@ window.addEventListener('pagehide', saveGame);
   const demo = /[#&]demo=(\w+)/.exec(location.hash);
   if (demo) return Demo(demo[1]);
   migrateSaves();
+  migrateLog();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
   if (Store.get('names', null) === null) Store.set('names', rememberNames([], listSetups().flatMap(s => s.names).filter(n => typeof n === 'string' && !/^(Игрок|Player) \d+$/.test(n.trim()))));
   S.setup = freshSetup();
@@ -1637,8 +1702,7 @@ window.addEventListener('pagehide', saveGame);
 
 // Demo statistics: a dozen earlier games of the family, everybody getting a little faster from game to game
 function demoHistory(people, words, wordLangs) {
-  const rng = makeRng(11);
-  let stats = null;
+  const rng = makeRng(11), log = [];
   for (let k = 0; k < 14; k++) {
     const who = people.filter((_, j) => j < 3 || rng() < 0.6);
     const dg = newGame({ names: who, words, explainSec: 60, extraSec: 10, wordLangs, seed: 100 + k });
@@ -1648,9 +1712,10 @@ function demoHistory(people, words, wordLangs) {
       const res = Array.from({ length: cnt }, () => ({ w: 0, ok: true, ms: Math.round(60000 / (cnt + 1)) })).concat({ w: 0, ok: false, ms: Math.round(60000 / (cnt + 1)) });
       dg.history.push({ no: tn + 1, e, g: gu === e ? (e + 1) % who.length : gu, res });
     }
-    stats = addGameToStats(stats, dg).stats;
+    dg.id = 100 + k;
+    log.push(gameEntry(dg, new Date(Date.UTC(2026, 8, 6 + k * 4, 19)).toISOString()));
   }
-  return stats;
+  return log;
 }
 
 // Demo mode for screenshots and layout checks: #demo=<screen>[&lang=<ui language>][&wl=ru,en,...]. Nothing is stored.
@@ -1723,8 +1788,10 @@ function Demo(which) {
     case 'results': case 'history': case 'ratings': case 'rename': {
       playTurns(9, i => [4, 2, 3, 1, 4, 0, 2, 3, 1][i]);
       endGame(g, now);
-      const r = addGameToStats(demoHistory(S.demo.names.slice(0, 6), words, wordLangs), g);
-      S.demo.stats = r.stats;
+      const log = demoHistory(S.demo.names.slice(0, 6), words, wordLangs);
+      const r = addGameToStats(foldLog(log), g);
+      S.demo.log = log.concat(gameEntry(g, new Date(now).toISOString()));
+      S.demo.stats = foldLog(S.demo.log);
       g.elo = r.deltas;
       g.moves = r.moves;
       S.screen = which === 'rename' ? 'ratings' : which;
