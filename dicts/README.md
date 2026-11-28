@@ -1,0 +1,131 @@
+# PICKIT dictionaries
+
+Words for a family word-explaining game ("Hat"): one player explains the word on a card, the others guess.
+Everything is UTF-8.
+
+## Files
+
+- `<group>/<theme>/<age>.csv` — the concepts of one theme for one age. Example: `world/animals/7.csv`.
+- `themes.json` — the groups, themes and ages (what belongs to a theme is its `scope`). A new theme or group needs an entry here.
+- `rejected.txt` — words the editors turned down, one per line; they are never added again. Keep it.
+- `README.md` — this description.
+
+## A dictionary file
+
+CSV with a header; fields with a comma or a quote are quoted the usual way ("" for a quote). Columns:
+
+`en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te`
+
+One row is one concept, the same thing named in every language. A cell holds:
+
+- the word — a noun in its dictionary form, lowercase unless the language needs a capital (German nouns);
+- `-` — the language has no word or usual short name for this concept (untranslatable). Final: do not translate;
+- `?` — not translated yet. Fill it in.
+
+The game draws a concept only when it has a word in every card language the players chose; `-` and `?`
+are both skipped. Rows are sorted by the English word. `en`, the first column, is always filled and identifies the
+concept inside a file; `ru` may be `?` (a concept that came without a Russian word).
+
+## Rules for a word
+
+- One concept sits in one file only: the theme it fits best and the youngest age that would know it.
+- Russian: a single noun, no spaces or hyphens, at most 10 letters for 7+, 16 for 10+…16+, 20 for 25+.
+  English: at most two words. Other languages: one word, or the shortest usual name.
+- No proper names, countries, brands, rude or frightening words, nothing a family would not explain at the table.
+- The everyday word a native speaker of that age uses; never a transliteration of another language.
+
+## Ages
+
+- `7` (7+) — early school age: reads, thinks concretely; everyday things a child can see or do
+- `10` (10+) — preteens, the end of primary school
+- `13` (13+) — teenagers: abstract ideas appear
+- `16` (16+) — older teens and adults
+- `25` (25+) — adults: university and philosophy terms
+
+## Groups and themes
+
+### world — The world around us (Мир вокруг)
+
+- `nature` — Природа; ages 7+ 10+ 13+ 16+ 25+. plants, weather, landscapes, natural phenomena, seasons, ecology (animals have their own theme)
+- `animals` — Животные; ages 7+ 10+ 13+ 16+ 25+. animals, birds, fish, insects, their bodies, homes, behaviour and life
+- `food` — Еда; ages 7+ 10+ 13+ 16+ 25+. foods, dishes, drinks, cooking, tastes, kitchen
+- `body` — Тело и здоровье; ages 7+ 10+ 13+ 16+ 25+. body parts, senses, health, medicine, hygiene, movement
+- `space` — Космос и мироздание; ages 7+ 10+ 13+ 16+ 25+. sky, planets, stars, the universe, time, life, the big questions
+- `earth` — Земля и климат; ages 10+ 13+ 16+ 25+. geography without proper names, landforms, geology, oceans, climate and weather systems, the planet as a whole
+
+### close — Home and loved ones (Дом и близкие)
+
+- `home` — Дом и вещи; ages 7+ 10+ 13+ 16+ 25+. housing, furniture, dishes, clothes, tools, household items and chores
+- `clothes` — Одежда и мода; ages 7+ 10+ 13+ 16+ 25+. clothes, shoes, accessories, fabrics, sewing, fashion and style
+- `family` — Семья и праздники; ages 7+ 10+ 13+ 16+ 25+. family members and roles, generations, holidays, traditions, rituals, celebrations
+- `feelings` — Чувства и отношения; ages 10+ 13+ 16+ 25+. emotions, moods, character traits, friendship, relationships, care, conflicts and reconciliation
+- `fairy` — Сказки и магия; ages 7+ 10+ 13+ 16+ 25+. fairy-tale creatures and characters, magic objects, spells, myths and legends
+
+### play — Play and adventure (Игра и приключения)
+
+- `sport` — Спорт и игры; ages 7+ 10+ 13+ 16+ 25+. sports, athletes, equipment, competitions, training (games and toys have their own theme)
+- `games` — Игры и хобби; ages 7+ 10+ 13+ 16+ 25+. games, toys, puzzles, board and card games, hobbies, collecting, crafts for fun
+- `adventure` — Приключения и герои; ages 7+ 10+ 13+ 16+ 25+. heroes, explorers, pirates, knights, treasure, expeditions, quests, survival, courage
+- `city` — Город и путешествия; ages 7+ 10+ 13+ 16+ 25+. transport, the city, buildings, roads, travel, geography without proper names
+- `art` — Искусство и творчество; ages 7+ 10+ 13+ 16+ 25+. drawing and painting, theatre, film, literature, crafts, creativity (music has its own theme)
+- `music` — Музыка; ages 7+ 10+ 13+ 16+ 25+. musical instruments, sounds, singing, dance, genres without names, concerts, music theory
+
+### society — Society (Общество)
+
+- `jobs` — Профессии и работа; ages 7+ 10+ 13+ 16+ 25+. professions, workplaces, tools of trades, roles at work, careers
+- `school` — Школа и учёба; ages 7+ 10+ 13+ 16+ 25+. school, classroom things, subjects, studying, exams, university, learning itself
+- `money` — Деньги и экономика; ages 10+ 13+ 16+ 25+. money, shopping, trade, business, economy, finance
+- `law` — Закон и порядок; ages 10+ 13+ 16+ 25+. rules, laws, courts, police, the state and its institutions, rights and duties — neutral, no politics
+- `history` — История и культура; ages 10+ 13+ 16+ 25+. eras and everyday life of the past, archaeology, civilizations, culture and heritage
+- `media` — Медиа и общение; ages 10+ 13+ 16+ 25+. news, journalism, advertising, social media, communication channels, the internet as media
+
+### mind — Knowledge and thinking (Знания и мышление)
+
+- `science` — Наука; ages 10+ 13+ 16+ 25+. physics, chemistry, biology, mathematics, the scientific method
+- `math` — Математика; ages 10+ 13+ 16+ 25+. numbers, shapes, measurement, operations, geometry, probability, mathematical ideas
+- `tech` — Техника и цифровой мир; ages 10+ 13+ 16+ 25+. machines, devices, inventions, computers, the internet, software, robots
+- `systems` — Системы и связи; ages 10+ 13+ 16+ 25+. how things are connected: causes and effects, cycles, feedback, constraints, trade-offs, risk, incentives, resilience, growth and limits
+- `mind` — Мышление и логика; ages 10+ 13+ 16+ 25+. logic, proof, memory and attention, thinking errors, debate and arguments, ideas of philosophy and of the scientific method
+- `values` — Ценности и этика; ages 10+ 13+ 16+ 25+. virtues and values, ethics, justice, freedom, responsibility, dignity, ideas of the good life
+- `language` — Язык и слова; ages 10+ 13+ 16+ 25+. letters, words, grammar, speech, writing, translation, rhetoric, how language works
+
+## Languages
+
+| column | language |
+|---|---|
+| en | English |
+| ru | Russian |
+| es | Spanish |
+| fr | French |
+| pt | Portuguese (Brazil) |
+| it | Italian |
+| de | German |
+| uk | Ukrainian |
+| be | Belarusian |
+| tr | Turkish |
+| id | Indonesian |
+| fil | Filipino (Tagalog) |
+| zh | Chinese (Simplified) |
+| ja | Japanese |
+| ko | Korean |
+| vi | Vietnamese |
+| th | Thai |
+| ar | Arabic (Modern Standard) |
+| fa | Persian |
+| ur | Urdu |
+| sw | Swahili |
+| bn | Bengali |
+| hi | Hindi |
+| mr | Marathi |
+| pa | Punjabi (Gurmukhi) |
+| ta | Tamil |
+| te | Telugu |
+
+## Editing
+
+- Add rows for new concepts and fill `?` cells in the existing rows. A new concept needs at least `en`; put `?` in
+  the languages you do not have. Never leave a cell empty.
+- Keep the header and all 27 columns in every row, the folder and file names, UTF-8 and the comma as the separator
+  (Excel tends to change both when saving).
+- To move a concept to another theme or age, move its whole row: the translations travel with it.
+- Check the result: `npm run lint`, then `node tools/build.mjs`.

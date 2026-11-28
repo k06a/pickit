@@ -235,7 +235,7 @@ function dupIndexes(names) {
 const cardLangs = () => (S.setup && S.setup.wordLangs) || [];
 function pool(sel, langs) {
   const ru = Dict.col('ru'), en = Dict.col('en'), seen = new Set(), out = [];
-  const cols = (langs || cardLangs()).filter(l => l !== 'ru' && l !== 'en').map(l => Dict.col(l)).filter(Boolean);
+  const cols = (langs || cardLangs()).map(l => Dict.col(l)).filter(Boolean); // Russian too: some concepts have no Russian word
   for (const id of sel) {
     if (String(id).startsWith(MY)) {
       const d = customOf(id);
@@ -261,13 +261,14 @@ function poolSize(sel, langs) {
 const gameLangs = g => (Array.isArray(g.wordLangs) && g.wordLangs.length ? g.wordLangs : g.wordLang === 'both' ? ['ru', 'en'] : [g.wordLang || 'ru']);
 const wordText = (w, lang) => (w.t && w.t['*']) || (w.t && w.t[lang]) || w[lang] || (w.t && w.t.en) || w.en || (w.t && w.t.ru) || w.ru || '';
 
-// Expected length of a game for the settings screen. The pace (words per minute of explaining)
-// is learned from finished games on this phone; 4 per minute until then.
+// Expected length of a game for the settings screen. The usual pace (words per minute of explaining) is learned
+// from finished games on this phone, 4 per minute until then; players with statistics count with their own speed.
 function estimate(st) {
   const words = Math.min(st.words, poolSize(st.sel, st.wordLangs)) || 0;
   const pace = Math.max(1, Number(Store.get('pace', 4)) || 4);
-  const perTurn = Math.max(1, pace * st.explain / 60);
-  const turns = Math.max(1, Math.ceil(words / perTurn));
+  const typed = filledNames(st.names);
+  const seats = normalizedNames(st.names).map((nm, i) => (i < typed.length ? nm : null)); // default labels have no stats
+  const turns = Math.max(1, estimateTurns({ words, explainSec: st.explain, names: seats, stats: currentStats(), pace }));
   const minutes = Math.max(1, Math.round(turns * (st.explain + st.extra + 25) / 60));
   const n = normalizedNames(st.names).length;
   const lo = Math.floor(turns / n), hi = Math.ceil(turns / n);
@@ -706,9 +707,9 @@ const SCREENS = {
         ${memory.length ? `<div class="lbl">${t('knownNames')}</div><div class="tags" data-kl="tags">${tags.map(n => `<span class="ntag ${hasName(names, n) ? 'on' : ''}" data-k="${esc(safeKey('t:' + n.trim().toLocaleLowerCase()))}" data-n="${esc(n)}"><button class="tx" data-act="tag" data-n="${esc(n)}">${esc(n)}</button><button class="xx" data-act="ask-del-player" data-n="${esc(n)}" aria-label="${esc(t('deleteQ', { name: n }))}">✕</button></span>`).join('')}</div>` : ''}
       </div>
       <div class="foot">
-        <p class="fnote" id="pcount">${t('playersFoot', { n: pl(normalizedNames(names).length, 'playersForms') })}</p>
+        <p class="fnote" id="pcount">${t('playersFoot', { n: pl(filledNames(names).length, 'playersForms') })}</p>
         <p class="err" id="dup" ${dups.size ? '' : 'hidden'}>${t('dupNames')}</p>
-        <button class="btn ink" data-act="to-dicts" id="next" ${dups.size ? 'disabled' : ''}>${t('nextDicts')}</button>
+        <button class="btn ink" data-act="to-dicts" id="next" ${dups.size || filledNames(names).length < LIMITS.minPlayers ? 'disabled' : ''}>${t('nextDicts')}</button>
       </div>
     </div>`;
   },
@@ -729,7 +730,13 @@ const SCREENS = {
         }).join('');
         return `<div class="gr tree ${i === themes.length - 1 ? 'last' : ''}"><button class="th" data-act="row" data-theme="${th.id}">${emo(th.emoji)}<span class="tn">${esc(themeName(th))}</span></button>${cells}</div>`;
       }).join('');
-      return `<div class="grp"><div class="gr gh"><button class="th" data-act="group" data-group="${gr.id}">${emo(gr.emoji)}${esc(groupName(gr))}</button></div>${rows}</div>`;
+      // a box per age in the group's own row: all the topics of the group in that column at once
+      const boxes = cols.map(a => {
+        const ids = themes.map(th => th.id + '.' + a).filter(hasCell);
+        if (!ids.length) return '<span class="bx none"></span>';
+        return `<button class="bx ${ids.every(id => sel.has(id)) ? 'on' : ''}" data-act="gcol" data-group="${gr.id}" data-age="${a}" aria-label="${esc(groupName(gr))} ${a}+"></button>`;
+      }).join('');
+      return `<div class="grp"><div class="gr gh"><button class="th" data-act="group" data-group="${gr.id}">${emo(gr.emoji)}<span class="tn">${esc(groupName(gr))}</span></button>${boxes}</div>${rows}</div>`;
     }).join('');
     const myCol = cols.includes(25) ? 25 : cols[cols.length - 1];
     const mine = customDicts().map((d, i, all) => {
@@ -742,7 +749,7 @@ const SCREENS = {
       const cells = `<button class="bx ${sel.has(id) ? 'on' : ''}" data-act="cell" data-id="${esc(id)}" aria-label="${esc(d.name)}"></button>`;
       return `<div class="gr tree my ${i === all.length - 1 ? 'last' : ''}"><div class="th">${emo('📄')}${name}${tools}</div>${cells}</div>`;
     }).join('');
-    const myGroup = `<div class="grp"><div class="gr gh"><span class="th">${emo('📂')}${t('customGroup')}</span></div>${mine}`
+    const myGroup = `<div class="grp"><div class="gr gh"><span class="th">${emo('📂')}<span class="tn">${t('customGroup')}</span></span></div>${mine}`
       + `<div class="gr up"><button class="link" data-act="upload-dict">＋ ${t('uploadDict')}</button>${S.custErr ? `<span class="err">${t('customEmpty')}</span>` : ''}</div></div>`
       + '<input type="file" id="dictfile" accept=".txt,.csv,.tsv,.md,.json,text/plain" hidden>';
     // the summary of the choice sits next to the "next" button: topics, ages, words (a custom dictionary counts as 25+)
@@ -912,10 +919,6 @@ const SCREENS = {
     const hard = hardWords(g, 5);
     const hardHtml = hard.length ? `<div class="card" id="hard"><h4>${t('hardWords')}</h4>${hard.map(h => `<div class="hw"><span class="hw1">${wordLine(g, g.words[h.w])}</span><span class="mut">${t('hardLine', { t: pl(h.tries, 'triesForms'), p: pl(h.people, 'playersForms') })}</span><span class="pill ${h.ok ? 'ok' : 'back'}">${h.ok ? '✓' : '↩'}</span></div>`).join('')}</div>` : '';
     const sub = [roundSub(g), t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') })].filter(Boolean).join(' · ');
-    // another round with the same words: one button per way to explain, the next one in the classic order lit
-    const nextMode = MODE_ORDER[(MODE_ORDER.indexOf(g.mode || 'words') + 1) % MODE_ORDER.length];
-    const again = `<div class="again"><div class="lbl">${emo(E.LOOP)} ${t('againTitle')}</div><div class="modes">${MODE_ORDER.map(m =>
-      `<button class="mode${m === nextMode ? ' sug' : ''}" data-act="replay" data-v="${m}">${emo(MODES[m].e)}<span>${t(MODES[m].name)}</span></button>`).join('')}</div></div>`;
     return `<div class="scr">
       ${top(iconBtn('go', '<svg><use href="#home"/></svg>', t('toMenu'), 'start'), t('gameOver'), sub)}
       <div class="body">
@@ -928,8 +931,8 @@ const SCREENS = {
         <button class="btn sm ghost" data-act="go" data-v="history">${emo(E.SCROLL)} ${t('historyBtn')}</button>
       </div>
       <div class="foot">
-        ${again}
-        <div class="pair"><button class="btn ink" data-act="repeat">${t('repeat')}<small>${t('repeatSame')}</small></button>
+        <div class="pair"><button class="btn gold" data-act="again">${t('repeat')}<small>${emo(E.LOOP)} ${t('sameWords')}</small></button>
+        <button class="btn ink" data-act="repeat">${t('repeat')}<small>${t('newWords')}</small></button></div>
         <button class="btn ghost" data-act="new">${t('newGame')}</button></div>
       </div>
     </div>`;
@@ -983,7 +986,7 @@ const SCREENS = {
         <div class="step r"><i class="e b2w">${BELL2}</i><div><b>${t('r4t')}</b>${t('r4')}</div></div>
         <div class="step k">${emo(E.DONE)}<div><b>${t('r5t')}</b>${t('r5')}</div></div>
         <p class="loop">${emo(E.LOOP)} ${t('loop')}</p>
-        <div class="rules light"><p>${emo(E.NO)}<span>${t('cant')}</span></p><p>${emo(E.HAT)}<span>${t('stays')}</span></p></div>
+        <div class="rules light"><p>${emo(E.NO)}<span>${t('cant')}</span></p><p>${emo(E.HAT)}<span>${t('stays')}${st.skips ? '' : ' ' + t('noSkip')}</span></p>${st.skips ? `<p>${emo('⏭')}<span>${t('allowSkip')}</span></p>` : ''}</div>
         <div class="note">${t('points')}</div>
         ${buildLine()}
       </div>
@@ -1034,7 +1037,12 @@ function sheetHtml() {
   else if (sh.type === 'delplayer') inner = `<h3>${esc(t('deleteQ', { name: sh.name }))}</h3><p class="fnote">${t('deleteSub')}</p>
     <button class="btn red" data-act="del-player-yes">${t('deleteYes')}</button>
     <button class="btn ghost" data-act="sheet-close">${t('cancel')}</button>`;
-  else if (sh.type === 'deldict') inner = `<h3>${esc(t('deleteQ', { name: sh.name }))}</h3>
+  else if (sh.type === 'again') { // another round with the same words: one button per way to explain, the next one in the classic order lit
+    const g = S.game, nextMode = MODE_ORDER[(MODE_ORDER.indexOf((g && g.mode) || 'words') + 1) % MODE_ORDER.length];
+    inner = `<h3>${t('againTitle')}</h3><div class="modes">${MODE_ORDER.map(m =>
+      `<button class="mode${m === nextMode ? ' sug' : ''}" data-act="replay" data-v="${m}">${emo(MODES[m].e)}<span>${t(MODES[m].name)}</span></button>`).join('')}</div>
+    <button class="btn ghost" data-act="sheet-close">${t('cancel')}</button>`;
+  } else if (sh.type === 'deldict') inner = `<h3>${esc(t('deleteQ', { name: sh.name }))}</h3>
     <button class="btn red" data-act="del-dict-yes">${t('deleteYes')}</button>
     <button class="btn ghost" data-act="sheet-close">${t('cancel')}</button>`;
   else if (sh.type === 'uilang') inner = `<h3>${t('uiLangTitle')}</h3>${langListHtml('ui')}`;
@@ -1401,7 +1409,7 @@ function startGame() {
   const st = S.setup;
   const filled = filledNames(st.names);
   const names = normalizedNames(st.names);
-  if (dupIndexes(names).size) { go('players'); return; }
+  if (dupIndexes(names).size || filled.length < LIMITS.minPlayers) { go('players'); return; } // one player is not a game
   const picked = pool(st.sel, st.wordLangs);
   if (!picked.length) { go('dicts'); return; }
   const recent = Store.get('recent', []);
@@ -1575,6 +1583,7 @@ const ACTIONS = {
   },
   // the ratings open from the home screen or from the results of a game, and "back" returns there
   // another round with the same words, explained another way
+  again: () => { if (S.game && S.game.over) openSheet({ type: 'again' }); },
   replay: d => {
     const prev = S.game;
     if (!prev || !prev.over || !MODES[d.v]) return;
@@ -1583,6 +1592,7 @@ const ACTIONS = {
     g.setup = prev.setup;
     g.prevId = prev.id;
     S.prevGame = prev;
+    S.sheet = null;
     S.game = g;
     saveGame();
     go('handoff');
@@ -1593,7 +1603,7 @@ const ACTIONS = {
   'del-player-yes': () => { const n = S.sheet && S.sheet.name; S.sheet = null; if (n) forgetPlayerEverywhere(n); render(); },
   'del-player': d => { S.setup.names.splice(+d.i, 1); S.setup.names = withTrailingRow(S.setup.names); render(); },
   'to-dicts': () => {
-    if (dupIndexes(S.setup.names).size) return render();
+    if (dupIndexes(S.setup.names).size || filledNames(S.setup.names).length < LIMITS.minPlayers) return render();
     S.setup.names = S.setup.names.map(n => n.trim().slice(0, LIMITS.maxName));
     if (!S.demo) Store.set('names', rememberNames(nameMemory(), S.setup.names));
     go('dicts');
@@ -1601,6 +1611,7 @@ const ACTIONS = {
   cell: d => { const s = new Set(S.setup.sel); s.has(d.id) ? s.delete(d.id) : s.add(d.id); S.setup.sel = [...s]; render(); },
   row: d => toggleMany(AGES.map(a => d.theme + '.' + a)),
   col: d => toggleMany(THEMES.themes.map(th => th.id + '.' + d.age)),
+  gcol: d => toggleMany(THEMES.themes.filter(th => th.group === d.group).map(th => th.id + '.' + d.age)),
   group: d => toggleMany(THEMES.themes.filter(th => th.group === d.group).flatMap(th => AGES.map(a => th.id + '.' + a))),
   clear: () => { S.setup.sel = []; render(); },
   wlang: d => {
@@ -1779,8 +1790,8 @@ root.addEventListener('input', e => {
   root.querySelectorAll('.inp').forEach(inp => inp.classList.toggle('bad', dups.has(+inp.dataset.i)));
   const err = document.getElementById('dup'), next = document.getElementById('next'), count = document.getElementById('pcount');
   if (err) err.hidden = !dups.size;
-  if (next) next.disabled = !!dups.size;
-  if (count) count.textContent = t('playersFoot', { n: pl(normalizedNames(names).length, 'playersForms') });
+  if (next) next.disabled = !!dups.size || filledNames(names).length < LIMITS.minPlayers; // one player is not a game
+  if (count) count.textContent = t('playersFoot', { n: pl(filledNames(names).length, 'playersForms') });
   root.querySelectorAll('.ntag').forEach(tag => tag.classList.toggle('on', hasName(names, tag.dataset.n)));
 });
 // the speed chart on the ratings screen
@@ -1951,3 +1962,5 @@ function Demo(which) {
   }
   render();
 }
+// for the end-to-end tests (demo pages only): the word pool as the game computes it
+if (/demo=/.test(location.hash)) window.__pickit = { pool, Dict };

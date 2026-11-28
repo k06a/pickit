@@ -68,16 +68,15 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .row.pressed{transform:scale(.98)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 /* another round with the same words: one button per way to explain */
-.again{display:flex;flex-direction:column;gap:6px;flex:none}
-.again .lbl{margin-top:0}
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .mode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:6px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:800;line-height:1.1;text-align:center;min-width:0;transition:transform .08s}
 .mode .e{font-size:24px}
 .mode span{overflow-wrap:anywhere}
 .mode.sug{background:#FCEBC0;border:3px solid var(--gold-d)} /* the suggested next way; a pale fill keeps yellow emoji visible */
-.foot .pair{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.foot .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .foot .pair .btn{min-height:58px;font-size:15px;padding:6px 8px;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center}
-.foot .pair .btn small{font-size:11px;white-space:normal}
+.foot .pair .btn small{font-size:12px;font-weight:700;white-space:normal}
+.foot .pair .btn.gold small{color:var(--ink)}
 /* deletable saves on the start screen: swipe on touch screens, ✕ with a mouse */
 .swipe{position:relative;flex:none;display:flex;flex-direction:column}
 .swipe-bg{position:absolute;inset:0 0 5px 0;border-radius:20px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-inline-end:20px;font-weight:800;font-size:16px;letter-spacing:.02em;opacity:0;transition:opacity .12s}
@@ -336,9 +335,12 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 /* ---------- decks grid groups ---------- */
 .sum.top{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
 .dsum.top{margin-bottom:2px}
-.gr.gh{background:#F3EAD3;min-height:34px;border-top:0;display:block;padding:0}
+.gr.gh{background:#F3EAD3;min-height:40px;border-top:0;position:sticky;top:36px;z-index:1} /* sticks under the ages row while its group scrolls */
+.grp:first-child .gr.gh{border-radius:16px 16px 0 0} /* follows the rounded corners of the table */
+.gr.gh>span.th{grid-column:1 / -1}
 .grp{border-top:2px solid var(--line)} .grp:first-child{border-top:0}
-.gr.gh .th{width:100%;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);height:34px;padding-inline-start:10px}
+.gr.gh .th{width:100%;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);height:40px;padding-inline-start:6px;white-space:normal;line-height:1.15}
+.gr.gh .th .tn{overflow:hidden;overflow-wrap:anywhere;max-height:2.3em}
 .gr.gh .th .e{font-size:16px}
 .bx.none{pointer-events:none}
 .bx.none::before{content:"";border:0;background:none}

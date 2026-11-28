@@ -14,7 +14,11 @@ On iPhone, open the link in Safari: iOS opens a forwarded HTML file in a preview
 - `src/core.js` — game rules without UI (pair schedule, hat, timer, scoring)
 - `src/app.js`, `src/style.css`, `src/i18n.js`, `src/template.html` — UI in Russian and English
 - `src/pack.js` — dictionary packing and a tiny built-in DEFLATE decoder
-- `dicts/<theme>.<age>.tsv` — dictionaries: `russian<TAB>english`, themes and ages in `dicts/themes.json`
+- `dicts/<group>/<theme>/<age>.csv` — dictionaries, one concept per row and one column per language
+  (`en,ru,es,fr,…`); a cell is the word, `-` (the language has no word for it) or `?` (not translated yet).
+  Groups, themes and ages are in `dicts/themes.json`, the words editors turned down in `dicts/rejected.txt`
+  - `tools/dict-store.mjs` reads and writes them; `tools/export-dicts.mjs` packs them with an index and a
+    description of the format for people who bring words
   - ages follow developmental stages: 7+ early school age (reads, thinks concretely), 10+ preteens (end of primary school),
     13+ teenagers (abstract thinking), 16+ older teens and adults
 - `tools/build.mjs` — bundles everything into one minified `index.html` with compressed dictionaries

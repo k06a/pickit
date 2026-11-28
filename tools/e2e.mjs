@@ -92,7 +92,15 @@ try {
   check('players screen', await screen() === 'players');
   check('a new game starts with one empty row marked "+"', await count('.inp') === 1 && (await text('.prow.add i')) === '+');
   const typeName = name => js(`(() => { const all = ${live('.inp')}; const el = all[all.length - 1]; el.value = ${JSON.stringify(name)}; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-  for (const n of ['Аня', 'Боря', 'Вика', 'Гена']) await typeName(n);
+  const nextOff = () => js(`document.getElementById('next').disabled`);
+  check('no players: "next" is off', await nextOff() === true);
+  await typeName('Аня');
+  check('one player is not enough: "next" stays off and the count says one', await nextOff() === true && /1/.test(await text('#pcount')));
+  await click('#next');
+  check('…and a tap on it leads nowhere', await screen() === 'players');
+  await typeName('Боря');
+  check('two players: "next" is on', await nextOff() === false);
+  for (const n of ['Вика', 'Гена']) await typeName(n);
   check('typing a name opens the next empty row', await count('.inp') === 5 && await count('.prow.add') === 1);
   await click('[data-act="del-player"][data-i="3"]');
   check('3 players left', await count('.inp') === 4 && (await text('#pcount')).startsWith('3'));
@@ -106,7 +114,7 @@ try {
     && await js(`JSON.parse(localStorage.getItem('hat.v1.draft')).names.filter(Boolean).length`) === 3);
   await click('[data-act="clear"]');
   check('cannot proceed without decks', await js(`document.querySelector('[data-v="settings"]').disabled`) === true);
-  const firstCell = await js(`document.querySelector('.bx:not(.none)').dataset.id`);
+  const firstCell = await js(`document.querySelector('[data-act="cell"]').dataset.id`);
   await click(`[data-act="cell"][data-id="${firstCell}"]`);
   check('deck cell gets selected', await count('.bx.on') === 1);
   await click('.agecol[data-age="7"]');
@@ -116,6 +124,16 @@ try {
   const grp = await js(`document.querySelector('[data-act="group"]').dataset.group`);
   await click(`[data-act="group"][data-group="${grp}"]`);
   check('tapping a group header selects its themes', await count('.bx.on') >= 1);
+  await click('[data-act="clear"]');
+  await click(`[data-act="gcol"][data-group="${grp}"][data-age="10"]`);
+  const inGroup = `[...document.querySelectorAll('[data-act="gcol"][data-group="${grp}"]')][0].closest('.grp').querySelectorAll('[data-act="cell"][data-id$=".10"]')`;
+  check('a group box selects the column of that group only', await js(`(() => { const mine = [...${inGroup}]; return mine.length > 0 && mine.every(b => b.classList.contains('on')) && document.querySelectorAll('[data-act="cell"].on').length === mine.length; })()`)
+    && await count(`[data-act="gcol"].on`) === 1);
+  await click(`[data-act="gcol"][data-group="${grp}"][data-age="10"]`);
+  check('…and a second tap clears it', await count('.bx.on') === 0);
+  await click(`[data-act="gcol"][data-group="${grp}"][data-age="10"]`);
+  check('group rows stick under the ages row while scrolling', await js(`(() => { const b = document.querySelector('.dbody'), g = document.querySelectorAll('.gr.gh')[1], h = document.getElementById('agehead'); b.scrollTop = g.getBoundingClientRect().top - h.getBoundingClientRect().bottom + 60; const r = g.getBoundingClientRect(), a = h.getBoundingClientRect(); const ok = Math.abs(r.top - a.bottom) <= 2; b.scrollTop = 0; return ok; })()`));
+  check('the table keeps its round top corners', await js(`parseFloat(getComputedStyle(document.querySelector('.gr.gh')).borderTopLeftRadius) >= 12`));
   check('the summary next to "Next" names topics, ages and words', /\d/.test(await text('#dsel')) && (await text('#dsel')).includes('+'));
   check('the age header stays on top of the grid', await js(`getComputedStyle(document.getElementById('agehead')).position`) === 'sticky');
   await click('[data-act="go"][data-v="settings"]');
@@ -420,11 +438,27 @@ try {
   await js(`(() => { const el = document.getElementById('rnd'); el.value = 'Наши'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); })()`);
   check('✏️ renames a custom dictionary', await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Наши')`));
 
+  console.log('Words exist in every chosen card language');
+  await open(`${url}?r=pool#demo=results&lang=ru`);
+  for (const langs of [['ru'], ['en'], ['ru', 'en'], ['ru', 'de'], ['ja', 'es']]) {
+    const bad = await js(`(() => { const { pool, Dict } = window.__pickit, ls = ${JSON.stringify(langs)}; const p = pool([...Dict.cells.keys()], ls); return p.length ? p.filter(w => ls.some(l => !Dict.col(l)[w.i])).length : -1; })()`);
+    check(`${langs.join('+')}: every word of the pool has a text in each language`, bad === 0);
+  }
+  check('concepts without a Russian word are played without Russian', await js(`(() => { const { pool, Dict } = window.__pickit, all = [...Dict.cells.keys()]; return pool(all, ['en']).length > pool(all, ['ru', 'en']).length; })()`));
+
   console.log('Another round with the same words');
   await open(`${url}?r=1#demo=results&lang=ru`);
   const wordsBefore = await js(`document.querySelectorAll('.tr:not(.h)').length`) && await js(`(() => { const s = document.querySelector('.tt small'); return s ? s.textContent : ''; })()`);
-  check('the results offer another round in four ways, the next one in the classic order lit', await count('[data-act="replay"]') === 4
-    && await count('[data-act="replay"].sug[data-v="gestures"]') === 1 && (await text('.again .lbl')).includes('теми же словами'));
+  check('the results end with three buttons: the same words, new words, a new game', await count('.foot .btn') === 3
+    && await count('.foot [data-act="again"]') === 1 && await count('.foot [data-act="repeat"]') === 1 && await count('.foot [data-act="new"]') === 1
+    && (await text('.foot [data-act="again"]')).includes('те же слова') && (await text('.foot [data-act="repeat"]')).includes('новые слова')
+    && await count('.foot .btn.gold[data-act="again"]') === 1 && await count('.foot .btn.ink[data-act="repeat"]') === 1 && await count('.foot .btn.ghost[data-act="new"]') === 1);
+  await click('[data-act="again"]');
+  check('"the same words" asks how to explain: four ways, the next one in the classic order lit', await count('[data-act="replay"]') === 4
+    && await count('[data-act="replay"].sug[data-v="gestures"]') === 1);
+  await click('[data-act="sheet-close"]');
+  check('…and can be cancelled', await count('[data-act="replay"]') === 0 && await screen() === 'results');
+  await click('[data-act="again"]');
   await click('[data-act="replay"][data-v="gestures"]');
   check('another round: the handoff says round 2, the same words, gestures', await screen() === 'handoff'
     && (await text('.tt small')).includes('раунд 2') && (await text('.ruleline')).includes('жест'));
@@ -432,6 +466,7 @@ try {
   check('…the explainer shows the way to explain', (await text('.side.ex')).includes('\u{1F450}'));
   await click('[data-act="back-setup"]');
   check('"back" before another round starts returns to the results of the game', await screen() === 'results');
+  await click('[data-act="again"]');
   await click('[data-act="replay"][data-v="gestures"]');
   await click('[data-act="start-turn"]');
   check('…and so does the turn', (await text('.role.ok .st')).includes('показывает') && (await text('.tt small')).includes('жестами'));

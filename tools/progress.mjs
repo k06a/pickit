@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readAll } from './dict-store.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const B = join(ROOT, 'build', 'dict'), V = join(B, 'vote');
@@ -62,8 +63,8 @@ function report() {
   out.push(`  review of all topics      ${bar(count(rf, /\.keep\.tsv$/), count(rf, /\.in\.tsv$/))} (${count(rf, /\.keep\.tsv$/)}/${count(rf, /\.in\.tsv$/)} chunks)`);
   out.push(`  25+: authors              ${bar(count(gen, /\.25\.u\.tsv$/), 30)} (${sumLines(gen, /\.u\.tsv$/)} candidates)`);
   out.push(`  25+: review               ${bar(count(r, /\.25\.\d+\.keep\.tsv$/), count(r, /\.25\.\d+\.in\.tsv$/))} (${count(r, /\.25\.\d+\.keep\.tsv$/)}/${count(r, /\.25\.\d+\.in\.tsv$/)} chunks)`);
-  const inGame = ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.\d+\.tsv$/.test(f)).reduce((n, f) => n + rows(join(ROOT, 'dicts', f)).length, 0);
-  out.push(`  words in the game now: ${inGame}`);
+  const inGame = [...readAll().values()].reduce((n, r) => n + r.length, 0);
+  out.push(`  concepts in the game now: ${inGame}`);
   out.push('');
 
   // 4. the automatic refresh (tools/refresh.sh, every 5 minutes)

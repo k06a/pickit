@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync, gzipSync } from 'node:zlib';
-import { lintFile, checkEntry } from './lint-dict.mjs';
+import { checkEntry } from './lint-dict.mjs';
+import { cellIds, readCell, LANGS, NONE, META } from './dict-store.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
@@ -32,55 +33,26 @@ if (minify) {
 }
 
 // ---------- dictionaries: cells in theme order, words sorted inside a cell ----------
-const themes = JSON.parse(read('dicts/themes.json'));
-const order = themes.themes.flatMap(t => t.ages.map(a => `${t.id}.${a}`));
+// dicts/<group>/<theme>/<age>.csv (tools/dict-store.mjs): the Russian words of a cell sorted, then its concepts that
+// have no Russian word. A cell of a language is empty when the word is not translated yet ("?") or the language has
+// no word for it ("-"): the game skips both.
+const themes = META;
+const order = cellIds();
 const cells = [];
 const problems = [];
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 for (const id of order) {
-  const f = join(root, 'dicts', id + '.tsv');
-  if (!existsSync(f)) continue;
-  const r = lintFile(f);
-  const ok = r.entries.filter(e => !checkEntry(e.ru, e.en, r.age).length);
-  if (ok.length < r.entries.length) problems.push(`${id} (${r.entries.length - ok.length} invalid entries dropped)`);
-  if (ok.length) cells.push({ id, words: ok.map(e => ({ ru: e.ru, en: e.en })).sort((a, b) => a.ru.localeCompare(b.ru, 'ru')) });
+  const rows = readCell(id), age = +id.split('.')[1];
+  const ru = rows.filter(r => r.ru), ok = ru.filter(r => !checkEntry(r.ru, r.en, age).length);
+  if (ok.length < ru.length) problems.push(`${id} (${ru.length - ok.length} invalid entries dropped)`);
+  const words = ok.sort((a, b) => a.ru.localeCompare(b.ru, 'ru')).concat(rows.filter(r => !r.ru).sort((a, b) => cmp(a.en, b.en)));
+  if (words.length) cells.push({ id, words });
 }
-// concepts without a Russian word (dicts/more/<cell>.tsv, one English concept per line): played in the languages that
-// have them; they follow the Russian words of their cell
-const moreDir = join(root, 'dicts', 'more');
-for (const id of order) {
-  const f = join(moreDir, id + '.tsv');
-  if (!existsSync(f)) continue;
-  const have = new Set(cells.flatMap(c => c.words.map(w => w.en.toLowerCase())));
-  const extra = readFileSync(f, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !have.has(l)).sort().map(en => ({ ru: '', en }));
-  if (!extra.length) continue;
-  let c = cells.find(x => x.id === id);
-  if (!c) { c = { id, words: [] }; cells.push(c); }
-  c.words.push(...extra);
-}
-cells.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const all = cells.flatMap(c => c.words);
-
-// translations: dicts/tr/<lang>.tsv (a missing word = not translated yet; "∅" = the language has no word for it), "russian<TAB>translation"
 const columns = { ru: all.map(w => w.ru), en: all.map(w => w.en) };
-const trDir = join(root, 'dicts', 'tr'), NONE = '∅';
-if (existsSync(trDir)) {
-  for (const f of readdirSync(trDir).filter(f => /^[a-z]+\.tsv$/.test(f)).sort()) {
-    const lang = f.replace('.tsv', ''), map = new Map();
-    for (const line of readFileSync(join(trDir, f), 'utf8').split('\n')) {
-      const [ru, tr] = line.split('\t');
-      if (ru && tr && tr.trim()) map.set(ru.trim(), tr.trim());
-    }
-    columns[lang] = all.map(w => { const v = map.get(w.ru) || ''; return v === NONE ? '' : v; }); // the game skips both
-  }
-}
-// words of the concepts without Russian: dicts/more/tr/<lang>.tsv, "english<TAB>word"
-if (existsSync(join(moreDir, 'tr'))) {
-  for (const f of readdirSync(join(moreDir, 'tr')).filter(f => /^[a-z]+\.tsv$/.test(f))) {
-    const lang = f.replace('.tsv', ''), map = new Map();
-    for (const line of readFileSync(join(moreDir, 'tr', f), 'utf8').split('\n')) { const [en, w] = line.split('\t'); if (en && w && w.trim()) map.set(en.trim(), w.trim()); }
-    const col = columns[lang] || (columns[lang] = all.map(() => ''));
-    all.forEach((w, i) => { if (!w.ru && map.has(w.en)) col[i] = map.get(w.en); });
-  }
+for (const lang of LANGS.slice().sort()) {
+  const col = all.map(w => (w.t[lang] && w.t[lang] !== NONE ? w.t[lang] : ''));
+  if (col.some(Boolean)) columns[lang] = col;
 }
 // A card language is offered once it has enough words to play; the game only draws words that exist in every
 // chosen card language, so languages can be finished gradually

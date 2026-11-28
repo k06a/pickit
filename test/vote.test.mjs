@@ -20,7 +20,10 @@ test('agreement ignores case, spacing, Arabic vowel marks and invisible joiners'
   assert.notEqual(norm('volcan'), norm('volcán'), 'accents are part of the word');
 });
 
-test('∅ marks a word the language has no word for: a valid, final answer', async () => {
+test('"-" marks a word the language has no word for: a valid, final answer; the older "∅" means the same', async () => {
   const { NONE } = await import('../tools/dict-vote.mjs');
-  assert.ok(valid('hi', NONE) && valid('de', NONE));
+  assert.equal(NONE, '-');
+  assert.ok(valid('hi', NONE) && valid('de', NONE) && valid('ja', '∅'));
+  assert.equal(norm('∅'), norm('-'), 'two translators agree whichever mark they used');
+  assert.ok(!valid('hi', '?') && !valid('de', ''), '"?" is not an answer');
 });

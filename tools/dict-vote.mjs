@@ -4,24 +4,23 @@
 // agree are final. The rest get a third independent translation (pass c): if it agrees with a or b, that one is
 // final; if all three differ, an editor picks (judged). Everything is kept in files, so a stopped run continues.
 //
-//   split-new [--size N]   adds chunks for the words that are in dicts/ but in no chunk yet (existing chunks stay)
-//   split [--size N]       dicts/*.tsv → build/dict/vote/in/NN.tsv "russian<TAB>english<TAB>theme.age";
+//   split-new [--size N]   adds chunks for the Russian words of dicts/ that are in no chunk yet (existing chunks stay)
+//   split [--size N]       the Russian words of dicts/ → build/dict/vote/in/NN.tsv "russian<TAB>english<TAB>theme.age";
 //                          prints {"chunks": [{id, n}]}
 //   compare NN lang...     a/<lang>.NN.tsv + b/<lang>.NN.tsv → final/<lang>.NN.tsv, retry/<lang>.NN.tsv (like in/)
 //   decide NN lang...      c/<lang>.NN.tsv → final; three different → judge/<lang>.NN.tsv "ru en cell a b c"
 //   settle NN lang...      judged/<lang>.NN.tsv "russian<TAB>translation" → final
-//   assemble [lang...]     final/* → dicts/tr/<lang>.tsv (every language, or the given ones)
+//   assemble [lang...]     final/* → the language columns of dicts/<group>/<theme>/<age>.csv (every language, or the given ones)
 //   status                 per language: final / total words, and what is still pending
 // Translation files: "russian<TAB>translation", one line per word of the chunk.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lintFile, THEMES } from './lint-dict.mjs';
+import { readAll, writeAll, ruWords, cellIds } from './dict-store.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const V = join(ROOT, 'build', 'dict', 'vote');
 const D = name => join(V, name);
-const TR = join(ROOT, 'dicts', 'tr');
 const lines = p => (existsSync(p) ? readFileSync(p, 'utf8').split('\n').map(l => l.replace(/\r$/, '')).filter(l => l.trim()) : []);
 const write = (p, rows) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, rows.length ? rows.join('\n') + '\n' : ''); };
 
@@ -34,18 +33,20 @@ export const SCRIPT = {
 };
 export const LANGS = ['es', 'fr', 'pt', 'it', 'de', 'uk', 'be', 'tr', 'id', 'fil', 'zh', 'ja', 'ko', 'vi', 'th', 'ar', 'fa', 'ur', 'sw', 'bn', 'hi', 'mr', 'pa', 'ta', 'te'];
 
-// "∅" = the language has no word for this (the game skips it, the translation counts as done)
-export const NONE = '∅';
-// A usable translation: one short line, the right script, no markup — or ∅
+// "-" = the language has no word for this (the game skips it, the translation counts as done); "∅" meant the same
+// in earlier translation files and is still read
+export const NONE = '-';
+const isNone = v => v === NONE || v === '∅';
+// A usable translation: one short line, the right script, no markup — or "-"
 export function valid(lang, s) {
   const v = String(s || '').trim();
-  if (v === NONE) return true;
+  if (isNone(v)) return true;
   if (!v || v.length > 40 || /[\t\n<>{}|]/.test(v)) return false;
   const re = SCRIPT[lang] || /\p{Script=Latin}/u;
   return re.test(v);
 }
 // Two translations agree when they are the same word: case, spacing, Arabic vowel marks and invisible joiners aside
-export const norm = s => String(s || '').normalize('NFC').trim().toLocaleLowerCase()
+export const norm = s => (isNone(String(s || '').trim()) ? NONE : String(s || '')).normalize('NFC').trim().toLocaleLowerCase()
   .replace(/[ً-ٰٟ‌‍‎‏]/g, '').replace(/\s+/g, ' ').replace(/[.!?;:,]+$/, '');
 
 const tsvMap = p => new Map(lines(p).map(l => l.split('\t')).filter(r => r.length >= 2).map(r => [r[0].trim(), r[1].trim()]));
@@ -54,10 +55,7 @@ const chunkWords = id => lines(D(`in/${id}.tsv`)).map(l => l.split('\t'));
 function split(size) {
   rmSync(D('in'), { recursive: true, force: true });
   const all = [];
-  for (const t of THEMES) for (const a of t.ages) {
-    const f = join(ROOT, 'dicts', `${t.id}.${a}.tsv`);
-    if (existsSync(f)) for (const e of lintFile(f).entries) all.push(`${e.ru}\t${e.en}\t${t.id}.${a}`);
-  }
+  for (const [id, ru, en] of ruRows()) all.push(`${ru}\t${en}\t${id}`);
   const chunks = [];
   for (let i = 0; i * size < all.length; i++) {
     const id = String(i + 1).padStart(2, '0'), part = all.slice(i * size, (i + 1) * size);
@@ -74,10 +72,7 @@ function splitNew(size) {
     for (const [ru] of chunkWords(f.slice(0, -4))) have.add(ru);
   }
   const fresh = [];
-  for (const t of THEMES) for (const a of t.ages) {
-    const f = join(ROOT, 'dicts', `${t.id}.${a}.tsv`);
-    if (existsSync(f)) for (const e of lintFile(f).entries) if (!have.has(e.ru)) fresh.push(`${e.ru}\t${e.en}\t${t.id}.${a}`);
-  }
+  for (const [id, ru, en] of ruRows()) if (!have.has(ru)) fresh.push(`${ru}\t${en}\t${id}`);
   let next = Math.max(0, ...ids) + 1;
   const chunks = [];
   for (let i = 0; i < fresh.length; i += size) {
@@ -117,7 +112,7 @@ function decide(id, langs) {
       for (const v of cand) votes.set(norm(v), (votes.get(norm(v)) || []).concat(v));
       const best = [...votes.values()].sort((p, q) => q.length - p.length)[0];
       if (best && best.length >= 2) { final.push(`${ru}\t${best[0]}`); won++; }
-      else judge.push([ru, en, cell, a.get(ru) || '-', b.get(ru) || '-', c.get(ru) || '-'].join('\t'));
+      else judge.push([ru, en, cell, a.get(ru) || '(nothing)', b.get(ru) || '(nothing)', c.get(ru) || '(nothing)'].join('\t'));
     }
     write(D(`final/${lang}.${id}.tsv`), final);
     write(D(`judge/${lang}.${id}.tsv`), judge);
@@ -143,23 +138,25 @@ function settle(id, langs) {
   console.log(JSON.stringify(out));
 }
 
-function words() {
-  const set = new Set();
-  for (const f of readdirSync(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.\d+\.tsv$/.test(f))) for (const e of lintFile(join(ROOT, 'dicts', f)).entries) set.add(e.ru);
-  return set;
+const words = () => ruWords();
+// [cell, russian, english] of every Russian word, cells in the order of themes.json, words by the Russian alphabet
+function ruRows() {
+  const cells = readAll(), out = [];
+  for (const id of cellIds()) for (const r of (cells.get(id) || []).filter(r => r.ru).sort((x, y) => x.ru.localeCompare(y.ru, 'ru'))) out.push([id, r.ru, r.en]);
+  return out;
 }
 
+// The settled translations go into the dictionaries: the column of the language, in the rows of the Russian word
 function assemble(only) {
-  const known = words();
-  mkdirSync(TR, { recursive: true });
+  const cells = readAll(), known = ruWords(cells);
   for (const lang of only && only.length ? only : LANGS) {
     const map = new Map();
     for (const f of (existsSync(D('final')) ? readdirSync(D('final')) : []).filter(f => f.startsWith(lang + '.')).sort()) {
       for (const [ru, v] of tsvMap(D(`final/${f}`))) if (known.has(ru) && valid(lang, v)) map.set(ru, v);
     }
-    if (!map.size) continue;
-    write(join(TR, lang + '.tsv'), [...map.entries()].sort((x, y) => x[0].localeCompare(y[0], 'ru')).map(([ru, v]) => `${ru}\t${v}`));
+    for (const rows of cells.values()) for (const r of rows) if (r.ru && map.has(r.ru)) r.t[lang] = isNone(map.get(r.ru)) ? NONE : map.get(r.ru);
   }
+  writeAll(cells);
   status();
 }
 

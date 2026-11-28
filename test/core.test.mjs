@@ -573,3 +573,75 @@ test('skipping a word: back to the hat, a point off the explainer, nothing for t
   C.startTurn(no, 0, rng);
   assert.equal(C.skipWord(no, 5000, rng), 'ignored', 'off unless the game allows it');
 });
+
+// ---------- estimate of the game length ----------
+// statistics with one game per player: { name: [ex words, ex seconds, gu words, gu seconds] }
+const statsOf = rows => ({ v: 1, games: 1, words: 0, players: Object.fromEntries(Object.entries(rows).map(([name, [ex, exS, gu, guS]]) =>
+  [C.statKey(name), { name, hist: [{ ex, exS, gu, guS }] }])) });
+
+test('estimate: without statistics it is the usual pace, as before', () => {
+  for (const [words, sec, pace, n] of [[40, 60, 4, 4], [100, 30, 6, 5], [7, 45, 3, 2], [300, 120, 5.5, 12]]) {
+    const turns = C.estimateTurns({ words, explainSec: sec, names: Array(n).fill(null), stats: null, pace });
+    assert.equal(turns, Math.ceil(words / (pace * sec / 60)), `${words} words, ${sec} s, pace ${pace}`);
+    // names unknown to the statistics count the same as players without a name
+    assert.equal(C.estimateTurns({ words, explainSec: sec, names: names(n), stats: statsOf({ Other: [50, 60, 50, 60] }), pace }), turns);
+  }
+});
+
+test('estimate: player speed is pulled to the usual pace, and to their own after many minutes', () => {
+  assert.equal(C.playerPace(null, 'A', 'ex', 4), 4);
+  assert.equal(C.playerPace(statsOf({ A: [0, 0, 0, 0] }), 'A', 'gu', 4), 4);
+  const few = C.playerPace(statsOf({ A: [10, 60, 0, 0] }), 'A', 'ex', 4); // 10 a minute over one minute
+  assert.ok(few > 4 && few < 10);
+  assert.ok(Math.abs(few - (10 + 4 * C.PRIOR_MIN) / (1 + C.PRIOR_MIN)) < 1e-9);
+  const many = C.playerPace(statsOf({ A: [1000, 6000, 0, 0] }), 'A', 'ex', 4); // 10 a minute over 100 minutes
+  assert.ok(many > 9.5 && many < 10);
+  // the name is looked up like in the ratings: case and spaces do not matter; the roles are separate
+  assert.equal(C.playerPace(statsOf({ Аня: [1000, 6000, 0, 0] }), ' аня ', 'ex', 4), C.playerPace(statsOf({ Аня: [1000, 6000, 0, 0] }), 'Аня', 'ex', 4));
+  assert.equal(C.playerPace(statsOf({ A: [1000, 6000, 0, 0] }), 'A', 'gu', 4), 4);
+  // every recorded game counts
+  const two = { v: 1, players: { a: { name: 'A', hist: [{ ex: 30, exS: 60, gu: 0, guS: 0 }, { ex: 0, exS: 60, gu: 0, guS: 0 }] } } };
+  assert.ok(Math.abs(C.playerPace(two, 'A', 'ex', 4) - (30 + 4 * C.PRIOR_MIN) / (2 + C.PRIOR_MIN)) < 1e-9);
+});
+
+test('estimate: fast players need fewer turns, slow ones more, and the estimate moves monotonically', () => {
+  const base = { words: 60, explainSec: 60, pace: 4 };
+  const none = C.estimateTurns({ ...base, names: ['A', 'B', 'C'], stats: null });
+  const fast = C.estimateTurns({ ...base, names: ['A', 'B', 'C'], stats: statsOf({ A: [600, 3600, 600, 3600], B: [600, 3600, 600, 3600], C: [600, 3600, 600, 3600] }) });
+  const slow = C.estimateTurns({ ...base, names: ['A', 'B', 'C'], stats: statsOf({ A: [60, 3600, 60, 3600], B: [60, 3600, 60, 3600], C: [60, 3600, 60, 3600] }) });
+  assert.equal(none, 15);
+  assert.ok(fast < none && slow > none, `${fast} < ${none} < ${slow}`);
+  // everybody at a well-known 10 a minute: close to 60 / 10 = 6 turns
+  assert.ok(fast >= 6 && fast <= 7, String(fast));
+  // one fast player among unknown ones helps a little, never more than all of them fast
+  const one = C.estimateTurns({ ...base, names: ['A', null, null], stats: statsOf({ A: [600, 3600, 600, 3600] }) });
+  assert.ok(one < none && one > fast, `${fast} < ${one} < ${none}`);
+  // more words never take fewer turns
+  let prev = 0;
+  for (let w = 1; w <= 300; w++) {
+    const t = C.estimateTurns({ ...base, words: w, names: ['A', 'B', 'C'], stats: statsOf({ A: [600, 3600, 60, 3600], B: [100, 600, 30, 600] }) });
+    assert.ok(t >= prev, `${w} words`); prev = t;
+  }
+});
+
+test('estimate: a turn counts the explainer explaining and the guesser guessing', () => {
+  // A explains fast but guesses slowly; B the other way round
+  const stats = statsOf({ A: [600, 3600, 60, 3600], B: [600, 3600, 60, 3600] });
+  const ab = C.estimateTurns({ words: 100, explainSec: 60, names: ['A', 'B'], stats, pace: 4 });
+  const p = x => C.playerPace(stats, x, 'ex', 4), q = x => C.playerPace(stats, x, 'gu', 4);
+  const perTurn = Math.sqrt(p('A') * q('B'));
+  assert.equal(ab, Math.ceil(100 / perTurn));
+});
+
+test('estimate: odd inputs give a sane number, never an endless loop', () => {
+  assert.equal(C.estimateTurns({ words: 0, explainSec: 60, names: [null, null], stats: null, pace: 4 }), 0);
+  assert.equal(C.estimateTurns({ words: 10, explainSec: 60, names: [null], stats: null, pace: 4 }), 0);
+  for (const pace of [0, -3, NaN, undefined, 'x']) {
+    const t = C.estimateTurns({ words: 10, explainSec: 60, names: [null, null], stats: null, pace });
+    assert.equal(t, 3, `pace ${pace} falls back to 4 a minute`);
+  }
+  const tiny = C.estimateTurns({ words: 300, explainSec: 5, names: [null, null], stats: statsOf({}), pace: 1 });
+  assert.ok(Number.isFinite(tiny) && tiny > 0 && tiny <= 1200, String(tiny));
+  const broken = { v: 1, players: { a: { name: 'A', hist: [{}, { ex: 'x' }] } } };
+  assert.ok(Number.isFinite(C.estimateTurns({ words: 20, explainSec: 30, names: ['A', 'B'], stats: broken, pace: 4 })));
+});

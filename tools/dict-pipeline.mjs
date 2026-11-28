@@ -2,11 +2,11 @@
 // Deterministic steps of the dictionary pipeline (the AI steps — generation, proofreading,
 // child-safety check — run as agents in a workflow and only read/write files under build/dict):
 //
-//   merge     build/dict/gen/<theme>.<age>.<k>.tsv + current dicts/*.tsv
+//   merge     build/dict/gen/<theme>.<age>.<k>.tsv + the Russian words of dicts/ (tools/dict-store.mjs)
 //             → build/dict/merged/<theme>.<age>.tsv  (valid, deduplicated, "ru<TAB>en<TAB>votes")
 //   split     merged cells → build/dict/review/<theme>.<age>.<nn>.in.tsv chunks; prints the chunk list as JSON
 //   assemble  build/dict/review/<id>.keep.tsv (+ <id>.move.tsv, build/dict/safety/*.json)
-//             → dicts/<theme>.<age>.tsv
+//             → dicts/<group>/<theme>/<age>.csv (translations follow their words)
 //
 // Dedup rules: one Russian word lives in exactly one cell. It goes to the theme where most sources
 // proposed it, and to the youngest age proposed within that theme. Two Russian words with the same
@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkEntry, keyOf, THEMES } from './lint-dict.mjs';
+import { ruCells, replaceRuCells } from './dict-store.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const B = join(ROOT, 'build', 'dict');
@@ -25,6 +26,8 @@ const AGES = new Map(THEMES.map(t => [t.id, t.ages]));
 const ls = d => (existsSync(d) ? readdirSync(d).sort() : []);
 const lines = p => readFileSync(p, 'utf8').split('\n').map(l => l.replace(/\r$/, '')).filter(l => l.trim());
 const byRu = (a, b) => a.ru.localeCompare(b.ru, 'ru') || a.en.localeCompare(b.en, 'en');
+// a copy of the Russian words of every cell, "ru<TAB>en", before they are replaced
+const backupRu = dir => { for (const [id, rows] of ruCells()) writeFileSync(join(dir, id + '.tsv'), rows.map(r => r.join('\t')).join('\n') + '\n'); };
 const cellOf = (theme, age) => `${theme}.${age}`;
 const validCell = (theme, age) => ORDER.has(theme) && AGES.get(theme).includes(age);
 const normRu = s => s.trim().replace(/\s+/g, ' ').replace(/^./, c => c.toLowerCase());
@@ -75,10 +78,13 @@ function merge() {
   }
   // reviewed dictionaries from before the pipeline run are one more source; build/dict/seed keeps them
   // apart from dicts/ (which may hold an interim, unreviewed set while the pipeline is running)
-  const seedDir = existsSync(join(B, 'seed')) ? join(B, 'seed') : join(ROOT, 'dicts');
-  for (const f of ls(seedDir)) {
+  const seedDir = join(B, 'seed');
+  if (existsSync(seedDir)) for (const f of ls(seedDir)) {
     const m = /^([a-z]+)\.(\d+)\.tsv$/.exec(f);
     if (m && validCell(m[1], +m[2])) for (const l of lines(join(seedDir, f))) add(m[1], +m[2], 'seed:' + f, l);
+  } else for (const [id, rows] of ruCells()) {
+    const [theme, age] = id.split('.');
+    if (validCell(theme, +age)) for (const [ru, en] of rows) add(theme, +age, 'seed:' + id, `${ru}\t${en}`);
   }
 
   const cells = new Map();
@@ -188,17 +194,16 @@ function assemble(allowMissing) {
   // keep a copy of the current dictionaries before replacing them
   const backup = join(B, 'backup', new Date().toISOString().replace(/[:.]/g, '-'));
   mkdirSync(backup, { recursive: true });
-  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.(\d+)\.tsv$/.test(f))) {
-    writeFileSync(join(backup, f), readFileSync(join(ROOT, 'dicts', f)));
-    rmSync(join(ROOT, 'dicts', f));
-  }
+  backupRu(backup);
+  const next = new Map();
   for (const [cell, map] of [...cells.entries()].sort()) {
     const r = dropEnglishCollisions([...map.values()]);
     if (!r.rows.length) continue;
-    writeFileSync(join(ROOT, 'dicts', cell + '.tsv'), r.rows.map(x => `${x.ru}\t${x.en}`).join('\n') + '\n');
+    next.set(cell, r.rows.map(x => [x.ru, x.en]));
     total += r.rows.length;
     report.push(`  ${cell}: ${r.rows.length}`);
   }
+  replaceRuCells(next);
   console.log(`assemble: ${total} words in ${report.length} cells (moved ${moved}, removed for safety ${removed}, invalid ${invalid}${missing.length ? `, MISSING chunks ${missing.length}` : ''})`);
   console.log(report.join('\n'));
 }
@@ -212,9 +217,9 @@ function append() {
   const rejected = new Set((existsSync(join(ROOT, 'dicts', 'rejected.txt')) ? lines(join(ROOT, 'dicts', 'rejected.txt')) : []).filter(l => !l.startsWith('#')).map(key));
   const have = new Set();
   const cellRows = new Map();
-  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.\d+\.tsv$/.test(f))) {
-    const rows = lines(join(ROOT, 'dicts', f));
-    cellRows.set(f.replace(/\.tsv$/, ''), rows);
+  for (const [id, list] of ruCells()) {
+    const rows = list.map(r => r.join('\t'));
+    cellRows.set(id, rows);
     for (const l of rows) have.add(key(l.split('\t')[0]));
   }
   let added = 0, dupEn = 0;
@@ -228,8 +233,9 @@ function append() {
       if (ens.has(en.trim().toLowerCase())) { dupEn++; continue; }
       rows.push(`${ru}\t${en}`); have.add(key(ru)); ens.add(en.trim().toLowerCase()); added++; changed = true;
     }
-    if (changed) writeFileSync(join(ROOT, 'dicts', f), rows.sort((a, b) => a.localeCompare(b, 'ru')).join('\n') + '\n');
+    if (changed) cellRows.set(cell, rows);
   }
+  if (added) replaceRuCells(new Map([...cellRows].map(([id, rows]) => [id, rows.map(l => l.split('\t').slice(0, 2))])));
   console.log(`append: ${added} new words added to dicts/, ${dupEn} skipped (same English already in the cell)`);
 }
 
@@ -240,8 +246,7 @@ function applyReview() {
   const key = s => s.trim().toLowerCase().replace(/ё/g, 'е');
   const rejFile = join(ROOT, 'dicts', 'rejected.txt');
   const rejected = new Set((existsSync(rejFile) ? lines(rejFile) : []).filter(l => !l.startsWith('#')).map(key));
-  const cells = new Map();
-  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.\d+\.tsv$/.test(f))) cells.set(f.replace(/\.tsv$/, ''), lines(join(ROOT, 'dicts', f)).map(l => l.split('\t')));
+  const cells = ruCells();
   const keep = new Map(), moves = [], drop = new Set(), gone = new Set(), reviewed = new Set();
   for (const f of ls(DIR.review).filter(f => f.endsWith('.in.tsv'))) {
     const id = f.replace(/\.in\.tsv$/, ''), base = join(DIR.review, id);
@@ -270,30 +275,48 @@ function applyReview() {
   };
   for (const [cell, list] of keep) for (const [ru, en] of list) if (put(cell, ru, en)) added++;
   for (const [cell, ru, en] of moves) if (put(cell, ru, en)) moved++;
-  for (const [cell, rows] of cells) {
-    const f = join(ROOT, 'dicts', cell + '.tsv');
-    if (rows.length) writeFileSync(f, rows.map(r => `${r[0]}\t${r[1]}`).sort((a, b) => a.localeCompare(b, 'ru')).join('\n') + '\n');
-    else if (existsSync(f)) rmSync(f);
-  }
+  replaceRuCells(new Map([...cells].map(([cell, rows]) => [cell, rows.map(r => [r[0], r[1]])])));
   const newRej = [...drop].filter(w => !rejected.has(key(w)));
   if (newRej.length) writeFileSync(rejFile, readFileSync(rejFile, 'utf8') + `# dropped by the editors of review "${process.env.PICKIT_REVIEW || 'review'}", ${new Date().toISOString().slice(0, 10)}\n` + newRej.sort().join('\n') + '\n');
   console.log(`apply: ${reviewed.size} reviewed cells; removed ${removed}, fixed ${fixed}, new kept ${added}, moved ${moved}; ${newRej.length} new rejects`);
 }
 
+// Review chunks of only the merged words that are not in dicts/ yet and not rejected (PICKIT_REVIEW picks the
+// folder); prints {"chunks": [...]} like split
+function splitNew(size) {
+  const key = s => s.trim().toLowerCase().replace(/ё/g, 'е');
+  const rejFile = join(ROOT, 'dicts', 'rejected.txt');
+  const rejected = new Set((existsSync(rejFile) ? lines(rejFile) : []).filter(l => !l.startsWith('#')).map(key));
+  const have = new Set();
+  for (const rows of ruCells().values()) for (const [ru] of rows) have.add(key(ru));
+  rmSync(DIR.review, { recursive: true, force: true });
+  mkdirSync(DIR.review, { recursive: true });
+  const rank = freqRanks(), chunks = [];
+  for (const f of ls(DIR.merged).filter(f => f.endsWith('.tsv'))) {
+    const cell = f.replace(/\.tsv$/, '');
+    const rows = lines(join(DIR.merged, f)).filter(r => { const k = key(r.split('\t')[0]); return !have.has(k) && !rejected.has(k); });
+    for (let i = 0; i * size < rows.length; i++) {
+      const id = `${cell}.${String(i + 1).padStart(2, '0')}`, part = rows.slice(i * size, (i + 1) * size).map(r => `${r}\t${rank.get(key(r.split('\t')[0])) || '-'}`);
+      writeFileSync(join(DIR.review, id + '.in.tsv'), part.join('\n') + '\n');
+      chunks.push({ id, cell, n: part.length });
+    }
+  }
+  console.log(JSON.stringify({ chunks }));
+}
+
 function interim(minVotes) {
   const backup = join(B, 'backup', 'interim-' + new Date().toISOString().replace(/[:.]/g, '-'));
   mkdirSync(backup, { recursive: true });
-  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.(\d+)\.tsv$/.test(f))) {
-    writeFileSync(join(backup, f), readFileSync(join(ROOT, 'dicts', f)));
-    rmSync(join(ROOT, 'dicts', f));
-  }
+  backupRu(backup);
+  const next = new Map();
   let total = 0, cells = 0;
   for (const f of ls(DIR.merged).filter(f => f.endsWith('.tsv'))) {
     const rows = lines(join(DIR.merged, f)).map(l => l.split('\t')).filter(r => +r[2] >= minVotes);
     if (!rows.length) continue;
-    writeFileSync(join(ROOT, 'dicts', f), rows.map(r => `${r[0]}\t${r[1]}`).join('\n') + '\n');
+    next.set(f.replace(/\.tsv$/, ''), rows.map(r => [r[0], r[1]]));
     total += rows.length; cells++;
   }
+  replaceRuCells(next);
   console.log(`interim: ${total} words in ${cells} cells (proposed by at least ${minVotes} authors)`);
 }
 
@@ -303,5 +326,6 @@ else if (cmd === 'split') split(+(args[args.indexOf('--size') + 1]) || 350);
 else if (cmd === 'assemble') assemble(args.includes('--allow-missing'));
 else if (cmd === 'append') append();
 else if (cmd === 'apply') applyReview();
+else if (cmd === 'split-new') splitNew(+(args[args.indexOf('--size') + 1]) || 400);
 else if (cmd === 'interim') interim(+(args[args.indexOf('--min-votes') + 1]) || 1);
 else { console.log('usage: node tools/dict-pipeline.mjs merge | split [--size N] | assemble [--allow-missing] | interim [--min-votes N]'); process.exit(2); }

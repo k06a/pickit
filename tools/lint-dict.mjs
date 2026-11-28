@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Dictionary checker: node tools/lint-dict.mjs [files...]  (no arguments: all dicts/*.tsv)
-// Line format: russian word<TAB>english word
+// Dictionary checker: node tools/lint-dict.mjs [files...]  (no arguments: every dicts/<group>/<theme>/<age>.csv)
+// The format of the dictionaries is described in tools/dict-store.mjs
 // Candidate files of the generation pipeline may be named <theme>.<age>.<suffix>.tsv
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { dirname, join, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parseCsv, cellFiles, COLUMNS, TODO } from './dict-store.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const meta = JSON.parse(readFileSync(join(root, 'dicts/themes.json'), 'utf8'))
@@ -38,22 +39,12 @@ export function checkEntry(ru, en, age) {
   return errors
 }
 
-export function lintFile(path) {
-  const name = basename(path)
-  const m = /^([a-z]+)\.(\d+)(?:\.[\w-]+)?\.tsv$/.exec(name)
-  const errors = [], entries = []
-  if (!m || !themeIds.has(m[1])) return { name, errors: [`file name must be <theme>.<age>.tsv, got ${name}`], entries }
-  const age = Number(m[2])
+// Checks the Russian–English pairs of one cell: [{ ru, en, n }] with n the line they came from
+function lintPairs(name, theme, age, pairs, errors = []) {
+  const entries = []
   if (!LIMITS[age]) return { name, errors: [`unknown age ${age}+ in ${name}: the ages are ${Object.keys(LIMITS).join(', ')}`], entries }
   const seenRu = new Map(), seenEn = new Map()
-  const lines = readFileSync(path, 'utf8').split('\n')
-  lines.forEach((line, i) => {
-    const n = i + 1
-    if (line.trim() === '') return
-    if (line !== line.trim()) errors.push(`${n}: leading or trailing whitespace`)
-    const parts = line.trim().split('\t')
-    if (parts.length !== 2) { errors.push(`${n}: expected exactly two TAB-separated fields: «${line}»`); return }
-    const [ru, en] = parts.map(s => s.trim())
+  for (const { ru, en, n } of pairs) {
     for (const e of checkEntry(ru, en, age)) errors.push(`${n}: ${e}`)
     const k = keyOf(ru), ke = keyOf(en)
     if (seenRu.has(k)) errors.push(`${n}: duplicate Russian word «${ru}» (already on line ${seenRu.get(k)})`)
@@ -61,13 +52,49 @@ export function lintFile(path) {
     if (seenEn.has(ke)) errors.push(`${n}: duplicate English word «${en}» (already on line ${seenEn.get(ke)}: two different Russian words with the same translation)`)
     else seenEn.set(ke, n)
     entries.push({ ru, en, key: k, line: n })
+  }
+  return { name, theme, age, errors, entries }
+}
+
+// A dictionary of the game, dicts/<group>/<theme>/<age>.csv (its rows that have a Russian word), or a candidate
+// file of the pipeline, <theme>.<age>[.<suffix>].tsv with "russian<TAB>english" lines
+export function lintFile(path) {
+  const name = basename(path)
+  if (name.endsWith('.csv')) {
+    const theme = basename(dirname(path)), age = Number(name.replace('.csv', ''))
+    const label = `${theme}.${name.replace('.csv', '')}`
+    if (!themeIds.has(theme) || !Number.isInteger(age)) return { name: label, errors: [`a dictionary must be <group>/<theme>/<age>.csv, got ${path}`], entries: [] }
+    const [head, ...rows] = parseCsv(readFileSync(path, 'utf8'))
+    const errors = []
+    if (!head || head.join(',') !== COLUMNS.join(',')) errors.push(`1: the header must be ${COLUMNS.join(',')}`)
+    const pairs = []
+    rows.forEach((r, i) => {
+      const n = i + 2
+      if (r.length !== COLUMNS.length) errors.push(`${n}: expected ${COLUMNS.length} fields, got ${r.length}`)
+      if (r.some(v => v !== v.trim() || v === '')) errors.push(`${n}: an empty field or spaces around a value (write ${TODO} for "not translated yet")`)
+      const en = (r[0] || '').trim(), ru = (r[1] || '').trim()
+      if (!en || en === TODO) errors.push(`${n}: the English word is required`)
+      else if (ru && ru !== TODO) pairs.push({ ru, en, n })
+    })
+    return lintPairs(label, theme, age, pairs, errors)
+  }
+  const m = /^([a-z]+)\.(\d+)(?:\.[\w-]+)?\.tsv$/.exec(name)
+  if (!m || !themeIds.has(m[1])) return { name, errors: [`file name must be <theme>.<age>.tsv, got ${name}`], entries: [] }
+  const errors = [], pairs = []
+  readFileSync(path, 'utf8').split('\n').forEach((line, i) => {
+    const n = i + 1
+    if (line.trim() === '') return
+    if (line !== line.trim()) errors.push(`${n}: leading or trailing whitespace`)
+    const parts = line.trim().split('\t')
+    if (parts.length !== 2) { errors.push(`${n}: expected exactly two TAB-separated fields: «${line}»`); return }
+    pairs.push({ ru: parts[0].trim(), en: parts[1].trim(), n })
   })
-  return { name, theme: m[1], age, errors, entries }
+  return lintPairs(name, m[1], Number(m[2]), pairs, errors)
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   let files = process.argv.slice(2)
-  if (!files.length) files = readdirSync(join(root, 'dicts')).filter(f => f.endsWith('.tsv')).sort().map(f => join(root, 'dicts', f))
+  if (!files.length) files = cellFiles().map(c => c.file)
   let bad = 0, total = 0
   const byTheme = new Map()
   for (const f of files) {

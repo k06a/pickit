@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { norm, valid, LANGS } from './dict-vote.mjs';
+import { readAll, writeAll, META } from './dict-store.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const B = join(ROOT, 'build', 'dict'), V = join(B, 'vote');
@@ -39,12 +40,13 @@ function* csv(path) {
 
 const file = process.argv[2];
 if (!file || !existsSync(file)) { console.log('usage: node tools/import-archive.mjs <all_words.csv>'); process.exit(2); }
-const themes = Object.fromEntries(JSON.parse(readFileSync(join(ROOT, 'dicts', 'themes.json'), 'utf8')).themes.map(t => [t.id, t]));
+const themes = Object.fromEntries(META.themes.map(t => [t.id, t]));
+const dictCells = readAll();
 const rejected = new Set(lines(join(ROOT, 'dicts', 'rejected.txt')).filter(l => !l.startsWith('#')).map(key));
 const freq = new Map();
 lines(join(B, 'freq', 'ru_50k.txt')).forEach((l, i) => { const w = key(l.split(' ')[0]); if (!freq.has(w)) freq.set(w, i + 1); });
 const words = [];
-for (const f of readdirSync(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.\d+\.tsv$/.test(f))) for (const l of lines(join(ROOT, 'dicts', f))) { const [ru, en] = l.split('\t'); words.push({ ru, en: key(en) }); }
+for (const rows of dictCells.values()) for (const r of rows) if (r.ru) words.push({ ru: r.ru, en: key(r.en) });
 const have = new Set(words.map(w => key(w.ru)));
 
 const rows = [...csv(file)];
@@ -102,13 +104,11 @@ for (const lang of LANGS) {
   report.langs[lang] = { archiveWords: m.size, agreedWithOurs: vote, threeSources: three };
 }
 // 3. concepts the game has no Russian word for: they are played in the languages that have them (a card needs
-//    every chosen card language, so Russian players simply do not get them). dicts/more/<theme>.<age>.tsv lists the
-//    English concepts, dicts/more/tr/<lang>.tsv "english<TAB>word" their words (confidence ≥ 2, the right script)
+//    every chosen card language, so Russian players simply do not get them). They are the rows of
+//    dicts/<group>/<theme>/<age>.csv whose ru is "?", with the archive words of confidence ≥ 2 in the right script
 const STOP_EN = new Set(['bullshit', 'crap', 'shit', 'ass', 'arse', 'damn', 'bitch', 'bastard', 'sex', 'drug', 'drugs', 'porn', 'prostitute', 'brothel', 'rape', 'suicide', 'murder', 'whore', 'idiot', 'moron', 'fool']);
 const gameEn = new Set(words.map(w => w.en));
 const ruOf = new Map(rows.filter(r => r.language === 'ru').map(r => [r.english.trim().toLowerCase(), key(r.word)]));
-const MORE = join(ROOT, 'dicts', 'more');
-mkdirSync(join(MORE, 'tr'), { recursive: true });
 const moreCells = new Map(), moreTr = {};
 report.concepts = { added: 0, skipped: {} };
 const skipC = why => { report.concepts.skipped[why] = (report.concepts.skipped[why] || 0) + 1; };
@@ -140,14 +140,23 @@ for (const r of rows) {
   const m = moreTr[r.language] || (moreTr[r.language] = new Map());
   if (!m.has(en) || +r.confidence > m.get(en)[1]) m.set(en, [r.word.trim(), +r.confidence]);
 }
-for (const f of readdirSync(MORE).filter(f => f.endsWith('.tsv'))) writeFileSync(join(MORE, f), '');
-for (const [cell, list] of moreCells) writeFileSync(join(MORE, cell + '.tsv'), [...new Set(list)].sort().join('\n') + '\n');
-report.concepts.perLang = {};
-for (const lang of LANGS) {
-  const m = moreTr[lang] || new Map();
-  writeFileSync(join(MORE, 'tr', lang + '.tsv'), [...m.entries()].sort().map(([en, [w]]) => `${en}\t${w}`).join('\n') + (m.size ? '\n' : ''));
-  report.concepts.perLang[lang] = m.size;
+// the concepts of the archive replace the earlier ones; a concept that stays keeps the words it already has
+const oldT = new Map();
+for (const [id, rows] of dictCells) {
+  for (const r of rows) if (!r.ru) oldT.set(r.en.toLowerCase(), r.t);
+  dictCells.set(id, rows.filter(r => r.ru));
 }
+report.concepts.perLang = Object.fromEntries(LANGS.map(l => [l, 0]));
+for (const [cell, list] of moreCells) {
+  const rows = dictCells.get(cell) || [];
+  for (const en of [...new Set(list)].sort()) {
+    const t = Object.assign({}, oldT.get(en));
+    for (const lang of LANGS) { const w = moreTr[lang] && moreTr[lang].get(en); if (w) { t[lang] = w[0]; report.concepts.perLang[lang]++; } }
+    rows.push({ en, ru: '', t });
+  }
+  dictCells.set(cell, rows);
+}
+writeAll(dictCells);
 console.log(`Concepts without a Russian word: ${report.concepts.added} added, skipped ${JSON.stringify(report.concepts.skipped)}`);
 console.log(`  their words: ${Object.entries(report.concepts.perLang).map(([l, n]) => `${l} ${n}`).join(', ')}`);
 

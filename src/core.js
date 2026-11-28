@@ -320,6 +320,38 @@ export function replayGame(prev, mode, seed) {
   return g;
 }
 
+// ---------- how long a game will take ----------
+// A player's speed in words per minute of card time, from the statistics, as explainer ('ex') or guesser ('gu').
+// Few games say little, so the speed is pulled towards the phone's usual pace by PRIOR_MIN minutes played at
+// that pace: with no games it is exactly the usual pace, after many games it is the player's own.
+export const PRIOR_MIN = 3;
+export function playerPace(stats, name, role, pace) {
+  const p = name && stats && stats.players ? stats.players[statKey(name)] : null;
+  let w = 0, s = 0;
+  const num = v => (Number.isFinite(+v) && +v > 0 ? +v : 0);
+  for (const h of (p && Array.isArray(p.hist) ? p.hist : [])) { w += num(h && h[role]); s += num(h && h[role + 'S']); }
+  return (w + pace * PRIOR_MIN) / (s / 60 + PRIOR_MIN);
+}
+
+// Expected turns of a game before it starts. names: seating order, null for players without a name (no
+// statistics); pace: the usual words per minute. Explainers go around the circle; the guesser of a turn is not
+// known in advance, so a turn of explainer e brings the average over the others of the pair speed, the
+// geometric mean of e explaining and the guesser guessing. Turns are counted until the expected words run out.
+export function estimateTurns({ words, explainSec, names, stats, pace }) {
+  const n = names.length, base = Number(pace) > 0 ? Math.max(0.5, +pace) : 4;
+  if (!(words > 0) || n < 2) return 0;
+  const ex = names.map(nm => playerPace(stats, nm, 'ex', base));
+  const gu = names.map(nm => playerPace(stats, nm, 'gu', base));
+  const perTurn = ex.map((x, e) => {
+    let sum = 0;
+    for (let g = 0; g < n; g++) if (g !== e) sum += Math.sqrt(x * gu[g]);
+    return Math.max(0.25, sum / (n - 1) * explainSec / 60);
+  });
+  let left = words, turns = 0;
+  while (left > 1e-9 && turns < 10000) { left -= perTurn[turns % n]; turns++; }
+  return turns;
+}
+
 // ---------- remembered player names ----------
 const sameName = (a, b) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 

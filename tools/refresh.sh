@@ -2,7 +2,7 @@
 # Publishes what the background dictionary work has finished, as a new version. Safe to run any time:
 #   1. votes on chunks whose two translation passes are complete but which nobody has voted on yet
 #      (a chunk that already has a final file is left to its editor)
-#   2. assembles dicts/tr/<lang>.tsv
+#   2. writes them into the language columns of dicts/<group>/<theme>/<age>.csv
 #   3. if the dictionaries changed: build --release, unit tests, commit, tag v<version>, push
 # Loop: tools/refresh.sh --loop  (every 5 minutes; the last result goes to build/dict/refresh.log)
 cd "$(dirname "$0")/.." || exit 1
@@ -20,9 +20,9 @@ once() {
     [ -n "$langs" ] && node tools/dict-vote.mjs compare "$id" $langs > /dev/null && voted=$((voted + $(echo $langs | wc -w)))
   done
   # someone is editing the project (anything but the translations changed): publish nothing now, try next time
-  if [ -n "$(git status --porcelain | grep -v ' dicts/tr/')" ]; then echo "$(date '+%H:%M') work in progress, skipped" >> $LOG; return; fi
+  if [ -n "$(git status --porcelain | grep -v ' dicts/.*\.csv$')" ]; then echo "$(date '+%H:%M') work in progress, skipped" >> $LOG; return; fi
   node tools/dict-vote.mjs assemble > /dev/null
-  if git diff --quiet -- dicts/tr && [ -z "$(git ls-files --others --exclude-standard dicts/tr)" ]; then
+  if git diff --quiet -- dicts && [ -z "$(git ls-files --others --exclude-standard dicts)" ]; then
     echo "$(date '+%H:%M') nothing new (voted $voted chunk×language)" >> $LOG; return
   fi
   [ -f .git/index.lock ] && { echo "$(date '+%H:%M') git busy, next time" >> $LOG; return; }
@@ -30,11 +30,11 @@ once() {
   npm test > /tmp/pickit-refresh-test.log 2>&1 || { git checkout -- VERSION index.html; echo "$(date '+%H:%M') TESTS FAILED, not published" >> $LOG; return; }
   local v; v=$(cat VERSION)
   local cov; cov=$(grep -o 'card language coverage: .*' /tmp/pickit-refresh-build.log | cut -c25-)
-  git add dicts/tr VERSION index.html && git commit -q -m "Dictionaries $v: translations as of $(date '+%Y-%m-%d %H:%M')
+  git add dicts VERSION index.html && git commit -q -m "Dictionaries $v: translations as of $(date '+%Y-%m-%d %H:%M')
 
 Card language coverage:$cov
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git tag -a "v$v" -m "PICKIT $v" && git push -q origin HEAD && git push -q origin "v$v" \
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" && git tag -a "v$v" -m "PICKIT $v" && git push -q origin HEAD && git push -q origin "v$v" \
     && echo "$(date '+%H:%M') published v$v (voted $voted chunk×language)" >> $LOG || echo "$(date '+%H:%M') PUSH FAILED" >> $LOG
 }
 if [ "$1" = "--loop" ]; then
