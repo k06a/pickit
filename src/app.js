@@ -121,13 +121,15 @@ const filledNames = names => names.map(n => n.trim().slice(0, LIMITS.maxName)).f
 
 // ---------- saves: several unfinished games and previous setups ----------
 const setupSig = s => JSON.stringify([filledNames(s.names), s.sel.slice().sort(), s.wordLangs, s.words, s.explain, s.extra]);
+// A saved game must be complete enough to show, otherwise it is dropped
+const validGame = g => !!(g && g.v === 1 && Array.isArray(g.players) && g.players.length >= 2
+  && g.players.every(p => p && typeof p.name === 'string') && Array.isArray(g.words) && Array.isArray(g.hat) && g.hat.every(i => g.words[i])
+  && Array.isArray(g.history) && g.history.every(h => h && g.players[h.e] && g.players[h.g] && Array.isArray(h.res) && h.res.every(r => r && g.words[r.w]))
+  && (!g.turn || (g.players[g.turn.e] && g.players[g.turn.g] && (g.turn.word == null || g.words[g.turn.word]))));
 function listGames() {
   if (S.demo) return S.demo.games;
   const list = Store.get('games', []);
-  // a save must be playable, otherwise it is dropped
-  return (Array.isArray(list) ? list : []).filter(g => g && g.v === 1 && !g.over && Array.isArray(g.players) && g.players.length >= 2
-    && g.players.every(p => p && typeof p.name === 'string') && Array.isArray(g.words) && Array.isArray(g.hat) && g.hat.every(i => g.words[i])
-    && Array.isArray(g.history) && (!g.turn || (g.players[g.turn.e] && g.players[g.turn.g] && (g.turn.word == null || g.words[g.turn.word]))));
+  return (Array.isArray(list) ? list : []).filter(g => validGame(g) && !g.over);
 }
 function listSetups() {
   if (S.demo) return S.demo.setups;
@@ -908,6 +910,7 @@ function render() {
   root.innerHTML = L && L.rtl ? html.replace(/→/g, '←').replace(/↩/g, '↪') : html;
   root.dataset.screen = S.screen;
   saveDraft();
+  saveView();
   const body = root.querySelector('.body'), scr = root.querySelector('.scr'), list = root.querySelector('#llist');
   if (body && keepBody) body.scrollTop = keepBody;
   if (scr && keepScr) scr.scrollTop = keepScr; // phones held sideways scroll the whole screen
@@ -1047,6 +1050,35 @@ window.addEventListener('popstate', () => {
   Guard.arm();
 });
 
+// ---------- the same screen comes back after a reload ----------
+// Game screens reopen their saved game (a running turn is paused: time does not run while the page is closed),
+// results and history reopen the last finished game, setup screens the remembered draft
+const VIEW_SCREENS = new Set(['players', 'dicts', 'settings', 'handoff', 'turn', 'summary', 'results', 'history', 'ratings', 'rules']);
+function saveView() {
+  if (!S.demo) Store.set('view', { screen: S.screen, game: S.game ? S.game.id : null, from: S.ratingsFrom || null });
+}
+function finishedGame(id) {
+  const g = Store.get('finished', null);
+  return validGame(g) && g.over && String(g.id) === String(id) ? g : null;
+}
+function restoreView() {
+  const v = Store.get('view', null);
+  if (!v || !VIEW_SCREENS.has(v.screen)) return false;
+  if (GAME_SCREENS.has(v.screen)) {
+    const g = listGames().find(x => String(x.id) === String(v.game));
+    if (!g) return false;
+    ACTIONS.continue({ id: g.id }); // pauses a running turn and opens the screen the game is at
+    return true;
+  }
+  if (v.screen === 'results' || v.screen === 'history' || (v.screen === 'ratings' && v.from === 'results')) {
+    const g = finishedGame(v.game);
+    if (!g) { if (v.screen !== 'ratings') return false; } else S.game = g;
+    S.ratingsFrom = g ? v.from : 'start';
+  }
+  go(v.screen);
+  return true;
+}
+
 // ---------- deleting saves on the start screen ----------
 let undoTimer = 0;
 function deleteSave(kind, id) {
@@ -1156,6 +1188,7 @@ function finishGame() {
   learnPace(S.game);
   recordStats(S.game);
   saveGame(); // removes the finished game from the saves
+  if (!S.demo) Store.set('finished', S.game); // …but its results and history survive a reload
   go('results');
 }
 function setValue(key, v) {
@@ -1424,7 +1457,7 @@ window.addEventListener('pagehide', saveGame);
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
   if (Store.get('names', null) === null) Store.set('names', rememberNames([], listSetups().flatMap(s => s.names).filter(n => typeof n === 'string' && !/^(Игрок|Player) \d+$/.test(n.trim()))));
   S.setup = freshSetup();
-  render();
+  if (!restoreView()) render();
 })();
 
 // Demo statistics: a dozen earlier games of the family, everybody getting a little faster from game to game

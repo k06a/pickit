@@ -99,6 +99,9 @@ try {
   await js(`(() => { const el = document.querySelectorAll('.inp')[2]; el.value = 'Вика'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   await click('[data-act="to-dicts"]');
   check('decks screen', await screen() === 'dicts');
+  await open(url);
+  check('after reload the same setup step comes back with the players', await screen() === 'dicts'
+    && await js(`JSON.parse(localStorage.getItem('hat.v1.draft')).names.filter(Boolean).length`) === 3);
   await click('[data-act="clear"]');
   check('cannot proceed without decks', await js(`document.querySelector('[data-v="settings"]').disabled`) === true);
   const firstCell = await js(`document.querySelector('.bx:not(.none)').dataset.id`);
@@ -200,7 +203,9 @@ try {
   await adv(1000);
   await click('[data-act="guess"]');
   await open(url);
-  check('after reload: start screen with "Continue"', await count('[data-act="continue"]') === 1);
+  check('after reload the same turn comes back, paused', await screen() === 'turn' && await count('.wordcard.closed') === 1);
+  await click('[data-act="go"][data-v="start"]');
+  check('the home screen offers "Continue"', await count('[data-act="continue"]') === 1);
   await click('[data-act="continue"]');
   check('continue: turn is paused', await count('.wordcard.closed') === 1);
   await click('[data-act="end-turn"]');
@@ -253,6 +258,10 @@ try {
   check('a tap on the chart picks a game and keeps the screen', await screen() === 'ratings' && (await text('.spd-r')).includes('игра 1'));
   await click('[data-act="go"][data-v="results"]');
   check('"back" from the ratings returns to the results', await screen() === 'results');
+  const statsBefore = await js(`localStorage.getItem('hat.v1.stats')`);
+  await open(url);
+  check('after reload the results come back, and the game is not counted twice', await screen() === 'results'
+    && await count('.tr:not(.h)') === 3 && await js(`localStorage.getItem('hat.v1.stats')`) === statsBefore);
   await click('[data-act="go"][data-v="history"]');
   check('game history: every turn with its words and times', await screen() === 'history' && await count('.hturn') >= 3 && /\d/.test(await text('.hs')));
   await click('[data-act="go"][data-v="results"]');
