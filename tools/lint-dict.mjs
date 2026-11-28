@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Dictionary checker: node tools/lint-dict.mjs [files...]  (no arguments: all dicts/*.tsv)
 // Line format: russian word<TAB>english word
+// Candidate files of the generation pipeline may be named <theme>.<age>.<suffix>.tsv
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,13 +19,28 @@ export const LIMITS = {
 const RU = /^[А-Яа-яЁё]+(?:[ -][А-Яа-яЁё]+)*$/
 const EN = /^[A-Za-z]+(?:[' -][A-Za-z]+)*(?:')?$/
 export const keyOf = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я]/g, '')
+export const THEMES = meta.themes
+
+// Problems of a single entry for the given age (empty array if the entry is fine)
+export function checkEntry(ru, en, age) {
+  const lim = LIMITS[age], errors = []
+  if (!RU.test(ru)) errors.push(`Russian field allows only Cyrillic letters, space, hyphen: «${ru}»`)
+  if (!EN.test(en)) errors.push(`English field allows only Latin letters, space, hyphen, apostrophe: «${en}»`)
+  const ruW = ru.split(/[ ]/), enW = en.split(/[ ]/)
+  if (ruW.length > lim.ruWords) errors.push(`too many words (${ruW.length} > ${lim.ruWords}): «${ru}»`)
+  if (ru.length > lim.ruChars) errors.push(`too long (${ru.length} > ${lim.ruChars}): «${ru}»`)
+  if (ru.split(/[ -]/).some(w => w.length > 16)) errors.push(`word longer than 16 letters: «${ru}»`)
+  if (enW.length > lim.enWords) errors.push(`too many English words (${enW.length} > ${lim.enWords}): «${en}»`)
+  if (en.length > lim.enChars) errors.push(`English too long (${en.length} > ${lim.enChars}): «${en}»`)
+  return errors
+}
 
 export function lintFile(path) {
   const name = basename(path)
-  const m = /^([a-z]+)\.(6|8|12|16)\.tsv$/.exec(name)
+  const m = /^([a-z]+)\.(6|8|12|16)(?:\.[\w-]+)?\.tsv$/.exec(name)
   const errors = [], entries = []
   if (!m || !themeIds.has(m[1])) return { name, errors: [`file name must be <theme>.<age>.tsv, got ${name}`], entries }
-  const age = Number(m[2]), lim = LIMITS[age]
+  const age = Number(m[2])
   const seenRu = new Map(), seenEn = new Map()
   const lines = readFileSync(path, 'utf8').split('\n')
   lines.forEach((line, i) => {
@@ -34,14 +50,7 @@ export function lintFile(path) {
     const parts = line.trim().split('\t')
     if (parts.length !== 2) { errors.push(`${n}: expected exactly two TAB-separated fields: «${line}»`); return }
     const [ru, en] = parts.map(s => s.trim())
-    if (!RU.test(ru)) errors.push(`${n}: Russian field allows only Cyrillic letters, space, hyphen: «${ru}»`)
-    if (!EN.test(en)) errors.push(`${n}: English field allows only Latin letters, space, hyphen, apostrophe: «${en}»`)
-    const ruW = ru.split(/[ ]/), enW = en.split(/[ ]/)
-    if (ruW.length > lim.ruWords) errors.push(`${n}: too many words (${ruW.length} > ${lim.ruWords}): «${ru}»`)
-    if (ru.length > lim.ruChars) errors.push(`${n}: too long (${ru.length} > ${lim.ruChars}): «${ru}»`)
-    if (ru.split(/[ -]/).some(w => w.length > 16)) errors.push(`${n}: word longer than 16 letters: «${ru}»`)
-    if (enW.length > lim.enWords) errors.push(`${n}: too many English words (${enW.length} > ${lim.enWords}): «${en}»`)
-    if (en.length > lim.enChars) errors.push(`${n}: English too long (${en.length} > ${lim.enChars}): «${en}»`)
+    for (const e of checkEntry(ru, en, age)) errors.push(`${n}: ${e}`)
     const k = keyOf(ru), ke = keyOf(en)
     if (seenRu.has(k)) errors.push(`${n}: duplicate Russian word «${ru}» (already on line ${seenRu.get(k)})`)
     else seenRu.set(k, n)

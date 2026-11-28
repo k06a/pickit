@@ -1,0 +1,189 @@
+#!/usr/bin/env node
+// Deterministic steps of the dictionary pipeline (the AI steps — generation, proofreading,
+// child-safety check — run as agents in a workflow and only read/write files under build/dict):
+//
+//   merge     build/dict/gen/<theme>.<age>.<k>.tsv + current dicts/*.tsv
+//             → build/dict/merged/<theme>.<age>.tsv  (valid, deduplicated, "ru<TAB>en<TAB>votes")
+//   split     merged cells → build/dict/review/<theme>.<age>.<nn>.in.tsv chunks; prints the chunk list as JSON
+//   assemble  build/dict/review/<id>.keep.tsv (+ <id>.move.tsv, build/dict/safety/*.json)
+//             → dicts/<theme>.<age>.tsv
+//
+// Dedup rules: one Russian word lives in exactly one cell. It goes to the theme where most sources
+// proposed it, and to the youngest age proposed within that theme. Two Russian words with the same
+// English translation cannot share a cell (the one with more votes stays).
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkEntry, keyOf, THEMES } from './lint-dict.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const B = join(ROOT, 'build', 'dict');
+const DIR = { gen: join(B, 'gen'), merged: join(B, 'merged'), review: join(B, 'review'), safety: join(B, 'safety') };
+const ORDER = new Map(THEMES.map((t, i) => [t.id, i]));
+const AGES = new Map(THEMES.map(t => [t.id, t.ages]));
+const ls = d => (existsSync(d) ? readdirSync(d).sort() : []);
+const lines = p => readFileSync(p, 'utf8').split('\n').map(l => l.replace(/\r$/, '')).filter(l => l.trim());
+const byRu = (a, b) => a.ru.localeCompare(b.ru, 'ru') || a.en.localeCompare(b.en, 'en');
+const cellOf = (theme, age) => `${theme}.${age}`;
+const validCell = (theme, age) => ORDER.has(theme) && AGES.get(theme).includes(age);
+const normRu = s => s.trim().replace(/\s+/g, ' ').replace(/^./, c => c.toLowerCase());
+const normEn = s => s.trim().replace(/\s+/g, ' ');
+const mostCommon = arr => {
+  const n = new Map();
+  for (const x of arr) n.set(x, (n.get(x) || 0) + 1);
+  return [...n.entries()].sort((a, b) => b[1] - a[1])[0][0];
+};
+
+// Within a cell, two Russian words may not share one English translation: keep the better-voted one
+function dropEnglishCollisions(rows) {
+  const best = new Map(), dropped = [];
+  for (const r of rows.slice().sort((a, b) => (b.votes || 0) - (a.votes || 0) || byRu(a, b))) {
+    const k = keyOf(r.en);
+    if (best.has(k)) dropped.push(r); else best.set(k, r);
+  }
+  return { rows: [...best.values()].sort(byRu), dropped };
+}
+
+function merge() {
+  const props = new Map(); // ru key → proposals
+  const stats = {};
+  const stat = cell => (stats[cell] ||= { raw: 0, invalid: 0, kept: 0, enDropped: 0, invalidSamples: [] });
+  const add = (theme, age, src, line) => {
+    const cell = cellOf(theme, age), st = stat(cell);
+    st.raw++;
+    const parts = line.split('\t');
+    const ru = normRu(parts[0] || ''), en = normEn(parts[1] || '');
+    const errs = ru && en ? checkEntry(ru, en, age) : ['empty field'];
+    if (errs.length) { st.invalid++; if (st.invalidSamples.length < 8) st.invalidSamples.push(`${line} — ${errs[0]}`); return; }
+    const k = keyOf(ru);
+    if (!props.has(k)) props.set(k, []);
+    props.get(k).push({ theme, age, ru, en, src });
+  };
+  for (const f of ls(DIR.gen)) {
+    const m = /^([a-z]+)\.(6|8|12|16)\.([\w-]+)\.tsv$/.exec(f);
+    if (!m || !validCell(m[1], +m[2])) { console.error(`skip ${f}: not a <theme>.<age>.<k>.tsv of a known cell`); continue; }
+    for (const l of lines(join(DIR.gen, f))) add(m[1], +m[2], f, l);
+  }
+  for (const f of ls(join(ROOT, 'dicts'))) {
+    const m = /^([a-z]+)\.(6|8|12|16)\.tsv$/.exec(f);
+    if (m && validCell(m[1], +m[2])) for (const l of lines(join(ROOT, 'dicts', f))) add(m[1], +m[2], 'seed:' + f, l);
+  }
+
+  const cells = new Map();
+  for (const list of props.values()) {
+    const sources = new Set(list.map(p => p.src));
+    const perTheme = new Map();
+    for (const p of list) {
+      if (!perTheme.has(p.theme)) perTheme.set(p.theme, new Set());
+      perTheme.get(p.theme).add(p.src);
+    }
+    const theme = [...perTheme.entries()].sort((a, b) => b[1].size - a[1].size || ORDER.get(a[0]) - ORDER.get(b[0]))[0][0];
+    const inTheme = list.filter(p => p.theme === theme);
+    const age = Math.min(...inTheme.map(p => p.age));
+    const ru = mostCommon(list.map(p => p.ru));
+    // the most common translation that also fits the limits of the chosen age
+    const ens = new Map();
+    for (const p of inTheme) { const k = keyOf(p.en); if (!ens.has(k)) ens.set(k, { en: p.en, n: 0 }); ens.get(k).n++; }
+    const en = [...ens.values()].sort((a, b) => b.n - a.n).map(x => x.en).find(e => !checkEntry(ru, e, age).length);
+    if (!en) continue;
+    const cell = cellOf(theme, age);
+    if (!cells.has(cell)) cells.set(cell, []);
+    cells.get(cell).push({ ru, en, votes: sources.size });
+  }
+
+  rmSync(DIR.merged, { recursive: true, force: true });
+  mkdirSync(DIR.merged, { recursive: true });
+  let total = 0;
+  for (const [cell, rows] of [...cells.entries()].sort()) {
+    const r = dropEnglishCollisions(rows), st = stat(cell);
+    st.kept = r.rows.length;
+    st.enDropped = r.dropped.length;
+    total += r.rows.length;
+    writeFileSync(join(DIR.merged, cell + '.tsv'), r.rows.map(x => `${x.ru}\t${x.en}\t${x.votes}`).join('\n') + '\n');
+  }
+  writeFileSync(join(DIR.merged, 'report.json'), JSON.stringify(stats, null, 1));
+  const raw = Object.values(stats).reduce((n, s) => n + s.raw, 0), invalid = Object.values(stats).reduce((n, s) => n + s.invalid, 0);
+  console.log(`merge: ${raw} candidate lines, ${invalid} invalid, ${total} unique words in ${cells.size} cells`);
+  for (const [cell, s] of Object.entries(stats).sort()) console.log(`  ${cell}: ${s.raw} → ${s.kept}`);
+}
+
+function split(size) {
+  mkdirSync(DIR.review, { recursive: true });
+  for (const f of ls(DIR.review)) if (f.endsWith('.in.tsv')) rmSync(join(DIR.review, f));
+  const chunks = [];
+  for (const f of ls(DIR.merged).filter(f => f.endsWith('.tsv'))) {
+    const cell = f.replace(/\.tsv$/, ''), rows = lines(join(DIR.merged, f));
+    const parts = Math.max(1, Math.ceil(rows.length / size)), per = Math.ceil(rows.length / parts);
+    for (let i = 0; i < parts; i++) {
+      const id = `${cell}.${String(i + 1).padStart(2, '0')}`, part = rows.slice(i * per, (i + 1) * per);
+      writeFileSync(join(DIR.review, id + '.in.tsv'), part.join('\n') + '\n');
+      chunks.push({ id, cell, n: part.length });
+    }
+  }
+  console.log(JSON.stringify({ chunks }));
+}
+
+function assemble(allowMissing) {
+  const ids = ls(DIR.review).filter(f => f.endsWith('.in.tsv')).map(f => f.replace(/\.in\.tsv$/, ''));
+  const missing = ids.filter(id => !existsSync(join(DIR.review, id + '.keep.tsv')));
+  if (missing.length && !allowMissing) { console.log(`assemble: ${missing.length} chunks have no .keep.tsv: ${missing.join(', ')}`); process.exit(1); }
+  const remove = new Set();
+  for (const f of ls(DIR.safety).filter(f => f.endsWith('.json'))) {
+    for (const x of JSON.parse(readFileSync(join(DIR.safety, f), 'utf8'))) remove.add(`${x.cell}|${keyOf(x.ru)}`);
+  }
+  const cells = new Map(), seen = new Map();
+  let invalid = 0, removed = 0, moved = 0;
+  const put = (theme, age, ru, en) => {
+    ru = normRu(ru); en = normEn(en);
+    if (!ru || !en || checkEntry(ru, en, age).length) { invalid++; return; }
+    const cell = cellOf(theme, age), k = keyOf(ru);
+    if (remove.has(`${cell}|${k}`)) { removed++; return; }
+    const prev = seen.get(k);
+    if (prev) { // already placed: keep the younger age of the same theme, otherwise the first theme
+      if (!(prev.theme === theme && age < prev.age)) return;
+      cells.get(prev.cell).delete(k);
+    }
+    if (!cells.has(cell)) cells.set(cell, new Map());
+    cells.get(cell).set(k, { ru, en });
+    seen.set(k, { theme, age, cell });
+  };
+  const sorted = ids.filter(id => !missing.includes(id)).sort((a, b) => {
+    const [ta, aa] = a.split('.'), [tb, ab] = b.split('.');
+    return ORDER.get(ta) - ORDER.get(tb) || aa - ab || a.localeCompare(b);
+  });
+  for (const id of sorted) {
+    const [theme, ageS] = id.split('.'), age = +ageS;
+    for (const l of lines(join(DIR.review, id + '.keep.tsv'))) { const [ru, en] = l.split('\t'); put(theme, age, ru || '', en || ''); }
+    const mv = join(DIR.review, id + '.move.tsv');
+    if (existsSync(mv)) for (const l of lines(mv)) {
+      const [ru, en, to] = l.split('\t');
+      const target = validCell(theme, +to) ? +to : age;
+      if (target !== age) moved++;
+      put(theme, target, ru || '', en || '');
+    }
+  }
+  let total = 0;
+  const report = [];
+  // keep a copy of the current dictionaries before replacing them
+  const backup = join(B, 'backup', new Date().toISOString().replace(/[:.]/g, '-'));
+  mkdirSync(backup, { recursive: true });
+  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.(6|8|12|16)\.tsv$/.test(f))) {
+    writeFileSync(join(backup, f), readFileSync(join(ROOT, 'dicts', f)));
+    rmSync(join(ROOT, 'dicts', f));
+  }
+  for (const [cell, map] of [...cells.entries()].sort()) {
+    const r = dropEnglishCollisions([...map.values()]);
+    if (!r.rows.length) continue;
+    writeFileSync(join(ROOT, 'dicts', cell + '.tsv'), r.rows.map(x => `${x.ru}\t${x.en}`).join('\n') + '\n');
+    total += r.rows.length;
+    report.push(`  ${cell}: ${r.rows.length}`);
+  }
+  console.log(`assemble: ${total} words in ${report.length} cells (moved ${moved}, removed for safety ${removed}, invalid ${invalid}${missing.length ? `, MISSING chunks ${missing.length}` : ''})`);
+  console.log(report.join('\n'));
+}
+
+const [cmd, ...args] = process.argv.slice(2);
+if (cmd === 'merge') merge();
+else if (cmd === 'split') split(+(args[args.indexOf('--size') + 1]) || 350);
+else if (cmd === 'assemble') assemble(args.includes('--allow-missing'));
+else { console.log('usage: node tools/dict-pipeline.mjs merge | split [--size N] | assemble [--allow-missing]'); process.exit(2); }
