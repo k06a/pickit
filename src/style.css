@@ -176,12 +176,13 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 
 /* ---------- dictionaries ---------- */
 .dgrid{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:visible;flex:none}
-.gr{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--ages,4),46px);align-items:center;gap:2px;padding:0 6px 0 4px;min-height:40px;border-top:1px solid var(--line)}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--ages,4),40px);align-items:center;gap:0;padding:0 6px 0 4px;min-height:40px;border-top:1px solid var(--line)}
 .gr.h{border:2px solid var(--line);background:#EDE3C9;min-height:38px;font-size:14px;font-weight:800;text-align:center;position:sticky;top:-2px;z-index:2;border-radius:16px;margin-bottom:6px} /* stays on top while the grid scrolls; -2px offsets .body padding-top */
 .gr.h .all{text-align:start;font-size:12.5px;font-weight:700;color:var(--muted);padding-inline-start:8px}
 .agecol{height:38px;display:flex;align-items:center;justify-content:center;text-decoration:underline;text-decoration-color:#B4A685;text-underline-offset:3px;transition:transform .08s}
 .th{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;height:40px;padding-inline-start:6px;text-align:start;transition:transform .08s}
 .th .e{font-size:19px}
+.th .tn{min-width:0;overflow:hidden;text-overflow:ellipsis} /* a long topic name ends with … rather than being cut */
 .bx{width:40px;height:38px;display:flex;align-items:center;justify-content:center;margin:0 auto;transition:transform .08s}
 .bx::before{content:"";width:28px;height:28px;border-radius:8px;border:2px solid #CDBF9F;background:#fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
 .bx.on::before{content:"✓";background:var(--gold);border-color:var(--ink)}
@@ -377,8 +378,11 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
   .btn.no{font-size:20px;min-height:82px}
   .chip{font-size:15px}
   .rules{font-size:13px}
-  .gr{grid-template-columns:minmax(0,1fr) repeat(var(--ages,4),36px);gap:0}
-  .bx{width:36px}
+  .gr{grid-template-columns:minmax(0,1fr) repeat(var(--ages,4),34px);gap:0;min-height:34px} /* the same even grid, smaller: 24 + 10 */
+  .bx{width:34px;height:34px} .bx::before{width:24px;height:24px;border-radius:7px;font-size:14px}
+  .th{height:34px;font-size:13.5px;gap:4px} .th .e{font-size:16px} .agecol{font-size:13px}
+  .gr.tree .th{padding-inline-start:20px} .gr.tree .th::before,.gr.tree .th::after{inset-inline-start:8px} .gr.tree .th::after{width:8px}
+  .gr{padding:0 2px}
   .th{font-size:14px;gap:5px}
 }
 @media (max-height:640px){

@@ -678,7 +678,7 @@ const SCREENS = {
           if (!hasCell(id)) return '<span class="bx none"></span>';
           return `<button class="bx ${sel.has(id) ? 'on' : ''}" data-act="cell" data-id="${id}" aria-label="${esc(themeName(th))} ${a}+"></button>`;
         }).join('');
-        return `<div class="gr tree ${i === themes.length - 1 ? 'last' : ''}"><button class="th" data-act="row" data-theme="${th.id}">${emo(th.emoji)}${esc(themeName(th))}</button>${cells}</div>`;
+        return `<div class="gr tree ${i === themes.length - 1 ? 'last' : ''}"><button class="th" data-act="row" data-theme="${th.id}">${emo(th.emoji)}<span class="tn">${esc(themeName(th))}</span></button>${cells}</div>`;
       }).join('');
       return `<div class="grp"><div class="gr gh"><button class="th" data-act="group" data-group="${gr.id}">${emo(gr.emoji)}${esc(groupName(gr))}</button></div>${rows}</div>`;
     }).join('');
