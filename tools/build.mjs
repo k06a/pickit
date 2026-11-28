@@ -96,7 +96,9 @@ let html = read('src/template.html')
   .replace('/*CSS*/', () => css)
   .replace('/*JS*/', () => js.replace(/<\/script/gi, '<\\/script'))
   .replace('/*DATA*/', () => dataHtml)
-  .replaceAll('/*URL*/', URL);
+  .replaceAll('/*URL*/', URL)
+  // the favicon: the hat with the name on the background of the game (design/brand/icon.svg), inside the file
+  .replace('/*ICON*/', 'data:image/svg+xml,' + encodeURIComponent(read('design/brand/icon.svg').trim()).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/').replace(/%22/g, "'"));
 if (minify) html = html.replace(/\n\s*/g, '\n').replace(/>\n</g, '><');
 
 writeFileSync(join(root, 'index.html'), html);
