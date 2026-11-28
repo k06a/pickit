@@ -555,14 +555,14 @@ const SCREENS = {
   start() {
     const games = listGames(), setups = listSetups();
     // Saves can be deleted: swipe left on touch screens, ✕ with a mouse; an undo toast follows
-    const item = (kind, id, cls, act, title, sub) => `<div class="swipe" data-kind="${kind}" data-id="${esc(id)}"><div class="swipe-bg" aria-hidden="true">${emo(E.TRASH)}${t('delete')}</div>`
+    const item = (kind, id, cls, act, title, sub) => `<div class="swipe" data-k="${esc(safeKey(`s:${kind}:${id}`))}" data-kind="${kind}" data-id="${esc(id)}"><div class="swipe-bg" aria-hidden="true">${emo(E.TRASH)}${t('delete')}</div>`
       + `<button class="btn sv ${cls}" data-act="${act}" data-id="${esc(id)}"><b>${title}</b><small>${esc(sub)}</small></button>`
       + `<button class="del" data-act="del-save" data-kind="${kind}" data-id="${esc(id)}" aria-label="${esc(t('deleteLabel'))}">✕</button></div>`;
     const items = games.map(g => item('game', g.id, 'go', 'continue', t('continueItem'),
       t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g), names: g.players.map(p => p.name).join(', ') })))
       .concat(setups.map(s => item('setup', s.id, '', 'repeat', t('repeatItem'),
         t('setupSub', { d: pl(s.sel.map(migrateCell).filter(hasCell).length, 'dictForms'), w: s.words, names: normalizedNames(s.names).join(', ') }))));
-    const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves ${items.length > 2 ? 'more' : ''}">${items.join('')}</div>` : '';
+    const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves ${items.length > 2 ? 'more' : ''}" data-kl="saves">${items.join('')}</div>` : '';
     const toast = S.undo ? `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>` : '';
     return `<div class="scr start">
       ${top(SP, '')}
@@ -576,12 +576,14 @@ const SCREENS = {
     S.setup.names = withTrailingRow(S.setup.names);
     const names = S.setup.names, memory = nameMemory();
     const dups = dupIndexes(names);
-    const rows = names.map((n, i) => playerRow(n, i, names.length, dups.has(i))).join('');
+    const keys = listKeys(names, 'p', true);
+    const rows = names.map((n, i) => playerRow(n, i, names.length, dups.has(i), keys[i])).join('');
+    const tags = memory.filter(n => hasName(names, n)).concat(memory.filter(n => !hasName(names, n))); // the players of this game first
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), 'start'), t('playersTitle'), t('step', { a: 1 }))}
       <div class="body">
-        <div class="plist" id="plist">${rows}</div>
-        ${memory.length ? `<div class="lbl">${t('knownNames')}</div><div class="tags">${memory.map(n => `<span class="ntag ${hasName(names, n) ? 'on' : ''}" data-n="${esc(n)}"><button class="tx" data-act="tag" data-n="${esc(n)}">${esc(n)}</button><button class="xx" data-act="ask-del-player" data-n="${esc(n)}" aria-label="${esc(t('deleteQ', { name: n }))}">✕</button></span>`).join('')}</div>` : ''}
+        <div class="plist" id="plist" data-kl="players">${rows}</div>
+        ${memory.length ? `<div class="lbl">${t('knownNames')}</div><div class="tags" data-kl="tags">${tags.map(n => `<span class="ntag ${hasName(names, n) ? 'on' : ''}" data-k="${esc(safeKey('t:' + n.trim().toLocaleLowerCase()))}" data-n="${esc(n)}"><button class="tx" data-act="tag" data-n="${esc(n)}">${esc(n)}</button><button class="xx" data-act="ask-del-player" data-n="${esc(n)}" aria-label="${esc(t('deleteQ', { name: n }))}">✕</button></span>`).join('')}</div>` : ''}
       </div>
       <div class="foot">
         <p class="fnote" id="pcount">${t('playersFoot', { n: pl(normalizedNames(names).length, 'playersForms') })}</p>
@@ -633,16 +635,16 @@ const SCREENS = {
       return `<div class="chips">${btns}${cust}</div>${step}`;
     };
     const full = st.wordLangs.length >= MAX_WORD_LANGS;
-    const langChips = [...new Set([...pinnedLangs(), ...st.wordLangs])].map(l => {
+    const langChips = [...new Set([...st.wordLangs, ...pinnedLangs()])].map(l => { // the chosen ones first
       const on = st.wordLangs.includes(l);
-      return `<button class="chip lc ${on ? 'on' : ''} ${!on && full ? 'off' : ''}" data-act="wlang" data-v="${l}" title="${esc(langLabel(l))}"><i class="e">${langFlag(l)}</i>${esc(LANG[l] ? LANG[l].self : l)}</button>`;
-    }).join('') + `<button class="chip lc add" data-act="open-wordlang" aria-label="${esc(t('addLang'))}">+</button>`;
+      return `<button class="chip lc ${on ? 'on' : ''} ${!on && full ? 'off' : ''}" data-k="c:${l}" data-act="wlang" data-v="${l}" title="${esc(langLabel(l))}"><i class="e">${langFlag(l)}</i>${esc(LANG[l] ? LANG[l].self : l)}</button>`;
+    }).join('') + `<button class="chip lc add" data-k="c:+" data-act="open-wordlang" aria-label="${esc(t('addLang'))}">+</button>`;
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), 'dicts'), t('settingsTitle'), t('step', { a: 3 }))}
       <div class="dsum top">${emo(E.BOOKS)}<div><b>${pl(st.sel.length, 'dictForms')}</b><br>${t('wordsCard', { n: pl(size, 'wordForms') })}</div><button class="link" data-act="go" data-v="dicts">${t('change')}</button></div>
       <div class="body">
         <div class="lbl">${t('wordLangs')}</div>
-        <div class="lchips">${langChips}</div>
+        <div class="lchips" data-kl="lchips">${langChips}</div>
         <div class="lbl">${emo(E.HAT)}${t('wordsInHat')}</div>
         ${chips('words')}
         ${st.words > size ? `<p class="hint">${t('onlyWords', { n: pl(size, 'wordForms') })}</p>` : ''}
@@ -836,13 +838,13 @@ const SCREENS = {
         + (S.renaming.err ? `<p class="err">${esc(S.renaming.err)}</p>` : '')
       : `<div class="prow1">${md(i)}<b>${esc(p.name)}</b><button class="x ed" data-act="rename" data-n="${esc(p.name)}" aria-label="${esc(t('renameQ', { name: p.name }))}">${emo('✏️')}</button>`
         + `<strong>${p.elo}</strong><button class="x" data-act="ask-del-player" data-n="${esc(p.name)}" aria-label="${esc(t('deleteQ', { name: p.name }))}">✕</button></div>`;
-    const cards = table.map((p, i) => `<div class="pcard">${head(p, i)}`
+    const cards = table.map((p, i) => `<div class="pcard" data-k="${esc(safeKey('r:' + statKey(p.name)))}">${head(p, i)}`
       + `<p class="mut">${pl(p.games, 'gameForms')} · ${pl(p.wins, 'winForms')} · ${emo(E.SPEAK)} ${t('perTurn', { n: num1(p.exAvg) })} · ${emo(E.HAND)} ${t('perTurn', { n: num1(p.guAvg) })}</p>`
       + (p.best ? `<p class="mut">${emo(E.HANDS)} ${t('bestPair', { name: esc(p.best.name), n: num1(p.best.avg) })}</p>` : '') + speedChart(i, p.speed) + `</div>`).join('');
     const sum = stats && stats.games ? t('ratingsSum', { g: pl(stats.games, 'gameForms'), w: pl(stats.words, 'guessedWordsForms') }) : '';
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), S.ratingsFrom || 'start'), t('ratingsTitle'), sum)}
-      <div class="body">${cards || `<p class="fnote">${t('noStats')}</p>`}</div>
+      <div class="body" data-kl="ratings">${cards || `<p class="fnote">${t('noStats')}</p>`}</div>
     </div>`;
   },
 
@@ -868,27 +870,29 @@ const SCREENS = {
 };
 
 // One row of the player list; the last empty row shows "+" instead of a number
-function playerRow(n, i, total, bad) {
+function playerRow(n, i, total, bad, key) {
   const trailing = i === total - 1 && !n.trim();
-  return `<div class="prow ${trailing ? 'add' : ''}" data-i="${i}"><i>${trailing ? '+' : i + 1}</i><input class="inp ${bad ? 'bad' : ''}" data-i="${i}" value="${esc(n)}" placeholder="${esc(t('playerN', { n: i + 1 }))}" maxlength="${LIMITS.maxName}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next">`
+  return `<div class="prow ${trailing ? 'add' : ''}"${key ? ` data-k="${esc(safeKey(key))}"` : ''} data-i="${i}"><i>${trailing ? '+' : i + 1}</i><input class="inp ${bad ? 'bad' : ''}" data-i="${i}" value="${esc(n)}" placeholder="${esc(t('playerN', { n: i + 1 }))}" maxlength="${LIMITS.maxName}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next">`
     + (trailing ? '<span class="sp"></span>' : `<button class="x" data-act="del-player" data-i="${i}" aria-label="${esc(t('removePlayer', { n: i + 1 }))}">✕</button>`) + '</div>';
 }
 
 // Ordered language list for the pickers: English, then the user's languages, a divider, then the rest
 function langListHtml(mode) {
-  const first = [...new Set(['en', ...localeLangs()])];
+  // on top: what is selected, then English and the languages of the system; below the line: the rest
+  const chosen = mode === 'ui' ? [S.ui.lang] : pinnedLangs();
+  const first = [...new Set([...chosen, 'en', ...localeLangs()])].filter(id => LANG[id]);
   const rest = LANGS.slice().sort((a, b) => a.en.localeCompare(b.en)).map(l => l.id).filter(id => !first.includes(id));
   const row = id => {
     const l = LANG[id], q = `${id} ${l.en} ${l.self}`.toLowerCase();
     if (mode === 'ui') {
       const on = S.ui.lang === id, ready = !!TEXT[id];
-      return `<button class="lrow ${on ? 'on' : ''}" data-act="set-uilang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span>${on ? '<b>✓</b>' : ready ? '' : `<small>${t('translating')}</small>`}</button>`;
+      return `<button class="lrow ${on ? 'on' : ''}" data-k="l:${id}" data-act="set-uilang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span>${on ? '<b>✓</b>' : ready ? '' : `<small>${t('translating')}</small>`}</button>`;
     }
     const on = pinnedLangs().includes(id), ready = Dict.langs.includes(id);
-    return `<button class="lrow chk ${on ? 'on' : ''}" data-act="pin-lang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><span class="box">${on ? '✓' : ''}</span><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span>${ready ? '' : `<small>${t('noWordsYet')}</small>`}</button>`;
+    return `<button class="lrow chk ${on ? 'on' : ''}" data-k="l:${id}" data-act="pin-lang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><span class="box">${on ? '✓' : ''}</span><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span>${ready ? '' : `<small>${t('noWordsYet')}</small>`}</button>`;
   };
   return `<div class="lsearch"><span class="e">${E.SEARCH}</span><input id="lsearch" type="search" placeholder="${esc(t('search'))}" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(S.sheet.q || '')}"></div>
-    <div class="llist" id="llist">${first.map(row).join('')}<div class="ldiv">${t('otherLangs')}</div>${rest.map(row).join('')}</div>`;
+    <div class="llist" id="llist" data-kl="langs">${first.map(row).join('')}<div class="ldiv" data-k="l:—">${t('otherLangs')}</div>${rest.map(row).join('')}</div>`;
 }
 
 function sheetHtml() {
@@ -907,7 +911,8 @@ function sheetHtml() {
     <button class="btn ghost" data-act="sheet-close">${t('cancel')}</button>`;
   else if (sh.type === 'uilang') inner = `<h3>${t('uiLangTitle')}</h3>${langListHtml('ui')}`;
   else if (sh.type === 'wordlang') inner = `<h3>${t('wordLangTitle')}</h3><p class="fnote">${t('wordLangNote')}</p>${langListHtml('word')}<button class="btn ink" data-act="sheet-close">${t('done')}</button>`;
-  return `<div class="overlay" data-act="sheet-close"><div class="sheet ${sh.type === 'uilang' || sh.type === 'wordlang' ? 'tall' : ''}" data-act="noop">${inner}</div></div>`;
+  const still = root.dataset.sheet === sh.type ? ' still' : ''; // already on screen: redraw without the slide-in
+  return `<div class="overlay${still}" data-act="sheet-close"><div class="sheet ${sh.type === 'uilang' || sh.type === 'wordlang' ? 'tall' : ''}" data-act="noop">${inner}</div></div>`;
 }
 function filterLangs(q) {
   const list = document.getElementById('llist');
@@ -920,6 +925,69 @@ function filterLangs(q) {
 
 // ---------- rendering ----------
 const root = document.getElementById('app');
+
+// ---------- animated lists: the DOM part of flip.js ----------
+// Before a screen is redrawn, Flip.take() notes where every keyed item (data-k) is; after it, Flip.play() slides
+// the items that stayed from their old places, fades new ones in, and fades the removed ones out where they were
+// (the removed element itself is put back for a moment into the same list, data-kl, so it keeps its look).
+// Off with "reduce motion", without the Web Animations API, and for big changes.
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const Flip = {
+  on() {
+    try { return typeof Element.prototype.animate === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  },
+  where(el) { const r = el.getBoundingClientRect(); return r.width || r.height ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; },
+  take() {
+    if (!this.on()) return null;
+    const m = new Map();
+    for (const el of root.querySelectorAll('[data-k]')) {
+      const p = this.where(el), list = el.closest('[data-kl]');
+      if (p && list) m.set(list.dataset.kl + '|' + el.dataset.k, Object.assign(p, { el, list: list.dataset.kl }));
+    }
+    return m.size ? m : null;
+  },
+  play(before) {
+    const after = new Map();
+    for (const el of root.querySelectorAll('[data-k]')) {
+      const p = this.where(el), list = el.closest('[data-kl]');
+      if (p && list) after.set(list.dataset.kl + '|' + el.dataset.k, Object.assign(p, { el }));
+    }
+    // a list that appears or disappears as a whole is part of a screen change, not an edit of the list
+    const lists = new Set([...after.keys()].map(k => k.split('|')[0]));
+    for (const k of [...before.keys()]) if (!lists.has(k.split('|')[0])) before.delete(k);
+    const listsBefore = new Set([...before.keys()].map(k => k.split('|')[0]));
+    for (const k of [...after.keys()]) if (!listsBefore.has(k.split('|')[0])) after.delete(k);
+    const plan = planFlip(before, after);
+    if (plan.enter.length + plan.exit.length + plan.move.length > 80) return;
+    for (const { k, dx, dy } of plan.move) after.get(k).el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 260, easing: EASE });
+    for (const k of plan.enter) this.appear(after.get(k).el, plan.exit.length ? 90 : 0);
+    for (const k of plan.exit) this.leave(before.get(k));
+  },
+  appear(el, delay) {
+    if (this.on()) el.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 220, delay: delay || 0, easing: EASE, fill: 'backwards' });
+  },
+  leave(b) {
+    const host = root.querySelector(`[data-kl="${b.list}"]`), el = b.el;
+    if (!host || el.isConnected) return;
+    el.removeAttribute('data-k');
+    el.classList.add('flip-out'); // (not "ghost": that is a button style)
+    el.setAttribute('aria-hidden', 'true');
+    el.inert = true;
+    for (const n of [el, ...el.querySelectorAll('[id],[data-act]')]) { n.removeAttribute('id'); n.removeAttribute('data-act'); }
+    const h = host.getBoundingClientRect();
+    Object.assign(el.style, {
+      position: 'absolute', margin: '0', boxSizing: 'border-box', pointerEvents: 'none', zIndex: '2',
+      left: (b.x - h.left - host.clientLeft + host.scrollLeft) + 'px', top: (b.y - h.top - host.clientTop + host.scrollTop) + 'px',
+      width: b.w + 'px', height: b.h + 'px',
+    });
+    host.appendChild(el);
+    const from = el.style.transform && el.style.transform !== 'none' ? el.style.transform + ' ' : '';
+    const done = () => el.remove();
+    const a = el.animate([{ opacity: 1 }, { opacity: 0, transform: from + 'scale(.9)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
+    a.onfinish = done; a.oncancel = done;
+    setTimeout(done, 700); // whatever happens to the animation, the ghost goes away
+  },
+};
 const GAME_SCREENS = new Set(['handoff', 'turn', 'summary']);
 
 function render() {
@@ -930,10 +998,12 @@ function render() {
   const L = LANG[S.ui.lang];
   document.documentElement.lang = S.ui.lang;
   document.documentElement.dir = L && L.rtl ? 'rtl' : 'ltr';
+  const flip = same ? Flip.take() : null; // where list items were, to animate their moves
   const html = fn() + sheetHtml();
   // right-to-left languages: arrows in texts point the other way
   root.innerHTML = L && L.rtl ? html.replace(/→/g, '←').replace(/↩/g, '↪') : html;
   root.dataset.screen = S.screen;
+  root.dataset.sheet = S.sheet ? S.sheet.type : '';
   saveDraft();
   saveView();
   const body = root.querySelector('.body'), scr = root.querySelector('.scr'), list = root.querySelector('#llist');
@@ -944,6 +1014,7 @@ function render() {
   if (rn && S.renaming.focus) { S.renaming.focus = false; rn.focus(); rn.setSelectionRange(rn.value.length, rn.value.length); }
   fitWords();
   fitName();
+  if (flip) Flip.play(flip);
   Confetti.sync(S.screen === 'results' && !S.sheet);
   hintSwipe();
   Wake.sync(GAME_SCREENS.has(S.screen));
@@ -1487,6 +1558,11 @@ root.addEventListener('input', e => {
   if (i === names.length - 1 && el.value.trim() && names.length < LIMITS.maxPlayers && plist) {
     names.push('');
     plist.insertAdjacentHTML('beforeend', playerRow('', names.length - 1, names.length, false));
+    Flip.appear(plist.lastElementChild);
+  }
+  if (plist) { // the rows are keyed by their names: keep the keys in step with what is typed
+    const keys = listKeys(names, 'p', true);
+    plist.querySelectorAll(':scope > .prow').forEach((row, j) => { if (keys[j]) row.dataset.k = safeKey(keys[j]); });
   }
   saveDraft();
   const dups = dupIndexes(names);

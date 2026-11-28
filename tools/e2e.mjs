@@ -59,9 +59,11 @@ function check(name, ok, info = '') {
   else { failed++; console.log('  ✗ ' + name + (info ? ' — ' + info : '')); }
 }
 const screen = () => js(`document.getElementById('app').dataset.screen`);
-const click = async (sel) => { await js(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) throw new Error('no element ' + ${JSON.stringify(sel)}); el.click(); })()`); await sleep(40); };
-const text = sel => js(`(document.querySelector(${JSON.stringify(sel)}) || {}).textContent || ''`);
-const count = sel => js(`document.querySelectorAll(${JSON.stringify(sel)}).length`);
+// a removed list item fades out for a moment (class flip-out): checks look only at the real elements
+const live = sel => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e => !e.closest('.flip-out'))`;
+const click = async (sel) => { await js(`(() => { const el = ${live(sel)}[0]; if (!el) throw new Error('no element ' + ${JSON.stringify(sel)}); el.click(); })()`); await sleep(40); };
+const text = sel => js(`(${live(sel)}[0] || {}).textContent || ''`);
+const count = sel => js(`${live(sel)}.length`);
 const adv = async ms => { await js(`window.__adv(${ms})`); await sleep(350); };
 
 try {
@@ -89,14 +91,14 @@ try {
   await click('[data-act="new"]');
   check('players screen', await screen() === 'players');
   check('a new game starts with one empty row marked "+"', await count('.inp') === 1 && (await text('.prow.add i')) === '+');
-  const typeName = name => js(`(() => { const all = document.querySelectorAll('.inp'); const el = all[all.length - 1]; el.value = ${JSON.stringify(name)}; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  const typeName = name => js(`(() => { const all = ${live('.inp')}; const el = all[all.length - 1]; el.value = ${JSON.stringify(name)}; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   for (const n of ['Аня', 'Боря', 'Вика', 'Гена']) await typeName(n);
   check('typing a name opens the next empty row', await count('.inp') === 5 && await count('.prow.add') === 1);
   await click('[data-act="del-player"][data-i="3"]');
   check('3 players left', await count('.inp') === 4 && (await text('#pcount')).startsWith('3'));
-  await js(`(() => { const el = document.querySelectorAll('.inp')[2]; el.value = 'аня'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await js(`(() => { const el = ${live('.inp')}[2]; el.value = 'аня'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   check('duplicate name disables "Next"', await js(`document.getElementById('next').disabled`) === true);
-  await js(`(() => { const el = document.querySelectorAll('.inp')[2]; el.value = 'Вика'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await js(`(() => { const el = ${live('.inp')}[2]; el.value = 'Вика'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   await click('[data-act="to-dicts"]');
   check('decks screen', await screen() === 'dicts');
   await open(url);
@@ -287,7 +289,7 @@ try {
   await click('[data-act="go"][data-v="results"]');
   await click('[data-act="repeat"]');
   check('"Play again" opens the players screen', await screen() === 'players');
-  const filled = () => js(`[...document.querySelectorAll('.inp')].map(e => e.value).filter(Boolean)`);
+  const filled = () => js(`${live('.inp')}.map(e => e.value).filter(Boolean)`);
   check('…with the same players filled in', JSON.stringify(await filled()) === JSON.stringify(['Аня', 'Боря', 'Вика']));
   check('…and their name tags selected', await count('.ntag.on') === 3);
   check('confetti stops after leaving results', await js(`getComputedStyle(document.getElementById('confetti')).display`) === 'none');
@@ -306,7 +308,7 @@ try {
 
   console.log('Remembered names as tags');
   await click('[data-act="new"]');
-  check('"New game" starts with the last players and an empty row', JSON.stringify(await js(`[...document.querySelectorAll('.inp')].map(e => e.value)`)) === JSON.stringify(['Аня', 'Боря', 'Вика', '']));
+  check('"New game" starts with the last players and an empty row', JSON.stringify(await js(`${live('.inp')}.map(e => e.value)`)) === JSON.stringify(['Аня', 'Боря', 'Вика', '']));
   check('…and with the last settings', await js(`(() => { const d = JSON.parse(localStorage.getItem('hat.v1.draft')); return d.words === 20 && d.explain === 30 && d.extra === 10 && d.sel.length > 0; })()`));
   check('known names shown as tags, the players\' ones selected', await count('.ntag') === 3 && await count('.ntag.on') === 3);
   for (const n of ['Аня', 'Боря', 'Вика']) await click(`.ntag[data-n="${n}"] .tx`);
@@ -323,7 +325,7 @@ try {
   await click('.sheet [data-act="del-player-yes"]');
   check('✕ forgets the name', await count('.ntag') === 2 && await count('.ntag[data-n="Вика"]') === 0);
   check('…but keeps the player in the list', JSON.stringify(await filled()) === JSON.stringify(['Боря', 'Вика']));
-  await js(`(() => { const el = document.querySelectorAll('.inp')[0]; el.value = 'аня'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await js(`(() => { const el = ${live('.inp')}[0]; el.value = 'аня'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   check('typing a known name selects its tag', await js(`document.querySelector('.ntag[data-n="Аня"]').classList.contains('on')`));
 
   console.log('Deleting saves on the start screen');
@@ -353,6 +355,26 @@ try {
   await click('[data-act="go"][data-v="rules"]');
   check('rules: the first step has its text', (await text('.step.w')).includes(await js(`document.documentElement.lang === 'en' ? 'Only you' : 'Слово видишь'`)) || (await text('.step.w')).includes('Слово видишь'));
   check('no JavaScript errors', errors.length === 0, errors.join(' | '));
+
+  console.log('Lists: the chosen on top, smooth changes');
+  await open(`${url}?r=2#demo=settings&lang=ru&wl=ru,en`);
+  await click('[data-act="open-wordlang"]');
+  const order0 = await js(`[...document.querySelectorAll('#llist > *')].map(e => e.dataset.k)`);
+  const target = await js(`(() => { const r = [...document.querySelectorAll('#llist .lrow.chk:not(.on):not([disabled])')].pop(); return r ? r.dataset.v : ''; })()`);
+  if (target) {
+    await click(`[data-act="pin-lang"][data-v="${target}"]`);
+    check('the language sheet is redrawn without sliding in again (no flicker)', await js(`document.querySelector('.overlay').classList.contains('still')`));
+    const order = await js(`[...document.querySelectorAll('#llist > *')].map(e => e.dataset.k)`);
+    check('a language just chosen moves up, above the line', order.indexOf('l:' + target) < order.indexOf('l:—') && order0.indexOf('l:' + target) > order0.indexOf('l:—'));
+  }
+  check('English and the system languages stay on top', (await js(`[...document.querySelectorAll('#llist > *')].map(e => e.dataset.k)`)).indexOf('l:en') < (await js(`[...document.querySelectorAll('#llist > *')].map(e => e.dataset.k)`)).indexOf('l:—'));
+  await open(`${url}?r=3#demo=players&lang=ru`);
+  const rows0 = await count('#plist .prow');
+  await click('[data-act="del-player"][data-i="0"]');
+  check('a removed player fades out where it was', await js(`document.querySelectorAll('#plist .prow.flip-out').length`) === 1 && await count('#plist .prow') === rows0 - 1);
+  await sleep(800);
+  check('…and is gone after the animation', await js(`document.querySelectorAll('.flip-out').length`) === 0);
+  check('the players of this game come first among the name tags', await js(`(() => { const t = [...document.querySelectorAll('.ntag')].map(e => e.classList.contains('on')); return t.indexOf(false) < 0 || t.lastIndexOf(true) < t.indexOf(false); })()`));
 
   console.log('Another round with the same words');
   await open(`${url}?r=1#demo=results&lang=ru`);
@@ -402,6 +424,7 @@ try {
 } catch (e) {
   failed++;
   console.log('  ✗ crash: ' + e.message);
+  try { console.log('    screen: ' + await js(`document.getElementById('app').dataset.screen + ' | ' + (document.querySelector('.scr') || {}).className + ' | ' + [...document.querySelectorAll('[data-act]')].map(e => e.dataset.act).join(',')`)); } catch (err) { }
   if (errors.length) console.log('    page errors: ' + errors.join(' | '));
 } finally {
   try { ws && ws.close(); } catch (e) { }
