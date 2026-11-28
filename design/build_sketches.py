@@ -9,7 +9,7 @@ E = {
  'ALARM': '&#x23F0;', 'PAUSE': '&#x23F8;&#xFE0F;', 'HOURGLASS': '&#x23F3;', 'PHONE': '&#x1F4F1;',
  'NO': '&#x1F6AB;', 'SHH': '&#x1F92B;', 'DONE': '&#x2705;', 'TROPHY': '&#x1F3C6;', 'GLOBE': '&#x1F30D;',
  'TIMER': '&#x23F1;&#xFE0F;', 'BOOKS': '&#x1F4DA;', 'GO': '&#x1F7E2;', 'ORANGE': '&#x1F7E0;', 'RED': '&#x1F534;',
- 'HATE': '&#x1F3A9;', 'PEOPLE': '&#x1F465;', 'BULB': '&#x1F4A1;',
+ 'HATE': '&#x1F3A9;', 'TRASH': '&#x1F5D1;&#xFE0F;', 'PEOPLE': '&#x1F465;', 'BULB': '&#x1F4A1;',
 }
 def em(k, cls='e'): return f'<i class="{cls}">{E[k]}</i>'
 
@@ -160,17 +160,29 @@ a{color:inherit}
 .prow em{font-style:normal;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;font-weight:700}
 .inp.ph{color:#B4A685;font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:8px;flex:none}
-.tag{display:inline-flex;align-items:center;height:40px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-size:15px;font-weight:700;position:relative}
-.tag .tx{padding:0 6px 0 14px;white-space:nowrap}
-.tag .xx{width:34px;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;border-left:1.5px solid var(--line);border-radius:0 20px 20px 0}
-.tag.on{background:var(--gold);border-color:var(--ink)}
-.tag.on .tx::before{content:"✓ "}
-.tag.on .xx{border-color:rgba(20,18,26,.25);color:var(--ink)}
+.ntag{display:inline-flex;align-items:center;height:40px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-size:15px;font-weight:700;position:relative}
+.ntag .tx{padding:0 6px 0 14px;white-space:nowrap}
+.ntag .xx{width:34px;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;border-left:1.5px solid var(--line);border-radius:0 20px 20px 0}
+.ntag.on{background:var(--gold);border-color:var(--ink)}
+.ntag.on .tx::before{content:"✓ "}
+.ntag.on .xx{border-color:rgba(20,18,26,.25);color:var(--ink)}
 .tap{box-shadow:0 0 0 5px rgba(24,122,65,.35)}
 .tap::after{content:"\1F446";font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;position:absolute;right:-6px;bottom:-26px;font-size:26px;line-height:1;z-index:2}
 .xx.tap{box-shadow:0 0 0 4px rgba(199,54,47,.45);background:var(--red-bg);color:var(--red);position:relative}
 .xx.tap::after{right:-10px;bottom:-28px}
 .gone{opacity:.45;text-decoration:line-through}
+.swipe{position:relative;flex:none}
+.swipe-bg{position:absolute;inset:0 0 5px 0;border-radius:20px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:20px;font-weight:800;font-size:16px;gap:8px}
+.swipe-bg .e{font-size:22px}
+.swipe>.btn{position:relative;z-index:1}
+.swipe>.btn:has(+.del){padding-left:52px;padding-right:52px}
+.swipe.moved>.btn{transform:translateX(-150px)}
+.swipe.moved::after{content:"\1F448";font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;position:absolute;left:120px;top:50%;font-size:30px;z-index:3;transform:translateY(-30%)}
+.swipe .del{position:absolute;right:10px;top:calc(50% - 2px);transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;z-index:2;opacity:.7}
+.swipe .btn.ink+.del{color:var(--bg)}
+.swipe.hover .del{opacity:1;background:var(--red);border-color:var(--red);color:#fff}
+.toast{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 10px 10px 16px;font-size:14.5px;font-weight:600;flex:none}
+.toast b{background:var(--gold);color:var(--ink);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:800}
 .fnote{font-size:14px;color:var(--muted);text-align:center;flex:none}
 
 /* ---------- dictionaries: theme × age grid ---------- */
@@ -353,6 +365,23 @@ S('Старт: английский интерфейс', 'Тот же экран
   '<button class="btn ghost">NEW GAME</button>'
   '<a class="linkc">How to play</a>')
 
+# 1c-1e Start: deleting saves (swipe on touch screens, ✕ with a mouse, undo toast)
+def start_body(buttons, extra=''):
+    return (start_top('ru') +
+      '<div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">ШЛЯПА</h2><p class="tag">Объясни слово — успей до сигнала</p></div>'
+      + buttons + extra + '<a class="linkc">Как играть</a>')
+DEL_BG = f'<div class="swipe-bg">{em("TRASH")}УДАЛИТЬ</div>'
+CONT = '<button class="btn ink">ПРОДОЛЖИТЬ<small>ход 6 · в шляпе: 28</small></button>'
+REP_INK = '<button class="btn ink">ПОВТОРИТЬ<small>Маша, Петя, Оля, Папа · 13 словарей · 40 слов</small></button>'
+REP_GHOST = '<button class="btn ghost">ПОВТОРИТЬ<small>Маша, Петя, Оля, Папа · 13 словарей · 40 слов</small></button>'
+NEW_GHOST = '<button class="btn ghost">НОВАЯ ИГРА</button>'
+S('Старт: смахнуть, чтобы удалить', 'На телефоне сохранение удаляется свайпом влево: под кнопкой открывается красное «Удалить». Протянули дальше трети ширины или смахнули быстро — удалено; не дотянули — кнопка возвращается. «Продолжить» удаляет незаконченную партию, «Повторить» — прошлые настройки. Знакомые имена не трогаются. При первом показе кнопка сама чуть отъезжает — подсказка, что её можно смахнуть.',
+  start_body(f'<div class="swipe moved">{DEL_BG}{CONT}</div><div class="swipe">{DEL_BG}{REP_GHOST}</div>' + NEW_GHOST))
+S('Старт: удалено, можно вернуть', 'Вместо вопроса «Вы уверены?» — несколько секунд можно вернуть удалённое. Кнопка «Продолжить» исчезла, первой стала «Повторить».',
+  start_body(f'<div class="swipe">{DEL_BG}{REP_INK}</div>' + NEW_GHOST, '<div class="toast">Незаконченная игра удалена<b>ВЕРНУТЬ</b></div>'))
+S('Старт: с мышкой', 'На компьютере свайпа нет, поэтому на удаляемых кнопках справа есть ✕ (при наведении он становится красным). Тянуть мышкой тоже можно.',
+  start_body(f'<div class="swipe">{CONT}<span class="del">✕</span></div><div class="swipe hover">{REP_GHOST}<span class="del">✕</span></div>' + NEW_GHOST))
+
 # 2 Players: remembered names as tags
 MEMORY = ['Маша', 'Петя', 'Оля', 'Папа', 'Бабушка', 'Дядя Ваня', 'Лиза', 'Тимур']
 def players_screen(rows, on, tap=None, tapx=None, gone=None):
@@ -360,7 +389,7 @@ def players_screen(rows, on, tap=None, tapx=None, gone=None):
         cls = 'inp' if n else 'inp ph'
         return f'<div class="prow"><i>{i}</i><span class="{cls}">{n or f"Игрок {i}"}</span><em>✕</em></div>'
     def tag(n):
-        cls = 'tag' + (' on' if n in on else '') + (' tap' if n == tap else '') + (' gone' if n == gone else '')
+        cls = 'ntag' + (' on' if n in on else '') + (' tap' if n == tap else '') + (' gone' if n == gone else '')
         xx = 'xx tap' if n == tapx else 'xx'
         return f'<span class="{cls}"><span class="tx">{n}</span><span class="{xx}">✕</span></span>'
     count = len([r for r in rows if r]) or len(rows)

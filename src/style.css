@@ -56,10 +56,29 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 /* press: the button "sinks", the shadow disappears, the color darkens */
 .btn.pressed,.btn:active{transform:translateY(5px);box-shadow:0 0 0 transparent!important;filter:brightness(.88)}
 .btn.ok.pressed,.btn.ok:active,.btn.no.pressed,.btn.no:active{transform:translateY(7px)}
-.ic.pressed,.ic:active,.chip.pressed,.chip:active,.seg button.pressed,.bx.pressed,.th.pressed,.agecol.pressed,.row.pressed,.x.pressed,.link.pressed,.tag .tx.pressed,.tag .xx.pressed{transform:scale(.9);filter:brightness(.85)}
+.ic.pressed,.ic:active,.chip.pressed,.chip:active,.seg button.pressed,.bx.pressed,.th.pressed,.agecol.pressed,.row.pressed,.x.pressed,.link.pressed,.ntag .tx.pressed,.ntag .xx.pressed,.del.pressed,.toast button.pressed{transform:scale(.9);filter:brightness(.85)}
 .ic.pressed,.ic:active{background:rgba(127,127,127,.18)}
 .row.pressed{transform:scale(.98)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+/* deletable saves on the start screen: swipe on touch screens, ✕ with a mouse */
+.swipe{position:relative;flex:none;display:flex;flex-direction:column}
+.swipe-bg{position:absolute;inset:0 0 5px 0;border-radius:20px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:20px;font-weight:800;font-size:16px;letter-spacing:.02em;opacity:0;transition:opacity .12s}
+.swipe-bg .e{font-size:22px}
+.swipe.dragging .swipe-bg,.swipe.peek .swipe-bg{opacity:1}
+.swipe>.btn{z-index:1;touch-action:pan-y}
+.swipe.peek>.btn{animation:peek 1.5s ease-in-out .5s 1}
+@keyframes peek{0%,100%{transform:none}35%,65%{transform:translateX(-90px)}}
+.swipe>.del{display:none}
+@media (hover:hover) and (pointer:fine){
+  .swipe>.btn{padding-left:54px;padding-right:54px}
+  .swipe>.del{display:flex;position:absolute;right:10px;top:calc(50% - 3px);transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:2px solid currentColor;align-items:center;justify-content:center;font-size:14px;font-weight:800;z-index:2;opacity:.55;transition:opacity .1s,background .1s,color .1s}
+  .swipe>.btn.ink+.del{color:var(--bg)}
+  .swipe:hover>.del{opacity:1}
+  .swipe>.del:hover{background:var(--red);border-color:var(--red);color:#fff}
+  .swipe>.del.pressed{transform:translateY(-50%) scale(.9)}
+}
+.toast{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;font-size:14.5px;font-weight:600;flex:none;animation:up .18s ease-out}
+.toast button{background:var(--gold);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800;flex:none;transition:transform .08s}
 .actions{display:grid;grid-template-columns:1fr;gap:12px;flex:none;padding-bottom:8px}
 .actions.yn{grid-template-columns:1fr 1fr}
 .link{display:block;margin:0 auto;padding:8px 12px;text-align:center;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;flex:none;transition:transform .08s}
@@ -128,12 +147,12 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .prow .x{font-style:normal;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;font-weight:700;transition:transform .08s}
 .fnote{font-size:14px;color:var(--muted);text-align:center;flex:none}
 .tags{display:flex;flex-wrap:wrap;gap:8px;flex:none}
-.tag{display:inline-flex;align-items:stretch;height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700;overflow:hidden;transition:background .1s}
-.tag .tx{padding:0 8px 0 16px;white-space:nowrap;transition:transform .08s}
-.tag .xx{width:38px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;border-left:1.5px solid var(--line);transition:transform .08s}
-.tag.on{background:var(--gold);border-color:var(--ink)}
-.tag.on .tx::before{content:"✓ "}
-.tag.on .xx{border-color:rgba(20,18,26,.25);color:var(--ink)}
+.ntag{display:inline-flex;align-items:stretch;height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700;overflow:hidden;transition:background .1s}
+.ntag .tx{padding:0 8px 0 16px;white-space:nowrap;transition:transform .08s}
+.ntag .xx{width:38px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;border-left:1.5px solid var(--line);transition:transform .08s}
+.ntag.on{background:var(--gold);border-color:var(--ink)}
+.ntag.on .tx::before{content:"✓ "}
+.ntag.on .xx{border-color:rgba(20,18,26,.25);color:var(--ink)}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;display:none}
 
 /* ---------- dictionaries ---------- */

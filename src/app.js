@@ -5,7 +5,7 @@ const E = {
   SPEAK: '\u{1F5E3}️', ZIP: '\u{1F910}', HAND: '\u{1F64B}', BELL: '\u{1F514}', ALARM: '⏰',
   PAUSE: '⏸️', HOURGLASS: '⏳', PHONE: '\u{1F4F1}', NO: '\u{1F6AB}', SHH: '\u{1F92B}',
   DONE: '✅', TROPHY: '\u{1F3C6}', GLOBE: '\u{1F30D}', TIMER: '⏱️', BOOKS: '\u{1F4DA}',
-  HAT: '\u{1F3A9}', GO: '\u{1F7E2}', PEOPLE: '\u{1F465}', HANDS: '\u{1F91D}',
+  HAT: '\u{1F3A9}', GO: '\u{1F7E2}', PEOPLE: '\u{1F465}', HANDS: '\u{1F91D}', TRASH: '\u{1F5D1}\uFE0F',
 };
 const COUNTS = {};
 for (const id in DICTS) COUNTS[id] = DICTS[id].split('\n').filter(Boolean).length;
@@ -14,6 +14,7 @@ for (const id in DICTS) COUNTS[id] = DICTS[id].split('\n').filter(Boolean).lengt
 const Store = {
   get(k, d) { try { const v = localStorage.getItem('hat.v1.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('hat.v1.' + k, JSON.stringify(v)); } catch (e) { } },
+  del(k) { try { localStorage.removeItem('hat.v1.' + k); } catch (e) { } },
 };
 
 // ---------- randomness ----------
@@ -257,13 +258,16 @@ const SCREENS = {
     const last = lastSetup();
     const L = S.ui.lang;
     let main = '';
-    if (g) main += `<button class="btn ink" data-act="continue">${t('continue')}<small>${t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g) })}</small></button>`;
+    // Saves can be deleted: swipe left on touch screens, ✕ with a mouse; an undo toast follows
+    const deletable = (kind, btn) => `<div class="swipe" data-kind="${kind}"><div class="swipe-bg" aria-hidden="true">${emo(E.TRASH)}${t('delete')}</div>${btn}<button class="del" data-act="del-save" data-kind="${kind}" aria-label="${esc(t('deleteLabel'))}">✕</button></div>`;
+    if (g) main += deletable('game', `<button class="btn ink" data-act="continue">${t('continue')}<small>${t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g) })}</small></button>`);
     if (last) {
       const names = normalizedNames(last.names).join(', ');
       const sub = `${names} · ${pl(last.sel.length, 'dictForms')} · ${pl(last.words, 'wordForms')}`;
-      main += `<button class="btn ${g ? 'ghost' : 'ink'}" data-act="repeat">${t('repeat')}<small>${esc(sub)}</small></button>`;
+      main += deletable('setup', `<button class="btn ${g ? 'ghost' : 'ink'}" data-act="repeat">${t('repeat')}<small>${esc(sub)}</small></button>`);
     }
     main += `<button class="btn ${g || last ? 'ghost' : 'ink'}" data-act="new">${t('newGame')}</button>`;
+    if (S.undo) main += `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>`;
     return `<div class="scr">
       <div class="top wide"><span class="seg"><button data-act="ui-lang" data-v="ru" class="${L === 'ru' ? 'on' : ''}">RU</button><button data-act="ui-lang" data-v="en" class="${L === 'en' ? 'on' : ''}">EN</button></span><span></span>${soundBtn()}</div>
       <div class="grow col">${HAT('hat-xl')}<h1 class="logo">${t('appName')}</h1><p class="tag">${t('tagline')}</p></div>
@@ -281,7 +285,7 @@ const SCREENS = {
         <div class="note">${emo(E.PEOPLE)} ${t(memory.length ? 'playersNoteTags' : 'playersNote')}</div>
         ${rows}
         <div class="pair"><button class="btn sm ghost" data-act="add-player" ${names.length >= LIMITS.maxPlayers ? 'disabled' : ''}>${t('add')}</button><button class="btn sm ghost" data-act="shuffle">${t('shuffle')}</button></div>
-        ${memory.length ? `<div class="lbl">${t('knownNames')}</div><div class="tags">${memory.map(n => `<span class="tag ${hasName(names, n) ? 'on' : ''}" data-n="${esc(n)}"><button class="tx" data-act="tag" data-n="${esc(n)}">${esc(n)}</button><button class="xx" data-act="forget" data-n="${esc(n)}" aria-label="${esc(t('forget'))} ${esc(n)}">✕</button></span>`).join('')}</div>` : ''}
+        ${memory.length ? `<div class="lbl">${t('knownNames')}</div><div class="tags">${memory.map(n => `<span class="ntag ${hasName(names, n) ? 'on' : ''}" data-n="${esc(n)}"><button class="tx" data-act="tag" data-n="${esc(n)}">${esc(n)}</button><button class="xx" data-act="forget" data-n="${esc(n)}" aria-label="${esc(t('forget'))} ${esc(n)}">✕</button></span>`).join('')}</div>` : ''}
       </div>
       <div class="foot">
         <p class="fnote" id="pcount">${t('playersFoot', { n: pl(normalizedNames(names).length, 'playersForms') })}</p>
@@ -510,11 +514,13 @@ function render() {
   if (body && keepScroll) body.scrollTop = keepScroll;
   fitWords();
   Confetti.sync(S.screen === 'results');
+  hintSwipe();
   Wake.sync(GAME_SCREENS.has(S.screen));
   schedule();
 }
 
 function go(screen) {
+  if (screen !== 'start') S.undo = null;
   S.screen = screen;
   S.menu = false;
   S.custom = {};
@@ -609,6 +615,77 @@ const MEDALS = ['\u{1F947}', '\u{1F948}', '\u{1F949}'];
 const FLOWERS = ['\u{1F338}', '\u{1F33C}', '\u{1F337}', '\u{1F33B}', '\u{1F33A}'];
 const medal = (place, i) => MEDALS[place - 1] || FLOWERS[i % FLOWERS.length];
 
+// ---------- deleting saves on the start screen ----------
+let undoTimer = 0;
+function deleteSave(kind) {
+  const key = kind === 'game' ? 'game' : 'setup';
+  S.undo = { kind, data: Store.get(key, null) };
+  Store.del(key);
+  if (kind === 'game') S.game = null;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { S.undo = null; if (S.screen === 'start') render(); }, 6000);
+  render();
+}
+function undoDelete() {
+  const u = S.undo;
+  if (!u) return;
+  clearTimeout(undoTimer);
+  if (u.data) Store.set(u.kind === 'game' ? 'game' : 'setup', u.data);
+  if (u.kind === 'game') S.game = loadGame();
+  S.undo = null;
+  render();
+}
+// The first time a deletable button is shown on a touch screen it nudges left once
+function hintSwipe() {
+  if (S.screen !== 'start' || Store.get('hintSwipe', false)) return;
+  if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) return;
+  const w = root.querySelector('.swipe');
+  if (!w) return;
+  Store.set('hintSwipe', true);
+  w.classList.add('peek');
+  setTimeout(() => w.classList.remove('peek'), 2400);
+}
+// Horizontal drag of a deletable button; vertical moves are left to scrolling
+const Swipe = { el: null, wrap: null, id: 0, x0: 0, y0: 0, t0: 0, dx: 0, mode: '', mute: 0 };
+root.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.swipe>.btn');
+  if (!el || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  Object.assign(Swipe, { el, wrap: el.parentElement, id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, dx: 0, mode: '' });
+}, { passive: true });
+root.addEventListener('pointermove', e => {
+  if (!Swipe.el || e.pointerId !== Swipe.id) return;
+  const dx = e.clientX - Swipe.x0, dy = e.clientY - Swipe.y0;
+  if (!Swipe.mode) {
+    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      Swipe.mode = 'h';
+      try { Swipe.el.setPointerCapture(e.pointerId); } catch (err) { }
+      Swipe.el.classList.remove('pressed');
+      Swipe.wrap.classList.add('dragging');
+    } else if (Math.abs(dy) > 10) { Swipe.el = null; return; } else return;
+  }
+  Swipe.dx = dx < 0 ? dx : dx * 0.2; // only leftwards; a little resistance to the right
+  Swipe.el.style.transform = `translateX(${Swipe.dx}px)`;
+});
+function endSwipe(e, cancel) {
+  if (!Swipe.el || e.pointerId !== Swipe.id) return;
+  const { el, wrap, dx, mode, t0 } = Swipe;
+  Swipe.el = null;
+  if (mode !== 'h') return;
+  Swipe.mute = Date.now() + 400; // the click that follows a drag is not a tap
+  const w = el.offsetWidth, speed = dx / Math.max(1, e.timeStamp - t0);
+  const remove = !cancel && (-dx > w * 0.35 || (-dx > 40 && speed < -0.8));
+  el.style.transition = 'transform .18s ease-out';
+  if (remove) {
+    el.style.transform = `translateX(${-w - 24}px)`;
+    setTimeout(() => deleteSave(wrap.dataset.kind), 180);
+  } else {
+    el.style.transform = '';
+    setTimeout(() => { el.style.transition = ''; wrap.classList.remove('dragging'); }, 200);
+  }
+}
+root.addEventListener('pointerup', e => endSwipe(e, false));
+root.addEventListener('pointercancel', e => endSwipe(e, true));
+
 // ---------- actions ----------
 function startGame() {
   const st = S.setup;
@@ -645,6 +722,8 @@ const ACTIONS = {
   go: d => go(d.v),
   new: () => { S.setup = freshSetup(); go('players'); },
   repeat: () => { S.setup = loadSetup(); go('players'); }, // same setup, prefilled, to adjust and start
+  'del-save': d => deleteSave(d.kind),
+  undo: () => undoDelete(),
   tag: d => { S.setup.names = toggleName(S.setup.names, d.n); render(); },
   forget: d => { if (S.demoNames) S.demoNames = forgetName(S.demoNames, d.n); else Store.set('names', forgetName(nameMemory(), d.n)); render(); },
   continue: () => resumeGame(),
@@ -720,7 +799,7 @@ function toggleMany(ids) {
 }
 
 // ---------- events ----------
-const PRESSABLE = '.btn,.ic,.chip,.seg button,.bx,.th,.agecol,.row,.x,.link,.tag .tx,.tag .xx';
+const PRESSABLE = '.btn,.ic,.chip,.seg button,.bx,.th,.agecol,.row,.x,.link,.ntag .tx,.ntag .xx,.del,.toast button';
 let pressed = null;
 root.addEventListener('pointerdown', e => {
   const el = e.target.closest(PRESSABLE);
@@ -733,6 +812,7 @@ const unpress = () => { if (pressed) { const el = pressed; pressed = null; setTi
 document.addEventListener('touchstart', () => { }, { passive: true }); // enables :active in iOS Safari
 
 root.addEventListener('click', e => {
+  if (Date.now() < Swipe.mute) return;
   const el = e.target.closest('[data-act]');
   if (!el || el.disabled) return;
   Snd.unlock();
@@ -749,7 +829,7 @@ root.addEventListener('input', e => {
   if (err) err.hidden = !dups.size;
   if (next) next.disabled = !!dups.size;
   if (count) count.textContent = t('playersFoot', { n: pl(normalizedNames(S.setup.names).length, 'playersForms') });
-  root.querySelectorAll('.tag').forEach(tag => tag.classList.toggle('on', hasName(S.setup.names, tag.dataset.n)));
+  root.querySelectorAll('.ntag').forEach(tag => tag.classList.toggle('on', hasName(S.setup.names, tag.dataset.n)));
 });
 root.addEventListener('keydown', e => {
   const el = e.target;
