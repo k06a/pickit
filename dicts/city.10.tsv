@@ -1,4 +1,5 @@
 авария	accident
+авеню	avenue
 авиакомпания	airline
 автокран	mobile crane
 автомобилист	motorist
@@ -32,11 +33,13 @@
 виза	visa
 внедорожник	off-road vehicle
 водокачка	water tower
+въезд	entrance
 выбоина	pothole
 выхлоп	exhaust
 гидросамолёт	seaplane
 гондола	gondola
 горожанин	city dweller
+горючее	fuel
 грейдер	road grader
 громкоговоритель	loudspeaker
 гудрон	tar
@@ -56,7 +59,9 @@
 запаска	spare tire
 зевака	onlooker
 индекс	zip code
+капелла	chapel
 каршеринг	car sharing
+кафетерий	cafeteria
 квартал	city block
 кегельбан	bowling alley
 километр	kilometer
@@ -136,6 +141,7 @@
 рубка	wheelhouse
 светоотражатель	reflector
 седан	sedan
+село	village
 семафор	semaphore
 скутер	scooter
 снегоуборщик	snowplow

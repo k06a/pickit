@@ -50,7 +50,6 @@
 дубрава	oak grove
 дымка	haze
 егерь	gamekeeper
-ёрш	ruffe
 ехидна	echidna
 жеребец	stallion
 жужжание	buzz
@@ -75,9 +74,9 @@
 кваканье	croak
 квакша	tree frog
 кварц	quartz
-клёст	crossbill
 климат	climate
 клубень	tuber
+клёст	crossbill
 ковыль	feather grass
 колокольчик	bellflower
 колония	colony
@@ -150,6 +149,7 @@
 орошение	irrigation
 осадки	precipitation
 осока	sedge
+откос	slope
 отходы	waste
 оцелот	ocelot
 падальщик	scavenger
@@ -169,11 +169,12 @@
 плезиозавр	plesiosaur
 плеск	splash
 подшёрсток	undercoat
-полёвка	vole
 полив	watering
 половодье	spring flood
+полость	cavity
 полуостров	peninsula
 полынь	wormwood
+полёвка	vole
 поползень	nuthatch
 пороги	rapids
 порода	breed
@@ -189,7 +190,6 @@
 пустельга	kestrel
 пустошь	wasteland
 равноденствие	equinox
-рёв	roar
 рептилия	reptile
 ржание	neigh
 рогоз	cattail
@@ -199,6 +199,7 @@
 рычание	growl
 рябчик	hazel grouse
 рябь	ripple
+рёв	roar
 самшит	boxwood
 сапсан	peregrine falcon
 свиристель	waxwing
@@ -270,3 +271,4 @@
 эхолокация	echolocation
 яд	venom
 яшма	jasper
+ёрш	ruffe

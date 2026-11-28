@@ -19,11 +19,13 @@
 вахтёр	doorman
 вебкамера	webcam
 велюр	velour
+видеокассета	videocassette
 видеонаблюдение	video surveillance
 винт	screw
 винтаж	vintage
 воздуховод	air duct
 воздухообмен	air exchange
+волокно	fiber
 вредители	pests
 вторсырьё	recyclables
 выцветание	fading
@@ -51,12 +53,13 @@
 домохозяйство	household
 дренаж	drainage
 дюбель	wall anchor
-ёршик	toilet brush
+дёготь	tar
 железобетон	reinforced concrete
 жесть	tinplate
 жилище	dwelling
 заземление	grounding
 залог	security deposit
+замазка	putty
 замачивание	soaking
 замер	measurement
 замыкание	short circuit
@@ -79,6 +82,7 @@
 кладка	masonry
 ковролин	wall-to-wall carpet
 козырёк	visor
+колышек	peg
 коммуна	commune
 коммуникации	utilities
 компрессор	compressor
@@ -96,6 +100,7 @@
 латунь	brass
 лепнина	stucco molding
 лофт	loft
+люлька	cradle
 манометр	pressure gauge
 медь	copper
 метраж	square footage
@@ -114,9 +119,11 @@
 наличник	window trim
 напряжение	voltage
 настройка	setup
+натрий	sodium
 недвижимость	real estate
 неисправность	malfunction
 обслуживание	maintenance
+ограда	fence
 органайзер	organizer
 оргстекло	acrylic glass
 осушитель	dehumidifier
@@ -124,6 +131,7 @@
 отделка	interior finishing
 пайка	soldering
 палас	rug
+пансион	guesthouse
 парник	cold frame
 пароизоляция	vapor barrier
 пароочиститель	steam cleaner
@@ -137,6 +145,7 @@
 переплата	overpayment
 переходник	adapter
 петлица	buttonhole
+подстилка	bedclothes
 подшипник	ball bearing
 пожитки	belongings
 покраска	paint job
@@ -148,6 +157,8 @@
 провайдер	internet provider
 пропан	propane
 противовес	counterweight
+проток	duct
+пыльник	duster
 пьезоподжиг	piezo igniter
 радиоприёмник	radio
 рассрочка	installment plan
@@ -158,6 +169,7 @@
 реставрация	restoration
 рольставни	roller shutters
 ротанг	rattan
+рукоятка	handle
 сайдинг	siding
 самовозгорание	spontaneous combustion
 саморез	self-tapping screw
@@ -180,12 +192,14 @@
 собственность	property
 сотейник	saute pan
 сруб	log cabin
+ставень	shutter
 сталь	steel
 стекловата	glass wool
 стеклопакет	double glazing
 стеклорез	glass cutter
 стояк	riser pipe
 стройматериалы	building materials
+стройплощадка	building site
 стяжка	screed
 субсидия	subsidy
 суперклей	super glue
@@ -193,15 +207,17 @@
 таунхаус	townhouse
 твид	tweed
 тепловизор	thermal imager
-теплоёмкость	heat capacity
 теплоизоляция	thermal insulation
 теплообменник	heat exchanger
 теплопотери	heat loss
 теплопроводность	thermal conductivity
+теплоёмкость	heat capacity
 термобельё	thermal underwear
+топорик	hatchet
 трансформатор	transformer
 триммер	string trimmer
 трюмо	dressing table
+тюк	bale
 уклон	slope
 уплотнитель	weatherstrip
 утварь	utensils
@@ -215,12 +231,14 @@
 холл	lobby
 хюгге	hygge
 циркуляция	circulation
+чан	vat
 шале	chalet
 шкив	pulley
 шлифовка	sanding
 шпон	veneer
 шпулька	bobbin
 штангенциркуль	caliper
+штифт	pin
 шторы	curtains
 щёлочь	alkali
 экономия	savings
@@ -234,3 +252,5 @@
 электрощиток	fuse box
 эргономика	ergonomics
 эркер	bay window
+этажерка	bookshelf
+ёршик	toilet brush

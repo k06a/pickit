@@ -1,10 +1,12 @@
 авиалайнер	airliner
 авиалиния	airline
+авианосец	aircraft carrier
 автомагистраль	freeway
 автомеханик	car mechanic
 автопарк	fleet
 автопутешествие	road trip
 автосервис	auto shop
+автостоянка	parking lot
 агломерация	metropolitan area
 адаптер	plug adapter
 азимут	azimuth
@@ -17,6 +19,8 @@
 бензобак	gas tank
 бензоколонка	gas pump
 беспилотник	drone
+бомбардировщик	bomber
+буксировщик	tow truck
 валидатор	ticket validator
 ватерлиния	waterline
 ваучер	voucher
@@ -30,6 +34,7 @@
 вылет	departure
 геолокация	geolocation
 гипермаркет	hypermarket
+глиссер	speedboat
 глэмпинг	glamping
 государство	state
 градирня	cooling tower
@@ -45,8 +50,12 @@
 жильё	housing
 загруженность	congestion
 зазывала	barker
+зарубежье	abroad
+иммигрант	immigrant
 иммиграция	immigration
+институт	institute
 инфраструктура	infrastructure
+кабак	tavern
 кампус	campus
 коворкинг	coworking space
 колоннада	colonnade
@@ -57,7 +66,9 @@
 контрабанда	contraband
 котловина	basin
 кошки	crampons
+лаз	manhole
 лесопарк	forest park
+линкор	battleship
 логистика	logistics
 ломбард	pawnshop
 лоточник	street vendor
@@ -82,6 +93,7 @@
 озеленение	landscaping
 округ	county
 отбойник	guardrail
+отделение	compartment
 отзыв	review
 пагода	pagoda
 параллель	parallel
@@ -100,8 +112,10 @@
 постамат	parcel locker
 почтамт	post office
 пошлина	customs duty
+предместье	suburb
 приезжий	newcomer
 прилёт	arrival
+приморье	seaside
 пробег	mileage
 прокат	rental
 променад	promenade
@@ -109,12 +123,15 @@
 прописка	residence registration
 проходная	checkpoint
 пустырь	vacant lot
+путепровод	overpass
 путёвка	package tour
+рака	shrine
 регион	region
 реконструкция	reconstruction
 репатриация	repatriation
 роуминг	roaming
 рында	ship's bell
+серфингист	surfer
 сквер	public garden
 снос	demolition
 сооружение	structure
@@ -128,6 +145,7 @@
 судоходство	shipping
 суточные	per diem
 съезд	exit ramp
+танкист	tanker
 тахометр	tachometer
 телетрап	jet bridge
 технопарк	technology park
@@ -140,16 +158,20 @@
 трансмиссия	transmission
 трафик	traffic
 трекинг	trekking
+трицикл	tricycle
 трущобы	slums
 турбаза	holiday camp
 туроператор	tour operator
+турфирма	travel agency
 удостоверение	identity card
 урбанизация	urbanization
 урбанистика	urbanism
+уроженец	native
 фарватер	fairway
 филармония	philharmonic
 фюзеляж	fuselage
 хаб	hub
+хлебопекарня	bakery
 хэтчбек	hatchback
 чартер	charter flight
 часовня	chapel
@@ -162,3 +184,4 @@
 экспедитор	freight forwarder
 электрификация	electrification
 эмиграция	emigration
+эсминец	destroyer
