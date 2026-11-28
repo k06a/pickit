@@ -516,7 +516,13 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 
 /* ---------- ratings ---------- */
 .pcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 10px 10px 12px;flex:none;display:flex;flex-direction:column;gap:3px}
-.prow1{display:grid;grid-template-columns:30px 1fr auto 40px;gap:8px;align-items:center}
+.prow1{display:grid;grid-template-columns:30px minmax(0,1fr) 36px auto 40px;gap:6px;align-items:center}
+.prow1.edit{grid-template-columns:30px minmax(0,1fr) 40px 40px}
+.prow1 .x.ed .e{font-size:17px}
+.prow1 .x.ok{background:var(--green);color:#fff;font-weight:900;font-size:18px}
+.rn{height:42px;width:100%;min-width:0;border-radius:12px;border:2px solid var(--ink);background:var(--card);padding:0 10px;font-size:18px;font-weight:800;outline:none}
+.rn.bad{border-color:var(--red)}
+.pcard .err{text-align:start;font-size:13px}
 .prow1 .md{font-size:22px;font-style:normal}
 .prow1 b{font-size:18px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prow1 strong{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}

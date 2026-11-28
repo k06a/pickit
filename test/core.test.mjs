@@ -396,3 +396,32 @@ test('a finished game reports the moves in the rating table', () => {
   const mover = second.moves.find(r => r.name === order[2]);
   assert.ok(mover && mover.place < mover.was, 'the winner moves up: ' + JSON.stringify(second.moves));
 });
+
+test('renaming a player moves the statistics and the partners\' records to the new name', () => {
+  const g = C.newGame({ names: ['Аня', 'Боря', 'Вика'], words: W(10), explainSec: 60, extraSec: 10, wordLang: 'both', seed: 1 });
+  g.history = [
+    { no: 1, e: 0, g: 1, res: [{ w: 0, ok: true, ms: 9000 }] },
+    { no: 2, e: 1, g: 0, res: [{ w: 1, ok: true, ms: 9000 }, { w: 2, ok: true, ms: 9000 }] },
+    { no: 3, e: 2, g: 0, res: [{ w: 3, ok: false, ms: 9000 }] },
+  ];
+  const { stats } = C.addGameToStats(null, g);
+  const r = C.renamePlayer(stats, 'аня', '  Анна ');
+  assert.equal(r.players['аня'], undefined);
+  assert.equal(r.players['анна'].name, 'Анна');
+  assert.deepEqual(r.players['анна'].hist, stats.players['аня'].hist, 'the history goes along');
+  assert.equal(r.players['анна'].elo, stats.players['аня'].elo);
+  assert.equal(r.players['боря'].pairs['аня'], undefined);
+  assert.equal(r.players['боря'].pairs['анна'].name, 'Анна');
+  assert.equal(r.players['боря'].pairs['анна'].w, stats.players['боря'].pairs['аня'].w);
+  assert.equal(stats.players['аня'].name, 'Аня', 'the original statistics are not changed');
+  assert.equal(C.renamePlayer(stats, 'Аня', 'БОРЯ'), null, 'the name of another player is refused');
+  assert.equal(C.renamePlayer(stats, 'Аня', '   '), null, 'an empty name is refused');
+  assert.equal(C.renamePlayer(stats, 'Гена', 'Гоша'), null, 'unknown player');
+  assert.equal(C.renamePlayer(stats, 'Аня', 'АНЯ').players['аня'].name, 'АНЯ', 'a change of case only');
+  assert.equal(C.renamePlayer(stats, 'Аня', 'Анастасия-Александра').players['анастасия-алек'].name.length, C.LIMITS.maxName);
+});
+
+test('renaming in lists of names keeps places and other names', () => {
+  assert.deepEqual(C.renameInList(['Аня', 'Боря', '', 'аня'], 'АНЯ', 'Анна'), ['Анна', 'Боря', '', 'Анна']);
+  assert.deepEqual(C.renameInList(['Боря'], 'Аня', 'Анна'), ['Боря']);
+});

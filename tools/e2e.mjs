@@ -254,6 +254,26 @@ try {
     await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: r.x, y: r.y, button: 'left', buttons: 1, clickCount: 1 });
     await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: r.x, y: r.y, button: 'left', buttons: 0, clickCount: 1 });
   };
+  const setRn = v => js(`(() => { const el = document.getElementById('rn'); el.value = ${JSON.stringify(v)}; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await click('[data-act="rename"][data-n="Аня"]');
+  check('✏️ turns the name into a field', await js(`document.getElementById('rn').value`) === 'Аня' && await js(`document.activeElement.id`) === 'rn');
+  await setRn('боря');
+  await click('[data-act="rename-ok"]');
+  check('the name of another player is refused', await count('.pcard .err') === 1 && await count('#rn') === 1);
+  await setRn('Анна');
+  check('typing clears the error', await count('.pcard .err') === 0);
+  await js(`document.getElementById('rn').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))`);
+  const stNow = () => js(`JSON.parse(localStorage.getItem('hat.v1.stats')).players`);
+  check('Enter renames the player in the ratings and statistics', await count('#rn') === 0 && (await text('.pcard')).length > 0
+    && await js(`[...document.querySelectorAll('.prow1 b')].map(b => b.textContent).includes('Анна')`) && !('аня' in await stNow()) && 'анна' in await stNow());
+  check('…and in the remembered names, setups and the finished game', await js(`(() => { const n = JSON.parse(localStorage.getItem('hat.v1.names')); const su = JSON.parse(localStorage.getItem('hat.v1.setups'))[0].names; const f = JSON.parse(localStorage.getItem('hat.v1.finished')).players.map(p => p.name); return n.includes('Анна') && !n.includes('Аня') && su.includes('Анна') && f.includes('Анна'); })()`));
+  await click('[data-act="rename"][data-n="Анна"]');
+  await setRn('Аня');
+  await click('[data-act="rename-ok"]');
+  check('renaming back works too', 'аня' in await stNow() && !('анна' in await stNow()));
+  await click('[data-act="rename"][data-n="Аня"]');
+  await js(`document.getElementById('rn').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+  check('Escape cancels', await count('#rn') === 0 && 'аня' in await stNow());
   await tapChart();
   check('a tap on the chart picks a game and keeps the screen', await screen() === 'ratings' && (await text('.spd-r')).includes('игра 1'));
   await click('[data-act="go"][data-v="results"]');

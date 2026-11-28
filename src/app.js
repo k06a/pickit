@@ -811,7 +811,14 @@ const SCREENS = {
     const stats = S.demo ? S.demo.stats : Store.get('stats', null);
     const table = playerTable(stats);
     S.speedRows = table.map(p => p.speed);
-    const cards = table.map((p, i) => `<div class="pcard"><div class="prow1"><i class="md">${i < 3 ? MEDALS[i] : FLOWERS[i % FLOWERS.length]}</i><b>${esc(p.name)}</b><strong>${p.elo}</strong><button class="x" data-act="ask-del-player" data-n="${esc(p.name)}" aria-label="${esc(t('deleteQ', { name: p.name }))}">✕</button></div>`
+    const md = i => `<i class="md">${i < 3 ? MEDALS[i] : FLOWERS[i % FLOWERS.length]}</i>`;
+    const head = (p, i) => S.renaming && statKey(S.renaming.from) === statKey(p.name)
+      ? `<div class="prow1 edit">${md(i)}<input class="rn${S.renaming.err ? ' bad' : ''}" id="rn" value="${esc(S.renaming.value)}" maxlength="${LIMITS.maxName}" autocomplete="off" enterkeyhint="done" aria-label="${esc(t('renameQ', { name: p.name }))}">`
+        + `<button class="x ok" data-act="rename-ok" aria-label="${esc(t('saveName'))}">✓</button><button class="x" data-act="rename-cancel" aria-label="${esc(t('cancel'))}">✕</button></div>`
+        + (S.renaming.err ? `<p class="err">${esc(S.renaming.err)}</p>` : '')
+      : `<div class="prow1">${md(i)}<b>${esc(p.name)}</b><button class="x ed" data-act="rename" data-n="${esc(p.name)}" aria-label="${esc(t('renameQ', { name: p.name }))}">${emo('✏️')}</button>`
+        + `<strong>${p.elo}</strong><button class="x" data-act="ask-del-player" data-n="${esc(p.name)}" aria-label="${esc(t('deleteQ', { name: p.name }))}">✕</button></div>`;
+    const cards = table.map((p, i) => `<div class="pcard">${head(p, i)}`
       + `<p class="mut">${pl(p.games, 'gameForms')} · ${pl(p.wins, 'winForms')} · ${emo(E.SPEAK)} ${t('perTurn', { n: num1(p.exAvg) })} · ${emo(E.HAND)} ${t('perTurn', { n: num1(p.guAvg) })}</p>`
       + (p.best ? `<p class="mut">${emo(E.HANDS)} ${t('bestPair', { name: esc(p.best.name), n: num1(p.best.avg) })}</p>` : '') + speedChart(i, p.speed) + `</div>`).join('');
     const sum = stats && stats.games ? t('ratingsSum', { g: pl(stats.games, 'gameForms'), w: pl(stats.words, 'guessedWordsForms') }) : '';
@@ -915,6 +922,8 @@ function render() {
   if (body && keepBody) body.scrollTop = keepBody;
   if (scr && keepScr) scr.scrollTop = keepScr; // phones held sideways scroll the whole screen
   if (list) { list.scrollTop = keepList; filterLangs(S.sheet && S.sheet.q); }
+  const rn = S.renaming && root.querySelector('#rn');
+  if (rn && S.renaming.focus) { S.renaming.focus = false; rn.focus(); rn.setSelectionRange(rn.value.length, rn.value.length); }
   fitWords();
   fitName();
   Confetti.sync(S.screen === 'results' && !S.sheet);
@@ -929,6 +938,7 @@ function render() {
 
 function go(screen) {
   if (screen !== 'start') S.undo = null;
+  S.renaming = null;
   if (screen !== 'handoff') S.skipUndo = null;
   S.screen = screen;
   S.sheet = null;
@@ -1195,6 +1205,51 @@ function setValue(key, v) {
   const [lo, hi] = RANGE[key];
   S.setup[key] = Math.min(hi, Math.max(lo, v));
 }
+// A new name for a player, everywhere: statistics, remembered names, setups, the draft, unfinished and finished games
+function renameError(from, to) {
+  const k = statKey(to);
+  if (!to.trim()) return t('nameEmpty');
+  if (k === statKey(from)) return '';
+  const stats = S.demo ? S.demo.stats : Store.get('stats', null);
+  const taken = (stats && stats.players && stats.players[k]) || nameMemory().some(n => statKey(n) === k);
+  return taken ? t('nameTaken') : '';
+}
+function renameEverywhere(from, to) {
+  const k = statKey(from), ren = list => (Array.isArray(list) ? renameInList(list, from, to) : list);
+  const inGame = g => {
+    if (!g) return g;
+    for (const p of g.players || []) if (statKey(p.name) === k) p.name = to;
+    if (g.setup) g.setup.names = ren(g.setup.names);
+    for (const m of g.moves || []) if (statKey(m.name) === k) m.name = to;
+    return g;
+  };
+  if (S.demo) {
+    S.demo.stats = renamePlayer(S.demo.stats, from, to) || S.demo.stats;
+    S.demo.names = ren(S.demo.names);
+  } else {
+    const st = Store.get('stats', null), renamed = st && renamePlayer(st, from, to);
+    if (renamed) Store.set('stats', renamed);
+    Store.set('names', ren(nameMemory()));
+    putSetups(listSetups().map(x => { const n = Object.assign({}, x, { names: ren(x.names) }); n.id = setupSig(n); return n; }));
+    const draft = Store.get('draft', null);
+    if (draft && Array.isArray(draft.names)) Store.set('draft', Object.assign(draft, { names: ren(draft.names) }));
+    putGames(listGames().map(inGame));
+    const fin = Store.get('finished', null);
+    if (fin && Array.isArray(fin.players)) Store.set('finished', inGame(fin));
+  }
+  if (S.setup) S.setup.names = ren(S.setup.names);
+  inGame(S.game);
+}
+function finishRename() {
+  const r = S.renaming;
+  if (!r) return;
+  const to = r.value.trim().slice(0, LIMITS.maxName), err = renameError(r.from, to);
+  if (err) { r.err = err; r.focus = true; return render(); }
+  if (to !== r.from) renameEverywhere(r.from, to);
+  S.renaming = null;
+  render();
+}
+
 function forgetPlayerEverywhere(name) {
   if (S.demo) { S.demo.names = forgetName(S.demo.names, name); S.demo.stats = forgetPlayer(S.demo.stats, name); return; }
   Store.set('names', forgetName(nameMemory(), name));
@@ -1247,6 +1302,9 @@ const ACTIONS = {
   },
   'del-save': d => deleteSave(d.kind, d.id),
   undo: () => undoDelete(),
+  rename: d => { S.renaming = { from: d.n, value: d.n, err: '', focus: true }; render(); },
+  'rename-ok': () => finishRename(),
+  'rename-cancel': () => { S.renaming = null; render(); },
   // the ratings open from the home screen or from the results of a game, and "back" returns there
   'open-ratings': () => { S.ratingsFrom = S.screen === 'results' ? 'results' : 'start'; go('ratings'); },
   tag: d => { S.setup.names = withTrailingRow(toggleName(S.setup.names, d.n)); render(); },
@@ -1380,6 +1438,11 @@ root.addEventListener('click', e => {
 root.addEventListener('input', e => {
   const el = e.target;
   if (el.id === 'lsearch') { if (S.sheet) S.sheet.q = el.value; filterLangs(el.value); return; }
+  if (el.id === 'rn' && S.renaming) {
+    S.renaming.value = el.value;
+    if (S.renaming.err) { S.renaming.err = ''; el.classList.remove('bad'); const e2 = el.closest('.pcard').querySelector('.err'); if (e2) e2.remove(); }
+    return;
+  }
   if (!el.classList.contains('inp')) return;
   const i = +el.dataset.i, names = S.setup.names;
   names[i] = el.value;
@@ -1425,6 +1488,11 @@ root.addEventListener('keydown', e => {
   const rows = (S.speedRows || [])[+box.dataset.i] || [];
   const cur = box.dataset.k != null ? +box.dataset.k : rows.length - 1;
   pickSpeed(box, cur + ((e.key === 'ArrowRight') !== rtl() ? 1 : -1)); // the arrow follows the time axis, which flips in RTL
+});
+root.addEventListener('keydown', e => {
+  if (e.target.id !== 'rn' || !S.renaming) return;
+  if (e.key === 'Enter') { e.preventDefault(); finishRename(); }
+  else if (e.key === 'Escape') { e.preventDefault(); S.renaming = null; render(); }
 });
 root.addEventListener('keydown', e => {
   const el = e.target;
@@ -1538,14 +1606,15 @@ function Demo(which) {
     case 'summary':
       playTurns(4, () => 1);
       turnAt(1000, 'секрет'); g.turn.shownAt = 0; guess(g, now, rng); g.turn.shownAt = 0; guess(g, now, rng); g.turn.shownAt = 0; endTurnEarly(g, now); S.screen = 'summary'; break;
-    case 'results': case 'history': case 'ratings': {
+    case 'results': case 'history': case 'ratings': case 'rename': {
       playTurns(9, i => [4, 2, 3, 1, 4, 0, 2, 3, 1][i]);
       endGame(g, now);
       const r = addGameToStats(demoHistory(S.demo.names.slice(0, 6), words, wordLangs), g);
       S.demo.stats = r.stats;
       g.elo = r.deltas;
       g.moves = r.moves;
-      S.screen = which;
+      S.screen = which === 'rename' ? 'ratings' : which;
+      if (which === 'rename') { const top = playerTable(S.demo.stats)[0].name; S.renaming = { from: top, value: top, err: '', focus: false }; }
       break;
     }
     default: S.screen = 'start';

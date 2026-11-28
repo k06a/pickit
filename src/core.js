@@ -302,6 +302,9 @@ export function rememberNames(memory, names, cap = 40) {
 
 export const forgetName = (memory, name) => memory.filter(m => !sameName(m, name));
 
+// Replaces a name (in any case) in a list of names, keeping its place; other entries stay as they are
+export const renameInList = (names, from, to) => names.map(n => (typeof n === 'string' && n.trim() && sameName(n, from) ? to : n));
+
 export const hasName = (names, name) => names.some(n => sameName(n, name));
 
 // Tapping a name tag: adds the name to the first empty field (or a new row), tapping again removes it
@@ -477,6 +480,29 @@ export function forgetPlayer(stats, name) {
   const k = statKey(name);
   delete st.players[k];
   for (const p of Object.values(st.players)) if (p.pairs) delete p.pairs[k];
+  return st;
+}
+
+// Renames a player in the statistics: the entry moves to the new name and the partners' pair records follow it.
+// Returns null when there is no such player, the new name is empty, or it belongs to another player
+// (two people would silently merge). A change of letter case only is a rename too.
+export function renamePlayer(stats, from, to) {
+  const name = String(to || '').trim().slice(0, LIMITS.maxName);
+  if (!stats || !stats.players || !name) return null;
+  const a = statKey(from), b = statKey(name);
+  if (!stats.players[a] || (a !== b && stats.players[b])) return null;
+  const st = JSON.parse(JSON.stringify(stats));
+  const p = st.players[a];
+  delete st.players[a];
+  p.name = name;
+  st.players[b] = p;
+  for (const q of Object.values(st.players)) {
+    if (!q.pairs || !q.pairs[a]) continue;
+    const pr = q.pairs[a];
+    delete q.pairs[a];
+    pr.name = name;
+    q.pairs[b] = pr;
+  }
   return st;
 }
 
