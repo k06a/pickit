@@ -356,6 +356,14 @@ try {
   check('rules: the first step has its text', (await text('.step.w')).includes(await js(`document.documentElement.lang === 'en' ? 'Only you' : 'Слово видишь'`)) || (await text('.step.w')).includes('Слово видишь'));
   check('no JavaScript errors', errors.length === 0, errors.join(' | '));
 
+  console.log('Right to left: the time bar runs from right to left');
+  for (const lang of ['ar', 'fa']) {
+    await open(`${url}?r=rtl${lang}#demo=main&lang=${lang}`);
+    const bar = await js(`(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const g = r('.rib .g'), o = r('.rib .o'), c = r('#cur'), b = [...document.querySelectorAll('.rib .mk')].map(m => m.getBoundingClientRect());
+      return { extraLeftOfMain: o.right <= g.left + 1, cursorOnMain: c.left + c.width / 2 >= g.left && c.left + c.width / 2 <= g.right, bellAtBorder: Math.abs((b[0].left + b[0].width / 2) - (o.right + g.left) / 2) < 12 }; })()`);
+    check(`${lang}: extra time is on the left, the cursor on the main part, the bell at the border`, bar.extraLeftOfMain && bar.cursorOnMain && bar.bellAtBorder, JSON.stringify(bar));
+  }
+
   console.log('Lists: the chosen on top, smooth changes');
   await open(`${url}?r=2#demo=settings&lang=ru&wl=ru,en`);
   await click('[data-act="open-wordlang"]');

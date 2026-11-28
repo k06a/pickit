@@ -578,7 +578,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 
 /* ---------- right-to-left languages: everything mirrors ---------- */
 /* the turn ribbon runs right to left; the bells on it keep their own shape */
-[dir=rtl] .rib{transform:scaleX(-1)}
+[dir=rtl] .rib{direction:ltr;transform:scaleX(-1)} /* laid out left to right, then mirrored once: segments, cursor and bells together */
 [dir=rtl] .rib .mk{transform:translateX(-50%) scaleX(-1)}
 [dir=rtl] .rib .mk.end{transform:translateX(-80%) scaleX(-1)}
 /* the back chevron points the other way */
