@@ -72,7 +72,8 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 @media (hover:hover) and (pointer:fine){
   .swipe>.btn{padding-left:54px;padding-right:54px}
   .swipe>.del{display:flex;position:absolute;right:10px;top:calc(50% - 3px);transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:2px solid currentColor;align-items:center;justify-content:center;font-size:14px;font-weight:800;z-index:2;opacity:.55;transition:opacity .1s,background .1s,color .1s}
-  .swipe>.btn.ink+.del{color:var(--bg)}
+  .swipe>.btn.ink+.del,.swipe>.btn.go+.del{color:var(--bg)}
+  .swipe>.btn.sv{padding-left:14px;padding-right:54px}
   .swipe:hover>.del{opacity:1}
   .swipe>.del:hover{background:var(--red);border-color:var(--red);color:#fff}
   .swipe>.del.pressed{transform:translateY(-50%) scale(.9)}
@@ -241,6 +242,100 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .step.o{background:#FBE7CF;border-color:var(--orange)}
 .step.r{background:var(--red-bg);border-color:var(--red)}
 
+
+/* ---------- the turn ribbon: the whole turn on one line ---------- */
+.rib{position:relative;margin-top:24px;height:14px;border-radius:7px;background:var(--card);display:flex;gap:2px;padding:2px;align-items:stretch}
+.rib>i{display:block}
+.rib .g{background:var(--green);border-radius:5px 2px 2px 5px}
+.rib .o{background:var(--orange);border-radius:2px 5px 5px 2px}
+.rib .o.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(184,84,10,.5)}50%{opacity:.6;box-shadow:0 0 0 4px rgba(184,84,10,.25)}}
+.rib .past{position:absolute;left:2px;top:2px;bottom:2px;background:rgba(255,253,247,.62);border-radius:5px;transition:width .1s linear}
+.rib .cur{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .1s linear}
+.rib .stop{position:absolute;right:-8px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#E9DFC9;border:2px solid var(--card)}
+.rib .stop.on{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.rib .mk{position:absolute;top:-23px;font-size:15px;line-height:1;transform:translateX(-50%);white-space:nowrap;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.rib .mk.end{transform:translateX(-80%)}
+.band.grey .rib{background:#F7F1E3}
+.band.grey .rib .g{background:#8C8473}
+.band.grey .rib .o{background:#B3A890}
+.clock small{font-size:14px;font-weight:700;margin-left:6px;opacity:.85}
+/* the double signal: two overlapping bells */
+.b2{display:inline-flex;align-items:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal}
+.b2 i{font-style:normal;display:inline-block}
+.b2 i:first-child{transform:rotate(-14deg)}
+.b2 i+i{margin-left:-.28em;transform:translateY(.06em) rotate(14deg)}
+
+/* ---------- the turn legend ---------- */
+.legend3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4px;align-items:center;flex:none}
+.legend3.two{grid-template-columns:1fr auto 1fr}
+.legend3 .lc{border-radius:12px;padding:6px 4px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.2;color:#fff}
+.legend3 .lc .e{font-size:17px}
+.legend3 .lc.g{background:var(--green)} .legend3 .lc.o{background:var(--orange)} .legend3 .lc.r{background:var(--red)}
+.legend3 .sg{font-size:14px;text-align:center;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+
+/* ---------- handoff and pause ---------- */
+.hatn{position:relative;width:74%;height:56%}
+.hatn svg{width:100%;height:100%}
+.hatn b{position:absolute;left:0;right:0;top:63%;text-align:center;font-size:17px;font-weight:900;color:var(--ink)}
+.answer{text-align:center;font-size:17px;font-weight:700;flex:none;color:#C4BAA6;line-height:1.3}
+.answer b{color:var(--bg);font-size:22px;font-weight:900;letter-spacing:.03em}
+.answer .e{font-size:20px;vertical-align:-3px}
+.ruleline{text-align:center;font-size:14px;color:#C4BAA6;flex:none}
+.ruleline .e{font-size:16px;vertical-align:-2px}
+.dark .wordcard.closed,.dark .btn.ghost{color:var(--ink)}
+.dark .link{color:var(--bg)}
+
+/* ---------- settings: consequences ---------- */
+.cons{text-align:center;font-size:14.5px;font-weight:700;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px;flex:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.dot.g{background:var(--green)} .dot.o{background:var(--orange)}
+
+/* ---------- players in a circle ---------- */
+.lhead{font-size:14px;font-weight:800;color:var(--muted);flex:none}
+.circlelist{position:relative;display:flex;flex-direction:column;gap:8px;flex:none}
+.circlelist::before{content:"";position:absolute;left:13px;top:26px;bottom:26px;border-left:2px dashed #CDBF9F}
+.circlelist .prow>i{position:relative;z-index:1;background:var(--bg);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid #CDBF9F;font-size:14px}
+.backto{font-size:13px;font-weight:800;color:var(--muted);flex:none;margin-top:-4px}
+
+/* ---------- turn summary: next turn and the round ---------- */
+.round{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;flex:none;display:flex;flex-direction:column;gap:8px}
+.round h4{font-size:12.5px;letter-spacing:.08em;color:var(--muted);font-weight:800}
+.role.nx{background:#FCEBC0;border-color:var(--gold-d)} .role.nx .st{color:var(--ink)}
+.role.na{background:var(--green-bg);border-color:var(--green)} .role.na .st{color:var(--green)}
+.track{display:flex;align-items:center;gap:3px;flex-wrap:wrap;font-size:13px;font-weight:800}
+.track b{font-weight:900}
+.tk{padding:3px 8px;border-radius:999px;border:2px solid var(--ink);background:#fff}
+.tk.done{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.tk.next{background:var(--gold)}
+.trk{font-size:12.5px;color:var(--muted);font-weight:700}
+
+/* ---------- start: saves list, 2.5 items visible ---------- */
+.saves{display:flex;flex-direction:column;gap:8px;flex:none;max-height:176px;overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:2px 4px 6px}
+.saves.more{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.btn.sv{min-height:64px;align-items:flex-start;text-align:left;padding:6px 14px;border-radius:18px;background:var(--card);border:2.5px solid var(--ink);box-shadow:0 4px 0 rgba(20,18,26,.18);color:var(--ink)}
+.btn.sv b{font-size:16px;font-weight:800;letter-spacing:.02em}
+.btn.sv small{margin-top:1px}
+.btn.sv.go{background:var(--ink);color:var(--bg)} .btn.sv.go small{color:#C4BAA6}
+.swipe>.btn.sv{flex:none}
+
+/* ---------- decks grid groups ---------- */
+.sum.top{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.gr.gh{background:#F3EAD3;min-height:34px;border-top:2px solid var(--line);display:block;padding:0}
+.gr.gh .th{width:100%;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);height:34px;padding-left:10px}
+.gr.gh .th .e{font-size:16px}
+.bx.none{pointer-events:none}
+.bx.none::before{content:"";border:0;background:none}
+
+/* ---------- results and rules ---------- */
+.tr .turns{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.tr b{line-height:1.1}
+.conn{text-align:center;font-size:13px;font-weight:800;color:var(--muted);line-height:1;flex:none;margin:-2px 0}
+.conn .e{font-size:16px;vertical-align:-2px}
+.step.k{background:var(--ink);color:var(--bg);border-color:#5E5546}
+.step>.e.b2w{font-size:15px;white-space:nowrap}
+.loop{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800;color:var(--muted);flex:none}
+
 /* ---------- overlay menu ---------- */
 .overlay{position:absolute;inset:0;background:rgba(20,18,26,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px var(--side) max(16px, env(safe-area-inset-bottom));z-index:10;animation:fade .15s ease-out}
 .sheet{background:var(--bg);color:var(--ink);border-radius:24px;padding:16px;width:100%;display:flex;flex-direction:column;gap:10px;animation:up .18s ease-out}
@@ -281,6 +376,8 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   .scr.turn>.ask{grid-area:ask;align-self:end}
   .scr.turn>.actions,.scr.turn>.acts{grid-area:act}
   .scr.turn>.acts{align-self:end}
+  .scr.turn>.answer{grid-area:roles}
+  .scr.turn>.ruleline{grid-area:meta}
 }
 /* short screen (phone held sideways): other screens scroll, the hat is smaller */
 @media (orientation:landscape) and (max-height:560px){
@@ -295,13 +392,14 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
   .scr.turn .clock{font-size:36px}
   .scr.turn .role{min-height:52px;padding:5px 10px}
   .btn.ok,.btn.no{min-height:72px;font-size:23px}
-  .scr.handoff{--side:max(16px, calc((100vw - 1040px) / 2));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr auto auto;grid-template-areas:"top top" "band rules" "over rules" "name rules" "roles rules" "btn btn" "link link";column-gap:16px;row-gap:8px}
+  .scr.handoff{--side:max(16px, calc((100vw - 1040px) / 2));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr auto auto;grid-template-areas:"top top" "band over" "band name" "legend answer" "legend rule" "btn btn" "link link";column-gap:16px;row-gap:8px}
+  .scr.handoff>.legend3{grid-area:legend;align-self:start}
+  .scr.handoff>.answer{grid-area:answer}
+  .scr.handoff>.ruleline{grid-area:rule}
   .scr.handoff>.top{grid-area:top}
   .scr.handoff>.band{grid-area:band}
-  .scr.handoff>.roles{grid-area:roles;align-self:start}
   .scr.handoff>.over{grid-area:over;align-self:end}
   .scr.handoff>.bigname{grid-area:name;font-size:38px;min-height:1.05em}
-  .scr.handoff>.rules{grid-area:rules;align-self:start}
   .scr.handoff>.btn{grid-area:btn}
   .scr.handoff>.link{grid-area:link;padding:4px 12px}
   .actions{padding-bottom:4px}

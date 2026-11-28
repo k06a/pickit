@@ -8,7 +8,8 @@ sk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sk)  # also rebuilds sketches.html (idempotent)
 OUT = os.path.join(HERE, 'yellow.html')
 
-E = dict(sk.E, BELL2='&#x1F514;&#x1F514;', LOOP='&#x1F501;')
+B2 = '<span class="b2"><i>&#x1F514;</i><i>&#x1F514;</i></span>'
+E = dict(sk.E, BELL2=B2, LOOP='&#x1F501;')
 def em(k, cls='e'): return f'<i class="{cls}">{E[k]}</i>'
 top, role, roles, card, SND, PAUSEBTN, BACK, SP, HATSVG = sk.top, sk.role, sk.roles, sk.card, sk.SND, sk.PAUSEBTN, sk.BACK, sk.SP, sk.HATSVG
 
@@ -22,7 +23,7 @@ CSS = sk.CSS + r'''
 .rib .cur{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .rib .stop{position:absolute;right:-8px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#E9DFC9;border:2px solid var(--card)}
 .rib .stop.on{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
-.rib .mk{position:absolute;top:-21px;font-size:13px;line-height:1;transform:translateX(-50%);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;white-space:nowrap}
+.rib .mk{position:absolute;top:-22px;font-size:15px;line-height:1;transform:translateX(-50%);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;white-space:nowrap}
 .band.grey .rib,.dark .band.grey .rib{background:#F7F1E3}
 .band.grey .rib .g{background:#8C8473}
 .band.grey .rib .o{background:#B3A890}
@@ -68,9 +69,22 @@ CSS = sk.CSS + r'''
 .rc.next{background:var(--gold);border-color:var(--ink)}
 .rc.ans{border-color:var(--green);background:var(--green-bg)}
 .rc .e{font-size:16px}
+.role.nx{background:#FCEBC0;border-color:var(--gold-d)} .role.nx .st{color:var(--ink)}
+.role.na{background:var(--green-bg);border-color:var(--green)} .role.na .st{color:var(--green)}
+.track{display:flex;align-items:center;gap:3px;flex-wrap:wrap;font-size:13px;font-weight:800}
+.track b{color:var(--ink);font-weight:900}
+.tk{padding:3px 8px;border-radius:999px;border:2px solid var(--ink);background:#fff}
+.tk.done{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.tk.next{background:var(--gold)}
+.trk{font-size:12.5px;color:var(--muted);font-weight:700}
 .arrow{font-weight:900;color:var(--muted)}
 
 /* ---------- start: quiet secondary row ---------- */
+.saves{height:172px;overflow:hidden;display:flex;flex-direction:column;gap:8px;flex:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.sv{flex:none;min-height:64px;border-radius:18px;border:2.5px solid var(--ink);background:var(--card);display:flex;flex-direction:column;justify-content:center;padding:6px 14px;box-shadow:0 4px 0 rgba(20,18,26,.18)}
+.sv b{font-size:16px;font-weight:800;letter-spacing:.02em}
+.sv small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv.go{background:var(--ink);color:var(--bg)} .sv.go small{color:#C4BAA6}
 .quiet{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 .quiet .btn{min-height:48px;font-size:15px;border-radius:16px;box-shadow:none;border-width:2px}
 .btn.outline{background:transparent;border:2.5px dashed var(--ink);box-shadow:none}
@@ -91,6 +105,10 @@ CSS = sk.CSS + r'''
 .tr .turns{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
 .tr b{line-height:1.1}
 .fair{font-size:13px;color:var(--muted);text-align:center;flex:none}
+.b2{display:inline-flex;align-items:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.b2 i{font-style:normal;display:inline-block}
+.b2 i:first-child{transform:rotate(-14deg)}
+.b2 i+i{margin-left:-.28em;transform:translate(0,.06em) rotate(14deg)}
 .dark .wordcard.closed,.dark .btn.ghost{color:var(--ink)}
 .circle .hatn{width:74%;height:56%}
 .circle .hatn svg{width:100%;height:100%}
@@ -104,7 +122,7 @@ def ribbon(pos, extra=EXTRA, main=MAIN, pulse=False, stop_on=False):
     total = main + extra
     p = min(1, pos / total) * 100
     o = f'<i class="o{" pulse" if pulse else ""}" style="flex:{extra}"></i>' if extra else ''
-    marks = (f'<span class="mk" style="left:{main / total * 100:.1f}%">&#x1F514;</span>' if extra else '') + '<span class="mk end" style="left:100%">&#x1F514;&#x1F514;</span>'
+    marks = (f'<span class="mk" style="left:{main / total * 100:.1f}%">&#x1F514;</span>' if extra else '') + '<span class="mk end" style="left:100%">' + B2 + '</span>'
     return (f'<div class="rib"><i class="g" style="flex:{main}"></i>{o}'
             f'<span class="past" style="width:calc({p:.1f}% - 4px)"></span>{marks}'
             f'<span class="stop{" on" if stop_on else ""}"></span><span class="cur" style="left:{p:.1f}%"></span></div>')
@@ -114,9 +132,9 @@ def band(color, emo, title, clock, pos, extra_cls='', **kw):
 def legend(extra=EXTRA, main=MAIN):
     if not extra:
         return (f'<div class="legend3 two"><div class="lc g">{em("SPEAK")}{em("HAND")}<br>{main} с</div>'
-                f'<span class="sg">&#x1F514;&#x1F514;</span><div class="lc r">{em("ZIP")}{em("ZIP")}<br>да / нет?</div></div>')
+                f'<span class="sg">' + B2 + '</span><div class="lc r">{em("ZIP")}{em("ZIP")}<br>да / нет?</div></div>')
     return (f'<div class="legend3"><div class="lc g">{em("SPEAK")}{em("HAND")}<br>{main} с</div><span class="sg">&#x1F514;</span>'
-            f'<div class="lc o">{em("ZIP")}{em("HAND")}<br>{extra} с</div><span class="sg">&#x1F514;&#x1F514;</span>'
+            f'<div class="lc o">{em("ZIP")}{em("HAND")}<br>{extra} с</div><span class="sg">' + B2 + '</span>'
             f'<div class="lc r">{em("ZIP")}{em("ZIP")}<br>да / нет?</div></div>')
 def hatn(n): return f'<div class="hatn">{HATSVG}<b>{n}</b></div>'
 
@@ -136,12 +154,17 @@ S('Словарь знаков', 'Один знак — одно значени�
   f'<div class="sheetrow"><span class="sw gold">✓</span><div><b>Золотой — выбрано, моё</b>чипы, теги, следующий игрок</div></div>')
 
 # 1 Start with saves: one main action, quiet secondary row
-S('Старт', 'Главное действие одно. «Новая игра» и «Как играть» — тихой строкой, когда есть сохранения. Слоган: «Вытяни. Объясни. Пойми.» / «Pick it. Get it.»',
+S('Старт', '«Новая игра» — сверху. Ниже — список сохранений: незаконченные игры (▶ продолжить) и прошлые составы (↻ повторить). Видно не больше 2,5 пункта — край третьего показывает, что список листается. Любой пункт смахивается влево, чтобы удалить (с «Вернуть»).',
   sk.start_top('ru') +
   '<div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">PICKIT</h2><p class="tag">Вытяни. Объясни. Пойми.</p></div>'
-  '<button class="btn ink">ПРОДОЛЖИТЬ<small>ход 6 · в шляпе: 28</small></button>'
-  '<button class="btn ghost">ПОВТОРИТЬ<small>Маша, Петя, Оля, Папа · 13 словарей · 40 слов</small></button>'
-  '<div class="quiet"><button class="btn ghost">Новая игра</button><button class="btn ghost">Как играть</button></div>')
+  '<button class="btn ink">НОВАЯ ИГРА</button>'
+  '<div class="lbl">Сохранённые</div>'
+  '<div class="saves">'
+  '<div class="sv go"><b>▶ ПРОДОЛЖИТЬ</b><small>ход 6 · в шляпе 28 · Маша, Петя, Оля, Папа</small></div>'
+  '<div class="sv"><b>↻ ПОВТОРИТЬ</b><small>Маша, Петя, Оля, Папа · 13 словарей · 40 слов</small></div>'
+  '<div class="sv"><b>↻ ПОВТОРИТЬ</b><small>Аня, Боря, Вика · 4 словаря · 20 слов</small></div>'
+  '<div class="sv"><b>↻ ПОВТОРИТЬ</b><small>Бабушка, Лиза, Тимур · 6 словарей · 30 слов</small></div>'
+  '</div><a class="linkc">Как играть</a>')
 
 # 2 Start, first run
 S('Старт: первый раз', 'Сохранений нет — одна большая кнопка «Новая игра», а «Как играть» рядом с честной оценкой: 1 минута. Никаких всплывающих окон.',
@@ -155,12 +178,12 @@ def prow(i, n):
     cls = 'inp' if n else 'inp ph'
     return f'<div class="prow"><i>{i}</i><span class="{cls}">{n or f"Игрок {i}"}</span><em>✕</em></div>'
 tags = ''.join(f'<span class="ntag{" on" if n in ("Маша", "Петя", "Оля", "Папа") else ""}"><span class="tx">{n}</span><span class="xx">✕</span></span>' for n in sk.MEMORY)
-S('Игроки', 'Правило «телефон идёт к соседу» видно по самому списку: номера связаны пунктиром, после последнего — снова первый. Абзац с объяснением больше не нужен. Подвал честный: не обещает, что каждый объяснит каждому.',
+S('Игроки', 'Правило «телефон идёт к соседу» видно по самому списку: номера связаны пунктиром, после последнего — снова первый. Абзац с объяснением больше не нужен, кнопки «Перемешать» нет — порядок задаёт рассадка. Подвал честный: не обещает, что каждый объяснит каждому.',
   top(BACK, 'Кто играет?', 'шаг 1 из 3') +
   '<div class="lhead"><span>По кругу, как сидите ↻</span></div>'
   '<div class="circlelist">' + ''.join(prow(i, n) for i, n in enumerate(['Маша', 'Петя', 'Оля', 'Папа'], 1)) + '</div>'
   '<p class="backto">↩ после 4 — снова 1</p>'
-  '<div class="pair"><button class="btn sm ghost">+ Добавить</button><button class="btn sm ghost">Перемешать</button></div>'
+  '<button class="btn sm ghost">+ Добавить</button>'
   '<div class="lbl">Знакомые имена</div>'
   f'<div class="tags">{tags}</div>'
   '<div class="grow"></div><p class="fnote">4 игрока · телефон идёт по кругу</p>'
@@ -188,6 +211,7 @@ CSS += '''
 .tax p b{font-size:13.5px}
 .sdd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
 .sdline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--muted);flex:none}
+.sum.top{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
 .gr.gh{background:#F3EAD3;min-height:34px;border-top:2px solid var(--line)}
 .gr.gh .th{grid-column:1 / -1;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .gr.gh .th .e{font-size:16px}
@@ -216,9 +240,9 @@ for gem, gname, items in GROUPS:
     for e, n, c, d in items:
         cells = ''.join('<span class="empty"></span>' if (a == 6 and n not in YOUNG) else f'<span class="bx {"on" if (n, a) in sel2 else ""}"></span>' for a in (6, 8, 12, 16))
         rows.append(f'<div class="gr"><span class="th"><i class="e">{e}</i>{n}</span>{cells}</div>')
-S('Словари', '20 тем в пяти группах по смыслу; заголовок группы — тоже кнопка: выбирает всю группу. Вместо прочерков — пустые клетки (у тем без уровня 6+). Число слов то же, что потом в настройках (без повторов). Экран прокручивается.',
-  top(BACK, 'Словари', 'шаг 2 из 3') + '<div class="dgrid tall">' + ''.join(rows) + '</div>'
-  '<div class="sum"><span>Выбрано: <b>13</b> · ≈ <b>3 640</b> слов</span><a>Сбросить</a></div><div class="grow"></div>'
+S('Словари', '20 тем в пяти группах по смыслу; заголовок группы — тоже кнопка: выбирает всю группу. Вместо прочерков — пустые клетки (у тем без уровня 6+). Сколько выбрано словарей и слов — сверху, при прокрутке не уезжает; число то же, что потом в настройках (без повторов). Сетка прокручивается под ним.',
+  top(BACK, 'Словари', 'шаг 2 из 3') + '<div class="sum top"><span>Выбрано: <b>13</b> · ≈ <b>3 640</b> слов</span><a>Сбросить</a></div>'
+  '<div class="dgrid tall">' + ''.join(rows) + '</div><div class="grow"></div>'
   '<button class="btn ink">ДАЛЕЕ: НАСТРОЙКИ →</button>')
 
 # 5-6 Settings: live ribbon preview and consequences
@@ -291,9 +315,10 @@ S('Итог хода', 'Строка «Дальше:» превратилась 
   '<div class="row"><span>ЛАБИРИНТ<small>LABYRINTH</small></span><span class="pill ok">✓ угадано</span></div>'
   '<div class="row"><span>ИЗОБРЕТАТЕЛЬ<small>INVENTOR</small></span><span class="pill back">↩ в шляпу</span></div>'
   '</div><p class="fnote">Ошиблись? Нажмите на слово.</p>'
-  '<div class="round"><h4>КРУГ 2 · В ШЛЯПЕ 28</h4><div class="rchips">'
-  f'<span class="rc done">✓ Маша</span><span class="rc next">{em("PHONE")}{em("SPEAK")} Петя</span><span class="arrow">→</span>'
-  f'<span class="rc ans">{em("HAND")} Оля</span><span class="rc">Папа</span></div></div>'
+  '<div class="round"><h4>СЛЕДУЮЩИЙ ХОД</h4>'
+  + roles(role('wait nx', 'SPEAK', 'ПЕТЯ', 'объясняет'), role('wait na', 'HAND', 'ОЛЯ', 'отвечает')) +
+  '<div class="track"><span class="tk done">✓ Маша</span><b>→</b><span class="tk next">&#x1F4F1; Петя</span><b>→</b><span class="tk">Оля</span><b>→</b><span class="tk">Папа</span><b>↩</b></div>'
+  '<p class="trk">круг 2 · объяснили 1 из 4 · в шляпе 28</p></div>'
   '<div class="grow"></div><button class="btn ink">ПЕРЕДАТЬ ТЕЛЕФОН → ПЕТЯ</button>')
 
 # 14 Results: turns under names, a fairness note

@@ -5,181 +5,330 @@
     12,
     16
   ],
-  "themes": [
+  "groups": [
     {
-      "id": "nature",
-      "title": "Природа и животные",
-      "ages": [
-        6,
-        8,
-        12,
-        16
-      ],
-      "scope": "animals, plants, weather, landscapes, natural phenomena, ecology",
-      "short": "Природа",
-      "emoji": "🌿"
+      "id": "world",
+      "title": "Мир вокруг",
+      "en": "The world around",
+      "emoji": "🌍"
     },
     {
-      "id": "home",
-      "title": "Дом и вещи",
-      "ages": [
-        6,
-        8,
-        12,
-        16
-      ],
-      "scope": "housing, furniture, dishes, clothes, tools, household items and chores",
-      "short": "Дом",
-      "emoji": "🏠"
+      "id": "close",
+      "title": "Дом и близкие",
+      "en": "Home and close ones",
+      "emoji": "🏡"
     },
     {
-      "id": "food",
-      "title": "Еда и кухня",
-      "ages": [
-        6,
-        8,
-        12,
-        16
-      ],
-      "scope": "foods, dishes, drinks, cooking, tastes, feasts",
-      "short": "Еда",
-      "emoji": "🍲"
-    },
-    {
-      "id": "people",
-      "title": "Люди и профессии",
-      "ages": [
-        6,
-        8,
-        12,
-        16
-      ],
-      "scope": "professions, roles, family, relationships between people, activities",
-      "short": "Люди",
-      "emoji": "👷"
-    },
-    {
-      "id": "travel",
-      "title": "Город и путешествия",
-      "ages": [
-        6,
-        8,
-        12,
-        16
-      ],
-      "scope": "transport, city, buildings, roads, geography without proper names, travel",
-      "short": "Город",
-      "emoji": "🚌"
-    },
-    {
-      "id": "sport",
-      "title": "Спорт, игры, хобби",
-      "ages": [
-        6,
-        8,
-        12,
-        16
-      ],
-      "scope": "sports, equipment, games, toys, hobbies, leisure",
-      "short": "Спорт",
-      "emoji": "⚽"
-    },
-    {
-      "id": "body",
-      "title": "Человек: тело и чувства",
-      "ages": [
-        6,
-        8,
-        12,
-        16
-      ],
-      "scope": "body, health, emotions, character, behavior, habits",
-      "short": "Чувства",
-      "emoji": "😊"
-    },
-    {
-      "id": "art",
-      "title": "Искусство и культура",
-      "ages": [
-        8,
-        12,
-        16
-      ],
-      "scope": "music, painting, literature, theater, cinema, architecture, traditions and holidays",
-      "short": "Искусство",
-      "emoji": "🎨"
-    },
-    {
-      "id": "science",
-      "title": "Наука и космос",
-      "ages": [
-        8,
-        12,
-        16
-      ],
-      "scope": "physics, chemistry, biology, mathematics, astronomy, the scientific method",
-      "short": "Наука",
-      "emoji": "🔬"
-    },
-    {
-      "id": "tech",
-      "title": "Техника и цифровой мир",
-      "ages": [
-        8,
-        12,
-        16
-      ],
-      "scope": "machines, devices, inventions, computers, internet, software, robots",
-      "short": "Техника",
-      "emoji": "💻"
+      "id": "play",
+      "title": "Игра и приключения",
+      "en": "Play and adventure",
+      "emoji": "🎲"
     },
     {
       "id": "society",
-      "title": "Общество и деньги",
-      "ages": [
-        8,
-        12,
-        16
-      ],
-      "scope": "economy, money, work, trade, law, government, media",
-      "short": "Общество",
-      "emoji": "💰"
-    },
-    {
-      "id": "history",
-      "title": "История и мифы",
-      "ages": [
-        8,
-        12,
-        16
-      ],
-      "scope": "past eras and daily life, archaeology, mythical and fairy-tale creatures, famous images from myths",
-      "short": "История",
-      "emoji": "🏺"
-    },
-    {
-      "id": "systems",
-      "title": "Системное мышление",
-      "ages": [
-        8,
-        12,
-        16
-      ],
-      "scope": "how everything is connected: causes and effects, cycles, feedback loops, constraints, trade-offs, risk, incentives, resilience",
-      "short": "Системы",
-      "emoji": "🔄"
+      "title": "Общество",
+      "en": "Society",
+      "emoji": "🏛️"
     },
     {
       "id": "mind",
-      "title": "Мышление и логика",
+      "title": "Знания и мышление",
+      "en": "Knowledge and thinking",
+      "emoji": "🧠"
+    }
+  ],
+  "themes": [
+    {
+      "id": "nature",
+      "group": "world",
+      "title": "Природа",
+      "short": "Природа",
+      "emoji": "🌿",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "beige",
+      "scope": "animals, plants, weather, landscapes, natural phenomena, ecology"
+    },
+    {
+      "id": "food",
+      "group": "world",
+      "title": "Еда",
+      "short": "Еда",
+      "emoji": "🍲",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "beige",
+      "scope": "foods, dishes, drinks, cooking, tastes, kitchen"
+    },
+    {
+      "id": "body",
+      "group": "world",
+      "title": "Тело и здоровье",
+      "short": "Тело",
+      "emoji": "💪",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "beige",
+      "scope": "body parts, senses, health, medicine, hygiene, movement"
+    },
+    {
+      "id": "space",
+      "group": "world",
+      "title": "Космос и мироздание",
+      "short": "Космос",
+      "emoji": "🌌",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "turquoise",
+      "scope": "sky, planets, stars, the universe, time, life, the big questions"
+    },
+    {
+      "id": "home",
+      "group": "close",
+      "title": "Дом и вещи",
+      "short": "Дом",
+      "emoji": "🏠",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "purple",
+      "scope": "housing, furniture, dishes, clothes, tools, household items and chores"
+    },
+    {
+      "id": "family",
+      "group": "close",
+      "title": "Семья и праздники",
+      "short": "Семья",
+      "emoji": "👪",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "purple",
+      "scope": "family members and roles, generations, holidays, traditions, rituals, celebrations"
+    },
+    {
+      "id": "feelings",
+      "group": "close",
+      "title": "Чувства и отношения",
+      "short": "Чувства",
+      "emoji": "💞",
       "ages": [
         8,
         12,
         16
       ],
-      "scope": "logic, proof, memory and attention, thinking errors, debates and arguments, ideas and concepts of philosophy",
+      "level": "green",
+      "scope": "emotions, moods, character traits, friendship, relationships, care, conflicts and reconciliation"
+    },
+    {
+      "id": "fairy",
+      "group": "close",
+      "title": "Сказки и магия",
+      "short": "Сказки",
+      "emoji": "🧚",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "purple",
+      "scope": "fairy-tale creatures and characters, magic objects, spells, myths and legends"
+    },
+    {
+      "id": "sport",
+      "group": "play",
+      "title": "Спорт и игры",
+      "short": "Спорт",
+      "emoji": "⚽",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "red",
+      "scope": "sports, equipment, games, toys, hobbies, competitions"
+    },
+    {
+      "id": "adventure",
+      "group": "play",
+      "title": "Приключения и герои",
+      "short": "Приключения",
+      "emoji": "🧭",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "red",
+      "scope": "heroes, explorers, pirates, knights, treasure, expeditions, quests, survival, courage"
+    },
+    {
+      "id": "city",
+      "group": "play",
+      "title": "Город и путешествия",
+      "short": "Город",
+      "emoji": "🚌",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "orange",
+      "scope": "transport, the city, buildings, roads, travel, geography without proper names"
+    },
+    {
+      "id": "art",
+      "group": "play",
+      "title": "Искусство и творчество",
+      "short": "Искусство",
+      "emoji": "🎨",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "green",
+      "scope": "music, drawing and painting, theatre, film, literature, crafts, creativity"
+    },
+    {
+      "id": "jobs",
+      "group": "society",
+      "title": "Профессии и работа",
+      "short": "Профессии",
+      "emoji": "👷",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "blue",
+      "scope": "professions, workplaces, tools of trades, roles at work, careers"
+    },
+    {
+      "id": "money",
+      "group": "society",
+      "title": "Деньги и экономика",
+      "short": "Деньги",
+      "emoji": "💰",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "orange",
+      "scope": "money, shopping, trade, business, economy, finance"
+    },
+    {
+      "id": "law",
+      "group": "society",
+      "title": "Закон и порядок",
+      "short": "Закон",
+      "emoji": "⚖️",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "blue",
+      "scope": "rules, laws, courts, police, the state and its institutions, rights and duties — neutral, no politics"
+    },
+    {
+      "id": "history",
+      "group": "society",
+      "title": "История и культура",
+      "short": "История",
+      "emoji": "🏺",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "blue",
+      "scope": "eras and everyday life of the past, archaeology, civilizations, culture and heritage"
+    },
+    {
+      "id": "science",
+      "group": "mind",
+      "title": "Наука",
+      "short": "Наука",
+      "emoji": "🔬",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "orange",
+      "scope": "physics, chemistry, biology, mathematics, the scientific method"
+    },
+    {
+      "id": "tech",
+      "group": "mind",
+      "title": "Техника и цифровой мир",
+      "short": "Техника",
+      "emoji": "💻",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "orange",
+      "scope": "machines, devices, inventions, computers, the internet, software, robots"
+    },
+    {
+      "id": "systems",
+      "group": "mind",
+      "title": "Системы и связи",
+      "short": "Системы",
+      "emoji": "🔄",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "yellow",
+      "scope": "how things are connected: causes and effects, cycles, feedback, constraints, trade-offs, risk, incentives, resilience, growth and limits"
+    },
+    {
+      "id": "mind",
+      "group": "mind",
+      "title": "Мышление и логика",
       "short": "Мышление",
-      "emoji": "🧠"
+      "emoji": "🧩",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "yellow",
+      "scope": "logic, proof, memory and attention, thinking errors, debate and arguments, ideas of philosophy and of the scientific method"
     }
   ]
 }

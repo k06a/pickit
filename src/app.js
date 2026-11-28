@@ -1,12 +1,15 @@
 // UI of the PICKIT game (the Hat word game). Already loaded above: core (core.js), texts (i18n.js), dictionaries (THEMES, DICTS).
+// Design rules: colour = phase, emoji = who may speak; the whole turn is one ribbon; consequences are
+// written on the control that causes them; no popup hints — screens explain themselves by structure.
 const APP_URL = 'https://k06a.github.io/pickit/';
 const AGES = THEMES.ages;
 const E = {
-  SPEAK: '\u{1F5E3}️', ZIP: '\u{1F910}', HAND: '\u{1F64B}', BELL: '\u{1F514}', ALARM: '⏰',
-  PAUSE: '⏸️', HOURGLASS: '⏳', PHONE: '\u{1F4F1}', NO: '\u{1F6AB}', SHH: '\u{1F92B}',
-  DONE: '✅', TROPHY: '\u{1F3C6}', GLOBE: '\u{1F30D}', TIMER: '⏱️', BOOKS: '\u{1F4DA}',
-  HAT: '\u{1F3A9}', GO: '\u{1F7E2}', PEOPLE: '\u{1F465}', HANDS: '\u{1F91D}', TRASH: '\u{1F5D1}\uFE0F',
+  SPEAK: '\u{1F5E3}️', ZIP: '\u{1F910}', HAND: '\u{1F64B}', BELL: '\u{1F514}',
+  PAUSE: '⏸️', PHONE: '\u{1F4F1}', NO: '\u{1F6AB}', DONE: '✅', TROPHY: '\u{1F3C6}',
+  GLOBE: '\u{1F30D}', BOOKS: '\u{1F4DA}', HAT: '\u{1F3A9}', HANDS: '\u{1F91D}', TRASH: '\u{1F5D1}️', LOOP: '\u{1F501}',
 };
+// The double signal is drawn as two overlapping bells so it never looks like the single one
+const BELL2 = '<span class="b2"><i>\u{1F514}</i><i>\u{1F514}</i></span>';
 const COUNTS = {};
 for (const id in DICTS) COUNTS[id] = DICTS[id].split('\n').filter(Boolean).length;
 
@@ -29,6 +32,7 @@ const newSeed = () => Math.floor(RNG() * 4294967296) >>> 0;
 const DEFAULT_SETUP = { names: ['', '', '', ''], sel: null, wordLang: 'both', words: 40, explain: 60, extra: 10 };
 const PRESETS = { words: [20, 30, 40, 60, 100], explain: [20, 30, 45, 60, 90], extra: [0, 5, 10, 15, 20] };
 const RANGE = { words: [5, 300, 5], explain: [5, 300, 5], extra: [0, 60, 1] };
+const MAX_GAMES = 5, MAX_SETUPS = 10;
 
 const S = {
   screen: 'start',
@@ -37,9 +41,11 @@ const S = {
   game: null,
   menu: false,
   custom: {},
-  err: '',
   flash: false,
   popWord: null,
+  autoPause: '',   // why the current pause started by itself: 'hidden' | 'back'
+  undo: null,
+  demo: null,      // demo mode keeps its saves in memory and never touches storage
 };
 
 function defaultSel() {
@@ -47,8 +53,8 @@ function defaultSel() {
   const mid = have.filter(id => id.endsWith('.12'));
   return mid.length ? mid : have;
 }
-function loadSetup() {
-  const s = Object.assign({}, DEFAULT_SETUP, Store.get('setup', {}));
+function normalizeSetup(src) {
+  const s = Object.assign({}, DEFAULT_SETUP, src || {});
   if (!Array.isArray(s.names) || s.names.length < 2) s.names = DEFAULT_SETUP.names.slice();
   s.names = s.names.slice(0, LIMITS.maxPlayers).map(n => String(n || ''));
   if (!Array.isArray(s.sel)) s.sel = defaultSel();
@@ -63,18 +69,45 @@ function loadSetup() {
 }
 // "New game": defaults; remembered names are offered as tags, so start with two empty fields
 function freshSetup() {
-  const memory = nameMemory();
-  return Object.assign({}, DEFAULT_SETUP, { names: memory.length ? ['', ''] : DEFAULT_SETUP.names.slice(), sel: defaultSel() });
+  return normalizeSetup({ names: nameMemory().length ? ['', ''] : DEFAULT_SETUP.names.slice(), sel: defaultSel() });
 }
 function nameMemory() {
-  if (S.demoNames) return S.demoNames; // demo mode never touches the saved memory
+  if (S.demo) return S.demo.names;
   const m = Store.get('names', null);
   return Array.isArray(m) ? m.filter(n => typeof n === 'string' && n.trim()) : [];
 }
-function lastSetup() {
-  const s = Store.get('setup', null);
-  if (!s || !Array.isArray(s.names) || s.names.length < 2 || !Array.isArray(s.sel) || !s.sel.some(id => DICTS[id])) return null;
-  return loadSetup();
+
+// ---------- saves: several unfinished games and previous setups ----------
+const setupSig = s => JSON.stringify([normalizedNames(s.names), s.sel.slice().sort(), s.wordLang, s.words, s.explain, s.extra]);
+function listGames() {
+  if (S.demo) return S.demo.games;
+  const list = Store.get('games', []);
+  return (Array.isArray(list) ? list : []).filter(g => g && g.v === 1 && Array.isArray(g.players) && Array.isArray(g.words) && Array.isArray(g.hat) && !g.over);
+}
+function listSetups() {
+  if (S.demo) return S.demo.setups;
+  const list = Store.get('setups', []);
+  return (Array.isArray(list) ? list : []).filter(s => s && Array.isArray(s.names) && Array.isArray(s.sel) && s.sel.some(id => DICTS[id]));
+}
+function putGames(list) { if (S.demo) S.demo.games = list; else Store.set('games', list.slice(0, MAX_GAMES)); }
+function putSetups(list) { if (S.demo) S.demo.setups = list; else Store.set('setups', list.slice(0, MAX_SETUPS)); }
+function saveGame() {
+  const g = S.game;
+  if (!g) return;
+  g.id = g.id || g.seed;
+  const others = listGames().filter(x => x.id !== g.id);
+  putGames(g.over ? others : [Object.assign({}, g, { savedAt: Date.now() })].concat(others));
+}
+function rememberSetup(st) {
+  const sig = setupSig(st);
+  putSetups([Object.assign({}, st, { id: sig, savedAt: Date.now() })].concat(listSetups().filter(s => s.id !== sig)));
+}
+// One-time move from the single "game"/"setup" saves of earlier versions
+function migrateSaves() {
+  const g = Store.get('game', null), s = Store.get('setup', null);
+  if (g && g.v === 1 && !g.over) { g.id = g.id || g.seed; Store.set('games', [g].concat(listGames().filter(x => x.id !== g.id))); }
+  if (s && Array.isArray(s.names) && Array.isArray(s.sel)) { const n = normalizeSetup(s); Store.set('setups', [Object.assign(n, { id: setupSig(n), savedAt: Date.now() })].concat(listSetups())); }
+  Store.del('game'); Store.del('setup');
 }
 
 // ---------- texts ----------
@@ -88,6 +121,7 @@ const pl = (n, formsKey) => n + ' ' + plural(S.ui.lang, n, (TEXT[S.ui.lang] || T
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const up = s => String(s).toLocaleUpperCase(S.ui.lang === 'ru' ? 'ru' : 'en');
 const themeName = th => (S.ui.lang === 'en' ? THEME_EN[th.id] : th.short) || th.title;
+const groupName = gr => (S.ui.lang === 'en' ? gr.en : gr.title);
 const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const emo = c => `<i class="e">${c}</i>`;
 
@@ -107,6 +141,27 @@ function poolSize(sel) {
   const key = sel.slice().sort().join(',');
   if (poolCache.key !== key) poolCache = { key, size: buildPool(DICTS, sel).length };
   return poolCache.size;
+}
+
+// Expected length of a game for the settings screen. The pace (words per minute of explaining)
+// is learned from finished games on this phone; 4 per minute until then.
+function estimate(st) {
+  const words = Math.min(st.words, poolSize(st.sel)) || 0;
+  const pace = Math.max(1, Number(Store.get('pace', 4)) || 4);
+  const perTurn = Math.max(1, pace * st.explain / 60);
+  const turns = Math.max(1, Math.ceil(words / perTurn));
+  const minutes = Math.max(1, Math.round(turns * (st.explain + st.extra + 25) / 60));
+  const n = normalizedNames(st.names).length;
+  const lo = Math.floor(turns / n), hi = Math.ceil(turns / n);
+  const each = lo === hi ? pl(lo, 'timesForms') : `${lo}–${pl(hi, 'timesForms')}`;
+  return t('cons', { t: pl(turns, 'turnForms'), m: minutes, e: each });
+}
+function learnPace(g) {
+  const turns = g.history.length, guessed = guessedCount(g);
+  if (S.demo || turns < 2 || !g.explainSec) return;
+  const pace = guessed / turns * 60 / g.explainSec;
+  const old = Number(Store.get('pace', pace)) || pace;
+  Store.set('pace', Math.round((old * 0.5 + pace * 0.5) * 10) / 10);
 }
 
 // ---------- sound, vibration, screen ----------
@@ -214,30 +269,37 @@ const Confetti = {
   },
 };
 
-// ---------- game save ----------
-function saveGame() { if (S.game) Store.set('game', Object.assign({}, S.game, { savedAt: Date.now() })); }
-function loadGame() {
-  const g = Store.get('game', null);
-  if (!g || g.v !== 1 || !Array.isArray(g.players) || !Array.isArray(g.words) || !Array.isArray(g.hat)) return null;
-  return restore(g, g.savedAt || Date.now());
-}
-
 // ---------- markup snippets ----------
 const HAT = cls => `<svg class="${cls || ''}" aria-hidden="true"><use href="#hat"/></svg>`;
 const soundBtn = () => `<button class="ic" data-act="sound" aria-label="${t('sound')}"><svg><use href="#${S.ui.sound ? 'snd' : 'sndoff'}"/></svg></button>`;
-const iconBtn = (act, inner, label) => `<button class="ic" data-act="${act}" aria-label="${esc(label || act)}">${inner}</button>`;
+const iconBtn = (act, inner, label, v) => `<button class="ic" data-act="${act}"${v ? ` data-v="${v}"` : ''} aria-label="${esc(label || act)}">${inner}</button>`;
 const PAUSE_ICON = '<i></i><i></i>';
 const SP = '<span class="sp"></span>';
 function top(left, title, sub) {
   return `<div class="top">${left}<div class="tt"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</div>${soundBtn()}</div>`;
 }
-function band(color, emoji, title, clock, barPct, extra) {
-  const bar = barPct == null ? '' : `<div class="bar"><i id="bar" style="width:${barPct}%"></i></div>`;
-  const clk = clock == null ? '' : `<div class="clock" id="clock">${clock}</div>`;
-  return `<div class="band ${color} ${extra || ''}"><div class="band-row"><div class="band-t">${emo(emoji)}<span>${title}</span></div>${clk}</div>${bar}</div>`;
+// The turn ribbon: explain part, 🔔, answer-only part, double bell; the cursor shows "we are here"
+function ribbon(mainS, extraS, pos, opts) {
+  const o = opts || {}, total = mainS + extraS, p = Math.min(1, Math.max(0, pos / total)) * 100;
+  const extra = extraS ? `<i class="o${o.pulse ? ' pulse' : ''}" style="flex:${extraS}"></i>` : '';
+  const bell = extraS ? `<span class="mk" style="left:${(mainS / total * 100).toFixed(1)}%">\u{1F514}</span>` : '';
+  return `<div class="rib" aria-hidden="true"><i class="g" style="flex:${mainS}"></i>${extra}`
+    + `<span class="past" id="past" style="width:${p.toFixed(1)}%"></span>${bell}<span class="mk end" style="left:100%">${BELL2}</span>`
+    + `<span class="stop${o.stop ? ' on' : ''}"></span><span class="cur" id="cur" style="left:${p.toFixed(1)}%"></span></div>`;
 }
-const role = (kind, emoji, name, status) =>
-  `<div class="role ${kind}">${emo(emoji)}<div><div class="nm">${esc(name)}</div><div class="st">${status}</div></div></div>`;
+function band(color, icon, title, clock, rib, extraCls) {
+  const clk = clock == null ? '' : `<div class="clock" id="clock">${clock}</div>`;
+  return `<div class="band ${color} ${extraCls || ''}"><div class="band-row"><div class="band-t">${emo(icon)}<span>${title}</span></div>${clk}</div>${rib || ''}</div>`;
+}
+// The turn as a legend: [🗣️🙋 60 s] 🔔 [🤐🙋 10 s] 🔔🔔 [🤐🤐 yes/no?]
+function legend(mainS, extraS) {
+  const g = `<div class="lc g">${emo(E.SPEAK)}${emo(E.HAND)}<br>${t('sec', { s: mainS })}</div>`;
+  const o = extraS ? `<span class="sg">${E.BELL}</span><div class="lc o">${emo(E.ZIP)}${emo(E.HAND)}<br>${t('sec', { s: extraS })}</div>` : '';
+  const r = `<span class="sg">${BELL2}</span><div class="lc r">${emo(E.ZIP)}${emo(E.ZIP)}<br>${t('yesNo')}</div>`;
+  return `<div class="legend3 ${extraS ? '' : 'two'}" id="legend">${g}${o}${r}</div>`;
+}
+const role = (kind, icon, name, status) =>
+  `<div class="role ${kind}">${emo(icon)}<div><div class="nm">${esc(name)}</div><div class="st">${status}</div></div></div>`;
 const roles = (a, b) => `<div class="roles">${a}${b}</div>`;
 function wordParts(w, lang) {
   if (lang === 'en') return [['en', w.en]];
@@ -250,28 +312,33 @@ function cardHtml(w, lang, pop) {
     `<div class="lang">${parts.length > 1 ? `<span class="lg">${l.toUpperCase()}</span>` : ''}<div class="word" lang="${l}">${esc(s)}</div></div>`).join('')}</div>`;
 }
 const hatMeta = n => `<span>${HAT()} ${t('inHat', { n: `<b>${n}</b>` })}</span>`;
+const MEDALS = ['\u{1F947}', '\u{1F948}', '\u{1F949}'];
+const FLOWERS = ['\u{1F338}', '\u{1F33C}', '\u{1F337}', '\u{1F33B}', '\u{1F33A}'];
+const medal = (place, i) => MEDALS[place - 1] || FLOWERS[i % FLOWERS.length];
+
+// Time to the next signal and its icon, for the pause screen
+function untilNext(g, ph) {
+  return `${fmt(ph.left)}<small>${t('until')} ${ph.phase === 'main' && g.extraSec ? E.BELL : BELL2}</small>`;
+}
 
 // ---------- screens ----------
 const SCREENS = {
   start() {
-    const g = S.game && !S.game.over ? S.game : null;
-    const last = lastSetup();
-    const L = S.ui.lang;
-    let main = '';
+    const L = S.ui.lang, games = listGames(), setups = listSetups();
     // Saves can be deleted: swipe left on touch screens, ✕ with a mouse; an undo toast follows
-    const deletable = (kind, btn) => `<div class="swipe" data-kind="${kind}"><div class="swipe-bg" aria-hidden="true">${emo(E.TRASH)}${t('delete')}</div>${btn}<button class="del" data-act="del-save" data-kind="${kind}" aria-label="${esc(t('deleteLabel'))}">✕</button></div>`;
-    if (g) main += deletable('game', `<button class="btn ink" data-act="continue">${t('continue')}<small>${t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g) })}</small></button>`);
-    if (last) {
-      const names = normalizedNames(last.names).join(', ');
-      const sub = `${names} · ${pl(last.sel.length, 'dictForms')} · ${pl(last.words, 'wordForms')}`;
-      main += deletable('setup', `<button class="btn ${g ? 'ghost' : 'ink'}" data-act="repeat">${t('repeat')}<small>${esc(sub)}</small></button>`);
-    }
-    main += `<button class="btn ${g || last ? 'ghost' : 'ink'}" data-act="new">${t('newGame')}</button>`;
-    if (S.undo) main += `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>`;
-    return `<div class="scr">
+    const item = (kind, id, cls, act, title, sub) => `<div class="swipe" data-kind="${kind}" data-id="${esc(id)}"><div class="swipe-bg" aria-hidden="true">${emo(E.TRASH)}${t('delete')}</div>`
+      + `<button class="btn sv ${cls}" data-act="${act}" data-id="${esc(id)}"><b>${title}</b><small>${esc(sub)}</small></button>`
+      + `<button class="del" data-act="del-save" data-kind="${kind}" data-id="${esc(id)}" aria-label="${esc(t('deleteLabel'))}">✕</button></div>`;
+    const items = games.map(g => item('game', g.id, 'go', 'continue', t('continueItem'),
+      t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g), names: g.players.map(p => p.name).join(', ') })))
+      .concat(setups.map(s => item('setup', s.id, '', 'repeat', t('repeatItem'),
+        `${normalizedNames(s.names).join(', ')} · ${pl(s.sel.filter(id => DICTS[id]).length, 'dictForms')} · ${pl(s.words, 'wordForms')}`)));
+    const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves ${items.length > 2 ? 'more' : ''}">${items.join('')}</div>` : '';
+    const toast = S.undo ? `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>` : '';
+    return `<div class="scr start">
       <div class="top wide"><span class="seg"><button data-act="ui-lang" data-v="ru" class="${L === 'ru' ? 'on' : ''}">RU</button><button data-act="ui-lang" data-v="en" class="${L === 'en' ? 'on' : ''}">EN</button></span><span></span>${soundBtn()}</div>
       <div class="grow col">${HAT('hat-xl')}<h1 class="logo">${t('appName')}</h1><p class="tag">${t('tagline')}</p></div>
-      <div class="foot">${main}<button class="link" data-act="go" data-v="rules">${t('howTo')}</button></div>
+      <div class="foot"><button class="btn ink" data-act="new">${t('newGame')}</button>${saves}${toast}<button class="link" data-act="go" data-v="rules">${t('howTo')}</button></div>
     </div>`;
   },
 
@@ -280,11 +347,12 @@ const SCREENS = {
     const dups = dupIndexes(names);
     const rows = names.map((n, i) => `<div class="prow"><i>${i + 1}</i><input class="inp ${dups.has(i) ? 'bad' : ''}" data-i="${i}" value="${esc(n)}" placeholder="${esc(t('playerN', { n: i + 1 }))}" maxlength="${LIMITS.maxName}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i < names.length - 1 ? 'next' : 'done'}"><button class="x" data-act="del-player" data-i="${i}" aria-label="✕" ${names.length <= LIMITS.minPlayers ? 'disabled' : ''}>✕</button></div>`).join('');
     return `<div class="scr">
-      ${top(iconBtn('go', '←', t('back')).replace('data-act="go"', 'data-act="go" data-v="start"'), t('playersTitle'), t('step', { a: 1 }))}
+      ${top(iconBtn('go', '←', t('back'), 'start'), t('playersTitle'), t('step', { a: 1 }))}
       <div class="body">
-        <div class="note">${emo(E.PEOPLE)} ${t(memory.length ? 'playersNoteTags' : 'playersNote')}</div>
-        ${rows}
-        <div class="pair"><button class="btn sm ghost" data-act="add-player" ${names.length >= LIMITS.maxPlayers ? 'disabled' : ''}>${t('add')}</button><button class="btn sm ghost" data-act="shuffle">${t('shuffle')}</button></div>
+        <p class="lhead">${t('circleHead')}</p>
+        <div class="circlelist">${rows}</div>
+        <p class="backto">${t('backTo1', { n: names.length })}</p>
+        <button class="btn sm ghost" data-act="add-player" ${names.length >= LIMITS.maxPlayers ? 'disabled' : ''}>${t('add')}</button>
         ${memory.length ? `<div class="lbl">${t('knownNames')}</div><div class="tags">${memory.map(n => `<span class="ntag ${hasName(names, n) ? 'on' : ''}" data-n="${esc(n)}"><button class="tx" data-act="tag" data-n="${esc(n)}">${esc(n)}</button><button class="xx" data-act="forget" data-n="${esc(n)}" aria-label="${esc(t('forget'))} ${esc(n)}">✕</button></span>`).join('')}</div>` : ''}
       </div>
       <div class="foot">
@@ -298,23 +366,25 @@ const SCREENS = {
   dicts() {
     const sel = new Set(S.setup.sel);
     const head = `<div class="gr h"><span class="all">${t('topic')}</span>${AGES.map(a => `<button class="agecol" data-act="col" data-age="${a}">${a}+</button>`).join('')}</div>`;
-    const rows = THEMES.themes.filter(th => AGES.some(a => DICTS[th.id + '.' + a])).map(th => {
-      const cells = AGES.map(a => {
-        const id = th.id + '.' + a;
-        if (!DICTS[id]) return '<span class="bx na"></span>';
-        return `<button class="bx ${sel.has(id) ? 'on' : ''}" data-act="cell" data-id="${id}" aria-label="${esc(themeName(th))} ${a}+"></button>`;
+    const groups = (THEMES.groups || [{ id: '', title: '', en: '' }]).map(gr => {
+      const themes = THEMES.themes.filter(th => (th.group || '') === gr.id && AGES.some(a => DICTS[th.id + '.' + a]));
+      if (!themes.length) return '';
+      const rows = themes.map(th => {
+        const cells = AGES.map(a => {
+          const id = th.id + '.' + a;
+          if (!DICTS[id]) return '<span class="bx none"></span>';
+          return `<button class="bx ${sel.has(id) ? 'on' : ''}" data-act="cell" data-id="${id}" aria-label="${esc(themeName(th))} ${a}+"></button>`;
+        }).join('');
+        return `<div class="gr"><button class="th" data-act="row" data-theme="${th.id}">${emo(th.emoji)}${esc(themeName(th))}</button>${cells}</div>`;
       }).join('');
-      return `<div class="gr ${th.id === 'systems' || th.id === 'mind' ? 'star' : ''}"><button class="th" data-act="row" data-theme="${th.id}">${emo(th.emoji)}${esc(themeName(th))}</button>${cells}</div>`;
+      return (gr.id ? `<div class="gr gh"><button class="th" data-act="group" data-group="${gr.id}">${emo(gr.emoji)}${esc(groupName(gr))}</button></div>` : '') + rows;
     }).join('');
-    const words = S.setup.sel.reduce((n, id) => n + (COUNTS[id] || 0), 0);
+    const words = poolSize(S.setup.sel);
     return `<div class="scr">
-      ${top(iconBtn('go', '←', t('back')).replace('data-act="go"', 'data-act="go" data-v="players"'), t('dictsTitle'), t('step', { a: 2 }))}
-      <div class="body">
-        <div class="dgrid">${head}${rows}</div>
-        <p class="hint">${t('dictsHint')}</p>
-      </div>
+      ${top(iconBtn('go', '←', t('back'), 'players'), t('dictsTitle'), t('step', { a: 2 }))}
+      <div class="sum top"><span>${t('selected', { k: S.setup.sel.length, n: pl(words, 'wordForms') })}</span><button class="link" data-act="clear">${t('clear')}</button></div>
+      <div class="body"><div class="dgrid">${head}${groups}</div></div>
       <div class="foot">
-        <div class="sum"><span>${t('selected', { k: S.setup.sel.length, n: words })}</span><button class="link" data-act="clear">${t('clear')}</button></div>
         <button class="btn ink" data-act="go" data-v="settings" ${S.setup.sel.length ? '' : 'disabled'}>${S.setup.sel.length ? t('nextSettings') : t('needDict')}</button>
       </div>
     </div>`;
@@ -332,7 +402,7 @@ const SCREENS = {
     };
     const wl = st.wordLang;
     return `<div class="scr">
-      ${top(iconBtn('go', '←', t('back')).replace('data-act="go"', 'data-act="go" data-v="dicts"'), t('settingsTitle'), t('step', { a: 3 }))}
+      ${top(iconBtn('go', '←', t('back'), 'dicts'), t('settingsTitle'), t('step', { a: 3 }))}
       <div class="body">
         <div class="dsum">${emo(E.BOOKS)}<div><b>${pl(st.sel.length, 'dictForms')}</b><br>${t('wordsCard', { n: pl(size, 'wordForms') })}</div><button class="link" data-act="go" data-v="dicts">${t('change')}</button></div>
         <div class="lbl">${emo(E.GLOBE)}${t('wordLang')}</div>
@@ -340,26 +410,27 @@ const SCREENS = {
         <div class="lbl">${emo(E.HAT)}${t('wordsInHat')}</div>
         ${chips('words')}
         ${st.words > size ? `<p class="hint">${t('onlyWords', { n: pl(size, 'wordForms') })}</p>` : ''}
-        <div class="lbl">${emo(E.TIMER)}${t('explainTime')}</div>
+        <div class="lbl"><span class="dot g"></span>${emo(E.SPEAK)}${t('explainTime')}</div>
         ${chips('explain')}
-        <div class="lbl">${emo(E.BELL)}${t('extraTime')}</div>
+        <div class="lbl"><span class="dot o"></span>${emo(E.BELL)}${t('extraTime')}</div>
         ${chips('extra')}
-        <p class="hint">${t('extraHint')}</p>
+        ${legend(st.explain, st.extra)}
       </div>
-      <div class="foot"><button class="btn ink" data-act="start-game" ${size ? '' : 'disabled'}>${t('startGame')}</button></div>
+      <div class="foot"><div class="cons" id="cons">${estimate(st)}</div><button class="btn ink" data-act="start-game" ${size ? '' : 'disabled'}>${t('startGame')}</button></div>
     </div>`;
   },
 
   handoff() {
     const g = S.game, P = g.players, { e, g: gu } = pairFor(g, g.t);
     return `<div class="scr dark handoff">
-      ${top(iconBtn('menu', '≡', t('menu')), t('turn', { n: turnNo(g) }), t('inHat', { n: g.hat.length }))}
-      ${band('grey', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), 100)}
-      <div class="spot"><div class="circle">${HAT()}</div></div>
+      ${top(iconBtn('menu', '≡', t('menu')), t('turn', { n: turnNo(g) }))}
+      ${band('grey', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), ribbon(g.explainSec, g.extraSec, 0))}
+      ${legend(g.explainSec, g.extraSec)}
+      <div class="spot"><div class="circle"><div class="hatn">${HAT()}<b>${g.hat.length}</b></div></div></div>
       <p class="over">${emo(E.PHONE)}${t('phoneTo')}</p>
       <h2 class="bigname">${esc(P[e].name)}</h2>
-      ${roles(role('wait', E.SPEAK, P[e].name, t('explains')), role('wait', E.HAND, P[gu].name, t('answers')))}
-      <div class="rules"><p>${emo(E.SPEAK)}<span>${t('rule1')}</span></p><p>${emo(E.NO)}<span>${t('rule2')}</span></p><p>${emo(E.SHH)}<span>${t('rule3')}</span></p></div>
+      <p class="answer">${emo(E.HAND)} ${t('answering')} <b>${esc(up(P[gu].name))}</b></p>
+      <p class="ruleline">${emo(E.NO)} ${t('rulesLine')}</p>
       <button class="btn gold" data-act="start-turn">${esc(t('imStart', { name: up(P[e].name) }))}</button>
       <button class="link mut" data-act="skip-turn">${t('skipTurn')}</button>
     </div>`;
@@ -367,19 +438,21 @@ const SCREENS = {
 
   turn() {
     const g = S.game, tr = g.turn, P = g.players, ex = P[tr.e].name, gu = P[tr.g].name;
+    const now = Date.now(), ph = phaseOf(g, now), pos = elapsed(tr, now) / 1000;
     if (tr.paused) {
-      const ph = phaseOf(g, Date.now());
-      return `<div class="scr turn">
+      const note = S.autoPause ? `<p class="ruleline">${t(S.autoPause === 'back' ? 'autoBack' : 'autoHidden')}</p>` : '';
+      return `<div class="scr turn dark paused">
         ${top(SP, t('turn', { n: tr.no }))}
-        ${band('grey', E.PAUSE, t('paused'), fmt(ph.left), Math.round(100 * ph.left / ph.total))}
-        ${roles(role('wait', E.PAUSE, ex, t('paused').toLocaleLowerCase()), role('wait', E.PAUSE, gu, t('paused').toLocaleLowerCase()))}
+        ${band('grey', E.PAUSE, t('paused'), untilNext(g, ph), ribbon(g.explainSec, g.extraSec, pos))}
+        <p class="answer">${t('resumeTo')} ${emo(E.SPEAK)} <b>${esc(up(ex))}</b> → ${emo(E.HAND)} <b>${esc(up(gu))}</b></p>
+        ${note}
         <div class="wordcard closed">${HAT()}<p>${t('wordHidden')}</p></div>
-        <div class="acts"><button class="btn ink" data-act="resume">${t('resumeTurn')}</button>
+        <div class="acts"><button class="btn gold" data-act="resume">${t('resumeTurn')}</button>
         <div class="pair"><button class="btn sm ghost" data-act="end-turn">${t('endTurn')}</button><button class="btn sm ghost" data-act="end-game">${t('endGame')}</button></div>
         <button class="link" data-act="go" data-v="start">${t('toMenu')}</button></div>
       </div>`;
     }
-    const now = Date.now(), ph = phaseOf(g, now), key = phaseKey(g, ph);
+    const key = phaseKey(g, ph);
     S.phaseKey = key;
     const w = g.words[tr.word];
     const pop = S.popWord !== tr.word;
@@ -387,12 +460,11 @@ const SCREENS = {
     const flash = S.flash ? 'flash' : '';
     S.flash = false;
     const guessed = tr.log.filter(r => r.ok).length;
-    const pct = Math.round(100 * ph.left / ph.total);
     if (ph.phase === 'main') {
       const hurry = key === 'main-h';
       return `<div class="scr turn">
         ${top(iconBtn('pause', PAUSE_ICON, t('paused')), t('turn', { n: tr.no }))}
-        ${band('green', hurry ? E.HOURGLASS : E.SPEAK, hurry ? t('soon') : t('explainNow'), fmt(ph.left), pct, (hurry ? 'hurry ' : '') + flash)}
+        ${band('green', E.SPEAK, t('explainNow'), fmt(ph.left), ribbon(g.explainSec, g.extraSec, pos, { pulse: hurry }), (hurry ? 'hurry ' : '') + flash)}
         ${roles(role('ok', E.SPEAK, ex, t('talks')), role('ok', E.HAND, gu, t('answers')))}
         ${cardHtml(w, g.wordLang, pop)}
         <div class="meta"><span>${t('guessedN', { n: guessed })}</span>${hatMeta(g.hat.length)}</div>
@@ -402,25 +474,24 @@ const SCREENS = {
     if (ph.phase === 'extra') {
       return `<div class="scr turn t-orange">
         ${top(iconBtn('pause', PAUSE_ICON, t('paused')), t('turn', { n: tr.no }))}
-        ${band('orange', E.BELL, t('stopAnswer'), fmt(ph.left), pct, flash)}
+        ${band('orange', E.BELL, t('quietAnswer'), fmt(ph.left), ribbon(g.explainSec, g.extraSec, pos), flash)}
         ${roles(role('no', E.ZIP, ex, t('noTalk')), role('ok', E.HAND, gu, t('answers')))}
         ${cardHtml(w, g.wordLang, pop)}
-        <div class="meta"><span>${t('noNew')}</span>${hatMeta(g.hat.length)}</div>
-        <div class="actions"><button class="btn ok" data-act="guess">${t('gotIt')}</button></div>
+        <div class="actions"><button class="btn ok" data-act="guess">${t('gotIt')}<small>${t('andTurnEnds')}</small></button></div>
       </div>`;
     }
     return `<div class="scr turn t-red">
       ${top(SP, t('turn', { n: tr.no }))}
-      ${band('red', E.ALARM, t('timeUp'), fmt(0), 0, flash)}
+      ${band('red', BELL2, t('timeUp'), fmt(0), ribbon(g.explainSec, g.extraSec, g.explainSec + g.extraSec, { stop: true }), flash)}
       ${roles(role('no', E.ZIP, ex, t('noTalk')), role('no', E.ZIP, gu, t('noAnswer')))}
       ${cardHtml(w, g.wordLang, pop)}
-      <p class="ask">${t('didGuess')}</p>
+      <p class="ask">${t('didGuess', { name: esc(up(gu)) })}</p>
       <div class="actions yn"><button class="btn no" data-act="answer" data-v="0">${t('no')}<small>${t('noSub')}</small></button><button class="btn ok" data-act="answer" data-v="1">${t('yes')}<small>${t('yesSub')}</small></button></div>
     </div>`;
   },
 
   summary() {
-    const g = S.game, tr = g.turn, P = g.players;
+    const g = S.game, tr = g.turn, P = g.players, n = P.length;
     const ok = tr.log.filter(r => r.ok).length;
     const hatN = hatAfterTurn(g);
     const rows = tr.log.map((r, i) => {
@@ -434,19 +505,32 @@ const SCREENS = {
       next = `<p class="next"><b>${t('hatEmpty')}</b></p>`;
       btn = `<button class="btn ink" data-act="confirm">${t('toResults')}</button>`;
     } else {
-      const np = pairFor(g, g.t + 1);
-      next = `<p class="next">${t('next')} ${emo(E.SPEAK)}<b>${esc(P[np.e].name)}</b> → ${emo(E.HAND)}<b>${esc(P[np.g].name)}</b></p>`;
+      // Who is next, in the same role cards as on the phone handoff, and the round as a chain
+      const nt = g.t + 1, np = pairFor(g, nt), start = nt - (nt % n);
+      const done = new Set();
+      for (let k = start; k < nt; k++) done.add(pairFor(g, k).e);
+      const first = pairFor(g, start).e;
+      const chain = Array.from({ length: n }, (_, i) => (first + i) % n).map(i => {
+        const cls = i === np.e ? 'next' : done.has(i) ? 'done' : '';
+        const mark = i === np.e ? `${E.PHONE} ` : done.has(i) ? '✓ ' : '';
+        return `<span class="tk ${cls}">${mark}${esc(P[i].name)}</span>`;
+      }).join('<b>→</b>') + '<b>↩</b>';
+      next = `<div class="round"><h4>${t('nextTurn')}</h4>
+        ${roles(role('wait nx', E.SPEAK, P[np.e].name, t('explains')), role('wait na', E.HAND, P[np.g].name, t('answers')))}
+        <div class="track">${chain}</div>
+        <p class="trk">${t('roundLine', { r: Math.floor(nt / n) + 1, d: nt % n, n, h: hatN })}</p></div>`;
       btn = `<button class="btn ink" data-act="confirm">${esc(t('passTo', { name: up(P[np.e].name) }))}</button>`;
     }
     return `<div class="scr">
-      ${top(SP, t('summaryTitle', { n: tr.no }), t('inHat', { n: hatN }))}
+      ${top(SP, t('summaryTitle', { n: tr.no }))}
       ${band('ink', E.DONE, t('turnOver'))}
       ${roles(`<div class="role pts">${emo(E.SPEAK)}<div><div class="nm">${esc(P[tr.e].name)}</div><div class="st">+${ok}</div></div></div>`,
               `<div class="role pts">${emo(E.HAND)}<div><div class="nm">${esc(P[tr.g].name)}</div><div class="st">+${ok}</div></div></div>`)}
       <div class="body">
         ${rows ? `<div class="list">${rows}</div><p class="fnote">${t('fixHint')}</p>` : `<p class="fnote">${t('noWords')}</p>`}
+        ${next}
       </div>
-      <div class="foot">${next}${btn}</div>
+      <div class="foot">${btn}</div>
     </div>`;
   },
 
@@ -459,13 +543,21 @@ const SCREENS = {
     if (g.players.length === 2) head = `<p class="over">${emo(E.HANDS)}${t('together')}</p><h2>${pl(guessed, 'wordForms')}</h2>`;
     else if (winners.length > 1) head = `<p class="over">${emo(E.TROPHY)}${t('tie')}</p><h2>${winners.map(p => esc(p.name)).join(', ')}</h2>`;
     else head = `<p class="over">${emo(E.TROPHY)}${t('firstPlace')}</p><h2>${esc(winners[0].name)}</h2>`;
-    const rows = r.map((p, i) => `<div class="tr"><i class="md" aria-label="${p.place}">${medal(p.place, i)}</i><b>${esc(p.name)}</b><span>${p.ex === maxEx && maxEx > 0 ? `<span class="mx">${p.ex}</span>` : p.ex}</span><span>${p.gu === maxGu && maxGu > 0 ? `<span class="mx">${p.gu}</span>` : p.gu}</span><strong>${p.total}</strong></div>`).join('');
+    const rows = r.map((p, i) => `<div class="tr"><i class="md" aria-label="${p.place}">${medal(p.place, i)}</i><b>${esc(p.name)}<span class="turns">${pl(p.turns, 'turnForms')}</span></b><span>${p.ex === maxEx && maxEx > 0 ? `<span class="mx">${p.ex}</span>` : p.ex}</span><span>${p.gu === maxGu && maxGu > 0 ? `<span class="mx">${p.gu}</span>` : p.gu}</span><strong>${p.total}</strong></div>`).join('');
+    // Honest about unequal turns: different scores may come from fewer turns, not from playing worse
+    const maxT = Math.max(...r.map(p => p.turns)), fewer = r.filter(p => p.turns < maxT);
+    let fair = '';
+    if (fewer.length) {
+      const diffs = new Set(fewer.map(p => maxT - p.turns));
+      fair = diffs.size === 1 ? t('fairNote', { names: fewer.map(p => esc(p.name)).join(', '), d: pl([...diffs][0], 'timesForms') }) : t('fairGeneric');
+    }
     const sub = t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') });
     return `<div class="scr">
-      ${top(iconBtn('go', '⌂', t('toMenu')).replace('data-act="go"', 'data-act="go" data-v="start"'), t('gameOver'), sub)}
+      ${top(iconBtn('go', '⌂', t('toMenu'), 'start'), t('gameOver'), sub)}
       <div class="body">
         <div class="grow col win">${HAT()}${head}</div>
         <div class="table"><div class="tr h"><i></i><b class="tl">${t('player')}</b><span>${emo(E.SPEAK)}</span><span>${emo(E.HAND)}</span><span class="tl">${t('total')}</span></div>${rows}</div>
+        ${fair ? `<p class="tnote">${fair}</p>` : ''}
         <p class="tnote">${t('legend')}${g.hat.length ? ' · ' + t('leftInHat', { n: g.hat.length }) : ''}</p>
       </div>
       <div class="foot">
@@ -476,14 +568,19 @@ const SCREENS = {
   },
 
   rules() {
+    const st = S.setup || normalizeSetup(listSetups()[0] || {});
     return `<div class="scr">
-      ${top(iconBtn('go', '←', t('back')).replace('data-act="go"', 'data-act="go" data-v="start"'), t('rulesTitle'))}
+      ${top(iconBtn('go', '←', t('back'), 'start'), t('rulesTitle'))}
       <div class="body">
         <div class="step w">${emo(E.PHONE)}<div><b>${t('r1t')}</b>${t('r1')}</div></div>
-        <div class="step g">${emo(E.GO)}<div><b>${t('r2t')}</b>${t('r2')}</div></div>
-        <div class="step o">${emo(E.BELL)}<div><b>${t('r3t')}</b>${t('r3')}</div></div>
-        <div class="step r">${emo(E.ALARM)}<div><b>${t('r4t')}</b>${t('r4')}</div></div>
-        <div class="rules light"><p>${emo(E.SPEAK)}<span>${t('can')}</span></p><p>${emo(E.NO)}<span>${t('cant')}</span></p><p>${emo(E.HAT)}<span>${t('stays')}</span></p></div>
+        <div class="step g">${emo(E.SPEAK)}<div><b>${t('r2t', { s: st.explain })}</b>${t('r2')}</div></div>
+        ${st.extra ? `<p class="conn">${emo(E.BELL)} ${t('signal')}</p>
+        <div class="step o">${emo(E.ZIP)}<div><b>${t('r3t', { s: st.extra })}</b>${t('r3')}</div></div>` : ''}
+        <p class="conn">${emo(BELL2)} ${t('double')}</p>
+        <div class="step r"><i class="e b2w">${BELL2}</i><div><b>${t('r4t')}</b>${t('r4')}</div></div>
+        <div class="step k">${emo(E.DONE)}<div><b>${t('r5t')}</b>${t('r5')}</div></div>
+        <p class="loop">${emo(E.LOOP)} ${t('loop')}</p>
+        <div class="rules light"><p>${emo(E.NO)}<span>${t('cant')}</span></p><p>${emo(E.HAT)}<span>${t('stays')}</span></p></div>
         <div class="note">${t('points')}</div>
       </div>
       <div class="foot"><button class="btn ink" data-act="go" data-v="start">${t('gotItBtn')}</button></div>
@@ -566,7 +663,7 @@ window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTi
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWords);
 
 // ---------- turn timer ----------
-const hurryMs = g => Math.min(10000, mainMs(g) / 3);
+const hurryMs = g => Math.min(5000, mainMs(g) / 3);
 function phaseKey(g, ph) { return ph.phase === 'main' && ph.left <= hurryMs(g) ? 'main-h' : ph.phase; }
 let timer = 0, tickSec = -1;
 // 10 updates per second: accurate enough, and easier on the battery than 60 fps
@@ -575,7 +672,7 @@ function loop() {
   timer = 0;
   const g = S.game;
   if (S.screen !== 'turn' || !g || !g.turn || g.turn.paused || g.turn.done) return;
-  const ph = phaseOf(g, Date.now()), key = phaseKey(g, ph);
+  const now = Date.now(), ph = phaseOf(g, now), key = phaseKey(g, ph);
   if (key !== S.phaseKey) {
     if (key === 'extra') { Snd.signal(); S.flash = true; }
     else if (key === 'over') { Snd.double(); S.flash = true; }
@@ -585,8 +682,10 @@ function loop() {
   }
   const c = document.getElementById('clock');
   if (c) { const s = fmt(ph.left); if (c.textContent !== s) c.textContent = s; }
-  const b = document.getElementById('bar');
-  if (b) b.style.width = Math.round(100 * ph.left / ph.total) + '%';
+  const p = Math.min(100, elapsed(g.turn, now) / 10 / (g.explainSec + g.extraSec)).toFixed(1) + '%';
+  const cur = document.getElementById('cur'), past = document.getElementById('past');
+  if (cur) cur.style.left = p;
+  if (past) past.style.width = p;
   if (ph.phase === 'main') {
     const s = Math.ceil(ph.left / 1000);
     if (s >= 1 && s <= 5 && s !== tickSec) { tickSec = s; Snd.tick(); }
@@ -602,7 +701,7 @@ const Guard = {
 window.addEventListener('popstate', () => {
   Guard.armed = false;
   const g = S.game;
-  if (S.screen === 'turn' && g && g.turn && !g.turn.done && !g.turn.paused) { pause(g, Date.now()); saveGame(); render(); }
+  if (S.screen === 'turn' && g && g.turn && !g.turn.done && !g.turn.paused) { if (pause(g, Date.now())) S.autoPause = 'back'; saveGame(); render(); }
   else if (GAME_SCREENS.has(S.screen)) { S.menu = true; render(); }
   else if (S.screen === 'players' || S.screen === 'rules' || S.screen === 'results') { go('start'); return; }
   else if (S.screen === 'dicts') { go('players'); }
@@ -611,17 +710,15 @@ window.addEventListener('popstate', () => {
   Guard.arm();
 });
 
-const MEDALS = ['\u{1F947}', '\u{1F948}', '\u{1F949}'];
-const FLOWERS = ['\u{1F338}', '\u{1F33C}', '\u{1F337}', '\u{1F33B}', '\u{1F33A}'];
-const medal = (place, i) => MEDALS[place - 1] || FLOWERS[i % FLOWERS.length];
-
 // ---------- deleting saves on the start screen ----------
 let undoTimer = 0;
-function deleteSave(kind) {
-  const key = kind === 'game' ? 'game' : 'setup';
-  S.undo = { kind, data: Store.get(key, null) };
-  Store.del(key);
-  if (kind === 'game') S.game = null;
+function deleteSave(kind, id) {
+  const list = kind === 'game' ? listGames() : listSetups();
+  const i = list.findIndex(x => String(x.id) === String(id));
+  if (i < 0) return render();
+  S.undo = { kind, item: list[i], index: i };
+  const rest = list.slice(0, i).concat(list.slice(i + 1));
+  if (kind === 'game') { putGames(rest); if (S.game && String(S.game.id) === String(id)) S.game = null; } else putSetups(rest);
   clearTimeout(undoTimer);
   undoTimer = setTimeout(() => { S.undo = null; if (S.screen === 'start') render(); }, 6000);
   render();
@@ -630,14 +727,15 @@ function undoDelete() {
   const u = S.undo;
   if (!u) return;
   clearTimeout(undoTimer);
-  if (u.data) Store.set(u.kind === 'game' ? 'game' : 'setup', u.data);
-  if (u.kind === 'game') S.game = loadGame();
+  const list = u.kind === 'game' ? listGames() : listSetups();
+  list.splice(Math.min(u.index, list.length), 0, u.item);
+  if (u.kind === 'game') putGames(list); else putSetups(list);
   S.undo = null;
   render();
 }
 // The first time a deletable button is shown on a touch screen it nudges left once
 function hintSwipe() {
-  if (S.screen !== 'start' || Store.get('hintSwipe', false)) return;
+  if (S.screen !== 'start' || S.demo || Store.get('hintSwipe', false)) return;
   if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) return;
   const w = root.querySelector('.swipe');
   if (!w) return;
@@ -677,7 +775,7 @@ function endSwipe(e, cancel) {
   el.style.transition = 'transform .18s ease-out';
   if (remove) {
     el.style.transform = `translateX(${-w - 24}px)`;
-    setTimeout(() => deleteSave(wrap.dataset.kind), 180);
+    setTimeout(() => deleteSave(wrap.dataset.kind, wrap.dataset.id), 180);
   } else {
     el.style.transform = '';
     setTimeout(() => { el.style.transition = ''; wrap.classList.remove('dragging'); }, 200);
@@ -695,9 +793,10 @@ function startGame() {
   if (!pool.length) { go('dicts'); return; }
   const recent = Store.get('recent', []);
   const words = pickWords(pool, Math.min(st.words, pool.length), Array.isArray(recent) ? recent : [], RNG);
-  Store.set('recent', rememberWords(Array.isArray(recent) ? recent : [], words));
+  if (!S.demo) Store.set('recent', rememberWords(Array.isArray(recent) ? recent : [], words));
   S.game = newGame({ names, words, explainSec: st.explain, extraSec: st.extra, wordLang: st.wordLang, seed: newSeed() });
-  Store.set('setup', S.setup);
+  S.game.id = S.game.seed;
+  rememberSetup(st);
   saveGame();
   go('handoff');
 }
@@ -708,8 +807,13 @@ function resumeGame() {
   if (g.turn) return go(g.turn.done ? 'summary' : 'turn');
   go('handoff');
 }
+function finishGame() {
+  learnPace(S.game);
+  saveGame(); // removes the finished game from the saves
+  go('results');
+}
 function confirmEnd() {
-  if (window.confirm(t('confirmEnd'))) { endGame(S.game, Date.now()); saveGame(); go('results'); }
+  if (window.confirm(t('confirmEnd'))) { endGame(S.game, Date.now()); finishGame(); }
 }
 function setValue(key, v) {
   const [lo, hi] = RANGE[key];
@@ -721,12 +825,23 @@ const ACTIONS = {
   sound: () => { S.ui.sound = !S.ui.sound; Store.set('ui', S.ui); if (S.ui.sound) Snd.tick(); render(); },
   go: d => go(d.v),
   new: () => { S.setup = freshSetup(); go('players'); },
-  repeat: () => { S.setup = loadSetup(); go('players'); }, // same setup, prefilled, to adjust and start
-  'del-save': d => deleteSave(d.kind),
+  // "Play again": the same setup, prefilled, to adjust and start
+  repeat: d => {
+    const src = d.id ? listSetups().find(s => String(s.id) === String(d.id)) : listSetups()[0];
+    S.setup = normalizeSetup(src || (S.game && { names: S.game.players.map(p => p.name), wordLang: S.game.wordLang, words: S.game.words.length, explain: S.game.explainSec, extra: S.game.extraSec }));
+    go('players');
+  },
+  continue: d => {
+    const g = listGames().find(x => String(x.id) === String(d.id));
+    if (!g) return render();
+    S.game = restore(g, g.savedAt || Date.now());
+    S.autoPause = S.game.turn && S.game.turn.paused && !S.game.turn.done ? 'hidden' : '';
+    resumeGame();
+  },
+  'del-save': d => deleteSave(d.kind, d.id),
   undo: () => undoDelete(),
   tag: d => { S.setup.names = toggleName(S.setup.names, d.n); render(); },
-  forget: d => { if (S.demoNames) S.demoNames = forgetName(S.demoNames, d.n); else Store.set('names', forgetName(nameMemory(), d.n)); render(); },
-  continue: () => resumeGame(),
+  forget: d => { if (S.demo) S.demo.names = forgetName(S.demo.names, d.n); else Store.set('names', forgetName(nameMemory(), d.n)); render(); },
   'add-player': () => {
     if (S.setup.names.length >= LIMITS.maxPlayers) return;
     S.setup.names.push('');
@@ -735,16 +850,16 @@ const ACTIONS = {
     inputs[inputs.length - 1].focus();
   },
   'del-player': d => { if (S.setup.names.length > LIMITS.minPlayers) { S.setup.names.splice(+d.i, 1); render(); } },
-  shuffle: () => { S.setup.names = shuffle(S.setup.names, RNG); render(); },
   'to-dicts': () => {
     if (dupIndexes(S.setup.names).size) return render();
     S.setup.names = S.setup.names.map(n => n.trim().slice(0, LIMITS.maxName));
-    Store.set('names', rememberNames(nameMemory(), S.setup.names));
+    if (!S.demo) Store.set('names', rememberNames(nameMemory(), S.setup.names));
     go('dicts');
   },
   cell: d => { const s = new Set(S.setup.sel); s.has(d.id) ? s.delete(d.id) : s.add(d.id); S.setup.sel = [...s]; render(); },
   row: d => toggleMany(AGES.map(a => d.theme + '.' + a)),
   col: d => toggleMany(THEMES.themes.map(th => th.id + '.' + d.age)),
+  group: d => toggleMany(THEMES.themes.filter(th => th.group === d.group).flatMap(th => AGES.map(a => th.id + '.' + a))),
   clear: () => { S.setup.sel = []; render(); },
   wlang: d => { S.setup.wordLang = d.v; render(); },
   set: d => { setValue(d.k, +d.v); S.custom[d.k] = false; render(); },
@@ -778,15 +893,16 @@ const ACTIONS = {
     if (card) { const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+1'; card.appendChild(p); setTimeout(() => p.remove(), 800); }
   },
   answer: d => { if (answer(S.game, d.v === '1', Date.now())) { saveGame(); go('summary'); } },
-  pause: () => { if (pause(S.game, Date.now())) { saveGame(); render(); } },
-  resume: () => { if (resume(S.game, Date.now())) { tickSec = -1; saveGame(); render(); } },
+  pause: () => { if (pause(S.game, Date.now())) { S.autoPause = ''; saveGame(); render(); } },
+  resume: () => { if (resume(S.game, Date.now())) { S.autoPause = ''; tickSec = -1; saveGame(); render(); } },
   'end-turn': () => { if (endTurnEarly(S.game, Date.now())) { saveGame(); go('summary'); } },
   toggle: d => { if (toggleResult(S.game, +d.i)) { saveGame(); render(); } },
   confirm: () => {
     const g = S.game;
     if (!confirmTurn(g)) return resumeGame();
+    if (g.over) return finishGame();
     saveGame();
-    go(g.over ? 'results' : 'handoff');
+    go('handoff');
   },
 };
 function toggleMany(ids) {
@@ -842,7 +958,7 @@ root.addEventListener('keydown', e => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     const g = S.game;
-    if (S.screen === 'turn' && g && g.turn && pause(g, Date.now())) render();
+    if (S.screen === 'turn' && g && g.turn && pause(g, Date.now())) { S.autoPause = 'hidden'; render(); }
     saveGame();
   } else {
     Wake.sync(Wake.want);
@@ -856,32 +972,37 @@ window.addEventListener('pagehide', saveGame);
 (function boot() {
   const nojs = document.getElementById('nojs');
   if (nojs) nojs.remove();
-  S.game = loadGame();
-  if (Store.get('names', null) === null) {
-    const old = (Store.get('setup', {}) || {}).names;
-    Store.set('names', rememberNames([], Array.isArray(old) ? old.filter(n => typeof n === 'string' && !/^(Игрок|Player) \d+$/.test(n.trim())) : []));
-  }
-  S.setup = loadSetup();
   const demo = /[#&]demo=(\w+)/.exec(location.hash);
   if (demo) return Demo(demo[1]);
+  migrateSaves();
+  if (Store.get('names', null) === null) Store.set('names', rememberNames([], listSetups().flatMap(s => s.names).filter(n => typeof n === 'string' && !/^(Игрок|Player) \d+$/.test(n.trim()))));
+  S.setup = normalizeSetup(listSetups()[0]);
   render();
 })();
 
-// Demo mode for screenshots and layout checks: #demo=<screen>
+// Demo mode for screenshots and layout checks: #demo=<screen>[&lang=ru|en][&wl=ru|en|both]. Nothing is stored.
 function Demo(which) {
   S.ui.sound = false;
-  const pool = buildPool(DICTS, Object.keys(DICTS));
-  const pick = ['вулкан', 'лабиринт', 'изобретатель', 'секрет', 'обратная связь', 'бритва Оккама'];
-  const words = pick.map(ru => pool.find(w => w.ru === ru) || { ru, en: ru, k: wordKey(ru) }).concat(pickWords(pool, 34, [], makeRng(7)));
   const lang = /[#&]lang=(\w+)/.exec(location.hash);
   if (lang) S.ui.lang = lang[1];
   const wl = /[#&]wl=(\w+)/.exec(location.hash);
-  const names = S.ui.lang === 'en' ? ['Anna', 'Ben', 'Chloe', 'Dad'] : ['Маша', 'Петя', 'Оля', 'Папа'];
-  const g = newGame({ names, words, explainSec: 30, extraSec: 10, wordLang: wl ? wl[1] : 'both', seed: 4 });
+  const pool = buildPool(DICTS, Object.keys(DICTS));
+  const pick = ['вулкан', 'лабиринт', 'изобретатель', 'секрет', 'компромисс', 'парадокс'];
+  const words = pick.map(ru => pool.find(w => w.ru === ru) || { ru, en: ru, k: wordKey(ru) }).concat(pickWords(pool, 34, [], makeRng(7)));
+  const ru = S.ui.lang !== 'en';
+  const names = ru ? ['Маша', 'Петя', 'Оля', 'Папа'] : ['Anna', 'Ben', 'Chloe', 'Dad'];
+  const g = newGame({ names, words, explainSec: 60, extraSec: 10, wordLang: wl ? wl[1] : 'both', seed: 4 });
+  g.id = 4;
   const now = Date.now();
+  const setupA = normalizeSetup({ names: names.slice(), sel: defaultSel(), words: 40 });
+  const setupB = normalizeSetup({ names: ru ? ['Аня', 'Боря', 'Вика'] : ['Amy', 'Bob', 'Vic'], sel: Object.keys(DICTS).slice(0, 4), words: 20 });
+  const setupC = normalizeSetup({ names: ru ? ['Бабушка', 'Лиза', 'Тимур'] : ['Grandma', 'Lisa', 'Tim'], sel: Object.keys(DICTS).slice(0, 6), words: 30 });
+  S.demo = {
+    names: names.concat(ru ? ['Бабушка', 'Дядя Ваня', 'Лиза', 'Тимур'] : ['Grandma', 'Uncle Bob', 'Lisa', 'Tim']),
+    games: [], setups: [setupA, setupB, setupC].map(s => Object.assign(s, { id: setupSig(s) })),
+  };
   S.game = g;
-  S.setup = Object.assign(loadSetup(), { names: names.slice(), sel: defaultSel() });
-  S.demoNames = names.concat(S.ui.lang === 'en' ? ['Grandma', 'Uncle Bob', 'Lisa', 'Tim'] : ['Бабушка', 'Дядя Ваня', 'Лиза', 'Тимур']);
+  S.setup = Object.assign({}, setupA);
   if (which === 'tags') { S.setup.names = ['', '']; which = 'players'; }
   const rng = makeRng(3);
   const turnAt = (elapsedMs, wordRu) => {
@@ -889,15 +1010,18 @@ function Demo(which) {
     if (wordRu) { const i = g.words.findIndex(w => w.ru === wordRu); g.hat.push(g.turn.word); g.hat.splice(g.hat.indexOf(i), 1); g.turn.word = i; }
   };
   switch (which) {
-    case 'start': case 'players': case 'dicts': case 'settings': case 'rules': S.screen = which; break;
+    case 'start': S.demo.games = [Object.assign({}, g, { savedAt: now })]; S.screen = 'start'; break;
+    case 'players': case 'dicts': case 'settings': case 'rules': S.screen = which; break;
     case 'handoff': S.screen = 'handoff'; break;
-    case 'main': turnAt(7000, 'вулкан'); S.screen = 'turn'; break;
-    case 'hurry': turnAt(23000, 'лабиринт'); S.screen = 'turn'; break;
-    case 'extra': turnAt(32000, 'изобретатель'); S.screen = 'turn'; break;
-    case 'over': turnAt(45000, 'изобретатель'); S.screen = 'turn'; break;
-    case 'long': turnAt(5000, 'бритва Оккама'); S.screen = 'turn'; break;
-    case 'pause': turnAt(16000, 'вулкан'); pause(g, now); S.screen = 'turn'; break;
-    case 'summary': turnAt(1000, 'секрет'); g.turn.shownAt = 0; guess(g, now, rng); g.turn.shownAt = 0; guess(g, now, rng); g.turn.shownAt = 0; endTurnEarly(g, now); S.screen = 'summary'; break;
+    case 'main': turnAt(21000, 'вулкан'); S.screen = 'turn'; break;
+    case 'hurry': turnAt(56000, 'лабиринт'); S.screen = 'turn'; break;
+    case 'extra': turnAt(62000, 'изобретатель'); S.screen = 'turn'; break;
+    case 'over': turnAt(75000, 'изобретатель'); S.screen = 'turn'; break;
+    case 'long': turnAt(5000, 'компромисс'); S.screen = 'turn'; break;
+    case 'pause': turnAt(46000, 'вулкан'); pause(g, now); S.autoPause = 'hidden'; S.screen = 'turn'; break;
+    case 'summary':
+      for (let i = 0; i < 4; i++) { startTurn(g, now, rng); g.turn.shownAt = 0; guess(g, now, rng); endTurnEarly(g, now); confirmTurn(g); }
+      turnAt(1000, 'секрет'); g.turn.shownAt = 0; guess(g, now, rng); g.turn.shownAt = 0; guess(g, now, rng); g.turn.shownAt = 0; endTurnEarly(g, now); S.screen = 'summary'; break;
     case 'results':
       for (let i = 0; i < 9 && !g.over; i++) { startTurn(g, now, rng); for (let k = 0; k < 4; k++) { g.turn.shownAt = 0; if (guess(g, now, rng) !== 'next') break; } if (!g.turn.done) endTurnEarly(g, now); confirmTurn(g); }
       endGame(g, now); S.screen = 'results'; break;

@@ -99,8 +99,15 @@ try {
   await click('.agecol[data-age="6"]');
   const col6 = await count('.bx.on');
   check('tapping an age selects its column', col6 >= 1);
+  await click('[data-act="clear"]');
+  const grp = await js(`document.querySelector('[data-act="group"]').dataset.group`);
+  await click(`[data-act="group"][data-group="${grp}"]`);
+  check('tapping a group header selects its themes', await count('.bx.on') >= 1);
+  check('selection summary is at the top', await count('.sum.top') === 1);
   await click('[data-act="go"][data-v="settings"]');
   check('settings screen', await screen() === 'settings');
+  check('settings show the consequences', /≈/.test(await text('#cons')));
+
   check('default explain time is 60 s', await count('[data-act="set"][data-k="explain"][data-v="60"].on') === 1);
   check('default extra time is 10 s', await count('[data-act="set"][data-k="extra"][data-v="10"].on') === 1);
   await click('[data-act="set"][data-k="explain"][data-v="30"]');
@@ -109,9 +116,15 @@ try {
   await click('[data-act="step"][data-k="extra"][data-d="1"]');
   check('custom extra time: 11 s', (await text('.stepper b')) === '11');
   await click('[data-act="set"][data-k="extra"][data-v="10"]');
+  check('settings show the turn legend', await count('#legend .lc') === 3);
+  await click('[data-act="set"][data-k="extra"][data-v="0"]');
+  check('no extra time → the orange part disappears', await count('#legend .lc') === 2);
+  await click('[data-act="set"][data-k="extra"][data-v="10"]');
   await click('[data-act="start-game"]');
   check('game started: phone handoff screen', await screen() === 'handoff');
-  check('20 words in the hat', (await text('.tt small')).includes('20'));
+  check('20 words in the hat', (await text('.hatn b')) === '20');
+  check('handoff shows the whole turn as a legend', await count('#legend .lc') === 3);
+  check('handoff shows who answers', (await text('.answer')).includes('отвечает'));
 
   console.log('Turn: main time, double tap, extra time');
   await click('[data-act="start-turn"]');
@@ -123,7 +136,9 @@ try {
   check('large word font (≥ 34px)', parseFloat(fs[0]) >= 34, fs[0]);
   check('no "Skip" button', await count('[data-act="skip"]') === 0);
   const w1 = await text('.lang .word');
+  const cur0 = parseFloat(await js(`document.getElementById('cur').style.left`));
   await adv(1000);
+  check('the ribbon cursor moves', parseFloat(await js(`document.getElementById('cur').style.left`)) > cur0);
   await click('[data-act="guess"]');
   await click('[data-act="guess"]');
   check('double tap counted one word', (await text('.meta')).includes('1'));
@@ -131,6 +146,7 @@ try {
   await adv(30_000);
   check('signal: "answer only" screen', await js(`document.querySelector('.scr').classList.contains('t-orange')`));
   check('explainer 🤐 is silent', (await text('.role.no .st')).includes('не говорит'));
+  check('the button says what happens: the turn ends', (await text('[data-act="guess"] small')).includes('ход окончен'));
   await click('[data-act="guess"]');
   check('guessed in extra time → turn summary', await screen() === 'summary');
   check('2 words in the summary', await count('.row') === 2);
@@ -138,6 +154,8 @@ try {
   check('mark can be corrected', (await text('.role.pts .st')).trim() === '+1');
   await click('[data-act="toggle"][data-i="0"]');
   check('no overall leaderboard in the summary', await count('.table') === 0);
+  check('summary shows who is next', await count('.round .role.nx') === 1 && await count('.round .role.na') === 1);
+  check('…and the round as a chain', await count('.track .tk') === 3);
   await click('[data-act="confirm"]');
   check('next turn', await screen() === 'handoff' && (await text('.tt b')).includes('2'));
 
@@ -156,7 +174,7 @@ try {
   await click('[data-act="pause"]');
   check('pause: word hidden', await count('.wordcard.closed') === 1);
   await adv(100_000);
-  check('clock stops while paused', (await text('#clock')) === '0:25', await text('#clock'));
+  check('clock stops while paused', (await text('#clock')).startsWith('0:25'), await text('#clock'));
   await click('[data-act="resume"]');
   await adv(1000);
   await click('[data-act="guess"]');
@@ -184,10 +202,11 @@ try {
     else break;
   }
   check('hat is empty → results', await screen() === 'results');
-  const sums = await js(`[...document.querySelectorAll('.tr:not(.h)')].map(r => [...r.querySelectorAll('span, strong')].filter(e => !e.querySelector('span')).map(e => +e.textContent))`);
+  const sums = await js(`[...document.querySelectorAll('.tr:not(.h)')].map(r => [...r.querySelectorAll(':scope > span, :scope > strong')].map(e => +e.textContent))`);
   const ex = sums.reduce((a, r) => a + r[0], 0), gu = sums.reduce((a, r) => a + r[1], 0);
   check('explaining points = guessing points = 20', ex === 20 && gu === 20, `${ex}/${gu}`);
   check('3 players in the table', sums.length === 3);
+  check('turns are shown under the names', await count('.tr .turns') === 3);
   check('medals instead of place numbers', (await js(`document.querySelector('.tr:not(.h) .md').textContent`)) === '\u{1F947}');
   check('confetti runs on the results screen', await js(`getComputedStyle(document.getElementById('confetti')).display`) === 'block');
   await click('[data-act="repeat"]');
@@ -242,7 +261,7 @@ try {
   check('a short swipe snaps back and deletes nothing', await screen() === 'start' && await count('[data-act="repeat"]') === 1);
   check('…and does not open the button', await screen() === 'start');
   await drag('.swipe[data-kind="setup"] > .btn', -260);
-  check('a long swipe deletes the previous setup', await count('[data-act="repeat"]') === 0 && (await text('.toast')).includes('настройки'));
+  check('a long swipe deletes the previous setup', await count('[data-act="repeat"]') === 0 && (await text('.toast')).includes('удалён'));
   check('…but keeps the unfinished game', await count('[data-act="continue"]') === 1);
   await click('[data-act="new"]');
   check('known names survive deleting the setup', await count('.ntag') === 2);
