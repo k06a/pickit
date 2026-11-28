@@ -1,101 +1,66 @@
 автобус	bus
-автовоз	car carrier
 автовокзал	bus station
 автодом	motorhome
 автомойка	car wash
 аквапарк	water park
-ангар	hangar
 аптека	pharmacy
 асфальт	asphalt
 аттракцион	amusement ride
-аэродром	airfield
 аэропорт	airport
 багаж	baggage
 багажник	trunk
-байдарка	kayak
 балкон	balcony
 бампер	bumper
 банк	bank
 банкомат	cash machine
-баржа	barge
 бензин	gasoline
-бензовоз	fuel truck
 библиотека	library
-билборд	billboard
 билет	ticket
 бордюр	curb
-брусчатка	cobblestone
-буксир	tugboat
-бульвар	boulevard
 бульдозер	bulldozer
-вагон	railcar
+вагон	train car
 велосипед	bicycle
 вертолёт	helicopter
-взлёт	takeoff
 витрина	shop window
 водитель	driver
 вокзал	train station
-волнорез	breakwater
 вход	entrance
-вывеска	signboard
-высотка	high-rise
 выход	exit
-гавань	harbor
-гид	guide
-гидрант	fire hydrant
 гироскутер	hoverboard
 глобус	globe
-глушитель	muffler
 город	city
 гостиница	hotel
 грузовик	truck
 гудок	horn
-двор	courtyard
+двор	yard
 дворец	palace
-дворник	street sweeper
 деньги	money
-депо	depot
 деревня	village
-детсад	kindergarten
 джип	jeep
-долина	valley
 дорога	road
 завод	factory
 заправка	gas station
 здание	building
 знак	sign
 зоомагазин	pet store
-иностранец	foreigner
-кабриолет	convertible
 канава	ditch
-канал	canal
 капот	hood
 карта	map
-касса	ticket office
-катамаран	catamaran
+касса	checkout
 катер	motorboat
-каюта	cabin
 квадроцикл	quad bike
 квартира	apartment
-кемпинг	campground
 кинотеатр	movie theater
 киоск	kiosk
 колесо	wheel
 компас	compass
 кондуктор	conductor
-контролёр	ticket inspector
 корабль	ship
 крепость	fortress
-круиз	cruise
-купе	compartment
 купол	dome
-курорт	resort
-курьер	courier
-ларёк	stall
 ледокол	icebreaker
 лимузин	limousine
 лодка	boat
-локомотив	locomotive
 люк	manhole
 магазин	store
 маршрутка	minibus
@@ -103,8 +68,6 @@
 машинист	train driver
 маяк	lighthouse
 метро	subway
-минивэн	minivan
-монорельс	monorail
 мопед	moped
 море	sea
 мост	bridge
@@ -112,16 +75,11 @@
 мотоцикл	motorcycle
 музей	museum
 мусоровоз	garbage truck
-мэр	mayor
-набережная	waterfront
-носильщик	porter
-обочина	roadside
 океанариум	aquarium
 остановка	bus stop
 открытка	postcard
 палуба	deck
 памятник	monument
-пандус	ramp
 парк	park
 парковка	parking lot
 паровоз	steam locomotive
@@ -131,43 +89,28 @@
 паспорт	passport
 пассажир	passenger
 педаль	pedal
-переулок	side street
 переход	crosswalk
-перрон	platform
 пешеход	pedestrian
-пикап	pickup truck
 пилот	pilot
 планетарий	planetarium
 плот	raft
-плотина	dam
 площадь	square
 пляж	beach
 поворот	turn
-поворотник	turn signal
-погрузчик	forklift
 поезд	train
-поездка	trip
 пожарный	firefighter
 полиция	police
 порт	port
 поручень	handrail
 посылка	parcel
-посёлок	settlement
 поход	hike
 почта	post office
 почтальон	mail carrier
-почтомат	parcel locker
-пристань	pier
 прицеп	trailer
 пробка	traffic jam
 пропеллер	propeller
-проспект	avenue
-прохожий	passerby
-расписание	schedule
 рельс	rail
-рельсы	rails
 ресторан	restaurant
-рикша	rickshaw
 руль	steering wheel
 рынок	market
 салют	fireworks
@@ -177,22 +120,18 @@
 светофор	traffic light
 сиденье	seat
 сирена	siren
-скейтпарк	skate park
 склад	warehouse
 снегоход	snowmobile
-спасатель	lifeguard
-спидометр	speedometer
+спасатель	rescuer
 спортзал	gym
 стадион	stadium
-столб	utility pole
-столица	capital
+столб	pole
 страна	country
 строитель	builder
-стройка	building site
+стройка	construction site
 стюардесса	flight attendant
 сувенир	souvenir
 такси	taxi
-танкер	tanker
 театр	theater
 телега	cart
 толпа	crowd
@@ -200,34 +139,25 @@
 тормоз	brake
 трактор	tractor
 трамвай	tram
-трап	gangway
 троллейбус	trolleybus
 тропинка	path
 тротуар	sidewalk
-тупик	dead end
 турист	tourist
-турникет	turnstile
-указатель	signpost
 улица	street
 урна	trash can
 фара	headlight
 фонтан	fountain
-фура	semi truck
 фургон	van
+церковь	church
 чек	receipt
-шасси	landing gear
 шина	tire
 школа	school
-шлагбаум	boom barrier
+шлагбаум	barrier
 шоссе	highway
-шпала	railroad tie
 эвакуатор	tow truck
 экскаватор	excavator
-экскурсия	excursion
 электричка	commuter train
-электробус	electric bus
 эскалатор	escalator
-эстакада	overpass
 якорь	anchor
 ярмарка	fair
 яхта	yacht

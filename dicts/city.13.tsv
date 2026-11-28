@@ -1,44 +1,40 @@
 авиалайнер	airliner
 авиалиния	airline
 авианосец	aircraft carrier
-автомагистраль	freeway
+автомагистраль	highway
 автомеханик	car mechanic
 автопарк	fleet
 автопутешествие	road trip
 автосервис	auto shop
 автостоянка	parking lot
-агломерация	metropolitan area
-адаптер	plug adapter
+адаптер	adapter
 азимут	azimuth
+акведук	aqueduct
 амортизатор	shock absorber
-анклав	enclave
-антипод	antipode
-атриум	atrium
 бакен	buoy
 беженец	refugee
 бензобак	gas tank
 бензоколонка	gas pump
-беспилотник	drone
 бомбардировщик	bomber
+бронирование	reservation
 буксировщик	tow truck
 валидатор	ticket validator
+валюта	currency
 ватерлиния	waterline
 ваучер	voucher
 велопарковка	bike rack
 велопрокат	bike rental
 вертодром	heliport
+верфь	shipyard
 видеорегистратор	dash cam
-водоизмещение	displacement
+виза	visa
 возврат	refund
 возвышенность	upland
 вылет	departure
 геолокация	geolocation
 гипермаркет	hypermarket
 глиссер	speedboat
-глэмпинг	glamping
 государство	state
-градирня	cooling tower
-градостроитель	urban planner
 гражданство	citizenship
 грузоперевозка	freight
 грузоподъёмность	load capacity
@@ -46,10 +42,7 @@
 джетлаг	jet lag
 диспетчерская	control room
 докер	dockworker
-доступность	accessibility
 жильё	housing
-загруженность	congestion
-зазывала	barker
 зарубежье	abroad
 иммигрант	immigrant
 иммиграция	immigration
@@ -57,41 +50,36 @@
 инфраструктура	infrastructure
 кабак	tavern
 кампус	campus
+каршеринг	car sharing
 коворкинг	coworking space
-колоннада	colonnade
-коммуналка	communal apartment
-компостер	ticket punch
+командировка	business trip
 консерватория	conservatory
 консульство	consulate
-контрабанда	contraband
-котловина	basin
-кошки	crampons
+контейнеровоз	container ship
+координаты	coordinates
 лаз	manhole
-лесопарк	forest park
 линкор	battleship
 логистика	logistics
-ломбард	pawnshop
 лоточник	street vendor
 лоукостер	budget airline
-люкс	suite
+магнитола	car stereo
+масштаб	scale
+мегаполис	metropolis
 межсезонье	off-season
 мемориал	memorial
 мерзлота	permafrost
+мечеть	mosque
 минарет	minaret
-мобильность	mobility
-мол	jetty
+минибар	minibar
+мол	breakwater
 монастырь	monastery
-моногород	company town
 моноколесо	electric unicycle
-мостовая	roadway
 муниципалитет	municipality
 мусоросжигатель	incinerator
-нагорье	highlands
-обменник	exchange office
-овербукинг	overbooking
+население	population
+обелиск	obelisk
 одометр	odometer
-озеленение	landscaping
-округ	county
+округ	district
 отбойник	guardrail
 отделение	compartment
 отзыв	review
@@ -99,89 +87,79 @@
 параллель	parallel
 парапет	parapet
 паркинг	parking garage
-пассажиропоток	passenger flow
 патруль	patrol
 пауэрбанк	power bank
 перевес	excess baggage
-пирс	pier
 поддон	pallet
 подстанция	substation
 полупансион	half board
-полустанок	whistle stop
+полушарие	hemisphere
 посольство	embassy
 постамат	parcel locker
-почтамт	post office
 пошлина	customs duty
 предместье	suburb
 приезжий	newcomer
 прилёт	arrival
 приморье	seaside
 пробег	mileage
+провинция	province
 прокат	rental
 променад	promenade
 промзона	industrial zone
-прописка	residence registration
 проходная	checkpoint
 пустырь	vacant lot
-путепровод	overpass
 путёвка	package tour
+путепровод	overpass
+развязка	interchange
 рака	shrine
 регион	region
 реконструкция	reconstruction
-репатриация	repatriation
+ресепшен	reception desk
 роуминг	roaming
-рында	ship's bell
 серфингист	surfer
 сквер	public garden
 снос	demolition
 сооружение	structure
 соотечественник	compatriot
-сортировка	sorting
 сплав	rafting
 справочная	information desk
 старожил	old-timer
 страховка	insurance
 субтропики	subtropics
 судоходство	shipping
-суточные	per diem
-съезд	exit ramp
+таможня	customs
 танкист	tanker
 тахометр	tachometer
 телетрап	jet bridge
 технопарк	technology park
 техосмотр	vehicle inspection
-топография	topography
-топоним	place name
-торг	haggling
-травмпункт	urgent care
 транзит	transit
-трансмиссия	transmission
-трафик	traffic
 трекинг	trekking
 трицикл	tricycle
+трубопровод	pipeline
 трущобы	slums
 турбаза	holiday camp
+турбина	turbine
+турбулентность	turbulence
 туроператор	tour operator
 турфирма	travel agency
-удостоверение	identity card
 урбанизация	urbanization
-урбанистика	urbanism
 уроженец	native
 фарватер	fairway
 филармония	philharmonic
 фюзеляж	fuselage
 хаб	hub
 хлебопекарня	bakery
+хребет	mountain range
 хэтчбек	hatchback
 чартер	charter flight
 часовня	chapel
-швартов	mooring line
 швартовка	mooring
+шлюз	canal lock
 штрафстоянка	impound lot
 шумоизоляция	soundproofing
 экспат	expat
-экспатриант	expatriate
-экспедитор	freight forwarder
 электрификация	electrification
+электрокар	electric car
 эмиграция	emigration
 эсминец	destroyer

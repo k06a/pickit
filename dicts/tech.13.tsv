@@ -3,115 +3,82 @@
 автосохранение	autosave
 апгрейд	upgrade
 аппаратура	hardware
-арифмометр	adding machine
-аудио	audio
-аутентификация	authentication
 баг	bug
 байт	byte
 бан	ban
 биометрия	biometrics
-блокировка	blocking
 брандмауэр	firewall
 буфер	buffer
-быстродействие	performance
 бэкап	backup
 вереница	file
 виджет	widget
 вики	wiki
+вложение	attachment
+данные	data
 движок	game engine
 девайс	device
-декодер	decoder
-диктовка	dictation
-диод	diode
 дипфейк	deepfake
 дисплей	display
-документация	documentation
-домен	domain
 драйвер	device driver
 зависание	freeze
+замыкание	short circuit
 запись	recording
+запрос	query
 иконка	icon
 инженерия	engineering
-интеграция	integration
-интерпретатор	interpreter
 информатика	computer science
-калибровка	calibration
 кибератака	cyberattack
-клик	click
+кибербуллинг	cyberbullying
 кликбейт	clickbait
-кодировка	encoding
-коммутатор	network switch
-компилятор	compiler
-комплектующие	components
-композит	composite
-конвертер	converter
 конденсатор	capacitor
 контроллер	controller
 куки	cookie
 кэш	cache
-лопасть	blade
-макрос	macro
-массив	array
+маховик	flywheel
 мегабайт	megabyte
-метаданные	metadata
-механизация	mechanization
-мультимедиа	multimedia
-накопитель	storage device
+микросхема	microchip
+модем	modem
+нейросеть	neural network
 обновление	update
-обработка	processing
-опреснитель	desalination plant
-отладчик	debugger
+оптоволокно	optical fiber
 патч	patch
-персонализация	personalization
-перфокарта	punch card
 пинг	ping
 плагин	plugin
-планировщик	scheduler
-пневматика	pneumatics
-подсветка	backlight
+плата	circuit board
+подкаст	podcast
+подшипник	ball bearing
 ползунок	slider
+помехи	interference
+поршень	piston
+провайдер	internet provider
 прокрутка	scrolling
-прокси	proxy
-псевдокод	pseudocode
-разгон	overclocking
-распознавание	recognition
-редуктор	gearbox
+разъём	connector
+рассылка	newsletter
 резистор	resistor
-рекурсия	recursion
 релиз	release
-рендеринг	rendering
-ридер	e-reader
 самописец	flight recorder
+сбой	malfunction
 свайп	swipe
-серверная	server room
-сервопривод	servo motor
-синтаксис	syntax
+сервер	server
 скин	skin
 скрипт	script
-стерео	stereo
-таймаут	timeout
+суперкомпьютер	supercomputer
 тачскрин	touchscreen
 тег	tag
-телекоммуникации	telecommunications
-терабайт	terabyte
-термопаста	thermal paste
+тепловизор	thermal camera
 тестирование	testing
 техподдержка	tech support
-тонер	toner
+ток	electric current
 торпедо	dashboard
 транзистор	transistor
-троян	trojan
-упоминание	mention
-устаревание	obsolescence
-утилита	utility
+троян	trojan horse
+усилитель	amplifier
+утечка	data leak
 фонограф	phonograph
 формат	file format
 форматирование	formatting
-хостинг	hosting
-хотспот	hotspot
+фотоплёнка	camera film
 шифрование	encryption
-штамповка	stamping
+шумоподавление	noise cancellation
 эквалайзер	equalizer
 электромотор	electric motor
-электротехника	electrical engineering
-эмулятор	emulator
