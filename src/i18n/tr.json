@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "Çek. Anlat. Bil.",
+ "pickIt": "Çek. Anlat.",
+ "getIt": "Bil.",
  "endYes": "EVET, OYUNU BİTİR",
  "backToGame": "Oyuna dön",
  "pauseBtn": "Duraklat",

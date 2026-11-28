@@ -78,15 +78,18 @@ function pinnedLangs() {
 
 function defaultSel() {
   const have = [...Dict.cells.keys()];
-  const mid = have.filter(id => id.endsWith('.12'));
+  const mid = have.filter(id => id.endsWith('.13'));
   return mid.length ? mid : have;
 }
+// Earlier versions had the age columns 6+ 8+ 12+ 16+; they became 7+ 10+ 13+ 16+
+const OLD_AGE = { 6: 7, 8: 10, 12: 13 };
+const migrateCell = id => String(id).replace(/\.(6|8|12)$/, (m, a) => '.' + OLD_AGE[a]);
 function normalizeSetup(src) {
   const s = Object.assign({}, DEFAULT_SETUP, src || {});
   if (!Array.isArray(s.names) || !s.names.length) s.names = DEFAULT_SETUP.names.slice();
   s.names = s.names.slice(0, LIMITS.maxPlayers).map(n => String(n || ''));
   if (!Array.isArray(s.sel)) s.sel = defaultSel();
-  s.sel = s.sel.filter(hasCell);
+  s.sel = [...new Set(s.sel.map(migrateCell))].filter(hasCell);
   // older saves kept one value: 'ru' | 'en' | 'both'
   if (!Array.isArray(s.wordLangs)) s.wordLangs = s.wordLang === 'both' ? ['ru', 'en'] : s.wordLang ? [s.wordLang] : defaultWordLangs();
   s.wordLangs = [...new Set(s.wordLangs)].filter(l => Dict.langs.includes(l)).slice(0, MAX_WORD_LANGS);
@@ -99,10 +102,16 @@ function normalizeSetup(src) {
   }
   return s;
 }
-// "New game": defaults; remembered names are offered as tags
+// "New game" starts from everything chosen last time: names, decks, card languages, numbers
 function freshSetup() {
-  return normalizeSetup({ names: [''], sel: defaultSel() });
+  const last = (!S.demo && Store.get('draft', null)) || listSetups()[0];
+  const s = normalizeSetup(last || { names: [''], sel: defaultSel() });
+  s.names = withTrailingRow(filledNames(s.names));
+  return s;
 }
+// The setup being edited is kept on every change, so nothing chosen is lost when the page closes
+const SETUP_SCREENS = ['players', 'dicts', 'settings'];
+function saveDraft() { if (S.setup && !S.demo && SETUP_SCREENS.includes(S.screen)) Store.set('draft', S.setup); }
 function nameMemory() {
   if (S.demo) return S.demo.names;
   const m = Store.get('names', null);
@@ -123,7 +132,7 @@ function listGames() {
 function listSetups() {
   if (S.demo) return S.demo.setups;
   const list = Store.get('setups', []);
-  return (Array.isArray(list) ? list : []).filter(s => s && Array.isArray(s.names) && Array.isArray(s.sel) && s.sel.some(hasCell));
+  return (Array.isArray(list) ? list : []).filter(s => s && Array.isArray(s.names) && Array.isArray(s.sel) && s.sel.some(id => hasCell(migrateCell(id))));
 }
 function putGames(list) { if (S.demo) S.demo.games = list; else Store.set('games', list.slice(0, MAX_GAMES)); }
 function putSetups(list) { if (S.demo) S.demo.setups = list; else Store.set('setups', list.slice(0, MAX_SETUPS)); }
@@ -348,7 +357,7 @@ const HAT = cls => `<svg class="${cls || ''}" aria-hidden="true"><use href="#hat
 const soundBtn = () => `<button class="ic" data-act="sound" aria-label="${t('sound')}"><svg><use href="#${S.ui.sound ? 'snd' : 'sndoff'}"/></svg></button>`;
 const langBtn = () => `<button class="ic lang" data-act="open-uilang" aria-label="${esc(t('langBtn'))}: ${esc(langLabel(S.ui.lang))}"><i class="e">${langFlag(S.ui.lang) || S.ui.lang.toUpperCase()}</i></button>`;
 const iconBtn = (act, inner, label, v) => `<button class="ic" data-act="${act}"${v ? ` data-v="${v}"` : ''} aria-label="${esc(label || act)}">${inner}</button>`;
-const BACK = '<svg><use href="#back"/></svg>';
+const BACK = '<svg class="flip"><use href="#back"/></svg>'; // mirrored in right-to-left languages
 const PAUSE_ICON = '<i></i><i></i>';
 const SP = '<span class="sp"></span>';
 function top(left, title, sub) {
@@ -361,25 +370,37 @@ function ribbon(mainS, extraS, pos, opts) {
   const bell = extraS ? `<span class="mk" style="left:${(mainS / total * 100).toFixed(1)}%">\u{1F514}</span>` : '';
   return `<div class="rib" aria-hidden="true"><i class="g" style="flex:${mainS}"></i>${extra}`
     + `<span class="past" id="past" style="width:${p.toFixed(1)}%"></span>${bell}<span class="mk end" style="left:100%">${BELL2}</span>`
-    + `<span class="stop${o.stop ? ' on' : ''}"></span><span class="cur" id="cur" style="left:${p.toFixed(1)}%"></span></div>`;
+    + `<span class="stop${o.stop ? ' on' : ''}"></span>${o.nocur ? '' : `<span class="cur" id="cur" style="left:${p.toFixed(1)}%"></span>`}</div>`;
 }
 function band(color, icon, title, clock, rib, extraCls) {
   const clk = clock == null ? '' : `<div class="clock" id="clock">${clock}</div>`;
   return `<div class="band ${color} ${extraCls || ''}"><div class="band-row"><div class="band-t">${emo(icon)}<span>${title}</span></div>${clk}</div>${rib || ''}</div>`;
 }
-// How a turn goes, as a table: one row per phase (named like the banners in the game), columns say who
-// may speak, and the signals sit between the rows as transitions
-function flow(mainS, extraS, titled) {
-  const yes = '<span class="ok">✓</span>', no = '<span class="no">✕</span>';
-  const row = (cls, name, ex, gu, time) => `<div class="ft ${cls}"><b>${name}</b>${ex}${gu}<span class="fs">${time}</span></div>`;
-  const sig = (icon, text) => `<div class="fsig"><span>${icon} ${text}</span></div>`;
-  return `<div class="flow" id="flow">${titled ? `<h4>${t('flowTitle')}</h4>` : ''}
-    <div class="ft head"><span></span><span>${emo(E.SPEAK)}<small>${t('explains')}</small></span><span>${emo(E.HAND)}<small>${t('answers')}</small></span><span></span></div>
-    ${row('g', t('explainNow'), yes, yes, t('secs', { s: mainS }))}
-    ${extraS ? sig(E.BELL, t('signal')) + row('o', t('quietAnswer'), no, yes, t('secs', { s: extraS })) : ''}
-    ${sig(BELL2, t('double'))}
-    ${row('r', t('timeUp'), no, no, '')}
-  </div>`;
+// How a turn goes, in the turn bar itself: the same bar that runs during the turn, with the bells where they
+// ring and, under each part, who may speak (the explainer's face first, the guesser's second) and how long
+function flowCaps(mainS, extraS) {
+  const cap = (cls, face, sec) => `<span class="fc ${cls}"><span class="fe">${emo(face)}${emo(E.HAND)}</span><b>${t('secs', { s: sec })}</b></span>`;
+  return `<div class="fcap">${cap('g', E.SPEAK, mainS)}${extraS ? cap('o', E.ZIP, extraS) : ''}</div>`;
+}
+const flow = (mainS, extraS) => `<div class="flow" id="flow">${ribbon(mainS, extraS, 0, { nocur: true })}${flowCaps(mainS, extraS)}</div>`;
+// The hat upside down with the words of the hat sticking out of it as paper slips; the count is written on it
+function hatOfWords(n) {
+  const k = Math.min(n, 24), rnd = i => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+  let slips = '';
+  for (let i = 0; i < k; i++) {
+    const f = k === 1 ? 0.5 : i / (k - 1), x = 100 + (f - 0.5) * 66 + (rnd(i) - 0.5) * 6;
+    const a = (f - 0.5) * 78 + (rnd(i + 50) - 0.5) * 12, len = 50 + rnd(i + 99) * 34;
+    slips += `<rect x="${(x - 5).toFixed(1)}" y="${(118 - len).toFixed(1)}" width="10" height="${len.toFixed(1)}" rx="2.5" transform="rotate(${a.toFixed(1)} ${x.toFixed(1)} 118)"/>`;
+  }
+  const fs = String(n).length > 2 ? 30 : 38;
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(t('inHat', { n }))}">`
+    + `<path d="M44 118 L39 182 Q100 204 161 182 L156 118Z" fill="#14121A"/>`
+    + `<path d="M44.6 126 Q100 146 155.4 126 L154.3 141 Q100 162 45.7 141Z" fill="#F5B82E"/>`
+    + `<path d="M57 148 L55 176" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>`
+    + `<text x="100" y="166" dominant-baseline="central" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#F5B82E">${n}</text>`
+    + `<ellipse cx="100" cy="116" rx="84" ry="17" fill="#14121A"/><ellipse cx="100" cy="114" rx="52" ry="10" fill="#2E2A38"/>`
+    + `<g fill="#fff" stroke="#14121A" stroke-width="2">${slips}</g>`
+    + `<path d="M48 114 A52 10 0 0 0 152 114 L184 116 A84 17 0 0 1 16 116Z" fill="#14121A"/></svg>`;
 }
 const role = (kind, icon, name, status) =>
   `<div class="role ${kind}">${emo(icon)}<div><div class="nm">${esc(name)}</div><div class="st">${status}</div></div></div>`;
@@ -414,7 +435,7 @@ const SCREENS = {
     const items = games.map(g => item('game', g.id, 'go', 'continue', t('continueItem'),
       t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g), names: g.players.map(p => p.name).join(', ') })))
       .concat(setups.map(s => item('setup', s.id, '', 'repeat', t('repeatItem'),
-        t('setupSub', { d: pl(s.sel.filter(hasCell).length, 'dictForms'), w: s.words, names: normalizedNames(s.names).join(', ') }))));
+        t('setupSub', { d: pl(s.sel.map(migrateCell).filter(hasCell).length, 'dictForms'), w: s.words, names: normalizedNames(s.names).join(', ') }))));
     const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves ${items.length > 2 ? 'more' : ''}">${items.join('')}</div>` : '';
     const toast = S.undo ? `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>` : '';
     return `<div class="scr start">
@@ -504,25 +525,21 @@ const SCREENS = {
         <div class="lbl"><span class="dot o"></span>${emo(E.BELL)}${t('extraTime')}</div>
         ${chips('extra')}
         <div class="gap"></div>
-        ${flow(st.explain, st.extra, true)}
+        <div class="lbl">${t('flowTitle')}</div>
+        ${flow(st.explain, st.extra)}
       </div>
       <div class="foot"><div class="cons" id="cons">${estimate(st)}</div><button class="btn ink" data-act="start-game" ${size ? '' : 'disabled'}>${t('startGame')}</button></div>
     </div>`;
   },
 
   handoff() {
-    const g = S.game, P = g.players, { e, g: gu } = pairFor(g, g.t), n = g.hat.length;
-    // the count is drawn inside the hat: a gold badge on the black crown
-    const hat = `<svg viewBox="0 0 200 150" role="img" aria-label="${esc(t('inHat', { n }))}"><use href="#hat"/><circle cx="100" cy="62" r="33" fill="#F5B82E" stroke="#14121A" stroke-width="3"/>`
-      + `<text x="100" y="63" dominant-baseline="central" text-anchor="middle" font-size="${String(n).length > 2 ? 30 : 38}" font-weight="900" fill="#14121A">${n}</text></svg>`;
+    const g = S.game, P = g.players, { e, g: gu } = pairFor(g, g.t);
+    // who explains and who guesses stand on both sides of the hat; the bar is the turn ahead, with who may speak when
+    const side = (cls, icon, name, motto) => `<div class="side ${cls}">${emo(icon)}<b class="nm">${esc(name)}</b><small>${esc(motto)}</small></div>`;
     return `<div class="scr dark handoff">
       ${top(iconBtn('back-setup', BACK, t('back')), t('turn', { n: turnNo(g) }))}
-      ${band('grey', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), ribbon(g.explainSec, g.extraSec, 0))}
-      ${flow(g.explainSec, g.extraSec, false)}
-      <div class="spot"><div class="circle"><div class="hatn">${hat}</div></div></div>
-      <p class="over">${emo(E.PHONE)}${t('phoneTo')}</p>
-      <h2 class="bigname">${esc(P[e].name)}</h2>
-      <p class="answer">${emo(E.HAND)} ${t('answering')} <b>${esc(up(P[gu].name))}</b></p>
+      ${band('grey legend', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), ribbon(g.explainSec, g.extraSec, 0) + flowCaps(g.explainSec, g.extraSec))}
+      <div class="duo">${side('ex', E.SPEAK, P[e].name, t('pickIt'))}<div class="spot"><div class="circle">${hatOfWords(g.hat.length)}</div></div>${side('gu', E.HAND, P[gu].name, t('getIt'))}</div>
       <p class="ruleline">${emo(E.NO)} ${t('rulesLine')}</p>
       <button class="btn gold" data-act="start-turn">${esc(t('imStart', { name: up(P[e].name) }))}</button>
       ${S.skipUndo ? `<div class="toast" role="status"><span>${t('skipped', { name: esc(S.skipUndo.name) })}</span><button data-act="unskip">${t('undo')}</button></div>`
@@ -776,8 +793,11 @@ function render() {
   const L = LANG[S.ui.lang];
   document.documentElement.lang = S.ui.lang;
   document.documentElement.dir = L && L.rtl ? 'rtl' : 'ltr';
-  root.innerHTML = fn() + sheetHtml();
+  const html = fn() + sheetHtml();
+  // right-to-left languages: arrows in texts point the other way
+  root.innerHTML = L && L.rtl ? html.replace(/→/g, '←').replace(/↩/g, '↪') : html;
   root.dataset.screen = S.screen;
+  saveDraft();
   const body = root.querySelector('.body'), scr = root.querySelector('.scr'), list = root.querySelector('#llist');
   if (body && keepBody) body.scrollTop = keepBody;
   if (scr && keepScr) scr.scrollTop = keepScr; // phones held sideways scroll the whole screen
@@ -824,15 +844,17 @@ function fitWord(el) {
   el.style.fontSize = lo + 'px';
   if (!fits()) el.style.overflowWrap = 'anywhere';
 }
-// Shrink the handoff name until it fits on one line instead of cutting it with an ellipsis
+// Shrink the names beside the hat until the longest word fits its side instead of being cut
 function fitName() {
-  const el = root.querySelector('.bigname');
-  if (!el) return;
-  el.style.fontSize = '';
-  let fs = parseFloat(getComputedStyle(el).fontSize);
-  if (el.scrollWidth > el.clientWidth + 1) fs = Math.max(20, Math.floor(fs * el.clientWidth / el.scrollWidth));
-  el.style.fontSize = fs + 'px';
-  while (el.scrollWidth > el.clientWidth + 1 && fs > 20) { fs -= 1; el.style.fontSize = fs + 'px'; }
+  for (const el of root.querySelectorAll('.side .nm')) {
+    el.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    el.style.overflowWrap = '';
+    if (el.scrollWidth > el.clientWidth + 1) fs = Math.max(12, Math.floor(fs * el.clientWidth / el.scrollWidth));
+    el.style.fontSize = fs + 'px';
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 12) { fs -= 1; el.style.fontSize = fs + 'px'; }
+    if (el.scrollWidth > el.clientWidth + 1) el.style.overflowWrap = 'anywhere'; // a very long name breaks rather than runs into the hat
+  }
 }
 function fitWords() {
   const els = [...root.querySelectorAll('.lang .word')];
@@ -948,6 +970,7 @@ function hintSwipe() {
   w.classList.add('peek');
   setTimeout(() => w.classList.remove('peek'), 2400);
 }
+const rtl = () => document.documentElement.dir === 'rtl';
 // Horizontal drag of a deletable button; vertical moves are left to scrolling
 const Swipe = { el: null, wrap: null, id: 0, x0: 0, y0: 0, t0: 0, dx: 0, mode: '', mute: 0 };
 root.addEventListener('pointerdown', e => {
@@ -966,8 +989,9 @@ root.addEventListener('pointermove', e => {
       Swipe.wrap.classList.add('dragging');
     } else if (Math.abs(dy) > 10) { Swipe.el = null; return; } else return;
   }
-  Swipe.dx = dx < 0 ? dx : dx * 0.2; // only leftwards; a little resistance to the right
-  Swipe.el.style.transform = `translateX(${Swipe.dx}px)`;
+  const back = rtl() ? -dx : dx; // the delete gesture goes towards the end of the line: left, or right in RTL
+  Swipe.dx = back < 0 ? back : back * 0.2; // a little resistance the other way
+  Swipe.el.style.transform = `translateX(${rtl() ? -Swipe.dx : Swipe.dx}px)`;
 });
 function endSwipe(e, cancel) {
   if (!Swipe.el || e.pointerId !== Swipe.id) return;
@@ -975,11 +999,11 @@ function endSwipe(e, cancel) {
   Swipe.el = null;
   if (mode !== 'h') return;
   Swipe.mute = Date.now() + 400; // the click that follows a drag is not a tap
-  const w = el.offsetWidth, speed = dx / Math.max(1, e.timeStamp - t0);
+  const w = el.offsetWidth, speed = dx / Math.max(1, e.timeStamp - t0); // dx is already in reading direction
   const remove = !cancel && (-dx > w * 0.35 || (-dx > 40 && speed < -0.8));
   el.style.transition = 'transform .18s ease-out';
   if (remove) {
-    el.style.transform = `translateX(${-w - 24}px)`;
+    el.style.transform = `translateX(${(rtl() ? 1 : -1) * (w + 24)}px)`;
     setTimeout(() => deleteSave(wrap.dataset.kind, wrap.dataset.id), 180);
   } else {
     el.style.transform = '';
@@ -1226,6 +1250,7 @@ root.addEventListener('input', e => {
     names.push('');
     plist.insertAdjacentHTML('beforeend', playerRow('', names.length - 1, names.length, false));
   }
+  saveDraft();
   const dups = dupIndexes(names);
   root.querySelectorAll('.inp').forEach(inp => inp.classList.toggle('bad', dups.has(+inp.dataset.i)));
   const err = document.getElementById('dup'), next = document.getElementById('next'), count = document.getElementById('pcount');
@@ -1264,7 +1289,7 @@ window.addEventListener('pagehide', saveGame);
   migrateSaves();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
   if (Store.get('names', null) === null) Store.set('names', rememberNames([], listSetups().flatMap(s => s.names).filter(n => typeof n === 'string' && !/^(Игрок|Player) \d+$/.test(n.trim()))));
-  S.setup = normalizeSetup(listSetups()[0]);
+  S.setup = freshSetup();
   render();
 })();
 

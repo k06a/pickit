@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "اسحب. اشرح. افهم.",
+ "pickIt": "اسحب. اشرح.",
+ "getIt": "افهم.",
  "endYes": "نعم، أنهِ اللعبة",
  "backToGame": "العودة إلى اللعبة",
  "pauseBtn": "إيقاف مؤقت",

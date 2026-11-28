@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "Tire. Explique. Acerte.",
+ "pickIt": "Tire. Explique.",
+ "getIt": "Acerte.",
  "endYes": "SIM, ENCERRAR O JOGO",
  "backToGame": "Voltar ao jogo",
  "pauseBtn": "Pausar",

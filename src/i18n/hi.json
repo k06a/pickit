@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "चुनो। समझाओ। समझो।",
+ "pickIt": "चुनो। समझाओ।",
+ "getIt": "समझो।",
  "endYes": "हाँ, खेल ख़त्म करो",
  "backToGame": "खेल पर वापस",
  "pauseBtn": "रोको",

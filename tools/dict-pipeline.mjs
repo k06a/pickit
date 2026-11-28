@@ -60,7 +60,7 @@ function merge() {
     props.get(k).push({ theme, age, ru, en, src });
   };
   for (const f of ls(DIR.gen)) {
-    const m = /^([a-z]+)\.(6|8|12|16)\.([\w-]+)\.tsv$/.exec(f);
+    const m = /^([a-z]+)\.(\d+)\.([\w-]+)\.tsv$/.exec(f);
     if (!m || !validCell(m[1], +m[2])) { console.error(`skip ${f}: not a <theme>.<age>.<k>.tsv of a known cell`); continue; }
     for (const l of lines(join(DIR.gen, f))) add(m[1], +m[2], f, l);
   }
@@ -68,7 +68,7 @@ function merge() {
   // apart from dicts/ (which may hold an interim, unreviewed set while the pipeline is running)
   const seedDir = existsSync(join(B, 'seed')) ? join(B, 'seed') : join(ROOT, 'dicts');
   for (const f of ls(seedDir)) {
-    const m = /^([a-z]+)\.(6|8|12|16)\.tsv$/.exec(f);
+    const m = /^([a-z]+)\.(\d+)\.tsv$/.exec(f);
     if (m && validCell(m[1], +m[2])) for (const l of lines(join(seedDir, f))) add(m[1], +m[2], 'seed:' + f, l);
   }
 
@@ -170,7 +170,7 @@ function assemble(allowMissing) {
   // keep a copy of the current dictionaries before replacing them
   const backup = join(B, 'backup', new Date().toISOString().replace(/[:.]/g, '-'));
   mkdirSync(backup, { recursive: true });
-  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.(6|8|12|16)\.tsv$/.test(f))) {
+  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.(\d+)\.tsv$/.test(f))) {
     writeFileSync(join(backup, f), readFileSync(join(ROOT, 'dicts', f)));
     rmSync(join(ROOT, 'dicts', f));
   }
@@ -190,7 +190,7 @@ function assemble(allowMissing) {
 function interim(minVotes) {
   const backup = join(B, 'backup', 'interim-' + new Date().toISOString().replace(/[:.]/g, '-'));
   mkdirSync(backup, { recursive: true });
-  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.(6|8|12|16)\.tsv$/.test(f))) {
+  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.(\d+)\.tsv$/.test(f))) {
     writeFileSync(join(backup, f), readFileSync(join(ROOT, 'dicts', f)));
     rmSync(join(ROOT, 'dicts', f));
   }

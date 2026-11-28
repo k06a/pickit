@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "Pick it. Get it.",
+ "pickIt": "Pick it.",
+ "getIt": "Get it.",
  "endYes": "YES, END THE GAME",
  "backToGame": "Back to game",
  "pauseBtn": "Pause",

@@ -13,9 +13,9 @@ const themeIds = new Set(meta.themes.map(t => t.id))
 // Every entry is a single Russian noun (one word, lowercase, no hyphen); the English side is
 // a noun or an established compound noun of at most two words ("traffic light")
 export const LIMITS = {
-  6:  { ruWords: 1, ruChars: 10, enWords: 2, enChars: 16 },
-  8:  { ruWords: 1, ruChars: 16, enWords: 2, enChars: 22 },
-  12: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 26 },
+  7:  { ruWords: 1, ruChars: 10, enWords: 2, enChars: 16 },
+  10: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 22 },
+  13: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 26 },
   16: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 26 },
 }
 const RU = /^[а-яё]+$/
@@ -39,10 +39,11 @@ export function checkEntry(ru, en, age) {
 
 export function lintFile(path) {
   const name = basename(path)
-  const m = /^([a-z]+)\.(6|8|12|16)(?:\.[\w-]+)?\.tsv$/.exec(name)
+  const m = /^([a-z]+)\.(\d+)(?:\.[\w-]+)?\.tsv$/.exec(name)
   const errors = [], entries = []
   if (!m || !themeIds.has(m[1])) return { name, errors: [`file name must be <theme>.<age>.tsv, got ${name}`], entries }
   const age = Number(m[2])
+  if (!LIMITS[age]) return { name, errors: [`unknown age ${age}+ in ${name}: the ages are ${Object.keys(LIMITS).join(', ')}`], entries }
   const seenRu = new Map(), seenEn = new Map()
   const lines = readFileSync(path, 'utf8').split('\n')
   lines.forEach((line, i) => {

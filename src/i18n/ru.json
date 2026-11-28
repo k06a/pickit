@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "Вытяни. Объясни. Пойми.",
+ "pickIt": "Вытяни. Объясни.",
+ "getIt": "Пойми.",
  "endYes": "ДА, ЗАВЕРШИТЬ",
  "backToGame": "К игре",
  "pauseBtn": "Пауза",

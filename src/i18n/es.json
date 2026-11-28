@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "Saca. Explica. Adivina.",
+ "pickIt": "Saca. Explica.",
+ "getIt": "Adivina.",
  "endYes": "SÍ, TERMINAR LA PARTIDA",
  "backToGame": "Volver a la partida",
  "pauseBtn": "Pausa",

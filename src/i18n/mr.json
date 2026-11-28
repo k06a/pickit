@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "उचल. समजाव. ओळख!",
+ "pickIt": "उचल. समजाव.",
+ "getIt": "ओळख!",
  "endYes": "हो, खेळ संपव",
  "backToGame": "खेळाकडे परत",
  "pauseBtn": "विराम",

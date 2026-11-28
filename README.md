@@ -15,6 +15,8 @@ On iPhone, open the link in Safari: iOS opens a forwarded HTML file in a preview
 - `src/app.js`, `src/style.css`, `src/i18n.js`, `src/template.html` — UI in Russian and English
 - `src/pack.js` — dictionary packing and a tiny built-in DEFLATE decoder
 - `dicts/<theme>.<age>.tsv` — dictionaries: `russian<TAB>english`, themes and ages in `dicts/themes.json`
+  - ages follow developmental stages: 7+ early school age (reads, thinks concretely), 10+ preteens (end of primary school),
+    13+ teenagers (abstract thinking), 16+ older teens and adults
 - `tools/build.mjs` — bundles everything into one minified `index.html` with compressed dictionaries
 
 ```sh

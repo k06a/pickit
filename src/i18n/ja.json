@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "引いて。伝えて。当てて！",
+ "pickIt": "引いて。伝えて。",
+ "getIt": "当てて！",
  "endYes": "はい、終了する",
  "backToGame": "ゲームに戻る",
  "pauseBtn": "一時停止",

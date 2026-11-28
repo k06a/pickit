@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "Pioche. Explique. Devine.",
+ "pickIt": "Pioche. Explique.",
+ "getIt": "Devine.",
  "endYes": "OUI, FINIR LA PARTIE",
  "backToGame": "Retour au jeu",
  "pauseBtn": "Pause",

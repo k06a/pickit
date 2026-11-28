@@ -104,7 +104,7 @@ try {
   const firstCell = await js(`document.querySelector('.bx:not(.none)').dataset.id`);
   await click(`[data-act="cell"][data-id="${firstCell}"]`);
   check('deck cell gets selected', await count('.bx.on') === 1);
-  await click('.agecol[data-age="6"]');
+  await click('.agecol[data-age="7"]');
   const col6 = await count('.bx.on');
   check('tapping an age selects its column', col6 >= 1);
   await click('[data-act="clear"]');
@@ -125,9 +125,9 @@ try {
   await click('[data-act="step"][data-k="extra"][data-d="1"]');
   check('custom extra time: 11 s', (await text('.stepper b')) === '11');
   await click('[data-act="set"][data-k="extra"][data-v="10"]');
-  check('settings show how a turn goes', await count('#flow .ft:not(.head)') === 3);
+  check('settings show how a turn goes: the turn bar with who may speak in each part', await count('#flow .rib') === 1 && await count('#flow .fc') === 2);
   await click('[data-act="set"][data-k="extra"][data-v="0"]');
-  check('no extra time → the orange part disappears', await count('#flow .ft:not(.head)') === 2);
+  check('no extra time → the orange part disappears', await count('#flow .fc') === 1 && await count('#flow .rib .o') === 0);
   check('card languages: Russian and English selected', await count('.chip.lc.on') === 2);
   await click('[data-act="open-wordlang"]');
   check('"+" opens the language list to pin', await count('.sheet .lrow.chk') === 27);
@@ -135,12 +135,13 @@ try {
   await click('[data-act="set"][data-k="extra"][data-v="10"]');
   await click('[data-act="start-game"]');
   check('game started: phone handoff screen', await screen() === 'handoff');
-  check('20 words in the hat', (await text('.hatn text')) === '20');
-  check('handoff shows how the turn goes, like the settings', await count('#flow .ft:not(.head)') === 3);
+  check('20 words in the hat, as 20 paper slips', (await text('.duo svg text')) === '20' && await count('.duo svg rect') === 20);
+  check('handoff shows how the turn goes, like the settings', await count('.band .fc') === 2);
   await click('[data-act="back-setup"]');
   check('before the first turn "back" returns to the settings at once', await screen() === 'settings');
   await click('[data-act="start-game"]');
-  check('handoff shows who answers', (await text('.answer')).includes('отвечает'));
+  check('handoff shows who explains and who answers on both sides of the hat',
+    (await text('.side.ex small')) === 'Вытяни. Объясни.' && (await text('.side.gu small')) === 'Пойми.' && (await text('.side.gu .nm')) !== (await text('.side.ex .nm')));
 
   console.log('Turn: main time, double tap, extra time');
   await click('[data-act="start-turn"]');
@@ -208,12 +209,12 @@ try {
   await click('[data-act="confirm"]');
 
   console.log('Skipping a turn and playing until the hat is empty');
-  const before = await text('.bigname');
+  const before = await text('.side.ex .nm');
   await click('[data-act="skip-turn"]');
-  check('skipping a turn passes the phone on', (await text('.bigname')) !== before);
+  check('skipping a turn passes the phone on', (await text('.side.ex .nm')) !== before);
   check('a skipped turn can be undone', (await text('.toast')).includes(before));
   await click('[data-act="unskip"]');
-  check('undo gives the phone back', (await text('.bigname')) === before && await count('.toast') === 0);
+  check('undo gives the phone back', (await text('.side.ex .nm')) === before && await count('.toast') === 0);
   await click('[data-act="back-setup"]');
   check('"back" during a game asks: pause or stop', await count('.sheet [data-act="pause-game"]') === 1 && await count('.sheet [data-act="stop-game"]') === 1);
   await click('.sheet [data-act="sheet-close"]');
@@ -261,8 +262,11 @@ try {
 
   console.log('Remembered names as tags');
   await click('[data-act="new"]');
-  check('"New game": one empty row', JSON.stringify(await js(`[...document.querySelectorAll('.inp')].map(e => e.value)`)) === JSON.stringify(['']));
-  check('known names shown as tags', await count('.ntag') === 3 && await count('.ntag.on') === 0);
+  check('"New game" starts with the last players and an empty row', JSON.stringify(await js(`[...document.querySelectorAll('.inp')].map(e => e.value)`)) === JSON.stringify(['Аня', 'Боря', 'Вика', '']));
+  check('…and with the last settings', await js(`(() => { const d = JSON.parse(localStorage.getItem('hat.v1.draft')); return d.words === 20 && d.explain === 30 && d.extra === 10 && d.sel.length > 0; })()`));
+  check('known names shown as tags, the players\' ones selected', await count('.ntag') === 3 && await count('.ntag.on') === 3);
+  for (const n of ['Аня', 'Боря', 'Вика']) await click(`.ntag[data-n="${n}"] .tx`);
+  check('tapping a selected tag takes the name out', JSON.stringify(await filled()) === JSON.stringify([]) && await count('.ntag.on') === 0);
   await click('.ntag[data-n="Боря"] .tx');
   await click('.ntag[data-n="Аня"] .tx');
   await click('.ntag[data-n="Вика"] .tx');

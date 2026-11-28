@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "Ambil. Jelaskan. Tebak.",
+ "pickIt": "Ambil. Jelaskan.",
+ "getIt": "Tebak.",
  "endYes": "YA, AKHIRI PERMAINAN",
  "backToGame": "Kembali bermain",
  "pauseBtn": "Jeda",

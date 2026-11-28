@@ -1,6 +1,8 @@
 {
  "appName": "PICKIT",
  "tagline": "Bốc từ. Đoán trúng.",
+ "pickIt": "Bốc từ.",
+ "getIt": "Đoán trúng.",
  "endYes": "CÓ, KẾT THÚC VÁN",
  "backToGame": "Quay lại chơi",
  "pauseBtn": "Tạm dừng",
