@@ -196,7 +196,7 @@ function pool(sel) {
     if (!c) continue;
     for (let i = c.start; i < c.start + c.n; i++) {
       const k = wordKey(ru[i] || '');
-      if (k && !seen.has(k)) { seen.add(k); out.push({ i, k }); }
+      if (k && !seen.has(k)) { seen.add(k); out.push({ i, k, c: id }); }
     }
   }
   return out;
@@ -1178,7 +1178,7 @@ function startGame() {
   const chosen = pickWords(picked, Math.min(st.words, picked.length), Array.isArray(recent) ? recent : [], RNG);
   if (!S.demo) Store.set('recent', rememberWords(Array.isArray(recent) ? recent : [], chosen));
   const langs = [...new Set(['ru', 'en', ...st.wordLangs])];
-  const words = chosen.map(p => ({ k: p.k, t: Object.fromEntries(langs.map(l => [l, Dict.text(l, p.i)])) }));
+  const words = chosen.map(p => ({ k: p.k, c: p.c, t: Object.fromEntries(langs.map(l => [l, Dict.text(l, p.i)])) })); // c: the deck (theme.age) the word came from
   S.game = newGame({ names, words, explainSec: st.explain, extraSec: st.extra, wordLangs: st.wordLangs.slice(), seed: newSeed() });
   S.game.players.forEach((p, i) => { if (i >= filled.length) p.anon = true; }); // default "Player N" names are not rated
   S.game.id = S.game.seed;

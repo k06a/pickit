@@ -519,3 +519,111 @@ export function playerTable(stats) {
     };
   }).sort((a, b) => b.elo - a.elo || b.games - a.games || a.name.localeCompare(b.name));
 }
+
+// ---------- analytics: an append-only log of what happened ----------
+// The log is the source of truth: ratings, charts and every other number are computed from it, so a new way of
+// showing the analytics applies to all past games at once. Entries are only ever appended (deleting a player is
+// the one exception, below), and the format of an entry never changes: new fields may be added later, the
+// existing ones keep their meaning forever.
+//
+//   { t: 'game', v: 1, id, at,                 at: when the game ended, ISO 8601 UTC ("2026-11-28T18:03:11.000Z")
+//     explainSec, extraSec, langs,             settings: seconds to explain, extra seconds, card languages
+//     players: ['Аня', 'Боря', null],          seating order; null = a player without a name (not tracked)
+//     words: [{ k, c, t: { ru: 'вулкан', en: 'volcano' } }],   every word put in the hat: key, deck, texts
+//     turns: [{ e, g, res: [{ w, ok, ms }] }],                  explainer and guesser (player indexes) and the
+//                                              words shown, in order: index in words, guessed, ms on the card
+//     left: [w, ...] }                          words still in the hat at the end
+//   { t: 'rename', v: 1, at, from, to }         a player got a new name; earlier entries keep the old one
+//   { t: 'baseline', v: 1, at, stats }          statistics of versions before the log, kept once, first
+//
+// Deleting a player erases them: their name becomes null in every entry from the time they had it (following
+// their renames back in time), their renames are dropped and they are removed from the baseline. The other
+// players' games stay, so their numbers do not change.
+export const LOG_V = 1;
+
+export function gameEntry(game, at) {
+  return {
+    t: 'game', v: LOG_V, id: game.id != null ? game.id : game.seed, at,
+    explainSec: game.explainSec, extraSec: game.extraSec, langs: (game.wordLangs || []).slice(),
+    players: game.players.map(p => (p.anon ? null : p.name)),
+    words: game.words.map(w => ({ k: w.k, c: w.c || null, t: Object.assign({}, w.t || { ru: w.ru, en: w.en }) })),
+    turns: game.history.map(h => ({ e: h.e, g: h.g, res: h.res.map(r => ({ w: r.w, ok: !!r.ok, ms: Number.isFinite(r.ms) ? r.ms : null })) })),
+    left: game.hat.slice(),
+  };
+}
+
+// The shape of a game that the statistics code reads, rebuilt from a log entry
+export function gameOfEntry(e) {
+  return {
+    id: e.id, explainSec: e.explainSec, extraSec: e.extraSec,
+    players: e.players.map((name, id) => ({ id, name: name || `#${id + 1}`, anon: !name })),
+    history: e.turns.map((tr, i) => ({ no: i + 1, e: tr.e, g: tr.g, res: tr.res.map(r => (r.ms == null ? { w: r.w, ok: r.ok } : r)) })),
+  };
+}
+
+// Statistics computed from the log, in order: baseline, games, renames
+export function foldLog(log) {
+  let st = null;
+  for (const e of log || []) {
+    if (!e || e.v !== LOG_V) continue;
+    if (e.t === 'baseline' && e.stats) st = JSON.parse(JSON.stringify(e.stats));
+    else if (e.t === 'game') st = addGameToStats(st, gameOfEntry(e)).stats;
+    else if (e.t === 'rename' && st) st = renamePlayer(st, e.from, e.to) || st;
+  }
+  return st || emptyStats();
+}
+
+// Erases a player (by the name they have now) from the whole log, following their renames back in time
+export function forgetInLog(log, name) {
+  const names = new Set([statKey(name)]), out = [];
+  for (let i = (log || []).length - 1; i >= 0; i--) {
+    const e = log[i];
+    if (!e || e.v !== LOG_V) { out.push(e); continue; }
+    if (e.t === 'rename') {
+      const from = statKey(e.from), to = statKey(e.to);
+      if (names.has(to)) { names.delete(to); names.add(from); continue; } // our person was called "from" before: drop it
+      if (names.has(from)) names.delete(from); // before this rename "from" was somebody else's name
+      out.push(e);
+    } else if (e.t === 'game') {
+      out.push(Object.assign({}, e, { players: e.players.map(p => (p && names.has(statKey(p)) ? null : p)) }));
+    } else if (e.t === 'baseline') {
+      let st = e.stats;
+      for (const n of names) st = forgetPlayer(st, n);
+      out.push(Object.assign({}, e, { stats: st }));
+    } else out.push(e);
+  }
+  return out.reverse();
+}
+
+// Everybody's games in order, under the names they have now: for the common speed chart.
+// Returns [{ name, key, points: [{ n, at, ex, exS, gu, guS }] }] in the order players first appeared;
+// n is the number of the game in the whole log (1, 2, ...), counting only games with somebody tracked.
+export function logTimeline(log) {
+  const people = new Map(), order = []; // order of first appearance stays when somebody is renamed (colours follow people)
+  let n = 0;
+  for (const e of log || []) {
+    if (!e || e.v !== LOG_V) continue;
+    if (e.t === 'rename') {
+      const p = people.get(statKey(e.from));
+      if (p && !people.has(statKey(e.to))) { people.delete(statKey(e.from)); p.name = e.to; p.key = statKey(e.to); people.set(p.key, p); }
+      continue;
+    }
+    if (e.t !== 'game' || !e.players.some(Boolean)) continue;
+    n++;
+    const g = gameOfEntry(e), time = e.players.map(() => ({ ex: 0, exS: 0, gu: 0, guS: 0 }));
+    for (const h of g.history) {
+      const sec = turnSeconds(g, h), ok = h.res.filter(r => r.ok).length;
+      time[h.e].ex += ok; time[h.e].exS += sec;
+      time[h.g].gu += ok; time[h.g].guS += sec;
+    }
+    e.players.forEach((name, i) => {
+      if (!name) return;
+      const k = statKey(name);
+      if (!people.has(k)) { const np = { name, key: k, points: [] }; people.set(k, np); order.push(np); }
+      const p = people.get(k);
+      p.name = name;
+      p.points.push(Object.assign({ n, at: e.at }, time[i]));
+    });
+  }
+  return order;
+}

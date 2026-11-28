@@ -43,9 +43,9 @@
 лабиринт	maze
 лагерь	camp
 лассо	lasso
-лётчик	pilot
 ловушка	trap
 лыжи	skis
+лётчик	pilot
 маршрут	route
 матрос	sailor
 мачта	mast
@@ -59,6 +59,7 @@
 перископ	periscope
 пирамида	pyramid
 повозка	wagon
+подлодка	submarine
 подсказка	hint
 полярник	polar explorer
 призрак	ghost
@@ -92,7 +93,6 @@
 снегоступы	snowshoes
 созвездие	constellation
 спальник	sleeping bag
-субмарина	submarine
 сыщик	detective
 тайник	hiding place
 телескоп	telescope

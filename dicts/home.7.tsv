@@ -157,14 +157,14 @@
 киянка	mallet
 клавиатура	keyboard
 кладовка	pantry
-клеёнка	oilcloth
 клей	glue
 клетка	cage
+клеёнка	oilcloth
 клубок	yarn ball
 клумба	flower bed
-ковёр	carpet
 коврик	mat
 ковш	saucepan
+ковёр	carpet
 когтеточка	scratching post
 колготки	tights
 колодец	well
@@ -192,9 +192,9 @@
 корыто	washtub
 косилка	lawn mower
 косметичка	makeup bag
-котёл	boiler
 котельная	boiler room
 коттедж	cottage
+котёл	boiler
 кофеварка	coffee maker
 кофейник	coffee pot
 кофемолка	coffee grinder
@@ -272,8 +272,8 @@
 носки	socks
 носок	sock
 ноутбук	laptop
-ночёвка	sleepover
 ночник	night light
+ночёвка	sleepover
 няня	nanny
 ободок	headband
 обои	wallpaper
@@ -310,6 +310,7 @@
 перчатка	glove
 перчатки	gloves
 песочница	sandbox
+печка	stove
 пиджак	blazer
 пижама	pajamas
 пила	saw
@@ -467,7 +468,6 @@
 телевизор	television
 телефон	phone
 теплица	greenhouse
-тёрка	grater
 термос	thermos
 терраса	terrace
 тетрадь	notebook
@@ -488,6 +488,7 @@
 туфли	dress shoes
 туфля	shoe
 тюль	tulle
+тёрка	grater
 уборка	cleaning
 угол	corner
 удлинитель	extension cord
@@ -524,16 +525,15 @@
 шарф	scarf
 швабра	mop
 шезлонг	deck chair
-шёлк	silk
 шерсть	wool
 шестерёнка	gear
 шило	awl
 ширма	folding screen
 шкатулка	jewelry box
 шланг	hose
+шляпа	hat
 шлёпанец	flip-flop
 шлёпанцы	flip-flops
-шляпа	hat
 шнур	cord
 шнурок	shoelace
 шов	seam
@@ -544,10 +544,11 @@
 штора	curtain
 шуба	fur coat
 шуруп	screw
+шёлк	silk
 щеколда	latch
 щепка	wood chip
-щётка	brush
 щипцы	tongs
+щётка	brush
 электрик	electrician
 этаж	story
 юбка	skirt

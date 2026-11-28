@@ -18,7 +18,7 @@ import { checkEntry, keyOf, THEMES } from './lint-dict.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const B = join(ROOT, 'build', 'dict');
-const DIR = { gen: join(B, 'gen'), merged: join(B, 'merged'), review: join(B, 'review'), safety: join(B, 'safety') };
+const DIR = { gen: join(B, 'gen'), merged: join(B, 'merged'), review: join(B, 'review'), safety: join(B, 'safety'), freq: join(B, 'freq') };
 const ORDER = new Map(THEMES.map((t, i) => [t.id, i]));
 const AGES = new Map(THEMES.map(t => [t.id, t.ages]));
 const ls = d => (existsSync(d) ? readdirSync(d).sort() : []);
@@ -63,6 +63,14 @@ function merge() {
     const m = /^([a-z]+)\.(\d+)\.([\w-]+)\.tsv$/.exec(f);
     if (!m || !validCell(m[1], +m[2])) { console.error(`skip ${f}: not a <theme>.<age>.<k>.tsv of a known cell`); continue; }
     for (const l of lines(join(DIR.gen, f))) add(m[1], +m[2], f, l);
+  }
+  // frequent nouns from an open noun list, sorted into themes and ages by an agent:
+  // build/dict/freq/NN.out.tsv, "russian<TAB>english<TAB>theme<TAB>age"
+  for (const f of ls(DIR.freq).filter(f => /^\d+\.out\.tsv$/.test(f))) {
+    for (const l of lines(join(DIR.freq, f))) {
+      const [ru, en, theme, age] = l.split('\t');
+      if (validCell(theme, +age)) add(theme, +age, 'freq:' + f, `${ru}\t${en}`);
+    }
   }
   // reviewed dictionaries from before the pipeline run are one more source; build/dict/seed keeps them
   // apart from dicts/ (which may hold an interim, unreviewed set while the pipeline is running)
@@ -110,7 +118,15 @@ function merge() {
   for (const [cell, s] of Object.entries(stats).sort()) console.log(`  ${cell}: ${s.raw} → ${s.kept}`);
 }
 
+// How familiar a word is in speech: its rank in a frequency list of film subtitles (build/dict/freq/ru_50k.txt,
+// "form count" per line, most frequent first); "-" when it is not among the 50,000 most frequent forms
+function freqRanks() {
+  const f = join(DIR.freq, 'ru_50k.txt'), m = new Map();
+  if (existsSync(f)) lines(f).forEach((l, i) => { const w = l.split(' ')[0].toLowerCase().replace(/ё/g, 'е'); if (!m.has(w)) m.set(w, i + 1); });
+  return m;
+}
 function split(size) {
+  const rank = freqRanks();
   mkdirSync(DIR.review, { recursive: true });
   for (const f of ls(DIR.review)) if (f.endsWith('.in.tsv')) rmSync(join(DIR.review, f));
   const chunks = [];
@@ -118,7 +134,8 @@ function split(size) {
     const cell = f.replace(/\.tsv$/, ''), rows = lines(join(DIR.merged, f));
     const parts = Math.max(1, Math.ceil(rows.length / size)), per = Math.ceil(rows.length / parts);
     for (let i = 0; i < parts; i++) {
-      const id = `${cell}.${String(i + 1).padStart(2, '0')}`, part = rows.slice(i * per, (i + 1) * per);
+      const id = `${cell}.${String(i + 1).padStart(2, '0')}`;
+      const part = rows.slice(i * per, (i + 1) * per).map(r => `${r}\t${rank.get(r.split('\t')[0].toLowerCase().replace(/ё/g, 'е')) || '-'}`);
       writeFileSync(join(DIR.review, id + '.in.tsv'), part.join('\n') + '\n');
       chunks.push({ id, cell, n: part.length });
     }

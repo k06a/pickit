@@ -425,3 +425,73 @@ test('renaming in lists of names keeps places and other names', () => {
   assert.deepEqual(C.renameInList(['Аня', 'Боря', '', 'аня'], 'АНЯ', 'Анна'), ['Анна', 'Боря', '', 'Анна']);
   assert.deepEqual(C.renameInList(['Боря'], 'Аня', 'Анна'), ['Боря']);
 });
+
+// ---------- the analytics log ----------
+const logGame = (names, turns, id, extra = {}) => {
+  const g = C.newGame({ names, words: W(12), explainSec: 60, extraSec: 10, wordLangs: ['ru', 'en'], seed: id });
+  g.id = id;
+  names.forEach((n, i) => { if (n.startsWith('#')) g.players[i].anon = true; });
+  g.history = turns.map(([e, gu, oks], i) => ({ no: i + 1, e, g: gu, res: oks.map((ok, j) => ({ w: i * 3 + j, ok, ms: 10000 })) }));
+  return Object.assign(g, extra);
+};
+
+test('a game log entry has a fixed format', () => {
+  const g = logGame(['Аня', 'Боря', '#3'], [[0, 1, [true, false]]], 7);
+  g.words[0].c = 'nature.7';
+  const e = C.gameEntry(g, '2026-11-28T18:03:11.000Z');
+  assert.deepEqual(Object.keys(e), ['t', 'v', 'id', 'at', 'explainSec', 'extraSec', 'langs', 'players', 'words', 'turns', 'left']);
+  assert.equal(e.t, 'game');
+  assert.equal(e.v, 1);
+  assert.equal(e.at, '2026-11-28T18:03:11.000Z');
+  assert.deepEqual(e.players, ['Аня', 'Боря', null], 'a player without a name is kept as null');
+  assert.deepEqual(e.words[0], { k: g.words[0].k, c: 'nature.7', t: { ru: 'слово0', en: 'word0' } });
+  assert.deepEqual(e.turns, [{ e: 0, g: 1, res: [{ w: 0, ok: true, ms: 10000 }, { w: 1, ok: false, ms: 10000 }] }]);
+  assert.equal(e.left.length, 12);
+  assert.deepEqual(JSON.parse(JSON.stringify(e)), e, 'plain JSON');
+});
+
+test('statistics computed from the log equal the statistics added game by game', () => {
+  const g1 = logGame(['Аня', 'Боря', 'Вика'], [[0, 1, [true, true]], [1, 2, [true]], [2, 0, [false]]], 1);
+  const g2 = logGame(['Аня', 'Боря', 'Вика'], [[2, 0, [true, true, true]], [0, 1, [false]], [1, 2, [true]]], 2);
+  const log = [C.gameEntry(g1, '2026-01-01T10:00:00.000Z'), C.gameEntry(g2, '2026-01-02T10:00:00.000Z')];
+  const direct = C.addGameToStats(C.addGameToStats(null, g1).stats, g2).stats;
+  assert.deepEqual(C.foldLog(log), direct);
+  assert.deepEqual(C.foldLog([]), C.emptyStats());
+});
+
+test('a rename in the log moves everything before it; the old name later is a new person', () => {
+  const g1 = logGame(['Аня', 'Боря', 'Вика'], [[0, 1, [true]], [1, 2, [true]], [2, 0, [true]]], 1);
+  const g2 = logGame(['Аня', 'Боря', 'Вика'], [[0, 1, [true]], [1, 2, [false]], [2, 0, [true]]], 2);
+  const log = [C.gameEntry(g1, 'a'), { t: 'rename', v: 1, at: 'b', from: 'Аня', to: 'Анна' }, C.gameEntry(g2, 'c')];
+  const st = C.foldLog(log);
+  assert.equal(st.players['анна'].games, 1);
+  assert.equal(st.players['аня'].games, 1, 'the Аня of the second game is somebody new');
+  const tl = C.logTimeline(log);
+  assert.deepEqual(tl.map(p => p.name), ['Анна', 'Боря', 'Вика', 'Аня'], 'the renamed person keeps her place in the order');
+  assert.deepEqual(tl[0].points.map(p => p.n), [1]);
+  assert.deepEqual(tl[1].points.map(p => p.n), [1, 2]);
+});
+
+test('deleting a player erases her from the whole log, following renames back in time, and nobody else', () => {
+  const A = logGame(['Аня', 'Боря', 'Вика'], [[0, 1, [true]], [1, 2, [true]], [2, 0, [true]]], 1);
+  const B = logGame(['Аня', 'Боря', 'Вика'], [[0, 1, [true, true]], [1, 2, [false]], [2, 0, [true]]], 2);
+  const base = { t: 'baseline', v: 1, at: '0', stats: C.addGameToStats(null, A).stats };
+  const log = [base, C.gameEntry(A, 'a'), { t: 'rename', v: 1, at: 'b', from: 'Аня', to: 'Анна' }, C.gameEntry(B, 'c')];
+  // the first Аня (now Анна) is deleted: her games before and after the rename, the rename, the baseline
+  const noAnna = C.forgetInLog(log, 'АННА');
+  assert.equal(noAnna.length, 3, 'the rename entry is gone');
+  assert.deepEqual(noAnna[1].players, [null, 'Боря', 'Вика']);
+  assert.deepEqual(noAnna[2].players, ['Аня', 'Боря', 'Вика'], 'the new Аня stays');
+  assert.equal(noAnna[0].stats.players['аня'], undefined);
+  const st = C.foldLog(noAnna);
+  assert.equal(st.players['анна'], undefined);
+  assert.equal(st.players['аня'].games, 1);
+  assert.equal(st.players['боря'].games, 3, 'the others keep all their games');
+  // the second Аня is deleted: only the last game loses her
+  const noNew = C.forgetInLog(log, 'Аня');
+  assert.deepEqual(noNew[3].players, [null, 'Боря', 'Вика']);
+  assert.deepEqual(noNew[1].players, ['Аня', 'Боря', 'Вика'], 'the first Аня (now Анна) stays');
+  assert.equal(noNew.length, 4);
+  assert.equal(C.foldLog(noNew).players['анна'].games, 2);
+  assert.equal(log[1].players[0], 'Аня', 'the original log is not changed');
+});
