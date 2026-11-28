@@ -5,7 +5,7 @@
 A timed word-explaining party game (the classic "Hat" game) for one phone passed around the circle. The whole game is a single `index.html` file: no server, and it works offline once loaded.
 
 - Play: https://k06a.github.io/pickit/
-- Screen storyboard: https://k06a.github.io/pickit/design/sketches.html
+- Storyboard of every feature (live frames of the real game in demo mode): https://k06a.github.io/pickit/design/sketches.html
 
 On iPhone, open the link in Safari: iOS opens a forwarded HTML file in a preview without JavaScript, and the game will not start there. On Android the file also works locally in Chrome.
 
