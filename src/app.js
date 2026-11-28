@@ -595,12 +595,14 @@ const SCREENS = {
 
   dicts() {
     const sel = new Set(S.setup.sel);
-    const head = `<div class="gr h" id="agehead"><span class="all">${t('topic')}</span>${AGES.map(a => `<button class="agecol" data-act="col" data-age="${a}">${a}+</button>`).join('')}</div>`;
+    // only the ages that have words get a column (a new age appears once its decks exist)
+    const ages = AGES.filter(a => THEMES.themes.some(th => hasCell(th.id + '.' + a)));
+    const head = `<div class="gr h" id="agehead"><span class="all">${t('topic')}</span>${ages.map(a => `<button class="agecol" data-act="col" data-age="${a}">${a}+</button>`).join('')}</div>`;
     const groups = (THEMES.groups || []).map(gr => {
-      const themes = THEMES.themes.filter(th => th.group === gr.id && AGES.some(a => hasCell(th.id + '.' + a)));
+      const themes = THEMES.themes.filter(th => th.group === gr.id && ages.some(a => hasCell(th.id + '.' + a)));
       if (!themes.length) return '';
       const rows = themes.map((th, i) => {
-        const cells = AGES.map(a => {
+        const cells = ages.map(a => {
           const id = th.id + '.' + a;
           if (!hasCell(id)) return '<span class="bx none"></span>';
           return `<button class="bx ${sel.has(id) ? 'on' : ''}" data-act="cell" data-id="${id}" aria-label="${esc(themeName(th))} ${a}+"></button>`;
@@ -614,7 +616,7 @@ const SCREENS = {
     const topics = new Set(ids.map(id => id.split('.')[0])).size;
     const ages = [...new Set(ids.map(id => +id.split('.')[1]))].sort((a, b) => a - b).map(a => a + '+').join(' ');
     const summary = ids.length ? t('dictsFoot', { t: pl(topics, 'topicForms'), a: ages, w: pl(poolSize(ids), 'wordForms') }) : t('noneSelected');
-    return `<div class="scr">
+    return `<div class="scr" style="--ages:${ages.length}">
       ${top(iconBtn('go', BACK, t('back'), 'players'), t('dictsTitle'), t('step', { a: 2 }))}
       <div class="body dbody">${head}<div class="dgrid">${groups}</div></div>
       <div class="foot">

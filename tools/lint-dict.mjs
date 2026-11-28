@@ -17,6 +17,7 @@ export const LIMITS = {
   10: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 22 },
   13: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 26 },
   16: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 26 },
+  25: { ruWords: 1, ruChars: 20, enWords: 2, enChars: 30 }, // university and philosophy terms run longer
 }
 const RU = /^[а-яё]+$/
 const EN = /^[A-Za-z]+(?:[' -][A-Za-z]+)*(?:')?$/

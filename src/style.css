@@ -176,7 +176,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 
 /* ---------- dictionaries ---------- */
 .dgrid{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:visible;flex:none}
-.gr{display:grid;grid-template-columns:1fr repeat(4,46px);align-items:center;gap:2px;padding:0 6px 0 4px;min-height:40px;border-top:1px solid var(--line)}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--ages,4),46px);align-items:center;gap:2px;padding:0 6px 0 4px;min-height:40px;border-top:1px solid var(--line)}
 .gr.h{border:2px solid var(--line);background:#EDE3C9;min-height:38px;font-size:14px;font-weight:800;text-align:center;position:sticky;top:-2px;z-index:2;border-radius:16px;margin-bottom:6px} /* stays on top while the grid scrolls; -2px offsets .body padding-top */
 .gr.h .all{text-align:start;font-size:12.5px;font-weight:700;color:var(--muted);padding-inline-start:8px}
 .agecol{height:38px;display:flex;align-items:center;justify-content:center;text-decoration:underline;text-decoration-color:#B4A685;text-underline-offset:3px;transition:transform .08s}
@@ -377,7 +377,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
   .btn.no{font-size:20px;min-height:82px}
   .chip{font-size:15px}
   .rules{font-size:13px}
-  .gr{grid-template-columns:1fr repeat(4,36px);gap:0}
+  .gr{grid-template-columns:minmax(0,1fr) repeat(var(--ages,4),36px);gap:0}
   .bx{width:36px}
   .th{font-size:14px;gap:5px}
 }

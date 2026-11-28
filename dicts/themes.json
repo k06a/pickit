@@ -3,7 +3,8 @@
     7,
     10,
     13,
-    16
+    16,
+    25
   ],
   "groups": [
     {
@@ -48,7 +49,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "beige",
       "scope": "plants, weather, landscapes, natural phenomena, seasons, ecology (animals have their own theme)"
@@ -63,7 +65,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "beige",
       "scope": "animals, birds, fish, insects, their bodies, homes, behaviour and life"
@@ -78,7 +81,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "beige",
       "scope": "foods, dishes, drinks, cooking, tastes, kitchen"
@@ -93,7 +97,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "beige",
       "scope": "body parts, senses, health, medicine, hygiene, movement"
@@ -108,7 +113,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "turquoise",
       "scope": "sky, planets, stars, the universe, time, life, the big questions"
@@ -122,7 +128,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "turquoise",
       "scope": "geography without proper names, landforms, geology, oceans, climate and weather systems, the planet as a whole"
@@ -137,7 +144,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "purple",
       "scope": "housing, furniture, dishes, clothes, tools, household items and chores"
@@ -152,7 +160,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "purple",
       "scope": "clothes, shoes, accessories, fabrics, sewing, fashion and style"
@@ -167,7 +176,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "purple",
       "scope": "family members and roles, generations, holidays, traditions, rituals, celebrations"
@@ -181,7 +191,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "green",
       "scope": "emotions, moods, character traits, friendship, relationships, care, conflicts and reconciliation"
@@ -196,7 +207,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "purple",
       "scope": "fairy-tale creatures and characters, magic objects, spells, myths and legends"
@@ -211,7 +223,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "red",
       "scope": "sports, athletes, equipment, competitions, training (games and toys have their own theme)"
@@ -226,7 +239,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "red",
       "scope": "games, toys, puzzles, board and card games, hobbies, collecting, crafts for fun"
@@ -241,7 +255,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "red",
       "scope": "heroes, explorers, pirates, knights, treasure, expeditions, quests, survival, courage"
@@ -256,7 +271,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "orange",
       "scope": "transport, the city, buildings, roads, travel, geography without proper names"
@@ -271,7 +287,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "green",
       "scope": "drawing and painting, theatre, film, literature, crafts, creativity (music has its own theme)"
@@ -286,7 +303,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "green",
       "scope": "musical instruments, sounds, singing, dance, genres without names, concerts, music theory"
@@ -301,7 +319,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "blue",
       "scope": "professions, workplaces, tools of trades, roles at work, careers"
@@ -316,7 +335,8 @@
         7,
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "blue",
       "scope": "school, classroom things, subjects, studying, exams, university, learning itself"
@@ -330,7 +350,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "orange",
       "scope": "money, shopping, trade, business, economy, finance"
@@ -344,7 +365,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "blue",
       "scope": "rules, laws, courts, police, the state and its institutions, rights and duties — neutral, no politics"
@@ -358,7 +380,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "blue",
       "scope": "eras and everyday life of the past, archaeology, civilizations, culture and heritage"
@@ -372,7 +395,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "orange",
       "scope": "news, journalism, advertising, social media, communication channels, the internet as media"
@@ -386,7 +410,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "orange",
       "scope": "physics, chemistry, biology, mathematics, the scientific method"
@@ -400,7 +425,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "orange",
       "scope": "numbers, shapes, measurement, operations, geometry, probability, mathematical ideas"
@@ -414,7 +440,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "orange",
       "scope": "machines, devices, inventions, computers, the internet, software, robots"
@@ -428,7 +455,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "yellow",
       "scope": "how things are connected: causes and effects, cycles, feedback, constraints, trade-offs, risk, incentives, resilience, growth and limits"
@@ -442,7 +470,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "yellow",
       "scope": "logic, proof, memory and attention, thinking errors, debate and arguments, ideas of philosophy and of the scientific method"
@@ -456,7 +485,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "green",
       "scope": "virtues and values, ethics, justice, freedom, responsibility, dignity, ideas of the good life"
@@ -470,7 +500,8 @@
       "ages": [
         10,
         13,
-        16
+        16,
+        25
       ],
       "level": "yellow",
       "scope": "letters, words, grammar, speech, writing, translation, rhetoric, how language works"
