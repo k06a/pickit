@@ -661,3 +661,19 @@ test('"ago": the time of a saved game in the words of the language', () => {
     for (const ms of [0, 2 * min, 3 * h, 2 * d, 60 * d, 800 * d]) assert.ok(C.ago(now - ms, now, lang).length > 0, `${lang} ${ms}`);
   }
 });
+
+test('long numbers are grouped the way the language does it, with the usual digits', () => {
+  assert.equal(C.fmtNum(2961, 'en'), '2,961');
+  assert.equal(C.fmtNum(2961, 'de'), '2.961');
+  assert.equal(C.fmtNum(12629, 'ru').replace(/\s/g, ' '), '12 629');
+  assert.ok(!/ /.test(C.fmtNum(12629, 'ru')), 'the gap inside a number never breaks the line');
+  assert.equal(C.fmtNum(14016, 'fr').replace(/\s/g, ' '), '14 016');
+  for (const n of [0, 7, 40, 999, -5]) assert.equal(C.fmtNum(n, 'en'), String(n), 'short numbers stay as they are');
+  for (const lang of ['ar', 'fa', 'bn', 'hi', 'mr', 'ur', 'ta', 'te', 'pa', 'th', 'zh', 'ja', 'ko']) {
+    const s = C.fmtNum(1234567, lang);
+    assert.match(s, /^[0-9][0-9.,\s'’]*[0-9]$/, `${lang}: ${s}`);
+    assert.equal(s.replace(/\D/g, ''), '1234567', lang);
+  }
+  assert.equal(C.fmtNum(2961, 'no such language!'), '2961');
+  assert.equal(C.fmtNum(NaN, 'en'), 'NaN'); assert.equal(C.fmtNum('12', 'en'), '12');
+});

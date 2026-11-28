@@ -231,8 +231,8 @@ const forms = key => (TEXT[S.ui.lang] && TEXT[S.ui.lang][key]) || TEXT.en[key];
 // A number with its noun, joined by a no-break space: "5 words"; a language whose number goes elsewhere writes {n}
 // in its forms ("maneno {n}"), and the space next to {n} in the form is made a no-break one too
 const pl = (n, formsKey) => {
-  const f = plural(S.ui.lang, n, forms(formsKey));
-  return f.includes('{n}') ? f.replace(/ ?\{n\} ?/, m => m.replace(/ /g, '\u00a0').replace('{n}', n)) : n + '\u00a0' + f;
+  const f = plural(S.ui.lang, n, forms(formsKey)), num = fmtNum(n, S.ui.lang); // 2961 words → "2,961 words"
+  return f.includes('{n}') ? f.replace(/ ?\{n\} ?/, m => m.replace(/ /g, '\u00a0').replace('{n}', num)) : num + '\u00a0' + f;
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const up = s => { try { return String(s).toLocaleUpperCase(S.ui.lang); } catch (e) { return String(s).toUpperCase(); } };
@@ -526,7 +526,7 @@ function ribbon(mainS, extraS, pos, opts) {
   const bell = extraS ? `<span class="mk" style="left:${(mainS / total * 100).toFixed(1)}%">\u{1F514}</span>` : '';
   return `<div class="rib" aria-hidden="true"><i class="g" style="flex:${mainS}"></i>${extra}`
     + `<span class="past" id="past" style="width:${p.toFixed(1)}%"></span>${bell}<span class="mk end" style="left:100%">${BELL2}</span>`
-    + `<span class="stop${o.stop ? ' on' : ''}"></span>${o.nocur ? '' : `<span class="cur" id="cur" style="left:${p.toFixed(1)}%"></span>`}</div>`;
+    + `${o.nocur ? '' : `<span class="cur" id="cur" style="left:${p.toFixed(1)}%"></span>`}</div>`;
 }
 function band(color, icon, title, clock, rib, extraCls) {
   const clk = clock == null ? '' : `<div class="clock" id="clock">${clock}</div>`;
@@ -702,22 +702,33 @@ function untilNext(g, ph) {
 const SCREENS = {
   start() {
     const games = listGames(), setups = listSetups();
+    // a save wears a big sign of what it does, for the whole button: continue a game ▶ or play a setup again ↻
+    const SAVE_ICON = {
+      game: '<svg class="si play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.2v15.6a1 1 0 0 0 1.5.86l12.4-7.8a1 1 0 0 0 0-1.7L9 3.34a1 1 0 0 0-1.5.86z" fill="currentColor"/></svg>',
+      setup: '<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.05 15.07A7.5 7.5 0 1 1 14.57 5.45" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M18.3 6.8L15.2 2.4L13.1 8.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    };
     // Saves can be deleted: swipe left on touch screens, ✕ with a mouse; an undo toast follows
     const item = (kind, id, cls, act, title, sub) => `<div class="swipe" data-k="${esc(safeKey(`s:${kind}:${id}`))}" data-kind="${kind}" data-id="${esc(id)}"><div class="swipe-bg" aria-hidden="true">${emo(E.TRASH)}${t('delete')}</div>`
-      + `<button class="btn sv ${cls}" data-act="${act}" data-id="${esc(id)}"><b>${title}</b><small>${esc(sub)}</small></button>`
+      + `<button class="btn sv ${cls}" data-act="${act}" data-id="${esc(id)}">${SAVE_ICON[kind]}<b>${title.replace(/^[\u25B6\u21BB]\uFE0F?\s*/, '')}</b><small>${esc(sub)}</small></button>`
       + `<button class="del" data-act="del-save" data-kind="${kind}" data-id="${esc(id)}" aria-label="${esc(t('deleteLabel'))}">✕</button></div>`;
     const when = x => { const a = x.savedAt ? ago(x.savedAt, Date.now(), S.ui.lang) : ''; return a ? a + ' · ' : ''; }; // "2 days ago · …"
     const items = games.map(g => item('game', g.id, 'go', 'continue', t('continueItem'),
       when(g) + t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g), names: g.players.map(p => p.name).join(', ') })))
       .concat(setups.map(s => item('setup', s.id, '', 'repeat', t('repeatItem'),
         when(s) + t('setupSub', { d: pl(s.sel.map(migrateCell).filter(hasCell).length, 'dictForms'), w: s.words, names: normalizedNames(s.names).join(', ') }))));
-    const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves ${items.length > 2 ? 'more' : ''}" data-kl="saves">${items.join('')}</div>` : '';
+    const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves" data-kl="saves">${items.join('')}</div>` : '';
     const toast = S.undo ? `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>` : '';
+    // the ratings and "how to play" are two round buttons in the corner, across from the language and the sound
+    const corner = `<button class="ic emj" data-act="open-ratings" aria-label="${esc(t('ratings'))}">${emo(E.TROPHY)}</button><button class="ic emj" data-act="go" data-v="rules" aria-label="${esc(t('howTo'))}">${emo('\u2753')}</button>`;
     return `<div class="scr start">
-      ${top(SP, '')}
-      <div class="grow col">${HAT('hat-xl')}<h1 class="logo">${t('appName')}</h1><p class="tag">${t('tagline')}</p></div>
-      <div class="foot"><button class="btn ink" data-act="new">${t('newGame')}</button>${saves}${toast}
-        <div class="links"><button class="link" data-act="go" data-v="rules">${t('howTo')}</button><button class="link" data-act="open-ratings">${emo(E.TROPHY)} ${t('ratings')}</button></div></div>
+      ${top(corner, '')}
+      ${/* The hat stands still; "new game" and the saves are one list that starts at the bottom and scrolls up over
+            the hat, fading out before it reaches the buttons of the top row */''}
+      <div class="stack" style="--lst:${[78, 184, 258, 292][Math.min(items.length, 3)]}px">
+        <div class="hero col">${HAT('hat-xl')}<h1 class="logo">${t('appName')}</h1><p class="tag">${t('tagline')}</p></div>
+        <div class="sscroll ${items.length > 2 ? 'more' : ''}" id="sscroll"><div class="lift"></div><button class="btn ink" data-act="new">${t('newGame')}</button>${saves}</div>
+      </div>
+      ${toast ? `<div class="foot">${toast}</div>` : ''}
     </div>`;
   },
 
@@ -856,8 +867,11 @@ const SCREENS = {
         ${band('grey', E.PAUSE, t('paused'), untilNext(g, ph), ribbon(g.explainSec, g.extraSec, pos))}
         ${roles(role('wait', exE(g), ex, t(modeOf(g).st)), role('wait', E.HAND, gu, t('answers')))}
         <div class="wordcard closed">${HAT()}<p>${t('wordHidden')}</p>
-          <div class="less"><div class="pair"><button class="btn sm ghost" data-act="end-turn">${t('endTurn')}</button><button class="btn sm ghost" data-act="end-game">${t('endGame')}</button></div>
-          <button class="link" data-act="ask-leave">${t('toMenu')}</button></div></div>
+          <div class="less three">
+            <button class="btn sm ghost" data-act="end-turn"><span class="gi pause"><i></i><i></i></span><span>${t('endTurn')}</span></button>
+            <button class="btn sm ghost" data-act="end-game"><span class="gi stop"><i></i></span><span>${t('endGame')}</span></button>
+            <button class="btn sm ghost" data-act="ask-leave"><span class="gi"><svg><use href="#home"/></svg></span><span>${t('toMenu')}</span></button>
+          </div></div>
         ${state}
         <div class="actions"><button class="btn gold" data-act="resume">${t('resumeTurn')}</button></div>
       </div>`;
@@ -892,7 +906,7 @@ const SCREENS = {
     }
     return `<div class="scr turn t-red">
       ${top(SP, t('turn', { n: tr.no }), roundSub(g))}
-      ${band('red', BELL2, t('timeUp'), fmt(0), ribbon(g.explainSec, g.extraSec, g.explainSec + g.extraSec, { stop: true }), flash)}
+      ${band('red', BELL2, t('timeUp'), fmt(0), ribbon(g.explainSec, g.extraSec, g.explainSec + g.extraSec), flash)}
       ${roles(role('no', E.ZIP, ex, t('noTalk')), role('no', E.ZIP, gu, t('noAnswer')))}
       ${cardHtml(w, langs, pop)}
       <p class="ask">${t('didGuess', { name: esc(up(gu)) })}</p>
@@ -913,7 +927,7 @@ const SCREENS = {
     const state = hatN === 0 ? `<p class="next"><b>${t('hatEmpty')}</b></p>` : `<p class="fnote">${rows ? t('fixHint') : ''}</p>`;
     return `<div class="scr turn done">
       ${top(SP, t('summaryTitle', { n: tr.no }), roundSub(g))}
-      ${band('ink', E.DONE, t('turnOver'), '', ribbon(g.explainSec, g.extraSec, g.explainSec + g.extraSec, { stop: true, nocur: true }))}
+      ${band('ink', E.DONE, t('turnOver'), '', ribbon(g.explainSec, g.extraSec, g.explainSec + g.extraSec, { nocur: true }))}
       ${roles(`<div class="role pts">${emo(exE(g))}<div><div class="nm">${esc(P[tr.e].name)}</div><div class="st">${ok - sk < 0 ? '−' + (sk - ok) : '+' + (ok - sk)}</div></div></div>`,
               `<div class="role pts">${emo(E.HAND)}<div><div class="nm">${esc(P[tr.g].name)}</div><div class="st">+${ok}</div></div></div>`)}
       <div class="stage words">${rows ? `<div class="list">${rows}</div>` : `<p class="fnote">${t('noWords')}</p>`}</div>
@@ -1875,6 +1889,11 @@ root.addEventListener('input', e => {
   if (count) count.textContent = t('playersFoot', { n: pl(filledNames(names).length, 'playersForms') });
   root.querySelectorAll('.ntag').forEach(tag => tag.classList.toggle('on', hasName(names, tag.dataset.n)));
 });
+// the start list fades at the bottom while there is more below; at its end the last save is whole
+root.addEventListener('scroll', e => {
+  const el = e.target;
+  if (el.classList && el.classList.contains('sscroll')) el.classList.toggle('more', el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+}, true);
 // the speed chart on the ratings screen
 const Chart = { down: false, id: 0 };
 root.addEventListener('pointerdown', e => {

@@ -479,6 +479,18 @@ try {
   await js(`(() => { const el = document.getElementById('rnd'); el.value = 'Наши'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); })()`);
   check('✏️ renames a custom dictionary', await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Наши')`));
 
+  console.log('Start screen: the list scrolls over the hat, not over the top row');
+  await open(`${url}?r=st#demo=start&lang=ru`);
+  const st = () => js(`(() => { const r = q => { const b = document.querySelector(q).getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; }; const s = document.getElementById('sscroll');
+    return { top: r('.top'), hat: r('.hero svg'), btn: r('[data-act="new"]'), list: r('#sscroll'), more: s.classList.contains('more'), max: s.scrollHeight - s.clientHeight, mask: getComputedStyle(s).maskImage || getComputedStyle(s).webkitMaskImage }; })()`);
+  const st0 = await st();
+  check('"new game" starts below the hat, with saves under it and more to scroll', st0.btn[0] > st0.hat[1] && st0.max > 20 && st0.more, JSON.stringify(st0));
+  check('the corner holds the ratings and the help, the cup first', await js(`[...document.querySelectorAll('.top .tl .ic')].map(b => b.dataset.act + (b.dataset.v || '')).join()`) === 'open-ratings,gorules');
+  await js(`document.getElementById('sscroll').scrollTop = 99999`); await sleep(200);
+  const st1 = await st();
+  check('scrolled up, "new game" moves with the saves while the hat stands still', st1.btn[0] === st0.btn[0] - st0.max && st1.hat.join() === st0.hat.join(), JSON.stringify(st1));
+  check('the list never reaches the top row and fades out under it; at its end the last save is whole', st1.list[0] >= st1.top[1] && /gradient/.test(st1.mask) && !st1.more);
+
   console.log('Words exist in every chosen card language');
   await open(`${url}?r=pool#demo=results&lang=ru`);
   for (const langs of [['ru'], ['en'], ['ru', 'en'], ['ru', 'de'], ['ja', 'es']]) {
@@ -531,7 +543,7 @@ try {
       const bad = await js(`(() => {
         const out = [], W = document.documentElement.clientWidth;
         if (document.documentElement.scrollWidth > W + 1) out.push('page ' + document.documentElement.scrollWidth + '>' + W);
-        for (const el of document.querySelectorAll('.body,.scr,.saves,.llist,.sheet,.top,.foot'))
+        for (const el of document.querySelectorAll('.body,.scr,.sscroll,.llist,.sheet,.top,.foot'))
           if (el.scrollWidth > el.clientWidth + 1) {
             // name the elements that stick out, so the report says what to fix
             const r = el.getBoundingClientRect(), L = r.left + el.clientLeft, R = L + el.clientWidth;

@@ -330,6 +330,15 @@ export function estimateTurns({ words, explainSec, names, stats, pace }) {
   return turns;
 }
 
+// ---------- numbers ----------
+// A long number written the way the language groups its digits: 2,961 · 2 961 · 2.961. Numbers under a thousand and
+// languages the browser cannot format stay as they are. The digits are always 0–9, like everywhere in the game.
+const numberFormats = {};
+export function fmtNum(n, lang) {
+  if (typeof n !== 'number' || !Number.isFinite(n) || Math.abs(n) < 1000) return String(n);
+  try { return (numberFormats[lang] || (numberFormats[lang] = new Intl.NumberFormat(lang + '-u-nu-latn', { maximumFractionDigits: 0 }))).format(n); } catch (e) { return String(n); }
+}
+
 // ---------- "2 minutes ago" ----------
 // How long ago something happened, in the words of the language (the browser knows them: Intl.RelativeTimeFormat):
 // "now", "2 min. ago", "3 hr. ago", "yesterday", "2 days ago", "last month"… An empty string when the time is

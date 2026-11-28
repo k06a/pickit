@@ -18,7 +18,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:max(12px, env(safe-area-inset-top)) var(--side) max(16px, env(safe-area-inset-bottom));background:var(--bg);overflow:hidden}
 /* nothing ever scrolls sideways: every scroll area scrolls only up and down (tools/e2e.mjs checks every screen
    in several languages and widths, so content that does not fit is found as a layout bug, not hidden) */
-.body,.scr,.saves,.llist,.sheet{overflow-x:hidden}
+.body,.scr,.sscroll,.llist,.sheet{overflow-x:hidden}
 html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .scr.dark{background:var(--ink);color:var(--bg)}
 /* landscape on notched iPhones: never put content under the notch / Dynamic Island */
@@ -30,7 +30,8 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .grow{flex:1;min-height:0}
 .col{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .top{display:grid;grid-template-columns:96px 1fr 96px;align-items:center;gap:6px;min-height:44px;flex:none}
-.top .tl{display:flex;justify-content:flex-start}
+.top .tl{display:flex;justify-content:flex-start;gap:8px}
+.ic.emj i.e{width:auto;height:auto;background:none;border-radius:0;font-size:21px;line-height:1} /* an emoji, not the bars of the pause icon */
 .top .tr2{display:flex;justify-content:flex-end;gap:8px}
 .ic.lang{font-size:13px;letter-spacing:.02em}
 .tt{text-align:center;line-height:1.15;min-width:0}
@@ -265,10 +266,8 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .rib .o{background:var(--orange);border-radius:2px 5px 5px 2px}
 .rib .o.pulse{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(184,84,10,.5)}50%{opacity:.6;box-shadow:0 0 0 4px rgba(184,84,10,.25)}}
-.rib .past{position:absolute;left:2px;top:2px;bottom:2px;background:rgba(255,253,247,.62);border-radius:5px;transition:width .1s linear}
+.rib .past{position:absolute;left:2px;top:2px;bottom:2px;max-width:calc(100% - 4px);background:rgba(255,253,247,.62);border-radius:5px;transition:width .1s linear}
 .rib .cur{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .1s linear}
-.rib .stop{position:absolute;right:-8px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#E9DFC9;border:2px solid var(--card)}
-.rib .stop.on{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
 .rib .mk{position:absolute;top:-23px;font-size:15px;line-height:1;transform:translateX(-50%);white-space:nowrap;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .rib .mk.end{transform:translateX(-80%)}
 .band.grey .rib{background:#F7F1E3}
@@ -311,10 +310,22 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .trk{font-size:12.5px;color:var(--muted);font-weight:700}
 
 /* ---------- start: saves list, 2.5 items visible ---------- */
-.saves{display:flex;flex-direction:column;gap:8px;flex:none;max-height:176px;overflow-y:auto;overscroll-behavior:contain;padding:2px 0 6px}
-.saves.more{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.saves{display:flex;flex-direction:column;gap:8px;flex:none}
+/* the start screen: the hat stands still; "new game" and the saves are one list that starts at the bottom (about
+   2.5 saves show) and scrolls up over the hat; it fades into the background before the buttons of the top row */
+.stack{flex:1;min-height:0;position:relative;--top:min(var(--lst),58%)}
+.hero{position:absolute;inset:0 0 var(--top) 0;min-height:0;overflow:hidden}
+.sscroll{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;padding:0 0 8px;
+  -webkit-mask-image:linear-gradient(transparent,#000 26px);mask-image:linear-gradient(transparent,#000 26px)}
+.sscroll.more{-webkit-mask-image:linear-gradient(transparent,#000 26px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 26px,#000 calc(100% - 56px),transparent)}
+.sscroll>.lift{flex:1 0 auto;min-height:calc(100% - var(--top) - 8px);margin-bottom:-8px;pointer-events:none} /* keeps the list at the bottom until it is scrolled */
+.sscroll>.lbl{flex:none}
 .btn.sv{min-height:64px;align-items:flex-start;text-align:start;padding:6px 14px;border-radius:18px;background:var(--card);border:2.5px solid var(--ink);box-shadow:0 4px 0 rgba(20,18,26,.18);color:var(--ink)}
+.btn.sv{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;align-content:center;justify-items:start}
+.btn.sv .si{grid-row:1 / 3;width:30px;height:30px;flex:none} /* the sign of the button, as tall as both its lines */
+[dir=rtl] .btn.sv .si.play{transform:scaleX(-1)}
 .btn.sv b{font-size:16px;font-weight:800;letter-spacing:.02em}
+.btn.sv small{max-width:100%}
 .btn.sv small{margin-top:1px}
 .btn.sv.go{background:var(--ink);color:var(--bg)} .btn.sv.go small{color:#C4BAA6}
 .swipe>.btn.sv{flex:none}
@@ -452,7 +463,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .chip.lc.off{opacity:.4}
 .chip.lc.add{font-size:22px;font-weight:800;border-style:dashed;border-color:var(--ink)}
 .gap{height:10px;flex:none}
-.flow{flex:none;padding:0 10px} /* room for the end circle and the double bell that stick out of the bar */
+.flow{flex:none;padding:0 10px} /* room for the double bell that sticks out of the bar */
 .fcap{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
 .fc{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 11px 2px 4px;color:#fff;font-size:14px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fc .fe{display:inline-flex;gap:1px;background:var(--bg);border-radius:999px;padding:2px 5px}
@@ -481,8 +492,6 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .sheet .btn small{max-width:none;white-space:normal}
 
 /* ---------- start: links ---------- */
-.links{display:flex;justify-content:center;gap:6px 18px;flex:none;flex-wrap:wrap;text-align:center}
-.links .e{font-size:16px;vertical-align:-2px}
 
 /* ---------- results: hard words, history, congratulations ---------- */
 .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px;flex:none;display:flex;flex-direction:column;gap:6px}
@@ -636,5 +645,16 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .stage .circle svg{width:84%;height:84%}
 .stage .toast{align-self:stretch}
 .stage.words{justify-content:flex-start;align-items:stretch;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.wordcard.closed .less{position:absolute;inset-inline:12px;bottom:10px;display:flex;flex-direction:column;gap:4px}
+.wordcard.closed .less{position:absolute;inset-inline:10px;bottom:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+/* the lesser actions of a pause, side by side: end the turn (pause), end the game (stop), the main menu (home) */
+.less.three .btn{min-height:74px;padding:8px 4px 7px;gap:5px;font-size:12.5px;line-height:1.15;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;justify-content:flex-start}
+.gi{display:flex;align-items:center;justify-content:center;gap:4px;width:24px;height:24px;flex:none}
+.gi svg{width:24px;height:24px}
+.gi.pause i{display:block;width:5px;height:18px;background:currentColor;border-radius:1.5px}
+.gi.stop i{display:block;width:17px;height:17px;background:currentColor;border-radius:3px}
 .dark .wordcard .link{color:var(--ink)}
+
+/* no scroll bars anywhere: lists scroll under the finger (or the wheel), and say there is more by fading out or by
+   showing half a row at the edge */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
