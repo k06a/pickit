@@ -240,10 +240,15 @@
   "many": "попыток",
   "other": "попытки"
  },
- "congrats": "🎉 Поздравляем!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "Рейтинги",
  "ratingsTitle": "Рейтинги игроков",
+ "ratingPlaces": "Места в рейтинге игроков",
+ "allRatings": "Все рейтинги →",
+ "wasPlace": "было {n}",
+ "newInRating": "впервые в рейтинге",
+ "wpm": "слов в минуту",
+ "gameN": "игра {n}",
+ "speedAria": "Слов в минуту, игра за игрой. Объясняет: {ex}. Угадывает: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "игра",

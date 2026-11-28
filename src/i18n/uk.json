@@ -240,10 +240,15 @@
   "many": "спроб",
   "other": "спроби"
  },
- "congrats": "🎉 Вітаємо!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "Рейтинги",
  "ratingsTitle": "Рейтинги гравців",
+ "ratingPlaces": "Місця в рейтингу гравців",
+ "allRatings": "Усі рейтинги →",
+ "wasPlace": "було {n}",
+ "newInRating": "уперше в рейтингу",
+ "wpm": "слів на хвилину",
+ "gameN": "гра {n}",
+ "speedAria": "Слів на хвилину, гра за грою. Пояснює: {ex}. Вгадує: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "гра",

@@ -233,10 +233,15 @@
   "many": "d’essais",
   "other": "essais"
  },
- "congrats": "🎉 Félicitations !",
- "eloUp": "{name} : {before} → {after} (+{d})",
  "ratings": "Classement",
  "ratingsTitle": "Classement des joueurs",
+ "ratingPlaces": "Places au classement",
+ "allRatings": "Tout le classement →",
+ "wasPlace": "place précédente : {n}",
+ "newInRating": "première fois au classement",
+ "wpm": "mots par minute",
+ "gameN": "partie {n}",
+ "speedAria": "Mots par minute, partie après partie. En expliquant : {ex}. En devinant : {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "partie",

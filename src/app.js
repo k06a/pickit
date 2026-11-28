@@ -235,6 +235,7 @@ function recordStats(g) {
   const r = addGameToStats(Store.get('stats', null), g);
   Store.set('stats', r.stats);
   g.elo = r.deltas;
+  g.moves = r.moves;
   g.statsDone = true;
 }
 
@@ -355,7 +356,47 @@ const Confetti = {
 // ---------- markup snippets ----------
 const HAT = cls => `<svg class="${cls || ''}" aria-hidden="true"><use href="#hat"/></svg>`;
 const soundBtn = () => `<button class="ic" data-act="sound" aria-label="${t('sound')}"><svg><use href="#${S.ui.sound ? 'snd' : 'sndoff'}"/></svg></button>`;
-const langBtn = () => `<button class="ic lang" data-act="open-uilang" aria-label="${esc(t('langBtn'))}: ${esc(langLabel(S.ui.lang))}"><i class="e">${langFlag(S.ui.lang) || S.ui.lang.toUpperCase()}</i></button>`;
+// The flag of the language button is drawn once into a picture cropped to its visible pixels. Centred as a
+// picture, it sits exactly in the middle of the circle whatever the emoji font, its baseline and line height,
+// and the scale of the screen. Without canvas (or if nothing was drawn) the emoji is shown as text.
+const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const flagPics = {};
+function flagPic(flag) {
+  if (flag in flagPics) return flagPics[flag];
+  let url = '';
+  try {
+    const F = 96, N = F * 2, c = document.createElement('canvas');
+    c.width = c.height = N;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.font = `${F}px ${EMOJI_FONT}`;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText(flag, F, F);
+    const d = x.getImageData(0, 0, N, N).data;
+    let top = N, bottom = -1, left = N, right = -1;
+    for (let y = 0; y < N; y++) {
+      for (let i = 0; i < N; i++) {
+        if (d[(y * N + i) * 4 + 3] < 16) continue;
+        if (y < top) top = y;
+        if (y > bottom) bottom = y;
+        if (i < left) left = i;
+        if (i > right) right = i;
+      }
+    }
+    if (bottom >= top && right >= left) {
+      const o = document.createElement('canvas');
+      o.width = right - left + 1; o.height = bottom - top + 1;
+      o.getContext('2d').drawImage(c, left, top, o.width, o.height, 0, 0, o.width, o.height);
+      url = o.toDataURL('image/png');
+    }
+  } catch (e) { url = ''; }
+  return (flagPics[flag] = url);
+}
+function langBtn() {
+  const flag = langFlag(S.ui.lang), pic = flag && flagPic(flag);
+  const inner = pic ? `<img class="flagpic" src="${pic}" alt="">` : `<i class="e">${flag || S.ui.lang.toUpperCase()}</i>`;
+  return `<button class="ic lang" data-act="open-uilang" aria-label="${esc(t('langBtn'))}: ${esc(langLabel(S.ui.lang))}">${inner}</button>`;
+}
 const iconBtn = (act, inner, label, v) => `<button class="ic" data-act="${act}"${v ? ` data-v="${v}"` : ''} aria-label="${esc(label || act)}">${inner}</button>`;
 const BACK = '<svg class="flip"><use href="#back"/></svg>'; // mirrored in right-to-left languages
 const PAUSE_ICON = '<i></i><i></i>';
@@ -413,6 +454,76 @@ const hatMeta = n => `<span>${HAT()} ${t('inHat', { n: `<b>${n}</b>` })}</span>`
 const MEDALS = ['\u{1F947}', '\u{1F948}', '\u{1F949}'];
 const FLOWERS = ['\u{1F338}', '\u{1F33C}', '\u{1F337}', '\u{1F33B}', '\u{1F33A}'];
 const medal = (place, i) => MEDALS[place - 1] || FLOWERS[i % FLOWERS.length];
+// Places in the rating table that changed with this game: ▲ up, ▼ down, 🆕 first time in the table;
+// players who did not play this game but were passed are shown greyed
+function movesHtml(g) {
+  const rows = Array.isArray(g.moves) ? g.moves : [];
+  if (!rows.length) return '';
+  const chip = r => r.was == null ? `<span class="ch new" role="img" aria-label="${esc(t('newInRating'))}">${emo('\u{1F195}')}</span>`
+    : r.was > r.place ? `<span class="ch up" role="img" aria-label="${esc(t('wasPlace', { n: r.was }))}">▲${r.was - r.place}</span>`
+      : r.was < r.place ? `<span class="ch down" role="img" aria-label="${esc(t('wasPlace', { n: r.was }))}">▼${r.place - r.was}</span>`
+        : '<span class="ch same" aria-hidden="true">=</span>';
+  const row = r => `<div class="mv${r.played ? '' : ' out'}"><b class="pl">${r.place}</b>${chip(r)}<span class="nm">${esc(r.name)}</span>`
+    + `${r.played && r.was != null && r.was > r.place ? emo('\u{1F389}') : ''}</div>`;
+  return `<div class="card moves" id="moves"><h4>${emo(E.TROPHY)} ${t('ratingPlaces')}</h4>${rows.map(row).join('')}`
+    + `<button class="link" data-act="open-ratings">${t('allRatings')}</button></div>`;
+}
+
+// Words per minute game after game, as explainer (🗣️) and as guesser (🙋): a dot for every game and a line for
+// the average of the last games, which shows the progress through the noise. One axis from zero. A tap, a drag
+// or the arrow keys pick a game; the readout above always shows the numbers (the last game until then).
+const SPD = { W: 300, H: 84, l: 20, r: 8, t: 8, b: 4 };
+const niceTop = v => { const s = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100]; return s.find(x => x >= v) || Math.ceil(v / 50) * 50; };
+function speedGeom(rows) {
+  const n = rows.length, rt = rtl();
+  const top = niceTop(Math.max(1, ...rows.flatMap(r => [r.ex, r.gu]).filter(v => v != null)));
+  const x0 = rt ? SPD.r : SPD.l, x1 = SPD.W - (rt ? SPD.l : SPD.r);
+  const X = k => { const f = n === 1 ? 0.5 : k / (n - 1); return rt ? x1 - (x1 - x0) * f : x0 + (x1 - x0) * f; };
+  const Y = v => SPD.t + (SPD.H - SPD.t - SPD.b) * (1 - v / top);
+  return { n, top, X, Y, x0, x1, rt };
+}
+function speedReadout(rows, k) {
+  const r = rows[k], v = x => (x == null ? '—' : num1(x));
+  return `<span class="lk ex"></span>${emo(E.SPEAK)}<b>${v(r.ex)}</b><span class="lk gu"></span>${emo(E.HAND)}<b>${v(r.gu)}</b>`
+    + `<span class="mut">${t('wpm')} · ${t('gameN', { n: r.n })}</span>`;
+}
+function speedChart(i, rows) {
+  if (!rows || !rows.length) return '';
+  const { n, top, X, Y, x0, x1, rt } = speedGeom(rows);
+  const grid = [0, top / 2, top].map(v => `<line class="gl" x1="${x0}" x2="${x1}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`).join('');
+  const lab = v => `<text x="${rt ? SPD.W - 2 : 2}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="${rt ? 'end' : 'start'}">${num1(v)}</text>`;
+  const r = n > 40 ? 3 : 4;
+  const series = key => {
+    const pts = rows.map((row, k) => [k, row[key], row[key + 'T']]).filter(p => p[1] != null);
+    const line = pts.length > 1 ? `<polyline class="tl ${key}" points="${pts.map(p => `${X(p[0]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join(' ')}"/>` : '';
+    const dots = pts.map(p => `<circle class="dt ${key}" data-k="${p[0]}" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${r}"/>`).join('');
+    return line + dots;
+  };
+  const list = key => rows.map(row => (row[key] == null ? '—' : num1(row[key]))).join(', ');
+  return `<div class="spd" data-i="${i}"><div class="spd-r" aria-live="polite">${speedReadout(rows, n - 1)}</div>`
+    + `<svg viewBox="0 0 ${SPD.W} ${SPD.H}" tabindex="0" role="img" aria-label="${esc(t('speedAria', { ex: list('ex'), gu: list('gu') }))}">`
+    + `${grid}${lab(0)}${lab(top)}<line class="xh" x1="${X(n - 1).toFixed(1)}" x2="${X(n - 1).toFixed(1)}" y1="${SPD.t}" y2="${SPD.H - SPD.b}"/>`
+    + `${series('gu')}${series('ex')}</svg></div>`;
+}
+// Picks game k on the chart of player card i: moves the hairline, lifts that game's dots, updates the readout
+function pickSpeed(box, k) {
+  const rows = (S.speedRows || [])[+box.dataset.i];
+  if (!rows || !rows.length) return;
+  k = Math.max(0, Math.min(rows.length - 1, k));
+  box.dataset.k = k;
+  const { X } = speedGeom(rows), x = X(k).toFixed(1), xh = box.querySelector('.xh');
+  xh.setAttribute('x1', x); xh.setAttribute('x2', x);
+  box.querySelectorAll('.dt').forEach(d => d.classList.toggle('on', +d.dataset.k === k));
+  box.querySelector('.spd-r').innerHTML = speedReadout(rows, k);
+}
+function speedAt(box, clientX) {
+  const rows = (S.speedRows || [])[+box.dataset.i], svg = box.querySelector('svg');
+  if (!rows || rows.length < 2) return rows && rows.length ? 0 : -1;
+  const b = svg.getBoundingClientRect(), { x0, x1, rt } = speedGeom(rows), sx = (clientX - b.left) * SPD.W / b.width;
+  const f = (sx - x0) / (x1 - x0);
+  return Math.round((rt ? 1 - f : f) * (rows.length - 1));
+}
+
 // A word line for lists: the first card language big, the second one small
 function wordLine(g, w) {
   const langs = gameLangs(g);
@@ -442,7 +553,7 @@ const SCREENS = {
       ${top(SP, '')}
       <div class="grow col">${HAT('hat-xl')}<h1 class="logo">${t('appName')}</h1><p class="tag">${t('tagline')}</p></div>
       <div class="foot"><button class="btn ink" data-act="new">${t('newGame')}</button>${saves}${toast}
-        <div class="links"><button class="link" data-act="go" data-v="rules">${t('howTo')}</button><button class="link" data-act="go" data-v="ratings">${emo(E.TROPHY)} ${t('ratings')}</button></div></div>
+        <div class="links"><button class="link" data-act="go" data-v="rules">${t('howTo')}</button><button class="link" data-act="open-ratings">${emo(E.TROPHY)} ${t('ratings')}</button></div></div>
     </div>`;
   },
 
@@ -660,8 +771,6 @@ const SCREENS = {
     }
     const hard = hardWords(g, 5);
     const hardHtml = hard.length ? `<div class="card" id="hard"><h4>${t('hardWords')}</h4>${hard.map(h => `<div class="hw"><span class="hw1">${wordLine(g, g.words[h.w])}</span><span class="mut">${t('hardLine', { t: pl(h.tries, 'triesForms'), p: pl(h.people, 'playersForms') })}</span><span class="pill ${h.ok ? 'ok' : 'back'}">${h.ok ? '✓' : '↩'}</span></div>`).join('')}</div>` : '';
-    const ups = Object.values(g.elo || {}).filter(d => d.after > d.before).sort((a, b) => (b.after - b.before) - (a.after - a.before));
-    const congrats = ups.length ? `<div class="congrats" id="congrats"><b>${t('congrats')}</b>${ups.map(d => `<p>${esc(t('eloUp', { name: d.name, before: d.before, after: d.after, d: d.after - d.before }))}</p>`).join('')}</div>` : '';
     const sub = t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') });
     return `<div class="scr">
       ${top(iconBtn('go', '<svg><use href="#home"/></svg>', t('toMenu'), 'start'), t('gameOver'), sub)}
@@ -670,9 +779,9 @@ const SCREENS = {
         <div class="table"><div class="tr h"><i></i><b class="tl">${t('player')}</b><span>${emo(E.SPEAK)}</span><span>${emo(E.HAND)}</span><span class="tl">${t('total')}</span></div>${rows}</div>
         ${fair ? `<p class="tnote">${fair}</p>` : ''}
         <p class="tnote">${t('legend')}${g.hat.length ? ' · ' + t('leftInHat', { n: g.hat.length }) : ''}</p>
+        ${movesHtml(g)}
         ${hardHtml}
         <button class="btn sm ghost" data-act="go" data-v="history">${emo(E.SCROLL)} ${t('historyBtn')}</button>
-        ${congrats}
       </div>
       <div class="foot">
         <button class="btn ink" data-act="repeat">${t('repeat')}<small>${t('repeatSame')}</small></button>
@@ -699,12 +808,13 @@ const SCREENS = {
   ratings() {
     const stats = S.demo ? S.demo.stats : Store.get('stats', null);
     const table = playerTable(stats);
+    S.speedRows = table.map(p => p.speed);
     const cards = table.map((p, i) => `<div class="pcard"><div class="prow1"><i class="md">${i < 3 ? MEDALS[i] : FLOWERS[i % FLOWERS.length]}</i><b>${esc(p.name)}</b><strong>${p.elo}</strong><button class="x" data-act="ask-del-player" data-n="${esc(p.name)}" aria-label="${esc(t('deleteQ', { name: p.name }))}">✕</button></div>`
       + `<p class="mut">${pl(p.games, 'gameForms')} · ${pl(p.wins, 'winForms')} · ${emo(E.SPEAK)} ${t('perTurn', { n: num1(p.exAvg) })} · ${emo(E.HAND)} ${t('perTurn', { n: num1(p.guAvg) })}</p>`
-      + (p.best ? `<p class="mut">${emo(E.HANDS)} ${t('bestPair', { name: esc(p.best.name), n: num1(p.best.avg) })}</p>` : '') + `</div>`).join('');
+      + (p.best ? `<p class="mut">${emo(E.HANDS)} ${t('bestPair', { name: esc(p.best.name), n: num1(p.best.avg) })}</p>` : '') + speedChart(i, p.speed) + `</div>`).join('');
     const sum = stats && stats.games ? t('ratingsSum', { g: pl(stats.games, 'gameForms'), w: pl(stats.words, 'guessedWordsForms') }) : '';
     return `<div class="scr">
-      ${top(iconBtn('go', BACK, t('back'), 'start'), t('ratingsTitle'), sum)}
+      ${top(iconBtn('go', BACK, t('back'), S.ratingsFrom || 'start'), t('ratingsTitle'), sum)}
       <div class="body">${cards || `<p class="fnote">${t('noStats')}</p>`}</div>
     </div>`;
   },
@@ -928,7 +1038,8 @@ window.addEventListener('popstate', () => {
   if (S.screen === 'turn' && g && g.turn && !g.turn.done && !g.turn.paused) { if (pause(g, Date.now())) S.autoPause = 'back'; saveGame(); render(); }
   else if (S.screen === 'handoff') { ACTIONS['back-setup'](); return; }
   else if (GAME_SCREENS.has(S.screen)) { S.sheet = { type: 'interrupt' }; render(); }
-  else if (S.screen === 'players' || S.screen === 'rules' || S.screen === 'results' || S.screen === 'ratings') { go('start'); return; }
+  else if (S.screen === 'ratings') { go(S.ratingsFrom || 'start'); return; }
+  else if (S.screen === 'players' || S.screen === 'rules' || S.screen === 'results') { go('start'); return; }
   else if (S.screen === 'history') { go('results'); return; }
   else if (S.screen === 'dicts') { go('players'); return; }
   else if (S.screen === 'settings') { go('dicts'); return; }
@@ -1103,6 +1214,8 @@ const ACTIONS = {
   },
   'del-save': d => deleteSave(d.kind, d.id),
   undo: () => undoDelete(),
+  // the ratings open from the home screen or from the results of a game, and "back" returns there
+  'open-ratings': () => { S.ratingsFrom = S.screen === 'results' ? 'results' : 'start'; go('ratings'); },
   tag: d => { S.setup.names = withTrailingRow(toggleName(S.setup.names, d.n)); render(); },
   'ask-del-player': d => openSheet({ type: 'delplayer', name: d.n }),
   'del-player-yes': () => { const n = S.sheet && S.sheet.name; S.sheet = null; if (n) forgetPlayerEverywhere(n); render(); },
@@ -1259,6 +1372,27 @@ root.addEventListener('input', e => {
   if (count) count.textContent = t('playersFoot', { n: pl(normalizedNames(names).length, 'playersForms') });
   root.querySelectorAll('.ntag').forEach(tag => tag.classList.toggle('on', hasName(names, tag.dataset.n)));
 });
+// speed charts on the ratings screen
+const Spd = { box: null, id: 0 };
+root.addEventListener('pointerdown', e => {
+  const box = e.target.closest('.spd');
+  if (!box || !e.target.closest('svg')) return;
+  Spd.box = box; Spd.id = e.pointerId;
+  pickSpeed(box, speedAt(box, e.clientX));
+}, { passive: true });
+root.addEventListener('pointermove', e => {
+  const box = Spd.box && e.pointerId === Spd.id ? Spd.box : e.pointerType === 'mouse' ? e.target.closest('.spd') : null;
+  if (box && e.target.closest('.spd svg')) pickSpeed(box, speedAt(box, e.clientX));
+}, { passive: true });
+['pointerup', 'pointercancel'].forEach(ev => root.addEventListener(ev, e => { if (e.pointerId === Spd.id) Spd.box = null; }, { passive: true }));
+root.addEventListener('keydown', e => {
+  const box = e.target.closest && e.target.closest('.spd');
+  if (!box || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+  e.preventDefault();
+  const rows = (S.speedRows || [])[+box.dataset.i] || [];
+  const cur = box.dataset.k != null ? +box.dataset.k : rows.length - 1;
+  pickSpeed(box, cur + ((e.key === 'ArrowRight') !== rtl() ? 1 : -1)); // the arrow follows the time axis, which flips in RTL
+});
 root.addEventListener('keydown', e => {
   const el = e.target;
   if (e.key !== 'Enter' || !el.classList.contains('inp')) return;
@@ -1292,6 +1426,24 @@ window.addEventListener('pagehide', saveGame);
   S.setup = freshSetup();
   render();
 })();
+
+// Demo statistics: a dozen earlier games of the family, everybody getting a little faster from game to game
+function demoHistory(people, words, wordLangs) {
+  const rng = makeRng(11);
+  let stats = null;
+  for (let k = 0; k < 14; k++) {
+    const who = people.filter((_, j) => j < 3 || rng() < 0.6);
+    const dg = newGame({ names: who, words, explainSec: 60, extraSec: 10, wordLangs, seed: 100 + k });
+    for (let tn = 0; tn < who.length * 2; tn++) {
+      const e = tn % who.length, gu = (e + 1 + Math.floor(tn / who.length)) % who.length || (e + 1) % who.length;
+      const cnt = Math.max(0, Math.round(1.5 + ((e * 7 + k) % 5) * 0.35 + k * 0.2 + rng() * 2.2));
+      const res = Array.from({ length: cnt }, () => ({ w: 0, ok: true, ms: Math.round(60000 / (cnt + 1)) })).concat({ w: 0, ok: false, ms: Math.round(60000 / (cnt + 1)) });
+      dg.history.push({ no: tn + 1, e, g: gu === e ? (e + 1) % who.length : gu, res });
+    }
+    stats = addGameToStats(stats, dg).stats;
+  }
+  return stats;
+}
 
 // Demo mode for screenshots and layout checks: #demo=<screen>[&lang=<ui language>][&wl=ru,en,...]. Nothing is stored.
 function Demo(which) {
@@ -1356,9 +1508,10 @@ function Demo(which) {
     case 'results': case 'history': case 'ratings': {
       playTurns(9, i => [4, 2, 3, 1, 4, 0, 2, 3, 1][i]);
       endGame(g, now);
-      const r = addGameToStats(null, g);
-      S.demo.stats = addGameToStats(r.stats, g).stats;
+      const r = addGameToStats(demoHistory(S.demo.names.slice(0, 6), words, wordLangs), g);
+      S.demo.stats = r.stats;
       g.elo = r.deltas;
+      g.moves = r.moves;
       S.screen = which;
       break;
     }

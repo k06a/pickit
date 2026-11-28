@@ -319,3 +319,80 @@ test('player list keeps exactly one empty row at the end', () => {
   const full = Array.from({ length: 12 }, (_, i) => 'P' + i);
   assert.deepEqual(C.withTrailingRow(full), full, 'no extra row at the maximum');
 });
+
+test('turn time: the words on the card, capped at main + extra time; older saves count the full time', () => {
+  const g = { explainSec: 60, extraSec: 10 };
+  assert.equal(C.turnSeconds(g, { res: [{ ms: 20000 }, { ms: 15500 }] }), 35.5);
+  assert.equal(C.turnSeconds(g, { res: [{ ms: 50000 }, { ms: 90000 }] }), 70, 'the "in time?" question may wait');
+  assert.equal(C.turnSeconds(g, { res: [{ w: 1, ok: true }] }), 70, 'no word times → the full turn');
+});
+
+test('statistics keep words per minute of every game, as explainer and as guesser', () => {
+  const g = C.newGame({ names: ['Аня', 'Боря', 'Вика'], words: W(10), explainSec: 60, extraSec: 10, wordLang: 'both', seed: 1 });
+  g.history = [
+    { no: 1, e: 0, g: 1, res: [{ w: 0, ok: true, ms: 10000 }, { w: 1, ok: true, ms: 20000 }] },
+    { no: 2, e: 1, g: 2, res: [{ w: 2, ok: true, ms: 30000 }, { w: 3, ok: false, ms: 30000 }] },
+  ];
+  const { stats } = C.addGameToStats(null, g);
+  assert.deepEqual(stats.players['аня'].hist, [{ ex: 2, exS: 30, gu: 0, guS: 0 }]);
+  assert.deepEqual(stats.players['боря'].hist, [{ ex: 1, exS: 60, gu: 2, guS: 30 }]);
+  assert.deepEqual(stats.players['вика'].hist, [{ ex: 0, exS: 0, gu: 1, guS: 60 }]);
+  const s = C.speedSeries(stats.players['боря'].hist);
+  assert.deepEqual(s, [{ n: 1, ex: 1, gu: 4, exT: 1, guT: 4 }]);
+  assert.equal(C.speedSeries(stats.players['аня'].hist)[0].gu, null, 'no guessing turns → no value, not zero');
+  let st = stats;
+  for (let i = 0; i < C.HIST_MAX + 5; i++) st = C.addGameToStats(st, g).stats;
+  assert.equal(st.players['аня'].hist.length, C.HIST_MAX, 'the history is capped');
+  assert.equal(C.playerTable(st)[0].speed.length, C.HIST_MAX);
+});
+
+test('speed trend: a trailing average over the last games that had a value', () => {
+  const rows = C.speedSeries([
+    { ex: 2, exS: 60, gu: 0, guS: 0 }, { ex: 4, exS: 60, gu: 3, guS: 60 }, { ex: 6, exS: 60, gu: 0, guS: 0 },
+  ], 2);
+  assert.deepEqual(rows.map(r => r.ex), [2, 4, 6]);
+  assert.deepEqual(rows.map(r => r.exT), [2, 3, 5]);
+  assert.deepEqual(rows.map(r => r.gu), [null, 3, null]);
+  assert.deepEqual(rows.map(r => r.guT), [null, 3, null]);
+  assert.deepEqual(C.speedSeries(undefined), [], 'players from older versions have no history yet');
+});
+
+test('rating moves: the part of the table where places changed, with the places before', () => {
+  const T = names => names.map(name => ({ name }));
+  assert.deepEqual(C.ratingMoves(T(['A', 'B', 'C']), T(['A', 'B', 'C']), new Set(['a'])), [], 'nobody moved');
+  assert.deepEqual(C.ratingMoves(T(['A', 'B', 'C', 'D']), T(['A', 'C', 'B', 'D']), new Set(['b', 'c'])), [
+    { name: 'C', place: 2, was: 3, played: true },
+    { name: 'B', place: 3, was: 2, played: true },
+  ]);
+  assert.deepEqual(C.ratingMoves(T(['A', 'B']), T(['N', 'A', 'B']), new Set(['n'])), [
+    { name: 'N', place: 1, was: null, played: true },
+    { name: 'A', place: 2, was: 1, played: false },
+    { name: 'B', place: 3, was: 2, played: false },
+  ], 'a newcomer above pushes the others down');
+  assert.deepEqual(C.ratingMoves(T(['A', 'B', 'C']), T(['C', 'B', 'A']), new Set(['a', 'c'])).map(r => r.name), ['C', 'B', 'A'],
+    'an unchanged place inside the moved part stays for context');
+});
+
+test('a finished game reports the moves in the rating table', () => {
+  const g = C.newGame({ names: ['Аня', 'Боря', 'Вика'], words: W(10), explainSec: 60, extraSec: 10, wordLang: 'both', seed: 1 });
+  g.history = [
+    { no: 1, e: 2, g: 0, res: [{ w: 0, ok: true }, { w: 1, ok: true }, { w: 2, ok: true }] },
+    { no: 2, e: 0, g: 1, res: [{ w: 3, ok: false }] },
+    { no: 3, e: 1, g: 2, res: [{ w: 4, ok: false }] },
+  ];
+  const first = C.addGameToStats(null, g);
+  assert.deepEqual(first.moves.map(r => r.was), [null, null, null], 'everybody is new in the table');
+  assert.ok(first.moves.every(r => r.played));
+  const order = first.moves.map(r => r.name);
+  // a second game where the last one wins everything
+  const last = g.players.findIndex(p => p.name === order[2]);
+  const others = g.players.map((p, i) => i).filter(i => i !== last);
+  g.history = [
+    { no: 1, e: last, g: others[0], res: [{ w: 0, ok: true }, { w: 1, ok: true }, { w: 2, ok: true }, { w: 3, ok: true }] },
+    { no: 2, e: others[0], g: others[1], res: [{ w: 4, ok: false }] },
+    { no: 3, e: others[1], g: last, res: [{ w: 5, ok: true }, { w: 6, ok: true }] },
+  ];
+  const second = C.addGameToStats(first.stats, g);
+  const mover = second.moves.find(r => r.name === order[2]);
+  assert.ok(mover && mover.place < mover.was, 'the winner moves up: ' + JSON.stringify(second.moves));
+});

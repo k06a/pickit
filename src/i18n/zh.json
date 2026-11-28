@@ -219,10 +219,15 @@
  "triesForms": {
   "other": "次尝试"
  },
- "congrats": "🎉 恭喜！",
- "eloUp": "{name}：{before} → {after} (+{d})",
  "ratings": "积分榜",
  "ratingsTitle": "玩家积分",
+ "ratingPlaces": "玩家积分榜名次",
+ "allRatings": "完整积分榜 →",
+ "wasPlace": "原为第 {n} 名",
+ "newInRating": "首次进入积分榜",
+ "wpm": "词/分钟",
+ "gameN": "第 {n} 局",
+ "speedAria": "每分钟词数，逐局显示。讲解：{ex}。猜词：{gu}。",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "other": "局"

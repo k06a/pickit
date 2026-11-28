@@ -233,10 +233,15 @@
   "many": "tentativas",
   "other": "tentativas"
  },
- "congrats": "🎉 Parabéns!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "Ranking",
  "ratingsTitle": "Ranking dos jogadores",
+ "ratingPlaces": "Lugares no ranking",
+ "allRatings": "Ranking completo →",
+ "wasPlace": "estava em {n}º lugar",
+ "newInRating": "primeira vez no ranking",
+ "wpm": "palavras por minuto",
+ "gameN": "partida {n}",
+ "speedAria": "Palavras por minuto, partida a partida. Explicando: {ex}. Adivinhando: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "partida",

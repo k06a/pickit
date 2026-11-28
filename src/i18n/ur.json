@@ -226,10 +226,15 @@
   "one": "کوشش",
   "other": "کوششیں"
  },
- "congrats": "🎉 مبارک ہو!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "ریٹنگ",
  "ratingsTitle": "کھلاڑیوں کی ریٹنگ",
+ "ratingPlaces": "ریٹنگ میں کھلاڑیوں کی پوزیشن",
+ "allRatings": "پوری ریٹنگ →",
+ "wasPlace": "پچھلی پوزیشن {n}",
+ "newInRating": "ریٹنگ میں پہلی بار",
+ "wpm": "الفاظ فی منٹ",
+ "gameN": "کھیل {n}",
+ "speedAria": "الفاظ فی منٹ، کھیل بہ کھیل۔ سمجھانے میں: {ex}۔ جواب دینے میں: {gu}۔",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "کھیل",

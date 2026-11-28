@@ -226,10 +226,15 @@
   "one": "प्रयत्न",
   "other": "प्रयत्न"
  },
- "congrats": "🎉 अभिनंदन!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "रेटिंग",
  "ratingsTitle": "खेळाडूंचे रेटिंग",
+ "ratingPlaces": "खेळाडूंच्या रेटिंगमधील क्रमांक",
+ "allRatings": "सर्व रेटिंग →",
+ "wasPlace": "आधीचा क्रमांक: {n}",
+ "newInRating": "रेटिंगमध्ये पहिल्यांदाच",
+ "wpm": "शब्द प्रति मिनिट",
+ "gameN": "खेळ {n}",
+ "speedAria": "खेळागणिक शब्द प्रति मिनिट. समजावणे: {ex}. ओळखणे: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "खेळ",

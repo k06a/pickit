@@ -219,10 +219,15 @@
  "triesForms": {
   "other": "percobaan"
  },
- "congrats": "🎉 Selamat!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "Peringkat",
  "ratingsTitle": "Peringkat pemain",
+ "ratingPlaces": "Posisi di peringkat pemain",
+ "allRatings": "Semua peringkat →",
+ "wasPlace": "sebelumnya ke-{n}",
+ "newInRating": "pertama kali masuk peringkat",
+ "wpm": "kata per menit",
+ "gameN": "permainan ke-{n}",
+ "speedAria": "Kata per menit, dari permainan ke permainan. Menjelaskan: {ex}. Menebak: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "other": "permainan"

@@ -226,10 +226,15 @@
   "one": "Versuch",
   "other": "Versuche"
  },
- "congrats": "🎉 Glückwunsch!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "Rangliste",
  "ratingsTitle": "Rangliste der Spieler",
+ "ratingPlaces": "Plätze in der Rangliste",
+ "allRatings": "Ganze Rangliste →",
+ "wasPlace": "vorher Platz {n}",
+ "newInRating": "zum ersten Mal in der Rangliste",
+ "wpm": "Wörter pro Minute",
+ "gameN": "Spiel {n}",
+ "speedAria": "Wörter pro Minute, Spiel für Spiel. Beim Erklären: {ex}. Beim Raten: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "Spiel",

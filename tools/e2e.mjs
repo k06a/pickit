@@ -238,6 +238,21 @@ try {
   check('turns are shown under the names', await count('.tr .turns') === 3);
   check('medals instead of place numbers', (await js(`document.querySelector('.tr:not(.h) .md').textContent`)) === '\u{1F947}');
   check('confetti runs on the results screen', await js(`getComputedStyle(document.getElementById('confetti')).display`) === 'block');
+  check('results show places in the player ratings, not rating numbers', (await text('#moves h4')).includes('Места в рейтинге')
+    && await count('#moves .mv') === 3 && await count('#moves .ch.new') === 3 && !/\d{3,}/.test(await text('#moves')));
+  await click('#moves [data-act="open-ratings"]');
+  check('ratings open from the results', await screen() === 'ratings' && await count('.pcard') === 3);
+  check('every player has a words-per-minute chart with this game', await count('.spd svg') === 3
+    && await count('.spd .dt.ex') + await count('.spd .dt.gu') >= 4 && (await text('.spd-r')).includes('слов в минуту'));
+  const tapChart = async () => {
+    const r = await js(`(() => { const b = document.querySelector('.spd svg').getBoundingClientRect(); return { x: b.x + b.width * 0.1, y: b.y + b.height / 2 }; })()`);
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: r.x, y: r.y, button: 'left', buttons: 1, clickCount: 1 });
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: r.x, y: r.y, button: 'left', buttons: 0, clickCount: 1 });
+  };
+  await tapChart();
+  check('a tap on the chart picks a game and keeps the screen', await screen() === 'ratings' && (await text('.spd-r')).includes('игра 1'));
+  await click('[data-act="go"][data-v="results"]');
+  check('"back" from the ratings returns to the results', await screen() === 'results');
   await click('[data-act="go"][data-v="history"]');
   check('game history: every turn with its words and times', await screen() === 'history' && await count('.hturn') >= 3 && /\d/.test(await text('.hs')));
   await click('[data-act="go"][data-v="results"]');
@@ -256,7 +271,7 @@ try {
   await click('[data-act="start-turn"]');
   await click('[data-act="pause"]');
   await click('[data-act="go"][data-v="start"]');
-  check('ratings list the three players of the finished game', await (async () => { await click('[data-act="go"][data-v="ratings"]'); const n = await count('.pcard'); await click('[data-act="go"][data-v="start"]'); return n === 3; })());
+  check('ratings list the three players of the finished game', await (async () => { await click('[data-act="open-ratings"]'); const n = await count('.pcard'); await click('[data-act="go"][data-v="start"]'); return n === 3; })());
   check('start screen has "Play again"', await count('[data-act="repeat"]') === 1);
   check('and "Continue" for the game in progress', await count('[data-act="continue"]') === 1);
 

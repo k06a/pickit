@@ -492,9 +492,21 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .hw1 small{font-size:11px;font-weight:700;color:var(--muted);margin-inline-start:6px}
 .hw .mut{font-size:12.5px;white-space:nowrap}
 .hw .pill,.hrow .pill{padding:4px 10px}
-.congrats{background:#FCEBC0;border:2px solid var(--gold-d);border-radius:18px;padding:10px 14px;flex:none;text-align:center}
-.congrats b{font-size:17px;display:block;margin-bottom:4px}
-.congrats p{font-size:15px;font-weight:700}
+/* places in the rating table that changed with the game */
+.moves{display:flex;flex-direction:column;gap:2px}
+.moves h4 .e{font-size:15px;vertical-align:-2px}
+.mv{display:grid;grid-template-columns:28px 46px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:34px;border-top:1px solid var(--line)}
+.mv .pl{font-size:18px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.mv .ch{direction:ltr;unicode-bidi:isolate;justify-self:start;border-radius:999px;padding:1px 8px;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mv .ch.up{background:var(--green-bg);color:var(--green)}
+.mv .ch.down{background:var(--red-bg);color:var(--red)}
+.mv .ch.same{color:var(--muted)}
+.mv .ch.new{padding:0}
+.mv .ch .e{font-size:18px}
+.mv .nm{font-size:16px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv.out .nm,.mv.out .pl{color:var(--muted);font-weight:600}
+.mv>.e{font-size:18px}
+.moves .link{align-self:center;margin-top:4px;font-size:14px}
 .hturn{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;flex:none}
 .hhead{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .hhead span{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -511,12 +523,30 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .prow1 .x{width:40px;height:40px;border-radius:50%;color:var(--muted);font-size:16px}
 .pcard .mut{font-size:13px;line-height:1.35}
 .pcard .e{font-size:14px;vertical-align:-1px}
+/* words per minute game after game: one axis from zero, explaining blue, guessing orange (validated pair) */
+.spd{--sp-ex:#2a78d6;--sp-gu:#eb6834;margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.spd-r{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:13px;min-height:22px}
+.spd-r b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;margin-inline-end:6px}
+.spd-r .mut{margin-inline-start:auto;font-size:12px}
+.lk{display:inline-block;width:14px;height:3px;border-radius:2px}
+.lk.ex{background:var(--sp-ex)} .lk.gu{background:var(--sp-gu)}
+.spd svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;outline-offset:2px}
+.spd .gl{stroke:var(--line);stroke-width:1}
+.spd svg{direction:ltr} /* the axis numbers are placed by hand on the correct side in RTL */
+.spd text{font-size:10px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.spd .xh{stroke:var(--muted);stroke-width:1}
+.spd .tl{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spd .tl.ex{stroke:var(--sp-ex)} .spd .tl.gu{stroke:var(--sp-gu)}
+.spd .dt{stroke:var(--card);stroke-width:2;opacity:.55}
+.spd .dt.ex{fill:var(--sp-ex)} .spd .dt.gu{fill:var(--sp-gu)}
+.spd .dt.on{opacity:1}
 
 
 /* ---------- flags ---------- */
 .ic.lang{padding:0;overflow:hidden}
 .ic.lang i.e{width:auto;height:auto;background:none;border-radius:0} /* not the bars of the pause icon */
-.ic.lang .e{display:block;font-size:26px;line-height:1;transform:translateY(.03em)} /* the flag glyph sits a little high in its line box */
+.ic.lang .e{display:block;font-size:26px;line-height:1} /* text fallback when the flag cannot be drawn as a picture */
+.ic.lang .flagpic{display:block;width:auto;height:auto;max-width:25px;max-height:19px} /* cropped to its pixels, centred by the flex box */
 .lrow .fl{font-size:22px;flex:none}
 .chip.lc{gap:6px}
 .chip.lc .e{font-size:17px}

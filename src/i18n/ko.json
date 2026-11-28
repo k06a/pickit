@@ -219,10 +219,15 @@
  "triesForms": {
   "other": "번 시도"
  },
- "congrats": "🎉 축하해요!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "순위",
  "ratingsTitle": "플레이어 순위",
+ "ratingPlaces": "플레이어 순위 변동",
+ "allRatings": "전체 순위 →",
+ "wasPlace": "이전 {n}위",
+ "newInRating": "순위에 처음 올랐어요",
+ "wpm": "분당 단어 수",
+ "gameN": "{n}번째 판",
+ "speedAria": "판마다 분당 단어 수. 설명할 때: {ex}. 맞힐 때: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "other": "판"

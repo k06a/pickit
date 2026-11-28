@@ -226,10 +226,15 @@
   "one": "বার চেষ্টা",
   "other": "বার চেষ্টা"
  },
- "congrats": "🎉 অভিনন্দন!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "রেটিং",
  "ratingsTitle": "খেলোয়াড়দের রেটিং",
+ "ratingPlaces": "খেলোয়াড়দের রেটিংয়ে স্থান",
+ "allRatings": "পুরো রেটিং →",
+ "wasPlace": "আগের স্থান: {n}",
+ "newInRating": "রেটিংয়ে প্রথমবার",
+ "wpm": "শব্দ প্রতি মিনিটে",
+ "gameN": "খেলা {n}",
+ "speedAria": "প্রতি খেলায় মিনিটে কত শব্দ। বোঝানো: {ex}। আন্দাজ করা: {gu}।",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "খেলা",

@@ -219,10 +219,15 @@
  "triesForms": {
   "other": "lần thử"
  },
- "congrats": "🎉 Chúc mừng!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "Xếp hạng",
  "ratingsTitle": "Xếp hạng người chơi",
+ "ratingPlaces": "Vị trí trên bảng xếp hạng",
+ "allRatings": "Tất cả xếp hạng →",
+ "wasPlace": "trước đó hạng {n}",
+ "newInRating": "lần đầu vào bảng xếp hạng",
+ "wpm": "từ/phút",
+ "gameN": "ván {n}",
+ "speedAria": "Số từ mỗi phút qua từng ván. Giải thích: {ex}. Đoán: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "other": "ván"

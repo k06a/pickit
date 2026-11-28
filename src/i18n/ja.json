@@ -219,10 +219,15 @@
  "triesForms": {
   "other": "回挑戦"
  },
- "congrats": "🎉 おめでとう！",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "レーティング",
  "ratingsTitle": "プレイヤーのレーティング",
+ "ratingPlaces": "レーティングの順位",
+ "allRatings": "レーティング一覧 →",
+ "wasPlace": "前回{n}位",
+ "newInRating": "レーティング初登場",
+ "wpm": "語/分",
+ "gameN": "{n}戦目",
+ "speedAria": "ゲームごとの1分あたりの語数。説明：{ex}。正解：{gu}。",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "other": "戦"

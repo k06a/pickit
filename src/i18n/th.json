@@ -219,10 +219,15 @@
  "triesForms": {
   "other": "ครั้ง"
  },
- "congrats": "🎉 ยินดีด้วย!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "อันดับ",
  "ratingsTitle": "อันดับผู้เล่น",
+ "ratingPlaces": "ตำแหน่งในอันดับผู้เล่น",
+ "allRatings": "อันดับทั้งหมด →",
+ "wasPlace": "เดิมอยู่อันดับ {n}",
+ "newInRating": "ติดอันดับครั้งแรก",
+ "wpm": "คำต่อนาที",
+ "gameN": "เกมที่ {n}",
+ "speedAria": "คำต่อนาทีในแต่ละเกม อธิบาย: {ex} ตอบ: {gu}",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "other": "เกม"

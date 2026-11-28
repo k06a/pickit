@@ -254,10 +254,15 @@
   "many": "محاولة",
   "other": "محاولة"
  },
- "congrats": "🎉 تهانينا!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "التصنيفات",
  "ratingsTitle": "تصنيف اللاعبين",
+ "ratingPlaces": "المراكز في تصنيف اللاعبين",
+ "allRatings": "كل التصنيفات →",
+ "wasPlace": "المركز السابق {n}",
+ "newInRating": "لأول مرة في التصنيف",
+ "wpm": "كلمة في الدقيقة",
+ "gameN": "المباراة {n}",
+ "speedAria": "الكلمات في الدقيقة، مباراة بعد مباراة. الشرح: {ex}. الإجابة: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "zero": "مباراة",

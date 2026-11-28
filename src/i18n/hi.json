@@ -226,10 +226,15 @@
   "one": "कोशिश",
   "other": "कोशिशें"
  },
- "congrats": "🎉 बधाई हो!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "रेटिंग",
  "ratingsTitle": "खिलाड़ियों की रेटिंग",
+ "ratingPlaces": "खिलाड़ियों की रेटिंग में स्थान",
+ "allRatings": "पूरी रेटिंग →",
+ "wasPlace": "पिछला स्थान: {n}",
+ "newInRating": "रेटिंग में पहली बार",
+ "wpm": "शब्द प्रति मिनट",
+ "gameN": "खेल {n}",
+ "speedAria": "खेल-दर-खेल शब्द प्रति मिनट। समझाने में: {ex}। बूझने में: {gu}।",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "खेल",

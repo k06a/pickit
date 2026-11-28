@@ -226,10 +226,15 @@
   "one": "try",
   "other": "tries"
  },
- "congrats": "🎉 Congratulations!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "Ratings",
  "ratingsTitle": "Player ratings",
+ "ratingPlaces": "Places in the player ratings",
+ "allRatings": "All ratings →",
+ "wasPlace": "was {n}",
+ "newInRating": "first time in the ratings",
+ "wpm": "words per minute",
+ "gameN": "game {n}",
+ "speedAria": "Words per minute, game by game. Explaining: {ex}. Guessing: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "game",

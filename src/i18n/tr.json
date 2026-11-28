@@ -226,10 +226,15 @@
   "one": "deneme",
   "other": "deneme"
  },
- "congrats": "🎉 Tebrikler!",
- "eloUp": "{name}: {before} → {after} (+{d})",
  "ratings": "Sıralama",
  "ratingsTitle": "Oyuncu sıralaması",
+ "ratingPlaces": "Oyuncu sıralamasındaki yerler",
+ "allRatings": "Tüm sıralama →",
+ "wasPlace": "önceki sıra: {n}",
+ "newInRating": "sıralamada ilk kez",
+ "wpm": "kelime/dk",
+ "gameN": "{n}. oyun",
+ "speedAria": "Oyun oyun dakikada kelime sayısı. Anlatım: {ex}. Tahmin: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
   "one": "oyun",

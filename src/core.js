@@ -357,6 +357,16 @@ export const ELO_START = 1000;
 export const statKey = name => String(name).trim().toLocaleLowerCase();
 
 export function emptyStats() { return { v: 1, games: 0, words: 0, players: {} }; }
+export const HIST_MAX = 200; // games kept per player for the speed chart
+
+// How long a played turn lasted, in seconds: the time its words were on the card (pauses excluded), at most
+// the main plus the extra time — the "guessed in time?" question may wait for an answer. Turns of older saves
+// have no word times and count as the full time.
+export function turnSeconds(game, h) {
+  const cap = (game.explainSec + game.extraSec) * 1000;
+  const ms = h.res.length && h.res.every(r => Number.isFinite(r.ms)) ? h.res.reduce((a, r) => a + r.ms, 0) : cap;
+  return Math.min(ms, cap) / 1000;
+}
 
 // Adds a finished game to the statistics. Players flagged anon (default "Player N" names) are not tracked.
 // Elo: every pair of rated players is a match decided by points per turn played (explaining + guessing turns),
@@ -371,9 +381,21 @@ export function addGameToStats(stats, game) {
   const topPlace = Math.min(...rank.map(p => p.place));
   st.games++;
   st.words += guessedCount(game);
+  // seconds and guessed words of this game per player, as explainer and as guesser
+  const time = game.players.map(() => ({ ex: 0, exS: 0, gu: 0, guS: 0 }));
+  for (const h of game.history) {
+    const sec = turnSeconds(game, h), ok = h.res.filter(r => r.ok).length;
+    time[h.e].ex += ok; time[h.e].exS += sec;
+    time[h.g].gu += ok; time[h.g].guS += sec;
+  }
+  const before = playerTable(st);
   for (const p of tracked) {
     const k = statKey(p.name);
     const s = st.players[k] || (st.players[k] = { name: p.name, elo: ELO_START, games: 0, wins: 0, ex: 0, gu: 0, exTurns: 0, guTurns: 0, pairs: {} });
+    const tm = time[p.id];
+    if (tm.exS + tm.guS > 0) {
+      s.hist = (s.hist || []).concat({ ex: tm.ex, exS: Math.round(tm.exS), gu: tm.gu, guS: Math.round(tm.guS) }).slice(-HIST_MAX);
+    }
     s.name = p.name;
     s.games++;
     s.ex += sc[p.id].ex; s.gu += sc[p.id].gu;
@@ -392,12 +414,13 @@ export function addGameToStats(stats, game) {
     }
   }
   const deltas = {};
+  const played = new Set(tracked.map(p => statKey(p.name)));
   if (tracked.length >= 3) {
     const rate = p => {
       const t = turnsAs[p.id].ex + turnsAs[p.id].gu;
       return t ? (sc[p.id].ex + sc[p.id].gu) / t : 0;
     };
-    const before = Object.fromEntries(tracked.map(p => [statKey(p.name), st.players[statKey(p.name)].elo]));
+    const eloWas = Object.fromEntries(tracked.map(p => [statKey(p.name), st.players[statKey(p.name)].elo]));
     const K = 32 / (tracked.length - 1);
     for (const p of tracked) {
       const kp = statKey(p.name);
@@ -405,17 +428,47 @@ export function addGameToStats(stats, game) {
       for (const q of tracked) {
         if (q === p) continue;
         const kq = statKey(q.name);
-        const expected = 1 / (1 + Math.pow(10, (before[kq] - before[kp]) / 400));
+        const expected = 1 / (1 + Math.pow(10, (eloWas[kq] - eloWas[kp]) / 400));
         const ra = rate(p), rb = rate(q);
         const score = Math.abs(ra - rb) < 1e-9 ? 0.5 : ra > rb ? 1 : 0;
         d += K * (score - expected);
       }
-      const after = Math.round(before[kp] + d);
+      const after = Math.round(eloWas[kp] + d);
       st.players[kp].elo = after;
-      deltas[kp] = { name: p.name, before: before[kp], after };
+      deltas[kp] = { name: p.name, before: eloWas[kp], after };
     }
   }
-  return { stats: st, deltas };
+  return { stats: st, deltas, moves: ratingMoves(before, playerTable(st), played) };
+}
+
+// Places in the rating table after a game, for the part of the table where somebody moved: from the highest
+// to the lowest changed place. Each row: name, place now, place before (null: new in the table), played or not.
+export function ratingMoves(before, after, played) {
+  const was = new Map(before.map((p, i) => [statKey(p.name), i + 1]));
+  const rows = after.map((p, i) => {
+    const k = statKey(p.name);
+    return { name: p.name, place: i + 1, was: was.has(k) ? was.get(k) : null, played: !!(played && played.has(k)) };
+  });
+  const moved = rows.filter(r => r.was !== r.place);
+  if (!moved.length) return [];
+  return rows.slice(moved[0].place - 1, moved[moved.length - 1].place);
+}
+
+// Words per minute of every recorded game, as explainer and as guesser (null: no such turns that game), and a
+// trailing average over the last few games that had a value, which shows the progress through the noise
+export function speedSeries(hist, win = 5) {
+  const wpm = (w, s) => (s > 0 ? w / (s / 60) : null);
+  const rows = (hist || []).map((h, i) => ({ n: i + 1, ex: wpm(h.ex, h.exS), gu: wpm(h.gu, h.guS) }));
+  for (const key of ['ex', 'gu']) {
+    const seen = [];
+    for (const r of rows) {
+      if (r[key] == null) { r[key + 'T'] = null; continue; }
+      seen.push(r[key]);
+      const last = seen.slice(-win);
+      r[key + 'T'] = last.reduce((a, v) => a + v, 0) / last.length;
+    }
+  }
+  return rows;
 }
 
 export function forgetPlayer(stats, name) {
@@ -436,6 +489,7 @@ export function playerTable(stats) {
       name: p.name, elo: p.elo, games: p.games, wins: p.wins,
       exAvg: p.exTurns ? p.ex / p.exTurns : 0, guAvg: p.guTurns ? p.gu / p.guTurns : 0,
       ex: p.ex, gu: p.gu, best: best && { name: best.name, avg: best.w / best.t },
+      speed: speedSeries(p.hist),
     };
   }).sort((a, b) => b.elo - a.elo || b.games - a.games || a.name.localeCompare(b.name));
 }
