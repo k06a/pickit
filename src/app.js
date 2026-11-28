@@ -585,6 +585,14 @@ function teamChart() {
     + `<line class="xh" x1="${X(d.N).toFixed(1)}" x2="${X(d.N).toFixed(1)}" y1="${CH.t}" y2="${CH.H - CH.b}"/>${lines}</svg>`
     + `<div class="tc-tags">${tags}</div></div>`;
 }
+// Version, build date and time (in the player's time zone) and a link to the release tag, under the rules
+function buildLine() {
+  if (typeof BUILD === 'undefined') return '';
+  let at = BUILD.at;
+  try { at = new Date(BUILD.at).toLocaleString(S.ui.lang, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { }
+  return `<p class="ver">PICKIT <a href="${esc(BUILD.tag)}" target="_blank" rel="noopener">v${esc(BUILD.version)}</a> · ${esc(at)}</p>`;
+}
+
 // The latest average speed of a player, as text in their card
 function speedLine(rows) {
   const last = key => { for (let i = (rows || []).length - 1; i >= 0; i--) if (rows[i][key + 'T'] != null) return rows[i][key + 'T']; return null; };
@@ -935,6 +943,7 @@ const SCREENS = {
         <p class="loop">${emo(E.LOOP)} ${t('loop')}</p>
         <div class="rules light"><p>${emo(E.NO)}<span>${t('cant')}</span></p><p>${emo(E.HAT)}<span>${t('stays')}</span></p></div>
         <div class="note">${t('points')}</div>
+        ${buildLine()}
       </div>
       <div class="foot"><button class="btn ink" data-act="go" data-v="start">${t('gotItBtn')}</button></div>
     </div>`;

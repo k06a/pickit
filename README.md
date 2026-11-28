@@ -26,3 +26,9 @@ npm run lint        # dictionary checks
 npm run build       # build index.html
 node tools/e2e.mjs  # end-to-end check in Chrome
 ```
+
+## Releases
+
+`VERSION` holds the published version (from 0.1.0). To publish: `node tools/build.mjs --release` raises the last
+number and stamps the build date and time, then commit, tag `v<version>` and push with the tags. The version, the
+build time (in the player's time zone) and a link to the tag are shown at the bottom of "How to play".

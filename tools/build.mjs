@@ -11,6 +11,16 @@ import { lintFile, checkEntry } from './lint-dict.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
 const URL = 'https://k06a.github.io/pickit/';
+const REPO = 'https://github.com/k06a/pickit';
+// Version: VERSION holds the last published one; "--release" raises the last number (0.1.0 → 0.1.1) for a build
+// that will be published and tagged v<version>. Every build stamps its own date and time.
+let version = readFileSync(join(root, 'VERSION'), 'utf8').trim();
+if (process.argv.includes('--release')) {
+  const v = version.split('.').map(Number);
+  version = `${v[0]}.${v[1]}.${v[2] + 1}`;
+  writeFileSync(join(root, 'VERSION'), version + '\n');
+}
+const BUILD = { version, at: new Date().toISOString(), tag: `${REPO}/releases/tag/v${version}` };
 const minify = !process.argv.includes('--no-minify');
 const kb = n => (n / 1024).toFixed(0) + ' KB';
 const pack = text => deflateRawSync(Buffer.from(text, 'utf8'), { level: 9, memLevel: 9 }).toString('base64');
@@ -76,6 +86,7 @@ let js = [
   '(function () {',
   "'use strict';",
   `const THEMES = ${JSON.stringify(themes)};`,
+  `const BUILD = ${JSON.stringify(BUILD)};`,
   `const DICT_INDEX = ${JSON.stringify(DICT_INDEX)};`,
   strip(read('src/pack.js')),
   "const TEXT = JSON.parse(new TextDecoder().decode(inflateRaw(base64ToBytes(document.getElementById('dz-ui').textContent.trim()))));",
