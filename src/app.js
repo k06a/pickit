@@ -25,7 +25,7 @@ const RNG = cryptoRng();
 const newSeed = () => Math.floor(RNG() * 4294967296) >>> 0;
 
 // ---------- state ----------
-const DEFAULT_SETUP = { names: ['', '', '', ''], sel: null, wordLang: 'both', words: 40, explain: 30, extra: 10 };
+const DEFAULT_SETUP = { names: ['', '', '', ''], sel: null, wordLang: 'both', words: 40, explain: 60, extra: 10 };
 const PRESETS = { words: [20, 30, 40, 60, 100], explain: [20, 30, 45, 60, 90], extra: [0, 5, 10, 15, 20] };
 const RANGE = { words: [5, 300, 5], explain: [5, 300, 5], extra: [0, 60, 1] };
 
@@ -60,6 +60,16 @@ function loadSetup() {
   }
   return s;
 }
+// "New game": defaults; remembered names are offered as tags, so start with two empty fields
+function freshSetup() {
+  const memory = nameMemory();
+  return Object.assign({}, DEFAULT_SETUP, { names: memory.length ? ['', ''] : DEFAULT_SETUP.names.slice(), sel: defaultSel() });
+}
+function nameMemory() {
+  if (S.demoNames) return S.demoNames; // demo mode never touches the saved memory
+  const m = Store.get('names', null);
+  return Array.isArray(m) ? m.filter(n => typeof n === 'string' && n.trim()) : [];
+}
 function lastSetup() {
   const s = Store.get('setup', null);
   if (!s || !Array.isArray(s.names) || s.names.length < 2 || !Array.isArray(s.sel) || !s.sel.some(id => DICTS[id])) return null;
@@ -81,12 +91,13 @@ const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.flo
 const emo = c => `<i class="e">${c}</i>`;
 
 function normalizedNames(names) {
-  return names.map((n, i) => (n.trim().slice(0, LIMITS.maxName) || t('playerN', { n: i + 1 })));
+  return playerNames(names, i => t('playerN', { n: i + 1 }));
 }
+// Indexes of filled-in fields whose names repeat (case-insensitive); empty fields never conflict
 function dupIndexes(names) {
-  const norm = normalizedNames(names).map(n => n.toLocaleLowerCase());
+  const norm = names.map(n => n.trim().toLocaleLowerCase());
   const bad = new Set();
-  norm.forEach((n, i) => norm.forEach((m, j) => { if (i !== j && n === m) bad.add(i); }));
+  norm.forEach((n, i) => { if (n) norm.forEach((m, j) => { if (i !== j && n === m) bad.add(i); }); });
   return bad;
 }
 
@@ -141,6 +152,64 @@ const Wake = {
         const l = this.lock; this.lock = null; await l.release();
       }
     } catch (e) { }
+  },
+};
+
+// Endless confetti on the results screen: one canvas, ~70 pieces, runs only while visible
+const Confetti = {
+  cv: null, ctx: null, parts: [], raf: 0, on: false, w: 0, h: 0, dpr: 1, last: 0,
+  colors: ['#F5B82E', '#C7362F', '#187A41', '#3B6FD8', '#E86FB0', '#7A4FD0'],
+  sync(on) {
+    this.on = on && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (this.on && !this.raf && !document.hidden) this.start();
+    if (!this.on && this.cv) { cancelAnimationFrame(this.raf); this.raf = 0; this.cv.style.display = 'none'; }
+  },
+  piece(top) {
+    const r = Math.random;
+    return { x: r() * this.w, y: top ? -20 - r() * this.h * 0.3 : r() * this.h, s: 6 + r() * 7, k: 0.4 + r() * 0.6,
+      vy: 40 + r() * 70, sway: 20 + r() * 40, ph: r() * 6.3, rot: r() * 6.3, vr: (r() - 0.5) * 6, c: this.colors[Math.floor(r() * this.colors.length)] };
+  },
+  start() {
+    if (!this.cv) {
+      this.cv = document.createElement('canvas');
+      this.cv.id = 'confetti';
+      this.cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(this.cv);
+      this.ctx = this.cv.getContext('2d');
+    }
+    this.cv.style.display = 'block';
+    this.resize();
+    if (!this.parts.length) for (let i = 0; i < 70; i++) this.parts.push(this.piece(false));
+    this.last = performance.now();
+    this.raf = requestAnimationFrame(t => this.frame(t));
+  },
+  resize() {
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.w = window.innerWidth; this.h = window.innerHeight;
+    this.cv.width = Math.round(this.w * this.dpr); this.cv.height = Math.round(this.h * this.dpr);
+  },
+  frame(now) {
+    this.raf = 0;
+    if (!this.on || document.hidden) return;
+    const dt = Math.min(0.05, (now - this.last) / 1000), c = this.ctx;
+    this.last = now;
+    if (this.cv.width !== Math.round(window.innerWidth * this.dpr)) this.resize();
+    c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    c.clearRect(0, 0, this.w, this.h);
+    for (let i = 0; i < this.parts.length; i++) {
+      const p = this.parts[i];
+      p.y += p.vy * dt; p.ph += dt * 2; p.rot += p.vr * dt;
+      if (p.y > this.h + 20) { this.parts[i] = this.piece(true); continue; }
+      c.save();
+      c.translate(p.x + Math.sin(p.ph) * p.sway, p.y);
+      c.rotate(p.rot);
+      c.scale(1, Math.cos(p.ph * 1.7) * p.k + 0.15); // flutter
+      c.fillStyle = p.c;
+      c.globalAlpha = 0.9;
+      c.fillRect(-p.s / 2, -p.s * 0.35, p.s, p.s * 0.7);
+      c.restore();
+    }
+    this.raf = requestAnimationFrame(t => this.frame(t));
   },
 };
 
@@ -203,18 +272,19 @@ const SCREENS = {
   },
 
   players() {
-    const names = S.setup.names;
+    const names = S.setup.names, memory = nameMemory();
     const dups = dupIndexes(names);
     const rows = names.map((n, i) => `<div class="prow"><i>${i + 1}</i><input class="inp ${dups.has(i) ? 'bad' : ''}" data-i="${i}" value="${esc(n)}" placeholder="${esc(t('playerN', { n: i + 1 }))}" maxlength="${LIMITS.maxName}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i < names.length - 1 ? 'next' : 'done'}"><button class="x" data-act="del-player" data-i="${i}" aria-label="✕" ${names.length <= LIMITS.minPlayers ? 'disabled' : ''}>✕</button></div>`).join('');
     return `<div class="scr">
       ${top(iconBtn('go', '←', t('back')).replace('data-act="go"', 'data-act="go" data-v="start"'), t('playersTitle'), t('step', { a: 1 }))}
       <div class="body">
-        <div class="note">${emo(E.PEOPLE)} ${t('playersNote')}</div>
+        <div class="note">${emo(E.PEOPLE)} ${t(memory.length ? 'playersNoteTags' : 'playersNote')}</div>
         ${rows}
         <div class="pair"><button class="btn sm ghost" data-act="add-player" ${names.length >= LIMITS.maxPlayers ? 'disabled' : ''}>${t('add')}</button><button class="btn sm ghost" data-act="shuffle">${t('shuffle')}</button></div>
+        ${memory.length ? `<div class="lbl">${t('knownNames')}</div><div class="tags">${memory.map(n => `<span class="tag ${hasName(names, n) ? 'on' : ''}" data-n="${esc(n)}"><button class="tx" data-act="tag" data-n="${esc(n)}">${esc(n)}</button><button class="xx" data-act="forget" data-n="${esc(n)}" aria-label="${esc(t('forget'))} ${esc(n)}">✕</button></span>`).join('')}</div>` : ''}
       </div>
       <div class="foot">
-        <p class="fnote">${t('playersFoot', { n: pl(names.length, 'playersForms') })}</p>
+        <p class="fnote" id="pcount">${t('playersFoot', { n: pl(normalizedNames(names).length, 'playersForms') })}</p>
         <p class="err" id="dup" ${dups.size ? '' : 'hidden'}>${t('dupNames')}</p>
         <button class="btn ink" data-act="to-dicts" id="next" ${dups.size ? 'disabled' : ''}>${t('nextDicts')}</button>
       </div>
@@ -385,7 +455,7 @@ const SCREENS = {
     if (g.players.length === 2) head = `<p class="over">${emo(E.HANDS)}${t('together')}</p><h2>${pl(guessed, 'wordForms')}</h2>`;
     else if (winners.length > 1) head = `<p class="over">${emo(E.TROPHY)}${t('tie')}</p><h2>${winners.map(p => esc(p.name)).join(', ')}</h2>`;
     else head = `<p class="over">${emo(E.TROPHY)}${t('firstPlace')}</p><h2>${esc(winners[0].name)}</h2>`;
-    const rows = r.map(p => `<div class="tr"><i>${p.place}</i><b>${esc(p.name)}</b><span>${p.ex === maxEx && maxEx > 0 ? `<span class="mx">${p.ex}</span>` : p.ex}</span><span>${p.gu === maxGu && maxGu > 0 ? `<span class="mx">${p.gu}</span>` : p.gu}</span><strong>${p.total}</strong></div>`).join('');
+    const rows = r.map((p, i) => `<div class="tr"><i class="md" aria-label="${p.place}">${medal(p.place, i)}</i><b>${esc(p.name)}</b><span>${p.ex === maxEx && maxEx > 0 ? `<span class="mx">${p.ex}</span>` : p.ex}</span><span>${p.gu === maxGu && maxGu > 0 ? `<span class="mx">${p.gu}</span>` : p.gu}</span><strong>${p.total}</strong></div>`).join('');
     const sub = t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') });
     return `<div class="scr">
       ${top(iconBtn('go', '⌂', t('toMenu')).replace('data-act="go"', 'data-act="go" data-v="start"'), t('gameOver'), sub)}
@@ -439,6 +509,7 @@ function render() {
   const body = root.querySelector('.body');
   if (body && keepScroll) body.scrollTop = keepScroll;
   fitWords();
+  Confetti.sync(S.screen === 'results');
   Wake.sync(GAME_SCREENS.has(S.screen));
   schedule();
 }
@@ -534,6 +605,10 @@ window.addEventListener('popstate', () => {
   Guard.arm();
 });
 
+const MEDALS = ['\u{1F947}', '\u{1F948}', '\u{1F949}'];
+const FLOWERS = ['\u{1F338}', '\u{1F33C}', '\u{1F337}', '\u{1F33B}', '\u{1F33A}'];
+const medal = (place, i) => MEDALS[place - 1] || FLOWERS[i % FLOWERS.length];
+
 // ---------- actions ----------
 function startGame() {
   const st = S.setup;
@@ -545,7 +620,6 @@ function startGame() {
   const words = pickWords(pool, Math.min(st.words, pool.length), Array.isArray(recent) ? recent : [], RNG);
   Store.set('recent', rememberWords(Array.isArray(recent) ? recent : [], words));
   S.game = newGame({ names, words, explainSec: st.explain, extraSec: st.extra, wordLang: st.wordLang, seed: newSeed() });
-  S.setup.names = names;
   Store.set('setup', S.setup);
   saveGame();
   go('handoff');
@@ -569,8 +643,10 @@ const ACTIONS = {
   'ui-lang': d => { S.ui.lang = d.v; Store.set('ui', S.ui); render(); },
   sound: () => { S.ui.sound = !S.ui.sound; Store.set('ui', S.ui); if (S.ui.sound) Snd.tick(); render(); },
   go: d => go(d.v),
-  new: () => { S.setup = loadSetup(); go('players'); },
-  repeat: () => { S.setup = loadSetup(); startGame(); },
+  new: () => { S.setup = freshSetup(); go('players'); },
+  repeat: () => { S.setup = loadSetup(); go('players'); }, // same setup, prefilled, to adjust and start
+  tag: d => { S.setup.names = toggleName(S.setup.names, d.n); render(); },
+  forget: d => { if (S.demoNames) S.demoNames = forgetName(S.demoNames, d.n); else Store.set('names', forgetName(nameMemory(), d.n)); render(); },
   continue: () => resumeGame(),
   'add-player': () => {
     if (S.setup.names.length >= LIMITS.maxPlayers) return;
@@ -582,9 +658,9 @@ const ACTIONS = {
   'del-player': d => { if (S.setup.names.length > LIMITS.minPlayers) { S.setup.names.splice(+d.i, 1); render(); } },
   shuffle: () => { S.setup.names = shuffle(S.setup.names, RNG); render(); },
   'to-dicts': () => {
-    const names = normalizedNames(S.setup.names);
-    if (dupIndexes(names).size) return render();
-    S.setup.names = names;
+    if (dupIndexes(S.setup.names).size) return render();
+    S.setup.names = S.setup.names.map(n => n.trim().slice(0, LIMITS.maxName));
+    Store.set('names', rememberNames(nameMemory(), S.setup.names));
     go('dicts');
   },
   cell: d => { const s = new Set(S.setup.sel); s.has(d.id) ? s.delete(d.id) : s.add(d.id); S.setup.sel = [...s]; render(); },
@@ -644,7 +720,7 @@ function toggleMany(ids) {
 }
 
 // ---------- events ----------
-const PRESSABLE = '.btn,.ic,.chip,.seg button,.bx,.th,.agecol,.row,.x,.link';
+const PRESSABLE = '.btn,.ic,.chip,.seg button,.bx,.th,.agecol,.row,.x,.link,.tag .tx,.tag .xx';
 let pressed = null;
 root.addEventListener('pointerdown', e => {
   const el = e.target.closest(PRESSABLE);
@@ -669,9 +745,11 @@ root.addEventListener('input', e => {
   S.setup.names[+el.dataset.i] = el.value;
   const dups = dupIndexes(S.setup.names);
   root.querySelectorAll('.inp').forEach(inp => inp.classList.toggle('bad', dups.has(+inp.dataset.i)));
-  const err = document.getElementById('dup'), next = document.getElementById('next');
+  const err = document.getElementById('dup'), next = document.getElementById('next'), count = document.getElementById('pcount');
   if (err) err.hidden = !dups.size;
   if (next) next.disabled = !!dups.size;
+  if (count) count.textContent = t('playersFoot', { n: pl(normalizedNames(S.setup.names).length, 'playersForms') });
+  root.querySelectorAll('.tag').forEach(tag => tag.classList.toggle('on', hasName(S.setup.names, tag.dataset.n)));
 });
 root.addEventListener('keydown', e => {
   const el = e.target;
@@ -688,6 +766,7 @@ document.addEventListener('visibilitychange', () => {
     saveGame();
   } else {
     Wake.sync(Wake.want);
+    Confetti.sync(S.screen === 'results');
     if (S.screen === 'turn') schedule();
   }
 });
@@ -698,6 +777,10 @@ window.addEventListener('pagehide', saveGame);
   const nojs = document.getElementById('nojs');
   if (nojs) nojs.remove();
   S.game = loadGame();
+  if (Store.get('names', null) === null) {
+    const old = (Store.get('setup', {}) || {}).names;
+    Store.set('names', rememberNames([], Array.isArray(old) ? old.filter(n => typeof n === 'string' && !/^(Игрок|Player) \d+$/.test(n.trim())) : []));
+  }
   S.setup = loadSetup();
   const demo = /[#&]demo=(\w+)/.exec(location.hash);
   if (demo) return Demo(demo[1]);
@@ -718,6 +801,8 @@ function Demo(which) {
   const now = Date.now();
   S.game = g;
   S.setup = Object.assign(loadSetup(), { names: names.slice(), sel: defaultSel() });
+  S.demoNames = names.concat(S.ui.lang === 'en' ? ['Grandma', 'Uncle Bob', 'Lisa', 'Tim'] : ['Бабушка', 'Дядя Ваня', 'Лиза', 'Тимур']);
+  if (which === 'tags') { S.setup.names = ['', '']; which = 'players'; }
   const rng = makeRng(3);
   const turnAt = (elapsedMs, wordRu) => {
     startTurn(g, now - elapsedMs, rng);

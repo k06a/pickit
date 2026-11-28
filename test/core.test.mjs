@@ -196,3 +196,34 @@ test('places: tied scores share a place', () => {
   const r = C.ranking(g);
   assert.deepEqual(r.map(p => p.place), [1, 1, 1]);
 });
+
+test('name memory: most recent first, no case-insensitive duplicates, forget', () => {
+  let m = C.rememberNames([], ['Маша', 'Петя', ' ']);
+  assert.deepEqual(m, ['Маша', 'Петя']);
+  m = C.rememberNames(m, ['петя', 'Оля']);
+  assert.deepEqual(m, ['петя', 'Оля', 'Маша']);
+  assert.deepEqual(C.forgetName(m, 'МАША'), ['петя', 'Оля']);
+  assert.equal(C.rememberNames([], Array.from({ length: 50 }, (_, i) => 'N' + i), 40).length, 40);
+});
+
+test('name tags: tap fills the first empty field, tap again removes the name', () => {
+  let names = ['', ''];
+  names = C.toggleName(names, 'Маша');
+  names = C.toggleName(names, 'Петя');
+  assert.deepEqual(names, ['Маша', 'Петя']);
+  names = C.toggleName(names, 'Оля');
+  assert.deepEqual(names, ['Маша', 'Петя', 'Оля'], 'no empty field — a new row');
+  names = C.toggleName(names, 'петя');
+  assert.deepEqual(names, ['Маша', 'Оля'], 'second tap removes the row');
+  names = C.toggleName(names, 'Маша');
+  assert.deepEqual(names, ['', 'Оля'], 'at the minimum the field is cleared instead');
+  const full = Array.from({ length: 12 }, (_, i) => 'P' + i);
+  assert.deepEqual(C.toggleName(full, 'Extra'), full, 'no more than 12 players');
+});
+
+test('players of the game: empty rows are dropped once two names are filled', () => {
+  const label = i => 'Player ' + (i + 1);
+  assert.deepEqual(C.playerNames(['Маша', '', 'Оля', ' '], label), ['Маша', 'Оля']);
+  assert.deepEqual(C.playerNames(['Маша', '', ''], label), ['Маша', 'Player 2', 'Player 3']);
+  assert.deepEqual(C.playerNames(['', ''], label), ['Player 1', 'Player 2']);
+});

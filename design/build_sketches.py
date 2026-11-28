@@ -158,6 +158,19 @@ a{color:inherit}
 .prow>i{font-style:normal;font-weight:800;color:var(--muted);text-align:center;font-size:16px}
 .inp{height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;padding:0 14px;font-size:18px;font-weight:700}
 .prow em{font-style:normal;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;font-weight:700}
+.inp.ph{color:#B4A685;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.tag{display:inline-flex;align-items:center;height:40px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-size:15px;font-weight:700;position:relative}
+.tag .tx{padding:0 6px 0 14px;white-space:nowrap}
+.tag .xx{width:34px;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;border-left:1.5px solid var(--line);border-radius:0 20px 20px 0}
+.tag.on{background:var(--gold);border-color:var(--ink)}
+.tag.on .tx::before{content:"✓ "}
+.tag.on .xx{border-color:rgba(20,18,26,.25);color:var(--ink)}
+.tap{box-shadow:0 0 0 5px rgba(24,122,65,.35)}
+.tap::after{content:"\1F446";font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;position:absolute;right:-6px;bottom:-26px;font-size:26px;line-height:1;z-index:2}
+.xx.tap{box-shadow:0 0 0 4px rgba(199,54,47,.45);background:var(--red-bg);color:var(--red);position:relative}
+.xx.tap::after{right:-10px;bottom:-28px}
+.gone{opacity:.45;text-decoration:line-through}
 .fnote{font-size:14px;color:var(--muted);text-align:center;flex:none}
 
 /* ---------- dictionaries: theme × age grid ---------- */
@@ -221,7 +234,7 @@ a{color:inherit}
 .win .over{color:var(--gold-d)}
 .win h2{font-size:44px;font-weight:900;line-height:1;letter-spacing:.03em;margin-top:2px}
 .table{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;flex:none}
-.tr{display:grid;grid-template-columns:18px 1fr 56px 56px 50px;gap:6px;align-items:center;padding:7px 12px;border-top:1px solid var(--line);min-height:50px;text-align:center}
+.tr{display:grid;grid-template-columns:28px 1fr 56px 56px 50px;gap:6px;align-items:center;padding:7px 12px;border-top:1px solid var(--line);min-height:50px;text-align:center}
 .tr.h{min-height:0;padding:6px 12px;border-top:0;background:#EDE3C9;font-size:12px;font-weight:700;color:var(--muted)}
 .tr.h .e{font-size:24px}
 .tr>i{font-style:normal;font-weight:800;font-size:16px;color:var(--muted)}
@@ -229,6 +242,10 @@ a{color:inherit}
 .tr span{font-size:19px;font-weight:800}
 .tr .mx{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;border-radius:17px;background:var(--gold);padding:0 6px}
 .tr strong{font-size:24px;font-weight:900}
+.tr .md{font-size:24px;line-height:1}
+.scr.party{position:relative}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.confetti i{position:absolute;display:block;border-radius:2px}
 .tnote{font-size:13px;color:var(--muted);text-align:center;flex:none}
 .tnote .e{font-size:16px;vertical-align:-2px}
 
@@ -297,6 +314,21 @@ SPEAKS_NO = lambda n: role('no', 'ZIP', n, 'не говорит')
 ANSW_OK = lambda n: role('ok', 'HAND', n, 'отвечает')
 ANSW_NO = lambda n: role('no', 'ZIP', n, 'не отвечает')
 
+def confetti(n=46, seed=7):
+    """Static confetti pieces for the storyboard (the game animates them)."""
+    colors = ['#F5B82E', '#C7362F', '#187A41', '#3B6FD8', '#E86FB0', '#7A4FD0']
+    x = seed
+    def rnd():
+        nonlocal x
+        x = (x * 1103515245 + 12345) & 0x7fffffff
+        return x / 0x7fffffff
+    out = []
+    for i in range(n):
+        w, h = 6 + rnd() * 6, 10 + rnd() * 10
+        out.append(f'<i style="left:{rnd()*100:.1f}%;top:{rnd()*100:.1f}%;width:{w:.0f}px;height:{h:.0f}px;'
+                   f'background:{colors[i % len(colors)]};transform:rotate({rnd()*360:.0f}deg);opacity:.85"></i>')
+    return '<div class="confetti">' + ''.join(out) + '</div>'
+
 screens = []
 def S(title, desc, body, cls=''):
     screens.append((title, desc, body, cls))
@@ -305,7 +337,7 @@ def S(title, desc, body, cls=''):
 def start_top(lang):
     ru, en = ('on', '') if lang == 'ru' else ('', 'on')
     return f'<div class="top wide"><span class="seg"><span class="{ru}">RU</span><span class="{en}">EN</span></span><span></span>{SND}</div>'
-S('Старт', 'Последние игроки, словари и настройки запоминаются на телефоне. «Повторить» — новая партия с ними в одно нажатие. «Продолжить» есть, только если партию не доиграли. Слева вверху — язык интерфейса: RU / EN.',
+S('Старт', '«Повторить» открывает настройку уже заполненной: прошлые игроки выбраны, словари и время те же — можно поправить и начать. «Новая игра» — чистая настройка, имена берутся из памяти тегами. «Продолжить» есть, только если партию не доиграли. Слева вверху — язык интерфейса: RU / EN.',
   start_top('ru') +
   '<div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">ШЛЯПА</h2><p class="tag">Объясни слово — успей до сигнала</p></div>'
   '<button class="btn ink">ПРОДОЛЖИТЬ<small>ход 6 · в шляпе: 28</small></button>'
@@ -321,14 +353,32 @@ S('Старт: английский интерфейс', 'Тот же экран
   '<button class="btn ghost">NEW GAME</button>'
   '<a class="linkc">How to play</a>')
 
-# 2 Players
-S('Игроки', 'От 2 до 12 игроков. Имена с прошлой игры подставляются сами. Пары «кто кому объясняет» игра составляет сама: каждый объяснит каждому.',
-  top(BACK, 'Кто играет?', 'шаг 1 из 3') +
-  f'<div class="note">{em("PEOPLE")} Впишите имена <b>по кругу</b>, как сидите: телефон будет переходить к соседу.</div>'
-  '<div class="plist">' + ''.join(f'<div class="prow"><i>{i}</i><span class="inp">{n}</span><em>✕</em></div>' for i, n in enumerate(['Маша','Петя','Оля','Папа'], 1)) + '</div>'
-  '<div class="pair"><button class="btn sm ghost">+ Добавить</button><button class="btn sm ghost">Перемешать</button></div>'
-  '<div class="grow"></div><p class="fnote">4 игрока · каждый объяснит каждому</p>'
-  '<button class="btn ink">ДАЛЕЕ: СЛОВАРИ →</button>')
+# 2 Players: remembered names as tags
+MEMORY = ['Маша', 'Петя', 'Оля', 'Папа', 'Бабушка', 'Дядя Ваня', 'Лиза', 'Тимур']
+def players_screen(rows, on, tap=None, tapx=None, gone=None):
+    def row(i, n):
+        cls = 'inp' if n else 'inp ph'
+        return f'<div class="prow"><i>{i}</i><span class="{cls}">{n or f"Игрок {i}"}</span><em>✕</em></div>'
+    def tag(n):
+        cls = 'tag' + (' on' if n in on else '') + (' tap' if n == tap else '') + (' gone' if n == gone else '')
+        xx = 'xx tap' if n == tapx else 'xx'
+        return f'<span class="{cls}"><span class="tx">{n}</span><span class="{xx}">✕</span></span>'
+    count = len([r for r in rows if r]) or len(rows)
+    return (top(BACK, 'Кто играет?', 'шаг 1 из 3') +
+      f'<div class="note">{em("PEOPLE")} Впишите имена <b>по кругу</b>, как сидите, или нажмите на имя ниже.</div>'
+      '<div class="plist">' + ''.join(row(i, n) for i, n in enumerate(rows, 1)) + '</div>'
+      '<div class="pair"><button class="btn sm ghost">+ Добавить</button><button class="btn sm ghost">Перемешать</button></div>'
+      '<div class="lbl">Знакомые имена</div>'
+      '<div class="tags">' + ''.join(tag(n) for n in MEMORY) + '</div>'
+      f'<div class="grow"></div><p class="fnote">{count} игрока · каждый объяснит каждому</p>'
+      '<button class="btn ink">ДАЛЕЕ: СЛОВАРИ →</button>')
+
+S('Игроки: знакомые имена', 'Игра запоминает все имена, которые когда-либо вводили, и показывает их тегами. «Новая игра» начинается с пустых полей: нажмите на тег — имя встанет в первое свободное поле. От 2 до 12 игроков; пары «кто кому объясняет» игра составит сама.',
+  players_screen(['', '', '', ''], set(), tap='Маша'))
+S('Игроки: выбрали тегами', 'Выбранные теги подсвечены. Так же выглядит экран после «Повторить»: прошлые игроки уже выбраны. Повторное нажатие на выбранный тег убирает имя из списка.',
+  players_screen(['Маша', 'Петя', 'Оля', 'Папа'], {'Маша', 'Петя', 'Оля', 'Папа'}, tap='Петя'))
+S('Игроки: убрать и забыть', 'Петю убрали повторным нажатием — его поле исчезло, тег снова обычный. Крестик на теге забывает имя насовсем (здесь — «Дядя Ваня»); игроков в списке он не трогает.',
+  players_screen(['Маша', 'Оля', 'Папа'], {'Маша', 'Оля', 'Папа'}, tapx='Дядя Ваня', gone='Дядя Ваня'))
 
 # 3 Dictionaries
 sel = {('nature',8),('nature',12),('food',8),('people',12),('sport',8),('science',12),('science',16),('tech',12),('history',12),('systems',12),('systems',16),('mind',12),('mind',16)}
@@ -348,7 +398,7 @@ S('Словари', 'Сетка «тема × возраст»: можно от�
   '<button class="btn ink">ДАЛЕЕ: НАСТРОЙКИ →</button>')
 
 # 4 Settings
-S('Настройки', 'Язык слов (русский, английский или оба), число слов в шляпе, время на объяснение и дополнительное время на ответ: готовые варианты или своё значение. Всё запоминается до следующей игры.',
+S('Настройки', 'Язык слов (русский, английский или оба), число слов в шляпе, время на объяснение и дополнительное время на ответ: готовые варианты или своё значение. По умолчанию 60 секунд на объяснение и 10 секунд доп. времени. Всё запоминается до следующей игры.',
   top(BACK, 'Настройки', 'шаг 3 из 3') +
   f'<div class="dsum">{em("BOOKS")}<div><b>13 словарей</b><br>≈ 3 900 слов</div><a>Изменить</a></div>'
   f'<div class="lbl">{em("GLOBE")}Язык слов</div>'
@@ -356,7 +406,7 @@ S('Настройки', 'Язык слов (русский, английский
   f'<div class="lbl">{em("HATE")}Слов в шляпе</div>'
   '<div class="chips"><span class="chip">20</span><span class="chip">30</span><span class="chip on">40</span><span class="chip">60</span><span class="chip">100</span><span class="chip">Своё</span></div>'
   f'<div class="lbl">{em("TIMER")}Время на объяснение, с</div>'
-  '<div class="chips"><span class="chip">20</span><span class="chip on">30</span><span class="chip">45</span><span class="chip">60</span><span class="chip">90</span><span class="chip">Своё</span></div>'
+  '<div class="chips"><span class="chip">20</span><span class="chip">30</span><span class="chip">45</span><span class="chip on">60</span><span class="chip">90</span><span class="chip">Своё</span></div>'
   f'<div class="lbl">{em("BELL")}Доп. время на ответ, с</div>'
   '<div class="chips"><span class="chip">Нет</span><span class="chip">5</span><span class="chip on">10</span><span class="chip">15</span><span class="chip">20</span><span class="chip">Своё</span></div>'
   f'<p class="hint">{em("ZIP")} не говорит · {em("HAND")} ещё отвечает</p>'
@@ -423,18 +473,18 @@ S('Пауза', 'Время стоит, слово спрятано. Пауза 
   '<div class="pair"><button class="btn sm ghost">Закончить ход</button><button class="btn sm ghost">Завершить игру</button></div>')
 
 # 12 Results
-S('Результаты', 'Очки за объяснение и за ответы — в отдельных столбцах, место — по сумме. Жёлтым отмечены лучшие в каждом столбце. «Повторить» — сразу новая партия с теми же игроками и настройками.',
-  top(SP, 'Игра окончена', '40 слов · 14 ходов') +
+S('Результаты', 'Вместо номеров мест — медали 🥇🥈🥉, остальным — цветы 🌸. По экрану всё время сыплется конфетти. Очки за объяснение и за ответы — в отдельных столбцах, место — по сумме, жёлтым отмечены лучшие в каждом столбце. «Повторить» открывает настройку с теми же игроками и настройками.',
+  confetti() + top(SP, 'Игра окончена', '40 слов · 14 ходов') +
   f'<div class="grow col win">{HATSVG}<p class="over">{em("TROPHY")}ПЕРВОЕ МЕСТО</p><h2>МАША</h2></div>'
   '<div class="table">'
   f'<div class="tr h"><i></i><b style="font-size:12px;font-weight:700">игрок</b><span>{em("SPEAK")}</span><span>{em("HAND")}</span><span style="font-size:12px">всего</span></div>'
-  '<div class="tr"><i>1</i><b>Маша</b><span><span class="mx">13</span></span><span>10</span><strong>23</strong></div>'
-  '<div class="tr"><i>2</i><b>Петя</b><span>10</span><span><span class="mx">12</span></span><strong>22</strong></div>'
-  '<div class="tr"><i>3</i><b>Оля</b><span>9</span><span>10</span><strong>19</strong></div>'
-  '<div class="tr"><i>4</i><b>Папа</b><span>8</span><span>8</span><strong>16</strong></div>'
+  '<div class="tr"><i class="md">&#x1F947;</i><b>Маша</b><span><span class="mx">13</span></span><span>10</span><strong>23</strong></div>'
+  '<div class="tr"><i class="md">&#x1F948;</i><b>Петя</b><span>10</span><span><span class="mx">12</span></span><strong>22</strong></div>'
+  '<div class="tr"><i class="md">&#x1F949;</i><b>Оля</b><span>9</span><span>10</span><strong>19</strong></div>'
+  '<div class="tr"><i class="md">&#x1F338;</i><b>Папа</b><span>8</span><span>8</span><strong>16</strong></div>'
   '</div>'
   f'<p class="tnote">{em("SPEAK")} объяснил · {em("HAND")} угадал</p>'
-  '<button class="btn ink">ПОВТОРИТЬ<small>те же игроки, словари и настройки</small></button><button class="btn ghost">НОВАЯ ИГРА</button>')
+  '<button class="btn ink">ПОВТОРИТЬ<small>те же игроки, словари и настройки</small></button><button class="btn ghost">НОВАЯ ИГРА</button>', 'party')
 
 # 13 How to play
 S('Как играть', 'Короткие правила теми же значками и цветами, что и в игре.',
@@ -467,7 +517,7 @@ SVGDEFS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 
 HEAD = f'''<header class="head">
   <h1><svg><use href="#hat"/></svg>Шляпа — раскадровка экранов</h1>
-  <p>14 экранов в порядке игры, под каждым — что на нём происходит. Ссылка «на весь экран» открывает экран в размер телефона (назад — кнопкой браузера).</p>
+  <p>{len(screens)} экранов в порядке игры, под каждым — что на нём происходит. Ссылка «на весь экран» открывает экран в размер телефона (назад — кнопкой браузера).</p>
   <div class="legend">
     <span>{em("SPEAK")}говорит, объясняет</span>
     <span>{em("HAND")}отвечает, угадывает</span>

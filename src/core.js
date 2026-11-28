@@ -275,3 +275,39 @@ export function ranking(game) {
 }
 
 export const guessedCount = game => game.history.reduce((n, h) => n + h.res.filter(r => r.ok).length, 0);
+
+// ---------- remembered player names ----------
+const sameName = (a, b) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
+
+// Names typed in setup go to the front of the memory (most recent first), without duplicates
+export function rememberNames(memory, names, cap = 40) {
+  const out = [];
+  for (const n of names.map(s => s.trim()).filter(Boolean).concat(memory)) if (!out.some(m => sameName(m, n))) out.push(n);
+  return out.slice(0, cap);
+}
+
+export const forgetName = (memory, name) => memory.filter(m => !sameName(m, name));
+
+export const hasName = (names, name) => names.some(n => sameName(n, name));
+
+// Tapping a name tag: adds the name to the first empty field (or a new row), tapping again removes it
+export function toggleName(names, name, min = LIMITS.minPlayers, max = LIMITS.maxPlayers) {
+  const out = names.slice();
+  const i = out.findIndex(n => sameName(n, name));
+  if (i >= 0) {
+    if (out.length > min) out.splice(i, 1); else out[i] = '';
+    return out;
+  }
+  const empty = out.findIndex(n => !n.trim());
+  if (empty >= 0) out[empty] = name;
+  else if (out.length < max) out.push(name);
+  return out;
+}
+
+// Players of the game: empty rows are ignored once two names are filled in;
+// with fewer names every row becomes a player with a default label
+export function playerNames(names, label) {
+  const filled = names.map(n => n.trim().slice(0, LIMITS.maxName)).filter(Boolean);
+  if (filled.length >= LIMITS.minPlayers) return filled;
+  return names.map((n, i) => n.trim().slice(0, LIMITS.maxName) || label(i));
+}
