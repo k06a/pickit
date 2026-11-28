@@ -12,6 +12,7 @@
 базальт	basalt
 бекас	snipe
 беспозвоночное	invertebrate
+биоиндикатор	bioindicator
 биолюминесценция	bioluminescence
 биом	biome
 биомасса	biomass
@@ -26,10 +27,14 @@
 бражник	hawk moth
 браконьерство	poaching
 валежник	deadwood
+вальдшнеп	woodcock
+ветреница	wood anemone
 водораздел	watershed
 выброс	emission
 выветривание	weathering
 выпь	bittern
+вытаптывание	trampling
+гага	eider
 генофонд	gene pool
 геода	geode
 гибрид	hybrid
@@ -37,10 +42,15 @@
 гинкго	ginkgo
 гнездование	nesting
 гниение	decay
+головоногое	cephalopod
 горообразование	mountain building
 гортензия	hydrangea
 граб	hornbeam
+гряда	ridge
+дафния	water flea
 дендрарий	arboretum
+дёрн	sod
+долгоносик	weevil
 долгопят	tarsier
 древесина	timber
 дрессировка	animal training
@@ -49,31 +59,46 @@
 дюгонь	dugong
 женьшень	ginseng
 животноводство	livestock farming
+жужелица	ground beetle
+зародыш	embryo
 зарянка	robin
 засада	ambush
 зимовка	wintering
 зоология	zoology
 зубр	European bison
 зыбь	swell
+излучина	river bend
 изменчивость	variability
 изморозь	rime
 импала	impala
 импринтинг	imprinting
 инкубация	incubation
 инфразвук	infrasound
+кабарга	musk deer
 калина	viburnum
 кальдера	caldera
+камелия	camellia
 камнепад	rockfall
+капустница	cabbage butterfly
 капуцин	capuchin
 каракал	caracal
+кизил	dogwood
+кипрей	fireweed
 климатолог	climatologist
+колпица	spoonbill
 кольцевание	bird banding
 конденсация	condensation
 корневище	rhizome
 коряга	snag
+кочка	hummock
+крапивник	wren
 крачка	tern
+кротовина	molehill
 кряква	mallard
+лазурит	lapis lazuli
 ламинария	kelp
+лангуст	spiny lobster
+ласт	flipper
 латимерия	coelacanth
 лежбище	rookery
 лесничий	forest ranger
@@ -82,11 +107,14 @@
 лигр	liger
 литосфера	lithosphere
 люцерна	alfalfa
+малёк	fry
 мамба	mamba
 мангры	mangroves
+манул	Pallas's cat
 марабу	marabou
 меандр	meander
 медведка	mole cricket
+местообитание	habitat
 месторождение	mineral deposit
 метаморфоз	metamorphosis
 метеозонд	weather balloon
@@ -94,22 +122,28 @@
 микориза	mycorrhiza
 микроорганизм	microorganism
 мимикрия	mimicry
+минога	lamprey
+многолетник	perennial
 монокультура	monoculture
 мульча	mulch
 мускус	musk
 мутация	mutation
 наперстянка	foxglove
+насекомоядное	insectivore
 наследственность	heredity
 неволя	captivity
+ненастье	bad weather
 непентес	pitcher plant
 нутрия	nutria
 облачность	cloud cover
 обрезка	pruning
 одомашнивание	domestication
+окрас	coloration
 опреснение	desalination
 опустынивание	desertification
 орлан	sea eagle
 орнитология	ornithology
+осадок	sediment
 осыпь	scree
 палеонтология	paleontology
 пампасы	pampas
@@ -117,6 +151,7 @@
 пасечник	beekeeper
 пассат	trade wind
 паукообразное	arachnid
+пашня	arable land
 перевыпас	overgrazing
 перелов	overfishing
 перенаселение	overpopulation
@@ -124,11 +159,14 @@
 пестик	pistil
 песчаник	sandstone
 пирит	pyrite
+плавунец	diving beetle
 плодородие	soil fertility
 побережье	coastline
 повилика	dodder
+погадка	owl pellet
 подёнка	mayfly
 подлесок	undergrowth
+подножие	foothills
 позёмка	drifting snow
 пойма	floodplain
 полип	polyp
@@ -138,6 +176,7 @@
 пресмыкающееся	reptile
 прилипала	remora
 примат	primate
+простейшие	protozoa
 разложение	decomposition
 разлом	fault line
 размножение	reproduction
@@ -150,20 +189,31 @@
 редуцент	decomposer
 реинтродукция	reintroduction
 рельеф	terrain
+ржанка	plover
 рододендрон	rhododendron
 рудимент	vestigial organ
+рыбоводство	fish farming
+рыболов	angler
 рыбоход	fish ladder
 сайгак	saiga
+самец	male
+самка	female
 саморегуляция	self-regulation
+сандал	sandalwood
 севооборот	crop rotation
 сейсмограф	seismograph
 селекция	selective breeding
+сенокосец	harvestman
+сервал	serval
 серна	chamois
+сколопендра	centipede
 скопа	osprey
+славка	warbler
 сланец	shale
 солёность	salinity
 солончак	salt flat
 сорокопут	shrike
+сосуществование	coexistence
 старица	oxbow lake
 суглинок	loam
 сукцессия	ecological succession
@@ -171,12 +221,16 @@
 сфагнум	sphagnum
 таксономия	taxonomy
 терморегуляция	thermoregulation
+терн	blackthorn
 тихоходка	tardigrade
 топаз	topaz
+топь	bog
 трель	trill
 трилобит	trilobite
 трутовик	bracket fungus
+туя	thuja
 тысячелистник	yarrow
+устьице	stoma
 фауна	fauna
 феромон	pheromone
 фильтратор	filter feeder
@@ -184,6 +238,7 @@
 фотоловушка	camera trap
 хитин	chitin
 целина	virgin land
+чешуйница	silverfish
 чирок	teal
 членистоногое	arthropod
 шалашник	bowerbird

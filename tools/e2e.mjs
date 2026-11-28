@@ -353,6 +353,39 @@ try {
   await click('[data-act="go"][data-v="rules"]');
   check('rules: the first step has its text', (await text('.step.w')).includes(await js(`document.documentElement.lang === 'en' ? 'Only you' : 'Слово видишь'`)) || (await text('.step.w')).includes('Слово видишь'));
   check('no JavaScript errors', errors.length === 0, errors.join(' | '));
+
+  // Nothing may be wider than its scroll area on any screen: a sideways scroll (or content cut off at the edge)
+  // is a layout bug. Every demo screen, in languages with long words and right to left, narrow and wide, landscape.
+  console.log('Nothing is wider than the screen');
+  const SCREENS = ['start', 'uilang', 'players', 'tags', 'dicts', 'settings', 'wordlang', 'handoff', 'interrupt', 'main', 'hurry',
+    'extra', 'over', 'long', 'pause', 'summary', 'results', 'history', 'ratings', 'rename', 'rules'];
+  const PASSES = [[320, 640, ['ru', 'en', 'de', 'ta', 'ar']], [390, 844, ['ru', 'de', 'ta']], [844, 390, ['ru', 'de']]];
+  const wide = [];
+  let n = 0;
+  for (const [w, h, langs] of PASSES) {
+    await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: true });
+    for (const lang of langs) for (const scr of SCREENS) {
+      await open(`${url}?n=${++n}#demo=${scr}&lang=${lang}`);
+      const bad = await js(`(() => {
+        const out = [], W = document.documentElement.clientWidth;
+        if (document.documentElement.scrollWidth > W + 1) out.push('page ' + document.documentElement.scrollWidth + '>' + W);
+        for (const el of document.querySelectorAll('.body,.scr,.saves,.llist,.sheet,.top,.foot'))
+          if (el.scrollWidth > el.clientWidth + 1) {
+            // name the elements that stick out, so the report says what to fix
+            const r = el.getBoundingClientRect(), L = r.left + el.clientLeft, R = L + el.clientWidth;
+            const who = [...el.querySelectorAll('*')].filter(c => { const q = c.getBoundingClientRect(); return q.width && (q.right > R + 1 || q.left < L - 1); })
+              .concat([...el.querySelectorAll('*')].filter(c => c.scrollWidth > c.clientWidth + 1 && c.clientWidth > 0 && getComputedStyle(c).overflowX === 'visible'))
+              .filter((c, i, all) => !all.some(o => o !== c && c.contains(o))).slice(0, 2)
+              .map(c => c.tagName.toLowerCase() + '.' + String(c.className.baseVal ?? c.className).split(' ').join('.') + ' «' + (c.textContent || '').trim().slice(0, 18) + '»');
+            out.push(el.className.split(' ')[0] + ' ' + el.scrollWidth + '>' + el.clientWidth + ' [' + who.join(', ') + ']');
+          }
+        return out.join(', ');
+      })()`);
+      if (bad) wide.push(`${scr} ${lang} ${w}×${h}: ${bad}`);
+    }
+  }
+  check(`no screen is wider than its area (${n} screens checked)`, wide.length === 0, wide.slice(0, 12).join(' | '));
+  check('no JavaScript errors on the demo screens', errors.length === 0, errors.join(' | '));
 } catch (e) {
   failed++;
   console.log('  ✗ crash: ' + e.message);

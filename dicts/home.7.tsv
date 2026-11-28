@@ -106,6 +106,7 @@
 динамик	loudspeaker
 дом	house
 домофон	intercom
+дорожка	path
 доска	plank
 дрель	drill
 дрова	firewood
@@ -132,8 +133,10 @@
 иглу	igloo
 иголка	needle
 игольница	pincushion
+игровая	playroom
 изба	log cabin
 изголовье	headboard
+изгородь	hedge
 изолента	electrical tape
 кабинет	study
 каблук	heel
@@ -160,6 +163,7 @@
 клубок	yarn ball
 клумба	flower bed
 ковёр	carpet
+коврик	mat
 ковш	saucepan
 когтеточка	scratching post
 колготки	tights
@@ -183,6 +187,7 @@
 корм	pet food
 кормушка	bird feeder
 коробка	box
+коробок	matchbox
 коромысло	yoke
 корыто	washtub
 косилка	lawn mower
@@ -245,6 +250,7 @@
 моль	clothes moth
 мотыга	hoe
 мочалка	washcloth
+мусорка	trash can
 мухобойка	fly swatter
 мыло	soap
 мыльница	soap dish
@@ -337,7 +343,7 @@
 покрывало	bedspread
 пол	floor
 поленница	woodpile
-ползунки	rompers
+ползунки	romper
 полка	shelf
 половник	ladle
 полотенце	towel
@@ -416,6 +422,7 @@
 скамейка	bench
 сквозняк	draft
 скворечник	birdhouse
+скейт	skateboard
 скороварка	pressure cooker
 скотч	tape
 скребок	scraper
@@ -438,6 +445,7 @@
 стеллаж	shelving unit
 стелька	insole
 стена	wall
+стиралка	washing machine
 стирка	laundry
 стол	table
 стремянка	stepladder
@@ -448,7 +456,7 @@
 сумка	bag
 сундук	chest
 сушилка	drying rack
-счётчик	utility meter
+счётчик	meter
 табурет	stool
 таз	basin
 таймер	timer
@@ -473,6 +481,8 @@
 трещина	crack
 труба	pipe
 трубочист	chimney sweep
+трубочка	straw
+трусы	underpants
 тряпка	rag
 тумбочка	nightstand
 туфли	dress shoes
@@ -490,7 +500,7 @@
 фильтр	filter
 фитиль	wick
 флешка	flash drive
-флюгер	weathervane
+флюгер	weather vane
 фольга	aluminum foil
 фонарик	flashlight
 фотоальбом	photo album

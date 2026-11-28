@@ -23,6 +23,7 @@
 бис	encore
 бисер	seed beads
 бронза	bronze
+буква	letter
 букварь	primer
 бумага	paper
 бусина	bead
@@ -58,6 +59,7 @@
 карандаш	pencil
 карикатура	caricature
 карнавал	carnival
+картинка	picture
 картон	cardboard
 каскадёр	stuntman
 кастинг	casting
@@ -97,7 +99,7 @@
 мультфильм	cartoon
 название	title
 натюрморт	still life
-обложка	cover
+обложка	book cover
 объектив	lens
 озвучка	voice-over
 оператор	camera operator
@@ -120,12 +122,13 @@
 писатель	writer
 плакат	poster
 плёнка	film
-плетение	weaving
+плетение	braiding
 подделка	forgery
 поделка	craft
 подиум	runway
 позолота	gilding
 поклон	bow
+полукруг	semicircle
 помпон	pompom
 пословица	proverb
 постамент	pedestal
@@ -153,6 +156,7 @@
 ромб	rhombus
 рукоделие	needlework
 ручка	pen
+сантиметр	tape measure
 сеанс	screening
 селфи	selfie
 сериал	series
@@ -163,15 +167,18 @@
 скетчбук	sketchbook
 скульптура	sculpture
 словарь	dictionary
+слово	word
 снимок	snapshot
 сочинение	essay
 спектакль	performance
 статуя	statue
 стежок	stitch
+стека	modeling tool
 стеклодув	glassblower
 стенд	display stand
 стилус	stylus
 стих	poem
+страз	rhinestone
 стразы	rhinestones
 страница	page
 супергерой	superhero
@@ -179,6 +186,7 @@
 сценарий	script
 сценка	skit
 съёмка	filming
+термоклей	hot glue
 титры	credits
 трафарет	stencil
 трюк	stunt
@@ -195,6 +203,7 @@
 хореограф	choreographer
 художник	artist
 цвет	color
+целлофан	cellophane
 цилиндр	top hat
 циркуль	compass
 чернила	ink
@@ -202,6 +211,7 @@
 читатель	reader
 шаблон	template
 шапито	big top
+шнуровка	lacing
 шоу	show
 штатив	tripod
 штриховка	hatching

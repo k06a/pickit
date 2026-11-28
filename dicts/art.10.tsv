@@ -1,7 +1,8 @@
 абзац	paragraph
 абстракция	abstraction
 автопортрет	self-portrait
-акрил	acrylic
+аккорд	chord
+акрил	acrylic paint
 акростих	acrostic
 амфитеатр	amphitheater
 аниме	anime
@@ -19,8 +20,11 @@
 буклет	booklet
 валяние	felting
 вестерн	western
+вокалист	vocalist
+волынка	bagpipes
 воображение	imagination
 вундеркинд	child prodigy
+гамма	scale
 гений	genius
 гипнотизёр	hypnotist
 графика	graphic art
@@ -28,6 +32,7 @@
 декламация	recitation
 деталь	detail
 детектив	detective story
+джаз	jazz
 диалог	dialogue
 дизайн	design
 дикция	diction
@@ -38,7 +43,9 @@
 дублёр	understudy
 дубль	take
 дубляж	dubbing
+дуэт	duet
 живопись	painting
+заглавие	title
 задник	backdrop
 закулисье	backstage
 звукорежиссёр	sound engineer
@@ -53,6 +60,7 @@
 каталог	catalog
 киномеханик	projectionist
 классика	classics
+клип	music video
 книгопечатание	printing
 коллекционер	collector
 комик	comedian
@@ -61,25 +69,32 @@
 концовка	ending
 копирка	carbon paper
 корректор	proofreader
+краски	paints
 критик	critic
 куплет	verse
 листовка	flyer
 литература	literature
 ложа	theater box
 манга	manga
-массовка	crowd scene
+массовка	extras
 мем	meme
 миниатюра	miniature
 монолог	monologue
 монтаж	editing
+моток	skein
 муза	muse
 мультипликатор	animator
 мюзикл	musical
+нота	note
+обводка	tracing
 овация	ovation
 оглавление	contents
+огнеглотатель	fire eater
 олицетворение	personification
+опера	opera
 опечатка	typo
 описание	description
+орган	pipe organ
 осветитель	lighting technician
 отрывок	excerpt
 палиндром	palindrome
@@ -96,6 +111,7 @@
 предисловие	preface
 представление	show
 принт	print
+припев	chorus
 провал	flop
 программка	program
 продюсер	producer
@@ -114,6 +130,7 @@
 роман	novel
 роспись	mural
 рукопись	manuscript
+рэп	rap
 саундтрек	soundtrack
 сборник	anthology
 символ	symbol
@@ -121,10 +138,12 @@
 скороговорка	tongue twister
 слоган	slogan
 сноска	footnote
-соавтор	coauthor
+соавтор	co-author
+соло	solo
 спецэффект	special effect
 спецэффекты	special effects
 спойлер	spoiler
+справочник	reference book
 статист	extra
 стенгазета	wall newspaper
 стиль	style
@@ -132,6 +151,7 @@
 субтитры	subtitles
 суперобложка	dust jacket
 талант	talent
+тарелки	cymbals
 творец	creator
 творчество	creativity
 типография	printing house
@@ -150,6 +170,7 @@
 цитата	quote
 чернильница	inkwell
 четверостишие	quatrain
+чистовик	fair copy
 чревовещатель	ventriloquist
 шедевр	masterpiece
 шляпник	hatter

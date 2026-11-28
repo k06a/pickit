@@ -1,7 +1,7 @@
 анис	anise
 ароматизатор	flavoring
 ассорти	assortment
-бефстроганов	beef Stroganoff
+бефстроганов	beef stroganoff
 бистро	bistro
 бранч	brunch
 булочная	bakery
@@ -29,8 +29,12 @@
 дойка	milking
 долма	dolma
 дюжина	dozen
+едок	eater
 жарка	frying
 жернов	millstone
+жернова	millstones
+жиры	fats
+заготовки	preserves
 заказ	order
 замес	kneading
 заморозка	freezing
@@ -45,12 +49,14 @@
 каперсы	capers
 кардамон	cardamom
 каркаде	hibiscus tea
+кашевар	camp cook
 кипячение	boiling
 киш	quiche
 клетчатка	fiber
 кляр	batter
 кола	cola
 кольраби	kohlrabi
+комок	lump
 кондитерская	pastry shop
 консервант	preservative
 коптильня	smokehouse
@@ -68,9 +74,10 @@
 мелисса	lemon balm
 микроволновка	microwave
 микрозелень	microgreens
-молокозавод	dairy plant
+молокозавод	dairy
 морепродукты	seafood
 мультиварка	multicooker
+нагревание	heating
 нарезка	cold cuts
 начос	nachos
 овощечистка	vegetable peeler
@@ -86,10 +93,12 @@
 патока	molasses
 пекан	pecan
 переедание	overeating
+перемешивание	stirring
 пиала	tea bowl
 пита	pita
 пищеварение	digestion
 плантация	plantation
+подогрев	reheating
 подсластитель	sweetener
 подстаканник	glass holder
 полента	polenta
@@ -100,11 +109,17 @@
 посудомойщик	dishwasher
 пралине	praline
 провизия	provisions
+проростки	sprouts
 просеивание	sifting
 профитроли	profiteroles
 птицефабрика	poultry farm
 разморозка	defrosting
 разрыхлитель	baking powder
+растворение	dissolving
+редька	black radish
+рефрижератор	refrigerated truck
+рисоварка	rice cooker
+роллы	sushi rolls
 ростбиф	roast beef
 садовод	gardener
 сальса	salsa
@@ -130,6 +145,7 @@
 тортилья	tortilla
 трапеза	meal
 тушение	stewing
+углеводы	carbohydrates
 фондю	fondue
 фрикаделька	meatball
 фудтрак	food truck

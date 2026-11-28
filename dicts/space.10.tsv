@@ -10,7 +10,9 @@
 бортжурнал	logbook
 бортинженер	flight engineer
 будущее	future
+бур	drill
 вакуум	vacuum
+верх	top
 вечность	eternity
 вещество	substance
 взаимодействие	interaction
@@ -45,9 +47,10 @@
 диск	disk
 длина	length
 длительность	duration
-добро	goodness
+добро	good
 догадка	guess
 доказательство	proof
+доклад	report
 долгота	longitude
 древность	antiquity
 жидкость	liquid
@@ -76,6 +79,7 @@
 история	history
 катастрофа	catastrophe
 киборг	cyborg
+килограмм	kilogram
 кипение	boiling
 клон	clone
 код	code
@@ -85,7 +89,7 @@
 край	edge
 красота	beauty
 круг	circle
-круговорот	circulation
+круговорот	cycle
 куб	cube
 летопись	chronicle
 логика	logic
@@ -98,6 +102,7 @@
 метр	meter
 механизм	mechanism
 мечта	dream
+микросхема	microchip
 миллиард	billion
 миллион	million
 миссия	mission
@@ -116,9 +121,11 @@
 начало	beginning
 нашивка	patch
 невесомость	weightlessness
+низ	bottom
 ноль	zero
 обитатель	inhabitant
 обломок	debris
+оболочка	shell
 образец	sample
 обсерватория	observatory
 объяснение	explanation
@@ -145,6 +152,8 @@
 позывной	call sign
 поиск	search
 поколение	generation
+половина	half
+полчаса	half hour
 порядок	order
 послание	message
 потомок	descendant
@@ -212,6 +221,7 @@
 температура	temperature
 теория	theory
 тишина	silence
+тонна	ton
 точка	point
 траектория	trajectory
 трение	friction
@@ -224,7 +234,7 @@
 тьма	darkness
 увеличение	magnification
 удар	impact
-удивление	amazement
+удивление	surprise
 ультрафиолет	ultraviolet
 ускорение	acceleration
 фаза	phase
@@ -243,6 +253,7 @@
 число	number
 чудо	miracle
 шаттл	space shuttle
+ширина	width
 широта	latitude
 шум	noise
 экспедиция	expedition

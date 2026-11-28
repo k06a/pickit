@@ -63,6 +63,8 @@
 вожак	pack leader
 воздух	air
 волк	wolf
+волчица	she-wolf
+волчонок	wolf cub
 вольер	enclosure
 вомбат	wombat
 воробей	sparrow
@@ -101,6 +103,7 @@
 горилла	gorilla
 горностай	ermine
 град	hail
+градина	hailstone
 гранит	granite
 грач	rook
 грива	mane
@@ -183,6 +186,7 @@
 кашалот	sperm whale
 каштан	chestnut
 кедр	cedar
+кенгурёнок	joey
 кенгуру	kangaroo
 кипарис	cypress
 клевер	clover
@@ -193,6 +197,7 @@
 клюв	beak
 коала	koala
 кобра	cobra
+кобыла	mare
 коготь	claw
 коза	goat
 койот	coyote
@@ -252,6 +257,7 @@
 лилия	lily
 липа	linden
 лиса	fox
+лисёнок	fox cub
 лист	leaf
 листва	foliage
 листопад	leaf fall
@@ -265,7 +271,9 @@
 лошадь	horse
 луг	meadow
 лужа	puddle
+лужайка	lawn
 львёнок	lion cub
+львица	lioness
 льдина	ice floe
 лютик	buttercup
 лягушка	frog
@@ -273,7 +281,9 @@
 макака	macaque
 малиновка	robin
 мамонт	mammoth
+мамонтёнок	baby mammoth
 мангуст	mongoose
+медведица	she-bear
 медведь	bear
 медвежонок	bear cub
 медоед	honey badger
@@ -307,6 +317,7 @@
 наводнение	flood
 нарвал	narwhal
 нарцисс	daffodil
+наседка	mother hen
 насекомое	insect
 насест	roost
 небо	sky
@@ -335,6 +346,7 @@
 орангутан	orangutan
 орёл	eagle
 орешник	hazel
+орлёнок	eaglet
 орхидея	orchid
 оса	wasp
 осёл	donkey
@@ -448,6 +460,7 @@
 слепень	horsefly
 слизень	slug
 слон	elephant
+слонёнок	baby elephant
 слякоть	slush
 смерч	tornado
 смола	resin
@@ -496,6 +509,8 @@
 терьер	terrier
 течение	current
 тигр	tiger
+тигрёнок	tiger cub
+тигрица	tigress
 тля	aphid
 тополь	poplar
 трава	grass
@@ -557,9 +572,9 @@
 шимпанзе	chimpanzee
 шиншилла	chinchilla
 шип	thorn
-шиповник	rose hip
+шиповник	rosehip
 шишка	pine cone
-шкура	hide
+шкура	pelt
 шмель	bumblebee
 щегол	goldfinch
 щенок	puppy

@@ -7,6 +7,7 @@
 аэростат	balloon
 банда	gang
 бандит	bandit
+бедствие	disaster
 биплан	biplane
 богатство	wealth
 бойница	arrow slit
@@ -25,6 +26,7 @@
 горн	bugle
 девиз	motto
 дилижанс	stagecoach
+дно	seabed
 доброволец	volunteer
 дозор	patrol
 драгоценность	jewel
@@ -55,6 +57,7 @@
 мачете	machete
 мель	sandbank
 металлоискатель	metal detector
+метка	mark
 мореплаватель	seafarer
 москит	mosquito
 мустанг	mustang
@@ -79,6 +82,7 @@
 плен	captivity
 победа	victory
 погружение	dive
+поиски	search
 порох	gunpowder
 поселенец	settler
 предатель	traitor
@@ -102,7 +106,8 @@
 слава	glory
 слежка	surveillance
 снаряжение	gear
-соратник	comrade-in-arms
+сообщник	accomplice
+соратник	comrade
 спелеолог	caver
 спуск	descent
 стоянка	campsite
@@ -116,6 +121,7 @@
 убежище	refuge
 узник	prisoner
 улика	clue
+уступ	ledge
 феникс	phoenix
 флот	fleet
 фрегат	frigate

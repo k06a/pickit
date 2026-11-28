@@ -77,6 +77,7 @@ let js = [
   strip(read('src/pack.js')),
   "const TEXT = JSON.parse(new TextDecoder().decode(inflateRaw(base64ToBytes(document.getElementById('dz-ui').textContent.trim()))));",
   strip(read('src/core.js')),
+  strip(read('src/flip.js')),
   read('src/i18n.js'),
   read('src/app.js'),
   '})();',

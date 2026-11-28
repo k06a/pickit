@@ -19,14 +19,17 @@
 верхолаз	steeplejack
 виолончелист	cellist
 владелец	owner
+водовоз	water carrier
 вожатый	camp counselor
 воспитатель	kindergarten teacher
 вулканолог	volcanologist
 выходной	day off
+газетчик	newsboy
 географ	geographer
 геодезист	surveyor
 гондольер	gondolier
 горелка	blowtorch
+горнист	bugler
 гравёр	engraver
 график	schedule
 грумер	groomer
@@ -39,6 +42,7 @@
 ежедневник	planner
 заголовок	headline
 заместитель	deputy
+занятие	occupation
 зарплата	salary
 звонарь	bell ringer
 зеленщик	greengrocer
@@ -54,12 +58,13 @@
 камертон	tuning fork
 карикатурист	cartoonist
 картограф	cartographer
-картотека	card index
+картотека	card catalog
 карьер	quarry
 карьера	career
 качество	quality
 кинолог	dog handler
 кинооператор	cameraman
+кирка	pickaxe
 кладовщик	storekeeper
 коллега	colleague
 колледж	college
@@ -69,12 +74,14 @@
 консультант	consultant
 конференция	conference
 конюх	stable hand
+кораблестроитель	shipbuilder
 корреспондент	correspondent
 косметолог	cosmetologist
 костюмер	costume designer
 кочегар	stoker
 краснодеревщик	cabinetmaker
 кружевница	lacemaker
+курсант	cadet
 лаборатория	laboratory
 лавочник	shopkeeper
 лебёдка	winch
@@ -82,12 +89,16 @@
 лекция	lecture
 манекенщица	fashion model
 математик	mathematician
+материал	material
+маячник	lighthouse keeper
 металлург	metallurgist
 метеоролог	meteorologist
 метроном	metronome
 модератор	moderator
 монтажёр	film editor
 монтажник	installer
+монтёр	lineman
+мыловар	soapmaker
 наборщик	typesetter
 навык	skill
 налог	tax
@@ -110,12 +121,15 @@
 переплётчик	bookbinder
 перерыв	break
 плиточник	tiler
+поварёшка	ladle
 повышение	promotion
 подводник	submariner
 подпись	signature
 полицейский	police officer
+портретист	portrait painter
 посол	ambassador
 поставщик	supplier
+посыльный	messenger
 потребитель	consumer
 предприниматель	entrepreneur
 презентация	presentation
@@ -123,6 +137,7 @@
 прибыль	profit
 призвание	vocation
 программист	programmer
+продукт	product
 проект	project
 производство	production
 профессия	profession
@@ -141,6 +156,7 @@
 рулевой	helmsman
 сайт	website
 сборщик	assembler
+сеялка	seed drill
 скидка	discount
 следователь	investigator
 слесарь	fitter
@@ -151,27 +167,30 @@
 солист	soloist
 сотрудник	employee
 специалист	specialist
-спецовка	work clothes
+спецовка	coveralls
 стажёр	intern
 станок	machine tool
 статья	article
 стекольщик	glazier
-стикер	sticky note
+стикер	sticker
 стилист	stylist
 стрелочник	switchman
 суд	court
 сценарист	screenwriter
 сырьё	raw material
 таможенник	customs officer
-телефонистка	switchboard operator
+телеграфист	telegraph operator
+телефонистка	telephone operator
 телохранитель	bodyguard
 тестировщик	software tester
 техник	technician
 товар	goods
 токарь	lathe operator
 точильщик	knife grinder
+труд	labor
 трудоголик	workaholic
 упаковщик	packer
+устройство	device
 учебник	textbook
 физик	physicist
 филиал	branch office
@@ -179,10 +198,12 @@
 флорист	florist
 фоторобот	police sketch
 цех	shop floor
+чертёжник	draftsman
 шарманщик	organ grinder
 швейцар	doorman
 шпагоглотатель	sword swallower
 шредер	shredder
+штемпель	postmark
 штукатур	plasterer
 экзамен	exam
 экзаменатор	examiner

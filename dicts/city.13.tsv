@@ -1,6 +1,9 @@
 авиалайнер	airliner
+авиалиния	airline
 автомагистраль	freeway
+автомеханик	car mechanic
 автопарк	fleet
+автопутешествие	road trip
 автосервис	auto shop
 агломерация	metropolitan area
 адаптер	plug adapter
@@ -12,16 +15,19 @@
 бакен	buoy
 беженец	refugee
 бензобак	gas tank
+бензоколонка	gas pump
 беспилотник	drone
 валидатор	ticket validator
 ватерлиния	waterline
 ваучер	voucher
+велопарковка	bike rack
 велопрокат	bike rental
 вертодром	heliport
 видеорегистратор	dash cam
 водоизмещение	displacement
 возврат	refund
 возвышенность	upland
+вылет	departure
 геолокация	geolocation
 гипермаркет	hypermarket
 глэмпинг	glamping
@@ -30,6 +36,7 @@
 градостроитель	urban planner
 гражданство	citizenship
 грузоперевозка	freight
+грузоподъёмность	load capacity
 декларация	customs declaration
 джетлаг	jet lag
 диспетчерская	control room
@@ -44,10 +51,12 @@
 коворкинг	coworking space
 колоннада	colonnade
 коммуналка	communal apartment
+компостер	ticket punch
 консерватория	conservatory
 консульство	consulate
 контрабанда	contraband
 котловина	basin
+кошки	crampons
 лесопарк	forest park
 логистика	logistics
 ломбард	pawnshop
@@ -59,11 +68,13 @@
 мерзлота	permafrost
 минарет	minaret
 мобильность	mobility
+мол	jetty
 монастырь	monastery
 моногород	company town
 моноколесо	electric unicycle
 мостовая	roadway
 муниципалитет	municipality
+мусоросжигатель	incinerator
 нагорье	highlands
 обменник	exchange office
 овербукинг	overbooking
@@ -74,6 +85,8 @@
 отзыв	review
 пагода	pagoda
 параллель	parallel
+парапет	parapet
+паркинг	parking garage
 пассажиропоток	passenger flow
 патруль	patrol
 пауэрбанк	power bank
@@ -81,12 +94,14 @@
 пирс	pier
 поддон	pallet
 подстанция	substation
+полупансион	half board
 полустанок	whistle stop
 посольство	embassy
 постамат	parcel locker
 почтамт	post office
 пошлина	customs duty
 приезжий	newcomer
+прилёт	arrival
 пробег	mileage
 прокат	rental
 променад	promenade
@@ -99,27 +114,34 @@
 реконструкция	reconstruction
 репатриация	repatriation
 роуминг	roaming
+рында	ship's bell
 сквер	public garden
 снос	demolition
 сооружение	structure
 соотечественник	compatriot
 сортировка	sorting
+сплав	rafting
 справочная	information desk
 старожил	old-timer
 страховка	insurance
+субтропики	subtropics
 судоходство	shipping
 суточные	per diem
+съезд	exit ramp
+тахометр	tachometer
 телетрап	jet bridge
 технопарк	technology park
 техосмотр	vehicle inspection
 топография	topography
 топоним	place name
 торг	haggling
+травмпункт	urgent care
 транзит	transit
 трансмиссия	transmission
 трафик	traffic
 трекинг	trekking
 трущобы	slums
+турбаза	holiday camp
 туроператор	tour operator
 удостоверение	identity card
 урбанизация	urbanization
@@ -131,9 +153,12 @@
 хэтчбек	hatchback
 чартер	charter flight
 часовня	chapel
+швартов	mooring line
 швартовка	mooring
 штрафстоянка	impound lot
 шумоизоляция	soundproofing
 экспат	expat
+экспатриант	expatriate
 экспедитор	freight forwarder
+электрификация	electrification
 эмиграция	emigration

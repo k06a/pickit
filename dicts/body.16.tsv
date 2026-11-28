@@ -1,20 +1,29 @@
+абстиненция	withdrawal
 акупунктура	acupuncture
+алкоголизм	alcoholism
 ампутация	amputation
 анамнез	medical history
 анафилаксия	anaphylaxis
 аневризма	aneurysm
 анорексия	anorexia
+антигистамин	antihistamine
 антидепрессант	antidepressant
+антидот	antidote
+антиперспирант	antiperspirant
 апноэ	apnea
 аритмия	arrhythmia
+ароматерапия	aromatherapy
 артрит	arthritis
 аспирин	aspirin
+асфиксия	asphyxia
 атеросклероз	atherosclerosis
 аутизм	autism
 бешенство	rabies
 биопсия	biopsy
 биохакинг	biohacking
 биохимия	biochemistry
+биоэтика	bioethics
+бред	delusion
 булимия	bulimia
 варикоз	varicose veins
 возбудитель	pathogen
@@ -23,19 +32,25 @@
 гангрена	gangrene
 гемофилия	hemophilia
 геном	genome
+генотерапия	gene therapy
 гепатит	hepatitis
+гериатрия	geriatrics
+геронтология	gerontology
 гиперактивность	hyperactivity
 гипервентиляция	hyperventilation
 гипертония	hypertension
 гипоксия	hypoxia
 гипотермия	hypothermia
+гипотония	hypotension
 гиппокамп	hippocampus
 гистамин	histamine
 глаукома	glaucoma
 гликоген	glycogen
 глюкометр	glucose meter
+гной	pus
 гомеопатия	homeopathy
 грыжа	hernia
+дактилоскопия	fingerprinting
 деменция	dementia
 депрессия	depression
 дерматит	dermatitis
@@ -43,53 +58,92 @@
 диабет	diabetes
 диализ	dialysis
 диарея	diarrhea
+дизентерия	dysentery
+диоптрия	diopter
 дислексия	dyslexia
 дифтерия	diphtheria
 допинг	doping
+дрёма	doze
 желтуха	jaundice
+жизнестойкость	resilience
+жиросжигание	fat burning
 зависимость	addiction
 запор	constipation
+зелёнка	brilliant green
+зоб	goiter
 иммунодефицит	immunodeficiency
 инвалидность	disability
 инсайт	insight
 инсульт	stroke
+интерн	intern
 интерферон	interferon
 инфаркт	heart attack
 катаракта	cataract
 катетер	catheter
 клонирование	cloning
+колоноскопия	colonoscopy
 кома	coma
+коронавирус	coronavirus
+косметология	cosmetology
+косолапость	clubfoot
 крестец	sacrum
 кровопускание	bloodletting
+курение	smoking
 лазарет	infirmary
+лейкемия	leukemia
+летаргия	lethargy
+лимфоцит	lymphocyte
 липосакция	liposuction
+лишай	ringworm
+лоботомия	lobotomy
 локдаун	lockdown
 малярия	malaria
+менингит	meningitis
 метастаз	metastasis
+митоз	mitosis
 морг	morgue
+надгортанник	epiglottis
+надколенник	kneecap
+нарколепсия	narcolepsy
+нарыв	abscess
 настойка	tincture
+насыщение	satiety
 невроз	neurosis
+нейробиология	neuroscience
 некроз	necrosis
 никотин	nicotine
+обезболивающее	painkiller
+облысение	baldness
 обострение	flare-up
 обследование	examination
 окситоцин	oxytocin
 онкология	oncology
 опухоль	tumor
+ординатор	resident
 оспа	smallpox
 остеопат	osteopath
 остеопороз	osteoporosis
 отторжение	rejection
 пазуха	sinus
+панкреатит	pancreatitis
 паралич	paralysis
+парацетамол	acetaminophen
 пародонтоз	periodontal disease
+патология	pathology
 патологоанатом	pathologist
+передозировка	overdose
+переносица	nose bridge
 плацента	placenta
 пневмония	pneumonia
 подагра	gout
+полиомиелит	polio
+препарат	medication
+прикус	occlusion
+припарка	poultice
 проказа	leprosy
 пролежень	bedsore
 противопоказание	contraindication
+психоз	psychosis
 психотерапевт	psychotherapist
 псориаз	psoriasis
 пуповина	umbilical cord
@@ -100,33 +154,51 @@
 резистентность	resistance
 ремиссия	remission
 рецидив	relapse
+реципиент	recipient
+рибосома	ribosome
+ринопластика	rhinoplasty
+свинка	mumps
 сепсис	sepsis
 синестезия	synesthesia
 склероз	sclerosis
 скрининг	screening
+слабительное	laxative
 смертность	mortality
+снотворное	sleeping pill
 спазм	spasm
+спирт	rubbing alcohol
+стафилококк	staphylococcus
 стенокардия	angina
 стент	stent
 стероид	steroid
 столбняк	tetanus
+судмедэксперт	medical examiner
 тахикардия	tachycardia
 телемедицина	telemedicine
 тестостерон	testosterone
 тик	tic
 тиф	typhus
+транквилизатор	tranquilizer
 трансплантация	transplant
 тревожность	anxiety
 трезвость	sobriety
 тремор	tremor
+трепанация	trepanation
 туберкулёз	tuberculosis
+тугоухость	hearing loss
+удушье	suffocation
+успокоительное	sedative
 утопление	drowning
 фармакология	pharmacology
+фасция	fascia
 фенотип	phenotype
 фитотерапия	herbal medicine
+фурункул	boil
 халатность	negligence
 химиотерапия	chemotherapy
 хиропрактик	chiropractor
+хиропрактика	chiropractic
+хлороформ	chloroform
 холера	cholera
 хоспис	hospice
 хронотип	chronotype
@@ -134,11 +206,15 @@
 цирроз	cirrhosis
 чесотка	scabies
 чума	plague
+шизофрения	schizophrenia
 шунтирование	bypass surgery
+эвтаназия	euthanasia
 эмбрион	embryo
 эндоскопия	endoscopy
 энцефалит	encephalitis
 эпигенетика	epigenetics
 эпилепсия	epilepsy
 эпиляция	hair removal
+эпифиз	pineal gland
+эстроген	estrogen
 язва	ulcer

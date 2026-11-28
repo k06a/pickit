@@ -1,19 +1,25 @@
 авария	accident
 авиакомпания	airline
+автокран	mobile crane
+автомобилист	motorist
 автомобиль	car
 автопилот	autopilot
 автосалон	car dealership
 автостоп	hitchhiking
+автостопщик	hitchhiker
 автострада	expressway
 автошкола	driving school
 адрес	address
 акведук	aqueduct
+аллея	alley
 асфальтоукладчик	asphalt paver
+атлас	atlas
 базар	bazaar
+бардачок	glove compartment
 безбилетник	fare dodger
 бетономешалка	cement mixer
 бортпроводник	flight attendant
-бронирование	booking
+бронирование	reservation
 бутик	boutique
 вагоновожатый	streetcar driver
 валюта	currency
@@ -25,13 +31,15 @@
 виадук	viaduct
 виза	visa
 внедорожник	off-road vehicle
-водокачка	pumping station
+водокачка	water tower
 выбоина	pothole
 выхлоп	exhaust
 гидросамолёт	seaplane
 гондола	gondola
 горожанин	city dweller
+грейдер	road grader
 громкоговоритель	loudspeaker
+гудрон	tar
 дальнобойщик	trucker
 дамба	levee
 дворники	windshield wipers
@@ -46,9 +54,11 @@
 житель	resident
 задержка	delay
 запаска	spare tire
+зевака	onlooker
 индекс	zip code
 каршеринг	car sharing
 квартал	city block
+кегельбан	bowling alley
 километр	kilometer
 клаксон	car horn
 колея	rut
@@ -61,15 +71,18 @@
 кузов	car body
 кювет	ditch
 лайнер	ocean liner
+лесовоз	logging truck
 масштаб	scale
-материк	mainland
+материк	continent
 мегаполис	metropolis
 местность	terrain
 микроавтобус	minibus
 микрорайон	neighborhood
 миля	mile
 многоэтажка	high-rise
+молоковоз	milk truck
 мотель	motel
+мотороллер	motor scooter
 мотоциклист	motorcyclist
 мыс	cape
 мэрия	city hall
@@ -106,22 +119,25 @@
 пригород	suburb
 провинция	province
 проездной	travel pass
+прокол	flat tire
 пропуск	pass
 просёлок	dirt road
 путеводитель	guidebook
-разворот	u-turn
+разворот	U-turn
 развязка	interchange
 разговорник	phrasebook
 разметка	road marking
 район	district
 ратуша	town hall
 регистрация	check-in
-регулировщик	traffic officer
+регулировщик	traffic cop
 рейс	flight
+решётка	grate
+рубка	wheelhouse
 светоотражатель	reflector
 седан	sedan
 семафор	semaphore
-скутер	motor scooter
+скутер	scooter
 снегоуборщик	snowplow
 собор	cathedral
 сухогруз	cargo ship
@@ -143,6 +159,7 @@
 турбулентность	turbulence
 универмаг	department store
 университет	university
+ухаб	bump
 фотоаппарат	camera
 фуникулёр	funicular
 хостел	hostel

@@ -17,6 +17,7 @@
 вентиляция	ventilation
 видеокамера	camcorder
 вилла	villa
+вмятина	dent
 водонагреватель	water heater
 водоснабжение	water supply
 водосток	gutter
@@ -43,15 +44,16 @@
 домработница	housekeeper
 духота	stuffiness
 заклёпка	rivet
-запасы	stockpile
+запасы	supplies
 заплата	patch
 запчасть	spare part
 застолье	feast
 защёлка	latch
 звукоизоляция	soundproofing
-зола	wood ash
+зола	ash
 инструкция	instruction manual
 интерьер	interior
+калоши	galoshes
 канализация	sewer system
 канделябр	candelabra
 кафтан	caftan
@@ -66,6 +68,7 @@
 клин	wedge
 клоп	bedbug
 ключница	key holder
+койка	bunk
 конденсат	condensation
 кондиционер	air conditioner
 консервирование	canning
@@ -77,7 +80,7 @@
 кубики	toy blocks
 кушетка	daybed
 лак	varnish
-ламинат	laminate flooring
+ламинат	laminate
 лацкан	lapel
 лачуга	shack
 лежанка	pet bed
@@ -86,7 +89,7 @@
 лоджия	loggia
 лоскут	fabric scrap
 магнитофон	tape recorder
-мансарда	garret
+мансарда	loft
 мастерок	trowel
 мешковина	burlap
 митенки	fingerless gloves
@@ -98,22 +101,27 @@
 накипь	limescale
 наматрасник	mattress topper
 напильник	file
+напор	water pressure
 нафталин	mothballs
 нейлон	nylon
 ниша	niche
 новостройка	new build
 обивка	upholstery
 обогреватель	space heater
+обстановка	furnishings
 общежитие	dormitory
 огнетушитель	fire extinguisher
 опрыскиватель	sprayer
+орехокол	nutcracker
 освежитель	air freshener
 освещение	lighting
 отбеливатель	bleach
 отжим	spin cycle
+отключение	outage
 отопление	heating
 отпариватель	garment steamer
 парка	parka
+парная	steam room
 пергамент	parchment paper
 перегородка	partition
 перестановка	rearrangement
@@ -121,13 +129,16 @@
 плоскогубцы	pliers
 побелка	whitewash
 подлокотник	armrest
+подметание	sweeping
 пододеяльник	duvet cover
 подол	hem
 подписка	subscription
+подставка	stand
 подъезд	building entrance
 покупки	shopping
 полировка	polishing
-полироль	furniture polish
+полироль	polish
+половик	rug
 половица	floorboard
 поломка	breakdown
 посудомойка	dishwasher
@@ -145,6 +156,7 @@
 радионяня	baby monitor
 разбрызгиватель	sprinkler
 размораживание	defrosting
+ранец	school bag
 раскладушка	cot
 расхламление	decluttering
 риелтор	realtor
@@ -155,6 +167,7 @@
 сборка	assembly
 сверло	drill bit
 светильник	light fixture
+семена	seeds
 сеновал	hayloft
 сервировка	table setting
 сигнализация	burglar alarm
@@ -174,7 +187,9 @@
 транспортир	protractor
 трикотаж	knitwear
 туника	tunic
+тюбетейка	skullcap
 увлажнитель	humidifier
+удобство	convenience
 усадка	shrinkage
 усадьба	manor
 утепление	insulation
@@ -198,6 +213,7 @@
 шестерня	gear
 шестигранник	hex key
 шифер	slate
+шнурки	shoelaces
 шпаклёвка	putty
 штопка	darning
 штукатурка	plaster

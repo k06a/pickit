@@ -16,12 +16,16 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 /* ---------- screen ---------- */
 #app{position:fixed;inset:0}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:max(12px, env(safe-area-inset-top)) var(--side) max(16px, env(safe-area-inset-bottom));background:var(--bg);overflow:hidden}
+/* nothing ever scrolls sideways: every scroll area scrolls only up and down (tools/e2e.mjs checks every screen
+   in several languages and widths, so content that does not fit is found as a layout bug, not hidden) */
+.body,.scr,.saves,.llist,.sheet{overflow-x:hidden}
+html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .scr.dark{background:var(--ink);color:var(--bg)}
 /* landscape on notched iPhones: never put content under the notch / Dynamic Island */
 .scr,.overlay{padding-inline-start:max(var(--side), env(safe-area-inset-left));padding-inline-end:max(var(--side), env(safe-area-inset-right))}
 .scr.t-orange{background:#FBE7CF}
 .scr.t-red{background:#F6DAD6}
-.body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;margin:0 -4px;padding:2px 4px 8px}
+.body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;margin:0 -4px;padding:2px 4px 8px}
 .foot{display:flex;flex-direction:column;gap:8px;flex:none}
 .grow{flex:1;min-height:0}
 .col{display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -111,9 +115,9 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 .role{display:flex;align-items:center;gap:8px;border-radius:16px;border:2px solid;padding:7px 10px;min-height:62px;color:var(--ink);min-width:0}
 .role>.e{font-size:32px;flex:none}
-.role div{min-width:0}
+.role>div{min-width:0;flex:1}
 .role .nm{font-size:17px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
-.role .st{font-size:14.5px;font-weight:800;line-height:1.15;margin-top:2px;white-space:nowrap}
+.role .st{font-size:14.5px;font-weight:800;line-height:1.15;margin-top:2px;overflow-wrap:anywhere} /* long one-word statuses (Tamil) wrap instead of running out of the card */
 .role.ok{background:var(--green-bg);border-color:var(--green)} .role.ok .st{color:var(--green)}
 .role.no{background:var(--red-bg);border-color:var(--red)} .role.no .st{color:var(--red)}
 .role.wait{background:var(--wait-bg);border-color:#CDBF9F} .role.wait .st{color:#5E5546}
@@ -262,7 +266,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .band.grey .rib .o{background:#B3A890}
 .clock small{font-size:14px;font-weight:700;margin-inline-start:6px;opacity:.85}
 /* the double signal: two overlapping bells */
-.b2{display:inline-flex;align-items:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal}
+.b2{direction:ltr;display:inline-flex;align-items:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal}
 .b2 i{font-style:normal;display:inline-block}
 .b2 i:first-child{transform:rotate(-10deg)}
 .b2 i+i{margin-left:-.55em;transform:translateY(.04em) rotate(10deg)}
@@ -309,7 +313,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .trk{font-size:12.5px;color:var(--muted);font-weight:700}
 
 /* ---------- start: saves list, 2.5 items visible ---------- */
-.saves{display:flex;flex-direction:column;gap:8px;flex:none;max-height:176px;overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:2px 4px 6px}
+.saves{display:flex;flex-direction:column;gap:8px;flex:none;max-height:176px;overflow-y:auto;overscroll-behavior:contain;padding:2px 0 6px}
 .saves.more{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .btn.sv{min-height:64px;align-items:flex-start;text-align:start;padding:6px 14px;border-radius:18px;background:var(--card);border:2.5px solid var(--ink);box-shadow:0 4px 0 rgba(20,18,26,.18);color:var(--ink)}
 .btn.sv b{font-size:16px;font-weight:800;letter-spacing:.02em}
@@ -452,7 +456,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .chip.lc.off{opacity:.4}
 .chip.lc.add{font-size:22px;font-weight:800;border-style:dashed;border-color:var(--ink)}
 .gap{height:10px;flex:none}
-.flow{flex:none;padding:0 2px}
+.flow{flex:none;padding:0 10px} /* room for the end circle and the double bell that stick out of the bar */
 .fcap{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
 .fc{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 11px 2px 4px;color:#fff;font-size:14px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fc .fe{display:inline-flex;gap:1px;background:var(--bg);border-radius:999px;padding:2px 5px}
@@ -481,7 +485,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .sheet .btn small{max-width:none;white-space:normal}
 
 /* ---------- start: links ---------- */
-.links{display:flex;justify-content:center;gap:18px;flex:none}
+.links{display:flex;justify-content:center;gap:6px 18px;flex:none;flex-wrap:wrap;text-align:center}
 .links .e{font-size:16px;vertical-align:-2px}
 
 /* ---------- results: hard words, history, congratulations ---------- */
