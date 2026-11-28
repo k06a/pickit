@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Progress of the background dictionary work, read from the files the agents write:
 //   node tools/progress.mjs            once
-//   node tools/progress.mjs --watch    every 30 seconds
+//   node tools/progress.mjs --watch    every 10 seconds, with a clock that ticks every second (run it in a terminal)
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +15,7 @@ const sumLines = (d, re) => ls(d).filter(f => re.test(f)).reduce((n, f) => n + l
 const bar = (done, total, w = 24) => { const f = total ? Math.min(1, done / total) : 0; return '█'.repeat(Math.round(f * w)) + '░'.repeat(w - Math.round(f * w)) + ` ${Math.round(f * 100)}%`; };
 
 function report() {
-  const out = [`PICKIT background work · ${new Date().toLocaleTimeString()}`, ''];
+  const out = [];
 
   // dictionary translations: two passes, then agreement into final/
   const V = join(B, 'vote'), words = ls(join(V, 'in')).reduce((n, f) => n + lines(join(V, 'in', f)), 0);
@@ -39,8 +39,13 @@ function report() {
   return out.join('\n');
 }
 
+const time = d => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 if (process.argv.includes('--watch')) {
-  const tick = () => { process.stdout.write('\x1b[2J\x1b[H' + report() + '\n'); };
-  tick();
-  setInterval(tick, 30000);
-} else console.log(report());
+  const EVERY = 10;
+  let text = '', at = new Date(), left = 0;
+  setInterval(() => {
+    if (left <= 0) { text = report(); at = new Date(); left = EVERY; }
+    process.stdout.write('\x1b[2J\x1b[H' + `PICKIT background work · now ${time(new Date())} · read at ${time(at)} · next in ${left} s\n\n` + text + '\n');
+    left--;
+  }, 1000);
+} else console.log(`PICKIT background work · ${time(new Date())}\n\n` + report());
