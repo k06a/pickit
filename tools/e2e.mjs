@@ -394,7 +394,7 @@ try {
   console.log('Nothing is wider than the screen');
   const SCREENS = ['start', 'uilang', 'players', 'tags', 'dicts', 'settings', 'wordlang', 'handoff', 'interrupt', 'main', 'hurry',
     'extra', 'over', 'long', 'pause', 'summary', 'results', 'history', 'ratings', 'rename', 'rules', 'replay'];
-  const PASSES = [[320, 640, ['ru', 'en', 'de', 'ta', 'ar']], [390, 844, ['ru', 'de', 'ta']], [844, 390, ['ru', 'de']]];
+  const PASSES = [[320, 640, ['ru', 'en', 'de', 'ta', 'ar', 'fa', 'fil']], [390, 844, ['ru', 'de', 'ta']], [844, 390, ['ru', 'de']]];
   const wide = [];
   let n = 0;
   for (const [w, h, langs] of PASSES) {
