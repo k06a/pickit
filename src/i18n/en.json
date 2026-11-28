@@ -249,5 +249,6 @@
  "deleteYes": "DELETE",
  "cancel": "CANCEL",
  "skipped": "Turn skipped: {name}",
- "topic": "topic"
+ "topic": "topic",
+ "translating": "translation in progress"
 }

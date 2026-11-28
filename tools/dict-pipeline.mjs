@@ -64,9 +64,12 @@ function merge() {
     if (!m || !validCell(m[1], +m[2])) { console.error(`skip ${f}: not a <theme>.<age>.<k>.tsv of a known cell`); continue; }
     for (const l of lines(join(DIR.gen, f))) add(m[1], +m[2], f, l);
   }
-  for (const f of ls(join(ROOT, 'dicts'))) {
+  // reviewed dictionaries from before the pipeline run are one more source; build/dict/seed keeps them
+  // apart from dicts/ (which may hold an interim, unreviewed set while the pipeline is running)
+  const seedDir = existsSync(join(B, 'seed')) ? join(B, 'seed') : join(ROOT, 'dicts');
+  for (const f of ls(seedDir)) {
     const m = /^([a-z]+)\.(6|8|12|16)\.tsv$/.exec(f);
-    if (m && validCell(m[1], +m[2])) for (const l of lines(join(ROOT, 'dicts', f))) add(m[1], +m[2], 'seed:' + f, l);
+    if (m && validCell(m[1], +m[2])) for (const l of lines(join(seedDir, f))) add(m[1], +m[2], 'seed:' + f, l);
   }
 
   const cells = new Map();
@@ -182,8 +185,28 @@ function assemble(allowMissing) {
   console.log(report.join('\n'));
 }
 
+// Interim dictionaries while review is still running: merged candidates (valid, deduplicated)
+// proposed by at least minVotes independent authors go straight into dicts/
+function interim(minVotes) {
+  const backup = join(B, 'backup', 'interim-' + new Date().toISOString().replace(/[:.]/g, '-'));
+  mkdirSync(backup, { recursive: true });
+  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.(6|8|12|16)\.tsv$/.test(f))) {
+    writeFileSync(join(backup, f), readFileSync(join(ROOT, 'dicts', f)));
+    rmSync(join(ROOT, 'dicts', f));
+  }
+  let total = 0, cells = 0;
+  for (const f of ls(DIR.merged).filter(f => f.endsWith('.tsv'))) {
+    const rows = lines(join(DIR.merged, f)).map(l => l.split('\t')).filter(r => +r[2] >= minVotes);
+    if (!rows.length) continue;
+    writeFileSync(join(ROOT, 'dicts', f), rows.map(r => `${r[0]}\t${r[1]}`).join('\n') + '\n');
+    total += rows.length; cells++;
+  }
+  console.log(`interim: ${total} words in ${cells} cells (proposed by at least ${minVotes} authors)`);
+}
+
 const [cmd, ...args] = process.argv.slice(2);
 if (cmd === 'merge') merge();
 else if (cmd === 'split') split(+(args[args.indexOf('--size') + 1]) || 350);
 else if (cmd === 'assemble') assemble(args.includes('--allow-missing'));
-else { console.log('usage: node tools/dict-pipeline.mjs merge | split [--size N] | assemble [--allow-missing]'); process.exit(2); }
+else if (cmd === 'interim') interim(+(args[args.indexOf('--min-votes') + 1]) || 1);
+else { console.log('usage: node tools/dict-pipeline.mjs merge | split [--size N] | assemble [--allow-missing] | interim [--min-votes N]'); process.exit(2); }

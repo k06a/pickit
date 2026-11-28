@@ -1,164 +1,139 @@
-мама	mom
-папа	dad
-бабушка	grandma
-дедушка	grandpa
-брат	brother
-сестра	sister
-сын	son
-дочь	daughter
-внук	grandson
-тётя	aunt
-дядя	uncle
-тройняшки	triplets
-семья	family
-родители	parents
-муж	husband
-жена	wife
-жених	groom
-невеста	bride
-свадьба	wedding
-мачеха	stepmother
-ребёнок	child
-мальчик	boy
-девочка	girl
-дошкольник	preschooler
-подросток	teenager
-студент	college student
-взрослый	adult
-пенсионер	retiree
-старик	old man
-тёзка	namesake
-двойник	lookalike
-именинник	birthday boy
-подарок	gift
-незнакомец	stranger
-прохожий	passerby
-друг	friend
-сосед	neighbor
-гость	guest
-помощник	helper
-начальник	boss
-новичок	beginner
-победитель	winner
-игрок	player
-покупатель	customer
-читатель	reader
-лидер	leader
-сладкоежка	sweet tooth
-парад	parade
-концерт	concert
-хор	choir
-оркестр	orchestra
-экипаж	crew
-няня	nanny
-логопед	speech therapist
-учитель	teacher
-репетитор	tutor
-урок	lesson
-перемена	recess
-указка	pointer
-парта	school desk
-класс	classroom
-врач	doctor
-хирург	surgeon
-стоматолог	dentist
-ветеринар	vet
-окулист	eye doctor
-пациент	patient
-стетоскоп	stethoscope
-бахилы	shoe covers
-пожарный	firefighter
-полиция	police
-охранник	security guard
-солдат	soldier
-сыщик	detective
-шпион	spy
-униформа	uniform
-каска	hard hat
-водитель	driver
-таксист	taxi driver
-машинист	train engineer
-кондуктор	bus conductor
-гонщик	racer
-байкер	biker
-космонавт	astronaut
-скафандр	spacesuit
-моряк	sailor
-водолаз	diver
-почтальон	mail carrier
-курьер	courier
-грузчик	mover
-продавец	salesperson
-кассир	cashier
-парикмахер	hairdresser
-повар	cook
-пекарь	baker
-кондитер	pastry chef
-дворник	street sweeper
-уборщик	janitor
-мусорщик	garbage man
-портной	tailor
-сапожник	shoemaker
-ювелир	jeweler
-гончар	potter
-кузнец	blacksmith
-фотограф	photographer
-скульптор	sculptor
-строитель	builder
-архитектор	architect
-плотник	carpenter
-маляр	house painter
-сантехник	plumber
-электрик	electrician
-сварщик	welder
-крановщик	crane operator
-механик	mechanic
-шахтёр	miner
-дровосек	woodcutter
-фермер	farmer
-пастух	shepherd
-садовник	gardener
-лесник	forest ranger
-рыбак	fisherman
-пчеловод	beekeeper
-тракторист	tractor driver
-грибник	mushroom picker
-художник	artist
-музыкант	musician
-певец	singer
-барабанщик	drummer
-дирижёр	conductor
-актёр	actor
-режиссёр	director
+адвокат	attorney
+археолог	archaeologist
+ассистент	assistant
+астроном	astronomer
 балерина	ballerina
-танцор	dancer
-кукловод	puppeteer
-укротитель	animal tamer
-каскадёр	stuntman
-сцена	stage
-писатель	writer
-поэт	poet
-сказочник	storyteller
-журналист	journalist
+банкир	banker
+барабанщик	drummer
+бейдж	badge
+биолог	biologist
 блогер	blogger
-переводчик	translator
-профессор	professor
-геймер	gamer
-король	king
-корона	crown
-принцесса	princess
-рыцарь	knight
-пират	pirate
-волшебник	wizard
-ведьма	witch
-ковбой	cowboy
-герой	hero
-злодей	villain
-футболист	soccer player
-хоккеист	hockey player
-пловец	swimmer
-бегун	runner
-спортсмен	athlete
-инструктор	instructor
-мастерская	workshop
+блокнот	notepad
+бригадир	foreman
+бухгалтер	accountant
+ведущий	host
+ветеринар	veterinarian
+визитка	business card
+волонтёр	volunteer
+генерал	general
+геолог	geologist
+гимнаст	gymnast
+гитарист	guitarist
+дизайнер	designer
+диктор	announcer
+диктофон	voice recorder
+диплом	diploma
+директор	director
+дирижёр	conductor
+документ	document
+домкрат	car jack
+доярка	milkmaid
+дырокол	hole punch
+журналист	journalist
+зоолог	zoologist
+инструмент	tool
+каменщик	bricklayer
+каска	hard hat
+кассир	cashier
+класс	classroom
+клиент	client
+колба	flask
+комбайн	combine
+композитор	composer
+конвейер	conveyor belt
+коровник	cowshed
+крановщик	crane operator
+кузница	forge
+кулер	water cooler
+лесопилка	sawmill
+лесоруб	lumberjack
+лодочник	boatman
+лыжник	skier
+массажист	masseur
+менеджер	manager
+механик	mechanic
+микроскоп	microscope
+микрофон	microphone
+монитор	monitor
+моряк	sailor
+музыкант	musician
+мусорщик	garbage man
+наковальня	anvil
+наручники	handcuffs
+начальник	boss
+ноты	sheet music
 офис	office
+охранник	security guard
+папка	folder
+парашютист	skydiver
+парикмахер	hairdresser
+пастух	shepherd
+певец	singer
+переводчик	translator
+перемена	recess
+пианист	pianist
+пловец	swimmer
+плуг	plow
+покупатель	customer
+посетитель	visitor
+поэт	poet
+прилавок	counter
+пробирка	test tube
+продавец	salesperson
+противогаз	gas mask
+профессор	professor
+рабочий	worker
+реклама	advertising
+репетитор	tutor
+репортёр	reporter
+рояль	grand piano
+рыбак	fisherman
+рэпер	rapper
+садовник	gardener
+салон	salon
+сапожник	shoemaker
+сварщик	welder
+сдача	change
+секретарь	secretary
+серп	sickle
+сканер	scanner
+скрепка	paper clip
+скрипач	violinist
+скульптор	sculptor
+смычок	bow
+степлер	stapler
+столяр	woodworker
+сторож	watchman
+студент	student
+студия	studio
+судья	judge
+счёты	abacus
+таксист	taxi driver
+танцор	dancer
+ткач	weaver
+тракторист	tractor driver
+тренер	coach
+тромбон	trombone
+трубач	trumpeter
+уборщик	cleaner
+указка	pointer
+укротитель	lion tamer
+униформа	uniform
+урок	lesson
+учитель	teacher
+фабрика	factory
+флейтист	flutist
+фонарщик	lamplighter
+фотограф	photographer
+футболист	soccer player
+химик	chemist
+хоккеист	hockey player
+ценник	price tag
+циркач	circus performer
+часовщик	watchmaker
+шахматист	chess player
+шахтёр	miner
+швея	seamstress
+шофёр	chauffeur
+штамп	rubber stamp
+штрихкод	barcode

@@ -1,239 +1,160 @@
-бетономешалка	cement mixer
-фургон	van
-пикап	pickup truck
-кабриолет	convertible
-автодом	motorhome
-вездеход	all-terrain vehicle
-электромобиль	electric car
-мопед	moped
-тандем	tandem bicycle
-рикша	rickshaw
-дирижабль	airship
-дельтаплан	hang glider
-монорельс	monorail
-фуникулёр	funicular
-дрезина	handcar
-локомотив	locomotive
-катер	motorboat
-байдарка	kayak
-катамаран	catamaran
-гондола	gondola
-лайнер	ocean liner
-буксир	tugboat
-контейнеровоз	container ship
-шлюпка	lifeboat
-шхуна	schooner
-гидроцикл	jet ski
-дилижанс	stagecoach
-кучер	coachman
-караван	caravan
-капот	hood
-дворники	windshield wipers
-бардачок	glove compartment
-поворотник	turn signal
-глушитель	muffler
-автокресло	car seat
-домкрат	car jack
-светоотражатель	reflector
-автошкола	driving school
-водитель	driver
-каршеринг	car sharing
-автостоп	hitchhiking
-дальнобойщик	trucker
-перекрёсток	intersection
-разметка	road markings
-обочина	road shoulder
-эстакада	overpass
-серпантин	switchback
-объезд	detour
-кювет	ditch
-указатель	signpost
-регулировщик	traffic cop
-скорость	speed
-расстояние	distance
-направление	direction
-окраина	outskirts
-пригород	suburb
-столица	capital
-мегаполис	metropolis
-квартал	city block
-население	population
-проспект	avenue
-переулок	side street
-бульвар	boulevard
-двор	courtyard
-адрес	address
-стройка	construction site
-мэр	mayor
-ратуша	town hall
-толпа	crowd
-смог	smog
-брусчатка	cobblestone
-арка	arch
-многоэтажка	high-rise
-особняк	mansion
-коттедж	cottage
-хижина	hut
-юрта	yurt
-крепость	fortress
-руины	ruins
-фасад	facade
-колонна	column
-купол	dome
-шпиль	spire
-фундамент	foundation
-кирпич	brick
-бетон	concrete
-чертёж	blueprint
-макет	scale model
-архитектор	architect
-беседка	gazebo
-гидрант	fire hydrant
-электростанция	power plant
-плотина	dam
-водохранилище	reservoir
-акведук	aqueduct
-витрина	shop window
-афиша	poster
-склад	warehouse
-супермаркет	supermarket
-универмаг	department store
-киоск	kiosk
-ярмарка	fair
-химчистка	dry cleaner
-парикмахерская	hair salon
-закусочная	diner
-аквапарк	water park
-аттракцион	amusement ride
-экскурсия	guided tour
-гид	tour guide
-путеводитель	guidebook
-экспонат	exhibit
-панорама	panorama
-заповедник	nature reserve
-проводник	conductor
-семафор	semaphore
-депо	depot
-расписание	schedule
-носильщик	porter
-контролёр	ticket inspector
-проездной	transit pass
-объявление	announcement
-поручень	handrail
-очередь	queue
-стюардесса	flight attendant
-диспетчер	dispatcher
-шасси	landing gear
-взлёт	takeoff
-приземление	landing
-турбулентность	turbulence
-автопилот	autopilot
-рейс	flight
+авария	accident
 авиакомпания	airline
-регистрация	check-in
-досмотр	security check
-терминал	terminal
-трап	gangway
-ангар	hangar
-иллюминатор	porthole
-гавань	harbor
-шлюз	canal lock
-канал	canal
-волнорез	breakwater
-набережная	waterfront
-матрос	sailor
-юнга	cabin boy
-кок	ship's cook
-штурман	navigator
-мачта	mast
-трюм	cargo hold
-каюта	cabin
-перископ	periscope
-кораблекрушение	shipwreck
-укачивание	motion sickness
-круиз	cruise
-прилив	high tide
-путешественник	traveler
-приключение	adventure
-экспедиция	expedition
-первооткрыватель	explorer
-командировка	business trip
-отпуск	vacation
-курорт	resort
-сафари	safari
-турагентство	travel agency
-бронирование	reservation
-хостел	hostel
-горничная	maid
-швейцар	doorman
-разговорник	phrasebook
-переводчик	translator
-иностранец	foreigner
+автомобиль	car
+автопилот	autopilot
+автосалон	car dealership
+автостоп	hitchhiking
+автострада	expressway
+автошкола	driving school
+адрес	address
+акведук	aqueduct
+асфальтоукладчик	asphalt paver
+базар	bazaar
+безбилетник	fare dodger
+бетономешалка	cement mixer
+бортпроводник	flight attendant
+бронирование	booking
+бутик	boutique
+вагоновожатый	streetcar driver
 валюта	currency
-граница	border
-переходник	plug adapter
-бирка	luggage tag
-попутчик	fellow traveler
-загар	suntan
-кочевник	nomad
-курьер	courier
-поход	hike
-лагерь	camp
-вожатый	camp counselor
-альпинист	mountaineer
-карабин	carabiner
-следопыт	tracker
-гамак	hammock
-брод	ford
-мираж	mirage
-оазис	oasis
-атлас	atlas
-масштаб	scale
-полюс	pole
-экватор	equator
-полушарие	hemisphere
-горизонт	horizon
-ориентир	landmark
-материк	continent
-мыс	cape
-пролив	strait
-залив	bay
-архипелаг	archipelago
-дельта	delta
-устье	river mouth
-приток	tributary
-русло	riverbed
-равнина	plain
-плато	plateau
-тундра	tundra
-саванна	savanna
-ледник	glacier
-каньон	canyon
-гейзер	geyser
-риф	reef
-вершина	summit
-перевал	mountain pass
-долина	valley
-обрыв	cliff
+вездеход	all-terrain vehicle
+велодорожка	bike lane
+велосипедист	cyclist
 верфь	shipyard
-канализация	sewer system
-снегоочиститель	snowplow
-погрузчик	forklift
-тропики	tropics
-степь	steppe
-гостеприимство	hospitality
-акклиматизация	acclimatization
-отправление	departure
-прибытие	arrival
-чаевые	tip
+вестибюль	lobby
+виадук	viaduct
+виза	visa
+внедорожник	off-road vehicle
+водокачка	pumping station
 выбоина	pothole
-флюгер	weather vane
-громоотвод	lightning rod
-траволатор	moving walkway
-пандус	wheelchair ramp
-фляга	canteen
-овраг	ravine
-отмель	sandbar
-ледоруб	ice ax
+выхлоп	exhaust
+гидросамолёт	seaplane
+гондола	gondola
+горожанин	city dweller
+громкоговоритель	loudspeaker
+дальнобойщик	trucker
+дамба	levee
+дворники	windshield wipers
+дельфинарий	dolphinarium
+дизель	diesel
+диспетчер	dispatcher
+док	dock
+досмотр	security check
 доставка	delivery
-водоворот	whirlpool
+дрезина	handcar
+железнодорожник	railroad worker
+житель	resident
+задержка	delay
+запаска	spare tire
+индекс	zip code
+каршеринг	car sharing
+квартал	city block
+километр	kilometer
+клаксон	car horn
+колея	rut
+колокольня	bell tower
+командировка	business trip
+контейнеровоз	container ship
+координаты	coordinates
+котлован	foundation pit
+кочевник	nomad
+кузов	car body
+кювет	ditch
+лайнер	ocean liner
+масштаб	scale
+материк	mainland
+мегаполис	metropolis
+местность	terrain
+микроавтобус	minibus
+микрорайон	neighborhood
+миля	mile
+многоэтажка	high-rise
+мотель	motel
+мотоциклист	motorcyclist
+мыс	cape
+мэрия	city hall
+направление	direction
+население	population
+насыпь	embankment
+ночлег	lodging
+обелиск	obelisk
+область	region
+объезд	detour
+объявление	announcement
+окраина	outskirts
+окрестности	surroundings
+ориентир	landmark
+отмена	cancellation
+отправление	departure
+очередь	queue
+павильон	pavilion
+пансионат	boarding house
+парикмахерская	hair salon
+паркомат	parking meter
+пассаж	shopping arcade
+перекрёсток	intersection
+переработка	recycling
+пересадка	transfer
+планер	glider
+пограничник	border guard
+полоса	lane
+полушарие	hemisphere
+понтон	pontoon
+попутчик	fellow traveler
+портье	desk clerk
+прибытие	arrival
+пригород	suburb
+провинция	province
+проездной	travel pass
+пропуск	pass
+просёлок	dirt road
+путеводитель	guidebook
+разворот	u-turn
+развязка	interchange
+разговорник	phrasebook
+разметка	road marking
+район	district
+ратуша	town hall
+регистрация	check-in
+регулировщик	traffic officer
+рейс	flight
+светоотражатель	reflector
+седан	sedan
+семафор	semaphore
+скутер	motor scooter
+снегоуборщик	snowplow
+собор	cathedral
+сухогруз	cargo ship
+сцепление	clutch
+таксофон	pay phone
+таможня	customs
+тариф	fare
+телебашня	television tower
+тепловоз	diesel locomotive
+теплоход	motor ship
+терминал	terminal
+траволатор	moving walkway
+транспорт	transportation
+траулер	trawler
+трубопровод	pipeline
+турагент	travel agent
+турагентство	travel agency
+турбина	turbine
+турбулентность	turbulence
+универмаг	department store
+университет	university
+фотоаппарат	camera
+фуникулёр	funicular
+хостел	hostel
+хребет	mountain range
+хутор	farmstead
+цистерна	tank car
+шиномонтаж	tire shop
+шлюз	canal lock
+шпиль	spire
+щебень	crushed stone
+экспресс	express train
+электровоз	electric locomotive
+электромобиль	electric car
+электросамокат	electric scooter
+электростанция	power plant

@@ -1,121 +1,139 @@
-инфраструктура	infrastructure
-урбанизация	urbanization
-агломерация	metropolitan area
-перенаселение	overpopulation
-зонирование	zoning
-градостроитель	urban planner
-моногород	company town
-трущобы	slums
-снос	demolition
-коворкинг	coworking space
-автокинотеатр	drive-in theater
-водопровод	water supply
-трубопровод	pipeline
-электросеть	power grid
-подстанция	substation
-мусоросжигатель	incinerator
-пересадка	transfer
-пассажиропоток	ridership
-развязка	interchange
-шаттл	shuttle bus
-безбилетник	fare dodger
-велодорожка	bike lane
-велопрокат	bike share
-электросамокат	electric scooter
+авиалайнер	airliner
 автомагистраль	freeway
-штрафстоянка	impound lot
-гололёд	black ice
-отбойник	guardrail
-паркомат	parking meter
-сцепление	clutch
-амортизатор	shock absorber
-пробег	mileage
-аэродинамика	aerodynamics
-грузоподъёмность	load capacity
-фура	semi-truck
-машинист	train engineer
-полустанок	whistle-stop
-тамбур	vestibule
-овербукинг	overbooking
-джетлаг	jet lag
-лоукостер	budget airline
-фюзеляж	fuselage
-водоизмещение	displacement
-ватерлиния	waterline
-швартовка	mooring
-дрейф	drift
-киль	keel
-балласт	ballast
-рында	ship's bell
-лоцман	harbor pilot
-навигация	navigation
-маршрут	route
-координаты	coordinates
-широта	latitude
-долгота	longitude
+автопарк	fleet
+автосервис	auto shop
+агломерация	metropolitan area
+адаптер	plug adapter
 азимут	azimuth
-рельеф	terrain
-картограф	cartographer
-секстант	sextant
-ориентирование	orienteering
-триангуляция	triangulation
-муссон	monsoon
-пассат	trade wind
-антипод	antipode
-водораздел	drainage divide
-исток	river source
-меандр	meander
-пойма	floodplain
-полуостров	peninsula
-перешеек	isthmus
-фьорд	fjord
-атолл	atoll
+амортизатор	shock absorber
 анклав	enclave
-высокогорье	highlands
-низменность	lowland
-солончак	salt flat
-предгорье	foothills
-шельф	continental shelf
-обезвоживание	dehydration
-таможня	customs
-пошлина	customs duty
-эмиграция	emigration
-экспат	expat
-консульство	consulate
-карантин	quarantine
-роуминг	roaming
-страховка	insurance
-тариф	fare
-суточные	per diem
-торг	haggling
-кемпинг	campground
+антипод	antipode
+атриум	atrium
+бакен	buoy
+беженец	refugee
+бензобак	gas tank
+беспилотник	drone
+валидатор	ticket validator
+ватерлиния	waterline
+ваучер	voucher
+велопрокат	bike rental
+вертодром	heliport
+видеорегистратор	dash cam
+водоизмещение	displacement
+возврат	refund
+возвышенность	upland
+геолокация	geolocation
+гипермаркет	hypermarket
 глэмпинг	glamping
-мотель	motel
-полупансион	half board
-консьерж	concierge
-автопутешествие	road trip
-сиеста	siesta
-аудиогид	audio guide
-сплав	rafting
-трекинг	trekking
-привал	rest stop
-беруши	earplugs
-пауэрбанк	power bank
-репеллент	insect repellent
-сейсмостойкость	earthquake resistance
-пентхаус	penthouse
-виадук	viaduct
-котлован	foundation pit
-выбросы	emissions
+государство	state
+градирня	cooling tower
+градостроитель	urban planner
+гражданство	citizenship
+грузоперевозка	freight
+декларация	customs declaration
+джетлаг	jet lag
+диспетчерская	control room
+докер	dockworker
+доступность	accessibility
+жильё	housing
+загруженность	congestion
+зазывала	barker
+иммиграция	immigration
+инфраструктура	infrastructure
+кампус	campus
+коворкинг	coworking space
+колоннада	colonnade
+коммуналка	communal apartment
+консерватория	conservatory
+консульство	consulate
+контрабанда	contraband
+котловина	basin
+лесопарк	forest park
 логистика	logistics
-грузоперевозка	freight shipping
-пунктуальность	punctuality
-квадроцикл	quad bike
-переправа	river crossing
-высотомер	altimeter
-геокэшинг	geocaching
-субботник	community cleanup
-застройщик	property developer
-табло	departure board
-камбуз	galley
-кошки	crampons
+ломбард	pawnshop
+лоточник	street vendor
+лоукостер	budget airline
+люкс	suite
+межсезонье	off-season
+мемориал	memorial
+мерзлота	permafrost
+минарет	minaret
+мобильность	mobility
+монастырь	monastery
+моногород	company town
+моноколесо	electric unicycle
+мостовая	roadway
+муниципалитет	municipality
+нагорье	highlands
+обменник	exchange office
+овербукинг	overbooking
+одометр	odometer
+озеленение	landscaping
+округ	county
+отбойник	guardrail
+отзыв	review
+пагода	pagoda
+параллель	parallel
+пассажиропоток	passenger flow
+патруль	patrol
+пауэрбанк	power bank
+перевес	excess baggage
+пирс	pier
+поддон	pallet
+подстанция	substation
+полустанок	whistle stop
+посольство	embassy
+постамат	parcel locker
+почтамт	post office
+пошлина	customs duty
+приезжий	newcomer
+пробег	mileage
+прокат	rental
+променад	promenade
+промзона	industrial zone
+прописка	residence registration
+проходная	checkpoint
+пустырь	vacant lot
+путёвка	package tour
+регион	region
+реконструкция	reconstruction
+репатриация	repatriation
+роуминг	roaming
+сквер	public garden
+снос	demolition
+сооружение	structure
+соотечественник	compatriot
+сортировка	sorting
+справочная	information desk
+старожил	old-timer
+страховка	insurance
+судоходство	shipping
+суточные	per diem
+телетрап	jet bridge
+технопарк	technology park
+техосмотр	vehicle inspection
+топография	topography
+топоним	place name
+торг	haggling
+транзит	transit
+трансмиссия	transmission
+трафик	traffic
+трекинг	trekking
+трущобы	slums
+туроператор	tour operator
+удостоверение	identity card
+урбанизация	urbanization
+урбанистика	urbanism
+фарватер	fairway
+филармония	philharmonic
+фюзеляж	fuselage
+хаб	hub
+хэтчбек	hatchback
+чартер	charter flight
+часовня	chapel
+швартовка	mooring
+штрафстоянка	impound lot
+шумоизоляция	soundproofing
+экспат	expat
+экспедитор	freight forwarder
+эмиграция	emigration

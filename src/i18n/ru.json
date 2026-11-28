@@ -269,5 +269,6 @@
  "deleteYes": "УДАЛИТЬ",
  "cancel": "ОТМЕНА",
  "skipped": "Ход пропущен: {name}",
- "topic": "тема"
+ "topic": "тема",
+ "translating": "перевод готовится"
 }

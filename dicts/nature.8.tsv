@@ -1,268 +1,258 @@
-енот	raccoon
-барсук	badger
-выдра	otter
-рысь	lynx
-росомаха	wolverine
-сурикат	meerkat
-мангуст	mongoose
-сурок	marmot
-бурундук	chipmunk
-соня	dormouse
-хорёк	ferret
-гепард	cheetah
-пантера	panther
-гиена	hyena
-антилопа	antelope
-бизон	bison
-лама	llama
-як	yak
-горилла	gorilla
-шимпанзе	chimpanzee
-лемур	lemur
-коала	koala
-утконос	platypus
-броненосец	armadillo
-опоссум	opossum
-косатка	orca
-нарвал	narwhal
-крыса	rat
-медоед	honey badger
-капибара	capybara
-соловей	nightingale
-ласточка	swallow
-журавль	crane
-цапля	heron
-пеликан	pelican
-тукан	toucan
-сокол	falcon
-альбатрос	albatross
-петух	rooster
-индюк	turkey
-гусь	goose
-сорока	magpie
-грач	rook
-жаворонок	lark
-дронт	dodo
-саранча	locust
-термитник	termite mound
-шмель	bumblebee
-оса	wasp
-клещ	tick
-блоха	flea
-таракан	cockroach
-моль	moth
-тля	aphid
-богомол	praying mantis
-сороконожка	centipede
-слизень	slug
-пиявка	leech
-скорпион	scorpion
-тарантул	tarantula
-сверчок	cricket
-цикада	cicada
-шелкопряд	silkworm
-креветка	shrimp
-кальмар	squid
-устрица	oyster
-щука	pike
-лосось	salmon
-пиранья	piranha
-камбала	flounder
-угорь	eel
-планктон	plankton
-губка	sponge
-моллюск	mollusk
-жаба	toad
-саламандра	salamander
-аксолотль	axolotl
-геккон	gecko
-варан	monitor lizard
-кобра	cobra
-удав	boa
-гадюка	viper
-тираннозавр	tyrannosaurus
-птеродактиль	pterodactyl
-окаменелость	fossil
-вымирание	extinction
-млекопитающее	mammal
-рептилия	reptile
-амфибия	amphibian
-насекомое	insect
-грызун	rodent
-сумчатое	marsupial
-хищник	predator
-травоядное	herbivore
-паразит	parasite
-падальщик	scavenger
-вредитель	pest
-рог	horn
-бивень	tusk
-клык	fang
-горб	hump
-щупальце	tentacle
-мех	fur
-чешуя	scales
-жало	stinger
-ласты	flippers
-скорлупа	eggshell
-стадо	herd
-вожак	pack leader
-колония	colony
-рой	swarm
-соты	honeycomb
-линька	molting
-маскировка	camouflage
-нерест	spawning
-опыление	pollination
-добыча	prey
-логово	lair
-инстинкт	instinct
-личинка	larva
-бык	bull
-баран	ram
-мул	mule
-ферма	farm
-пастбище	pasture
-стог	haystack
-подкова	horseshoe
-дворняга	mutt
-такса	dachshund
-пудель	poodle
-хаски	husky
-шиншилла	chinchilla
-конура	doghouse
-намордник	muzzle
-ива	willow
-тополь	poplar
-липа	linden
-рябина	rowan
-каштан	chestnut
-баобаб	baobab
-секвойя	sequoia
-эвкалипт	eucalyptus
-сирень	lilac
-кустарник	shrub
-ствол	tree trunk
-смола	resin
-листва	foliage
-стебель	stem
-бутон	bud
-шип	thorn
-нектар	nectar
-цветение	bloom
-саженец	sapling
-тюльпан	tulip
-подснежник	snowdrop
-незабудка	forget-me-not
-орхидея	orchid
-лотос	lotus
-клевер	clover
-плющ	ivy
-лиана	vine
-тростник	reed
-папирус	papyrus
-алоэ	aloe
-борщевик	hogweed
-подорожник	plantain
-клюква	cranberry
-водоросли	algae
-поганка	toadstool
-плесень	mold
-лишайник	lichen
-трюфель	truffle
-огород	vegetable garden
-теплица	greenhouse
-урожай	harvest
-компост	compost
-удобрение	fertilizer
-гербарий	herbarium
-клумба	flower bed
-газон	lawn
-сачок	butterfly net
-гром	thunder
-ливень	downpour
-морось	drizzle
-жара	heat
-засуха	drought
-ураган	hurricane
-буря	storm
-штиль	calm
-бриз	breeze
-слякоть	slush
-осадки	precipitation
-влажность	humidity
-климат	climate
-флюгер	weather vane
-мираж	mirage
-сумерки	twilight
-прибой	surf
-тропики	tropics
-лавина	avalanche
-оползень	landslide
-землетрясение	earthquake
-цунами	tsunami
-гейзер	geyser
-извержение	eruption
-кратер	crater
-магма	magma
-холм	hill
-склон	slope
-вершина	summit
-долина	valley
-равнина	plain
-овраг	ravine
-каньон	canyon
-плато	plateau
-степь	steppe
-тундра	tundra
-тайга	taiga
-саванна	savanna
-оазис	oasis
-бархан	sand dune
-континент	continent
+агава	agave
+актиния	sea anemone
+альбинос	albino
+аметист	amethyst
 архипелаг	archipelago
-экватор	equator
-мыс	cape
-бухта	bay
-лагуна	lagoon
-риф	reef
-течение	current
-берег	shore
-ручей	stream
-брод	ford
-русло	riverbed
-устье	river mouth
-пруд	pond
-луг	meadow
-роща	grove
-чаща	thicket
-опушка	forest edge
-горизонт	horizon
-кристалл	crystal
-самородок	nugget
-алмаз	diamond
-гранит	granite
-мрамор	marble
-кремень	flint
-мел	chalk
-пемза	pumice
-валун	boulder
-сталактит	stalactite
-янтарь	amber
-уголь	coal
-нефть	crude oil
-торф	peat
-руда	ore
-почва	soil
-заповедник	nature reserve
-зоопарк	zoo
-сафари	safari
-террариум	terrarium
-лесник	forester
+атолл	atoll
+барометр	barometer
+барракуда	barracuda
+белуха	beluga whale
+бородавочник	warthog
+борозда	furrow
+ботаник	botanist
+боярышник	hawthorn
 браконьер	poacher
-экология	ecology
+бузина	elderberry
+бук	beech
+буревестник	petrel
+валлаби	wallaby
+велоцираптор	velociraptor
+ветряк	wind turbine
+влажность	humidity
+водопой	watering hole
+водохранилище	reservoir
+вой	howl
+впадина	ocean trench
+вредитель	pest
+всеядное	omnivore
+выбросы	emissions
+вылупление	hatching
+вымирание	extinction
+вырубка	logging
+высокогорье	highlands
+вьюнок	bindweed
+гагара	loon
+гало	halo
+гиббон	gibbon
+глухарь	capercaillie
+горлица	turtledove
+гравий	gravel
+грибница	mycelium
+дельта	delta
+дождемер	rain gauge
+дубрава	oak grove
+дымка	haze
+егерь	gamekeeper
+ехидна	echidna
+жужжание	buzz
+заводь	backwater
+загон	corral
 загрязнение	pollution
+заморозки	frost
+зарница	heat lightning
+землетрясение	earthquake
+земноводное	amphibian
+зяблик	chaffinch
+ибис	ibis
+иволга	oriole
+известняк	limestone
+инстинкт	instinct
+испарение	evaporation
+исток	headwaters
+казуар	cassowary
+кайман	caiman
+калан	sea otter
+кваканье	croak
+квакша	tree frog
+кварц	quartz
+клёст	crossbill
+климат	climate
+клубень	tuber
+ковыль	feather grass
+колокольчик	bellflower
+колония	colony
+колючка	thorn
+кормление	feeding
+короед	bark beetle
+коршун	kite
+криль	krill
+крокус	crocus
+куколка	pupa
+кулик	sandpiper
+куница	marten
+кустарник	shrub
+лавр	laurel
+ламантин	manatee
+ландшафт	landscape
+лань	fallow deer
+ледоход	ice drift
+лемминг	lemming
+лещ	bream
+линька	molting
+лирохвост	lyrebird
+лисичка	chanterelle
+лиственница	larch
+луковица	bulb
+люпин	lupine
+магма	magma
+макулатура	waste paper
+малахит	malachite
+мандрил	mandrill
+манта	manta ray
+маскировка	camouflage
+махаон	swallowtail
+мегалодон	megalodon
+метаморфоза	metamorphosis
+метеостанция	weather station
+миграция	migration
+микропластик	microplastic
+минерал	mineral
+млекопитающее	mammal
+можжевельник	juniper
+мурена	moray eel
+мурлыканье	purring
+муссон	monsoon
+мычание	moo
+навоз	manure
+наст	snow crust
+натуралист	naturalist
+наутилус	nautilus
+нерест	spawning
+нефть	crude oil
+низменность	lowland
+норка	mink
+обвал	rockfall
+обсидиан	obsidian
+овцебык	musk ox
+окаменелость	fossil
+окапи	okapi
+олива	olive tree
+омела	mistletoe
+ондатра	muskrat
+опал	opal
+оперение	plumage
+опыление	pollination
+опылитель	pollinator
+орнитолог	ornithologist
+орошение	irrigation
+осадки	precipitation
+осока	sedge
+отходы	waste
+оцелот	ocelot
+падальщик	scavenger
+панголин	pangolin
+паразит	parasite
+первоцвет	primrose
+перевал	mountain pass
+перегной	humus
+перешеек	isthmus
+пестицид	pesticide
+песчанка	gerbil
+питомник	nursery
+планктон	plankton
+пластик	plastic
+платан	plane tree
+плато	plateau
+плезиозавр	plesiosaur
+плеск	splash
+подшёрсток	undercoat
+полёвка	vole
+полив	watering
+половодье	spring flood
+полуостров	peninsula
+полынь	wormwood
+поползень	nuthatch
+пороги	rapids
+порода	breed
+потомство	offspring
+прайд	pride
+предгорье	foothills
+прерия	prairie
+приручение	taming
+приток	tributary
+пролив	strait
+прорастание	germination
+птеродактиль	pterodactyl
+пустельга	kestrel
+пустошь	wasteland
+равноденствие	equinox
+рёв	roar
+рептилия	reptile
+ржание	neigh
+рогоз	cattail
+росянка	sundew
+руда	ore
+русло	riverbed
+рычание	growl
+рябчик	hazel grouse
+рябь	ripple
+самшит	boxwood
+сапсан	peregrine falcon
+свиристель	waxwing
+сель	mudflow
+сельдь	herring
+сенокос	haymaking
+симбиоз	symbiosis
+синоптик	weather forecaster
+сипуха	barn owl
+скарабей	scarab
+слюда	mica
 смог	smog
-свалка	landfill
-переработка	recycling
-макулатура	wastepaper
+сморчок	morel
+соболь	sable
+солнцестояние	solstice
+солонец	salt lick
+соня	dormouse
+сорняк	weed
+сороконожка	centipede
+спора	spore
+сталагмит	stalagmite
+суккулент	succulent
+сумчатое	marsupial
+термометр	thermometer
+территория	territory
+тетерев	black grouse
+тираннозавр	tyrannosaurus
+тис	yew
+торф	peat
+травоядное	herbivore
+трицератопс	triceratops
+тропики	tropics
+трубкозуб	aardvark
+трутень	drone
+трясина	quagmire
+тычинка	stamen
+увядание	wilting
+удильщик	anglerfish
+удобрение	fertilizer
+удод	hoopoe
+устье	river mouth
+фенек	fennec fox
+фотоохота	wildlife photography
+фотосинтез	photosynthesis
+фьорд	fjord
+хвощ	horsetail
+хлопчатник	cotton plant
+хлорофилл	chlorophyll
+цветение	bloom
+цесарка	guinea fowl
+циклон	cyclone
+чабрец	thyme
+чернозём	black soil
+чибис	lapwing
+чиж	siskin
+шелест	rustle
+шипение	hiss
+шквал	squall
+штиль	dead calm
+щебет	chirp
+эволюция	evolution
+эдельвейс	edelweiss
+экватор	equator
+экология	ecology
+экосистема	ecosystem
+энтомолог	entomologist
+эрозия	erosion
+эхолокация	echolocation
+яд	venom
+яшма	jasper

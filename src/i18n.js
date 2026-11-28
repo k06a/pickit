@@ -1,34 +1,38 @@
 // Languages of the interface and of the word cards. TEXT (all UI strings, from src/i18n/<lang>.json)
-// is unpacked before this file. Names: English name, and the name in the language itself.
+// is unpacked before this file. Names: English name, and the name in the language itself;
+// the flag is a country where the language is widely spoken (a language is not a country, but flags are easy to find)
 const LANGS = [
-  { id: 'en', en: 'English', self: 'English' },
-  { id: 'zh', en: 'Chinese', self: '中文' },
-  { id: 'hi', en: 'Hindi', self: 'हिन्दी' },
-  { id: 'es', en: 'Spanish', self: 'Español' },
-  { id: 'ar', en: 'Arabic', self: 'العربية', rtl: true },
-  { id: 'fr', en: 'French', self: 'Français' },
-  { id: 'bn', en: 'Bengali', self: 'বাংলা' },
-  { id: 'pt', en: 'Portuguese', self: 'Português' },
-  { id: 'ru', en: 'Russian', self: 'Русский' },
-  { id: 'id', en: 'Indonesian', self: 'Bahasa Indonesia' },
-  { id: 'ur', en: 'Urdu', self: 'اردو', rtl: true },
-  { id: 'de', en: 'German', self: 'Deutsch' },
-  { id: 'ja', en: 'Japanese', self: '日本語' },
-  { id: 'mr', en: 'Marathi', self: 'मराठी' },
-  { id: 'te', en: 'Telugu', self: 'తెలుగు' },
-  { id: 'tr', en: 'Turkish', self: 'Türkçe' },
-  { id: 'ta', en: 'Tamil', self: 'தமிழ்' },
-  { id: 'vi', en: 'Vietnamese', self: 'Tiếng Việt' },
-  { id: 'ko', en: 'Korean', self: '한국어' },
-  { id: 'fa', en: 'Persian', self: 'فارسی', rtl: true },
-  { id: 'it', en: 'Italian', self: 'Italiano' },
-  { id: 'sw', en: 'Swahili', self: 'Kiswahili' },
-  { id: 'pa', en: 'Punjabi', self: 'ਪੰਜਾਬੀ' },
-  { id: 'th', en: 'Thai', self: 'ไทย' },
-  { id: 'fil', en: 'Filipino', self: 'Filipino' },
+  { id: 'en', en: 'English', self: 'English', flag: '🇬🇧' },
+  { id: 'zh', en: 'Chinese', self: '中文', flag: '🇨🇳' },
+  { id: 'hi', en: 'Hindi', self: 'हिन्दी', flag: '🇮🇳' },
+  { id: 'es', en: 'Spanish', self: 'Español', flag: '🇪🇸' },
+  { id: 'ar', en: 'Arabic', self: 'العربية', rtl: true, flag: '🇸🇦' },
+  { id: 'fr', en: 'French', self: 'Français', flag: '🇫🇷' },
+  { id: 'bn', en: 'Bengali', self: 'বাংলা', flag: '🇧🇩' },
+  { id: 'pt', en: 'Portuguese', self: 'Português', flag: '🇧🇷' },
+  { id: 'ru', en: 'Russian', self: 'Русский', flag: '🇷🇺' },
+  { id: 'uk', en: 'Ukrainian', self: 'Українська', flag: '🇺🇦' },
+  { id: 'be', en: 'Belarusian', self: 'Беларуская', flag: '🇧🇾' },
+  { id: 'id', en: 'Indonesian', self: 'Bahasa Indonesia', flag: '🇮🇩' },
+  { id: 'ur', en: 'Urdu', self: 'اردو', rtl: true, flag: '🇵🇰' },
+  { id: 'de', en: 'German', self: 'Deutsch', flag: '🇩🇪' },
+  { id: 'ja', en: 'Japanese', self: '日本語', flag: '🇯🇵' },
+  { id: 'mr', en: 'Marathi', self: 'मराठी', flag: '🇮🇳' },
+  { id: 'te', en: 'Telugu', self: 'తెలుగు', flag: '🇮🇳' },
+  { id: 'tr', en: 'Turkish', self: 'Türkçe', flag: '🇹🇷' },
+  { id: 'ta', en: 'Tamil', self: 'தமிழ்', flag: '🇮🇳' },
+  { id: 'vi', en: 'Vietnamese', self: 'Tiếng Việt', flag: '🇻🇳' },
+  { id: 'ko', en: 'Korean', self: '한국어', flag: '🇰🇷' },
+  { id: 'fa', en: 'Persian', self: 'فارسی', rtl: true, flag: '🇮🇷' },
+  { id: 'it', en: 'Italian', self: 'Italiano', flag: '🇮🇹' },
+  { id: 'sw', en: 'Swahili', self: 'Kiswahili', flag: '🇹🇿' },
+  { id: 'pa', en: 'Punjabi', self: 'ਪੰਜਾਬੀ', flag: '🇮🇳' },
+  { id: 'th', en: 'Thai', self: 'ไทย', flag: '🇹🇭' },
+  { id: 'fil', en: 'Filipino', self: 'Filipino', flag: '🇵🇭' },
 ];
 const LANG = Object.fromEntries(LANGS.map(l => [l.id, l]));
 const langLabel = id => { const l = LANG[id]; return !l ? id : l.en === l.self ? l.en : `${l.en} (${l.self})`; };
+const langFlag = id => (LANG[id] && LANG[id].flag) || '';
 
 // The user's languages from the browser, mapped to the supported ones, in order of preference
 function localeLangs() {

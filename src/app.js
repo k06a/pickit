@@ -346,7 +346,7 @@ const Confetti = {
 // ---------- markup snippets ----------
 const HAT = cls => `<svg class="${cls || ''}" aria-hidden="true"><use href="#hat"/></svg>`;
 const soundBtn = () => `<button class="ic" data-act="sound" aria-label="${t('sound')}"><svg><use href="#${S.ui.sound ? 'snd' : 'sndoff'}"/></svg></button>`;
-const langBtn = () => `<button class="ic lang" data-act="open-uilang" aria-label="${esc(t('langBtn'))}: ${esc(langLabel(S.ui.lang))}">${S.ui.lang.toUpperCase()}</button>`;
+const langBtn = () => `<button class="ic lang" data-act="open-uilang" aria-label="${esc(t('langBtn'))}: ${esc(langLabel(S.ui.lang))}"><i class="e">${langFlag(S.ui.lang) || S.ui.lang.toUpperCase()}</i></button>`;
 const iconBtn = (act, inner, label, v) => `<button class="ic" data-act="${act}"${v ? ` data-v="${v}"` : ''} aria-label="${esc(label || act)}">${inner}</button>`;
 const BACK = '<svg><use href="#back"/></svg>';
 const PAUSE_ICON = '<i></i><i></i>';
@@ -367,12 +367,18 @@ function band(color, icon, title, clock, rib, extraCls) {
   const clk = clock == null ? '' : `<div class="clock" id="clock">${clock}</div>`;
   return `<div class="band ${color} ${extraCls || ''}"><div class="band-row"><div class="band-t">${emo(icon)}<span>${title}</span></div>${clk}</div>${rib || ''}</div>`;
 }
-// How a turn goes, one row per phase: [ ] 🗣️🙋 explain and guess 60 s / 🔔 🤐🙋 guess only 10 s / 🔔🔔 🤐🤐 confirm only
+// How a turn goes, as a table: one row per phase (named like the banners in the game), columns say who
+// may speak, and the signals sit between the rows as transitions
 function flow(mainS, extraS, titled) {
+  const yes = '<span class="ok">✓</span>', no = '<span class="no">✕</span>';
+  const row = (cls, name, ex, gu, time) => `<div class="ft ${cls}"><b>${name}</b>${ex}${gu}<span class="fs">${time}</span></div>`;
+  const sig = (icon, text) => `<div class="fsig"><span>${icon} ${text}</span></div>`;
   return `<div class="flow" id="flow">${titled ? `<h4>${t('flowTitle')}</h4>` : ''}
-    <div class="fl g"><span class="sig"></span><span class="fi">${emo(E.SPEAK)}${emo(E.HAND)}</span><b>${t('flowMain')}</b><span class="fs">${t('secs', { s: mainS })}</span></div>
-    ${extraS ? `<div class="fl o"><span class="sig">${E.BELL}</span><span class="fi">${emo(E.ZIP)}${emo(E.HAND)}</span><b>${t('flowExtra')}</b><span class="fs">${t('secs', { s: extraS })}</span></div>` : ''}
-    <div class="fl r"><span class="sig">${BELL2}</span><span class="fi">${emo(E.ZIP)}${emo(E.ZIP)}</span><b>${t('flowOver')}</b><span class="fs"></span></div>
+    <div class="ft head"><span></span><span>${emo(E.SPEAK)}<small>${t('explains')}</small></span><span>${emo(E.HAND)}<small>${t('answers')}</small></span><span></span></div>
+    ${row('g', t('explainNow'), yes, yes, t('secs', { s: mainS }))}
+    ${extraS ? sig(E.BELL, t('signal')) + row('o', t('quietAnswer'), no, yes, t('secs', { s: extraS })) : ''}
+    ${sig(BELL2, t('double'))}
+    ${row('r', t('timeUp'), no, no, '')}
   </div>`;
 }
 const role = (kind, icon, name, status) =>
@@ -380,7 +386,7 @@ const role = (kind, icon, name, status) =>
 const roles = (a, b) => `<div class="roles">${a}${b}</div>`;
 function cardHtml(w, langs, pop) {
   return `<div class="wordcard ${pop ? 'pop' : ''} n${langs.length}" id="card">${langs.map(l =>
-    `<div class="lang">${langs.length > 1 ? `<span class="lg">${l.toUpperCase()}</span>` : ''}<div class="word" lang="${l}" dir="auto">${esc(wordText(w, l))}</div></div>`).join('')}</div>`;
+    `<div class="lang">${langs.length > 1 ? `<span class="lg"><i class="e">${langFlag(l)}</i> ${l.toUpperCase()}</span>` : ''}<div class="word" lang="${l}" dir="auto">${esc(wordText(w, l))}</div></div>`).join('')}</div>`;
 }
 const hatMeta = n => `<span>${HAT()} ${t('inHat', { n: `<b>${n}</b>` })}</span>`;
 const MEDALS = ['\u{1F947}', '\u{1F948}', '\u{1F949}'];
@@ -482,7 +488,7 @@ const SCREENS = {
     const full = st.wordLangs.length >= MAX_WORD_LANGS;
     const langChips = [...new Set([...pinnedLangs(), ...st.wordLangs])].map(l => {
       const on = st.wordLangs.includes(l);
-      return `<button class="chip lc ${on ? 'on' : ''} ${!on && full ? 'off' : ''}" data-act="wlang" data-v="${l}" title="${esc(langLabel(l))}">${esc(LANG[l] ? LANG[l].self : l)}</button>`;
+      return `<button class="chip lc ${on ? 'on' : ''} ${!on && full ? 'off' : ''}" data-act="wlang" data-v="${l}" title="${esc(langLabel(l))}"><i class="e">${langFlag(l)}</i>${esc(LANG[l] ? LANG[l].self : l)}</button>`;
     }).join('') + `<button class="chip lc add" data-act="open-wordlang" aria-label="${esc(t('addLang'))}">+</button>`;
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), 'dicts'), t('settingsTitle'), t('step', { a: 3 }))}
@@ -717,15 +723,15 @@ function playerRow(n, i, total, bad) {
 // Ordered language list for the pickers: English, then the user's languages, a divider, then the rest
 function langListHtml(mode) {
   const first = [...new Set(['en', ...localeLangs()])];
-  const rest = LANGS.map(l => l.id).filter(id => !first.includes(id));
+  const rest = LANGS.slice().sort((a, b) => a.en.localeCompare(b.en)).map(l => l.id).filter(id => !first.includes(id));
   const row = id => {
     const l = LANG[id], q = `${id} ${l.en} ${l.self}`.toLowerCase();
     if (mode === 'ui') {
       const on = S.ui.lang === id, ready = !!TEXT[id];
-      return `<button class="lrow ${on ? 'on' : ''}" data-act="set-uilang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><span>${esc(langLabel(id))}</span>${on ? '<b>✓</b>' : ''}</button>`;
+      return `<button class="lrow ${on ? 'on' : ''}" data-act="set-uilang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span>${on ? '<b>✓</b>' : ready ? '' : `<small>${t('translating')}</small>`}</button>`;
     }
     const on = pinnedLangs().includes(id), ready = Dict.langs.includes(id);
-    return `<button class="lrow chk ${on ? 'on' : ''}" data-act="pin-lang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><span class="box">${on ? '✓' : ''}</span><span>${esc(langLabel(id))}</span>${ready ? '' : `<small>${t('noWordsYet')}</small>`}</button>`;
+    return `<button class="lrow chk ${on ? 'on' : ''}" data-act="pin-lang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><span class="box">${on ? '✓' : ''}</span><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span>${ready ? '' : `<small>${t('noWordsYet')}</small>`}</button>`;
   };
   return `<div class="lsearch"><span class="e">${E.SEARCH}</span><input id="lsearch" type="search" placeholder="${esc(t('search'))}" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(S.sheet.q || '')}"></div>
     <div class="llist" id="llist">${first.map(row).join('')}<div class="ldiv">${t('otherLangs')}</div>${rest.map(row).join('')}</div>`;

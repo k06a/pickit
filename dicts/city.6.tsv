@@ -1,180 +1,230 @@
 автобус	bus
-троллейбус	trolleybus
-трамвай	streetcar
-метро	subway
-такси	taxi
-электричка	commuter train
-машина	car
-грузовик	truck
-самосвал	dump truck
-экскаватор	excavator
-бульдозер	bulldozer
-кран	crane
-эвакуатор	tow truck
-мусоровоз	garbage truck
-трактор	tractor
-лимузин	limousine
-велосипед	bicycle
-самокат	scooter
-мотоцикл	motorcycle
-ролики	roller skates
-скейтборд	skateboard
-беговел	balance bike
-коляска	stroller
-гироскутер	hoverboard
-санки	sled
-снегоход	snowmobile
-шлем	helmet
-колесо	wheel
-шина	tire
-руль	steering wheel
-фара	headlight
-багажник	trunk
-гудок	horn
-двигатель	engine
-бензин	gasoline
-тормоз	brake
-педаль	pedal
-спидометр	speedometer
-прицеп	trailer
-дорога	road
-улица	street
-тротуар	sidewalk
-зебра	crosswalk
-светофор	traffic light
-мост	bridge
-тоннель	tunnel
-шоссе	highway
-тупик	dead end
-фонарь	streetlight
-бордюр	curb
-люк	manhole
-знак	sign
-остановка	bus stop
-парковка	parking lot
-гараж	garage
-заправка	gas station
+автовоз	car carrier
+автовокзал	bus station
+автодом	motorhome
 автомойка	car wash
-асфальт	asphalt
-тропинка	path
-площадь	town square
-сирена	siren
-поезд	train
-вагон	train car
-рельсы	rails
-шпала	railroad tie
-паровоз	steam locomotive
-вокзал	train station
-платформа	platform
-купе	compartment
-эскалатор	escalator
-турникет	turnstile
-самолёт	airplane
-вертолёт	helicopter
-аэропорт	airport
-ракета	rocket
-парашют	parachute
-крыло	wing
-пропеллер	propeller
-паспорт	passport
-билет	ticket
-чемодан	suitcase
-корабль	ship
-лодка	boat
-яхта	yacht
-паром	ferry
-плот	raft
-ледокол	icebreaker
-якорь	anchor
-весло	oar
-парус	sail
-штурвал	ship's wheel
-палуба	deck
-маяк	lighthouse
-пристань	pier
-буй	buoy
-город	city
-деревня	village
-небоскрёб	skyscraper
-башня	tower
-замок	castle
-дворец	palace
-завод	factory
-мельница	mill
-гостиница	hotel
-иглу	igloo
-магазин	store
-рынок	market
+аквапарк	water park
+ангар	hangar
 аптека	pharmacy
-больница	hospital
-школа	school
-детсад	kindergarten
-библиотека	library
-музей	museum
-цирк	circus
-кинотеатр	movie theater
-зоопарк	zoo
-почта	post office
+асфальт	asphalt
+аттракцион	amusement ride
+аэродром	airfield
+аэропорт	airport
+багаж	baggage
+багажник	trunk
+байдарка	kayak
+балкон	balcony
+бампер	bumper
 банк	bank
-кафе	cafe
-стадион	stadium
-бассейн	swimming pool
-каток	ice rink
-планетарий	planetarium
-качели	swing
-горка	slide
-песочница	sandbox
-карусель	merry-go-round
-батут	trampoline
-скамейка	bench
-урна	trash can
-фонтан	fountain
-памятник	monument
-клумба	flower bed
-забор	fence
-ворота	gate
-домофон	intercom
-лифт	elevator
-граффити	graffiti
-карта	map
+банкомат	cash machine
+баржа	barge
+бензин	gasoline
+бензовоз	fuel truck
+библиотека	library
+билборд	billboard
+билет	ticket
+бордюр	curb
+брусчатка	cobblestone
+буксир	tugboat
+бульвар	boulevard
+бульдозер	bulldozer
+вагон	railcar
+велосипед	bicycle
+вертолёт	helicopter
+взлёт	takeoff
+витрина	shop window
+водитель	driver
+вокзал	train station
+волнорез	breakwater
+вход	entrance
+вывеска	signboard
+высотка	high-rise
+выход	exit
+гавань	harbor
+гид	tour guide
+гидрант	fire hydrant
+гироскутер	hoverboard
 глобус	globe
+глушитель	muffler
+город	city
+гостиница	hotel
+грузовик	truck
+гудок	horn
+двор	courtyard
+дворец	palace
+дворник	street sweeper
+деньги	money
+депо	depot
+деревня	village
+детсад	kindergarten
+долина	valley
+дорога	road
+завод	factory
+заправка	gas station
+здание	building
+знак	sign
+зоомагазин	pet store
+иностранец	foreigner
+кабриолет	convertible
+канава	ditch
+канал	canal
+капот	hood
+карта	map
+касса	ticket office
+катамаран	catamaran
+катер	motorboat
+каюта	cabin
+квадроцикл	quad bike
+квартира	apartment
+кемпинг	campground
+кинотеатр	movie theater
+киоск	kiosk
+колесо	wheel
 компас	compass
-рюкзак	backpack
-палатка	tent
-спальник	sleeping bag
-термос	thermos
-бинокль	binoculars
-сувенир	souvenir
-открытка	postcard
-марка	stamp
-посылка	package
-пляж	beach
-ласты	flippers
-шезлонг	deck chair
-ракушка	seashell
-остров	island
-океан	ocean
+кондуктор	conductor
+контролёр	ticket inspector
+корабль	ship
+крепость	fortress
+круиз	cruise
+купе	compartment
+купол	dome
+курорт	resort
+курьер	courier
+ларёк	stall
+ледокол	icebreaker
+лимузин	limousine
+лодка	boat
+локомотив	locomotive
+люк	manhole
+магазин	store
+маршрутка	minibus
+машина	car
+машинист	train driver
+маяк	lighthouse
+метро	subway
+минивэн	minivan
+монорельс	monorail
+мопед	moped
 море	sea
-пустыня	desert
-вулкан	volcano
-водопад	waterfall
-пещера	cave
-айсберг	iceberg
-берег	shore
-джунгли	jungle
-ферма	farm
-колодец	well
-сарай	shed
-костёр	campfire
-свалка	landfill
+мост	bridge
+мотор	motor
+мотоцикл	motorcycle
+музей	museum
+мусоровоз	garbage truck
+мэр	mayor
+набережная	waterfront
+носильщик	porter
+обочина	roadside
+океанариум	aquarium
+остановка	bus stop
+открытка	postcard
+палуба	deck
+памятник	monument
+пандус	ramp
+парк	park
+парковка	parking lot
+паровоз	steam locomotive
+паром	ferry
+пароход	steamship
+парусник	sailboat
+паспорт	passport
 пассажир	passenger
+педаль	pedal
+переулок	side street
+переход	crosswalk
+перрон	platform
 пешеход	pedestrian
-турист	tourist
+пикап	pickup truck
 пилот	pilot
-капитан	captain
-карета	carriage
+планетарий	planetarium
+плот	raft
+плотина	dam
+площадь	square
+пляж	beach
+поворот	turn
+поворотник	turn signal
+погрузчик	forklift
+поезд	train
+поездка	trip
+пожарный	firefighter
+полиция	police
+порт	port
+поручень	handrail
+посёлок	settlement
+посылка	parcel
+поход	hike
+почта	post office
+почтальон	mail carrier
+пристань	wharf
+прицеп	trailer
+пробка	traffic jam
+пропеллер	propeller
+проспект	avenue
+прохожий	passerby
+расписание	schedule
+рельс	rail
+рельсы	rails
+ресторан	restaurant
+рикша	rickshaw
+руль	steering wheel
+рынок	market
+салют	fireworks
+самокат	scooter
+самолёт	airplane
+самосвал	dump truck
+светофор	traffic light
+сиденье	seat
+сирена	siren
+скейтпарк	skate park
+склад	warehouse
+снегоход	snowmobile
+спасатель	lifeguard
+спидометр	speedometer
+спортзал	gym
+стадион	stadium
+столб	utility pole
+столица	capital
+страна	country
+строитель	builder
+стройка	building site
+стюардесса	flight attendant
+сувенир	souvenir
+такси	taxi
+танкер	tanker
+театр	theater
 телега	cart
-верблюд	camel
-сугроб	snowdrift
-сосулька	icicle
-подъёмник	ski lift
+толпа	crowd
+тоннель	tunnel
+тормоз	brake
+трактор	tractor
+трамвай	streetcar
+трап	gangway
+троллейбус	trolleybus
+тротуар	sidewalk
+тупик	dead end
+турист	tourist
+турникет	turnstile
+указатель	signpost
+улица	street
+урна	trash can
+фара	headlight
+фонтан	fountain
+фура	semi truck
+фургон	van
+чек	receipt
+шасси	landing gear
+шина	tire
+школа	school
+шлагбаум	boom barrier
+шоссе	highway
+шпала	railroad tie
+эвакуатор	tow truck
+экскаватор	excavator
+экскурсия	excursion
+электричка	commuter train
+электробус	electric bus
+эскалатор	escalator
+эстакада	overpass
+якорь	anchor
+ярмарка	fair
+яхта	yacht
