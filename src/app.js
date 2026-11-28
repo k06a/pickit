@@ -181,7 +181,12 @@ function t(key, vars) {
 }
 const forms = key => (TEXT[S.ui.lang] && TEXT[S.ui.lang][key]) || TEXT.en[key];
 // a number and its word never break apart
-const pl = (n, formsKey) => n + ' ' + plural(S.ui.lang, n, forms(formsKey));
+// A number with its noun, joined by a no-break space: "5 words"; a language whose number goes elsewhere writes {n}
+// in its forms ("maneno {n}"), and the space next to {n} in the form is made a no-break one too
+const pl = (n, formsKey) => {
+  const f = plural(S.ui.lang, n, forms(formsKey));
+  return f.includes('{n}') ? f.replace(/ ?\{n\} ?/, m => m.replace(/ /g, '\u00a0').replace('{n}', n)) : n + '\u00a0' + f;
+};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const up = s => { try { return String(s).toLocaleUpperCase(S.ui.lang); } catch (e) { return String(s).toUpperCase(); } };
 const themeName = th => (TEXT[S.ui.lang] && TEXT[S.ui.lang].themes && TEXT[S.ui.lang].themes[th.id]) || TEXT.en.themes[th.id] || th.title;

@@ -30,8 +30,8 @@
  "rulesLine": "neno lenyewe au sehemu yake · ishara",
  "answering": "anajibu:",
  "timesForms": {
-  "one": "mara",
-  "other": "mara"
+  "one": "mara {n}",
+  "other": "mara {n}"
  },
  "cons": "≈ {t} · ≈ {m} dak · kila mmoja ataeleza {e}",
  "saved": "Vilivyohifadhiwa",
@@ -66,8 +66,8 @@
  "playerN": "Mchezaji {n}",
  "playersFoot": "{n}",
  "playersForms": {
-  "one": "mchezaji",
-  "other": "wachezaji"
+  "one": "mchezaji {n}",
+  "other": "wachezaji {n}"
  },
  "dupNames": "Majina yasijirudie",
  "nextDicts": "ENDELEA: SETI →",
@@ -78,13 +78,13 @@
  "settingsTitle": "Mipangilio",
  "dictsCard": "{k}",
  "dictForms": {
-  "one": "seti",
-  "other": "seti"
+  "one": "seti {n}",
+  "other": "seti {n}"
  },
  "wordsCard": "{n}",
  "wordForms": {
-  "one": "neno",
-  "other": "maneno"
+  "one": "neno {n}",
+  "other": "maneno {n}"
  },
  "change": "Badilisha",
  "wordsInHat": "Maneno kofiani",
@@ -141,8 +141,8 @@
  "gameOver": "Mchezo umekwisha",
  "gameSub": "{w} · {t}",
  "turnForms": {
-  "one": "zamu",
-  "other": "zamu"
+  "one": "zamu {n}",
+  "other": "zamu {n}"
  },
  "firstPlace": "NAFASI YA KWANZA",
  "tie": "SARE",
@@ -218,8 +218,8 @@
  "flowOver": "Kuthibitisha tu",
  "dictsFoot": "{t} · {a} · {w}",
  "topicForms": {
-  "one": "mada",
-  "other": "mada"
+  "one": "mada {n}",
+  "other": "mada {n}"
  },
  "noneSelected": "hakuna kilichochaguliwa",
  "interruptTitle": "Katiza mchezo?",
@@ -234,8 +234,8 @@
  "hardWords": "Maneno magumu",
  "hardLine": "{t} · {p}",
  "triesForms": {
-  "one": "jaribio",
-  "other": "majaribio"
+  "one": "jaribio {n}",
+  "other": "majaribio {n}"
  },
  "ratings": "Viwango",
  "ratingsTitle": "Viwango vya wachezaji",
@@ -248,16 +248,16 @@
  "speedAria": "Maneno kwa dakika, mchezo baada ya mchezo. Kueleza: {ex}. Kukisia: {gu}.",
  "ratingsSum": "{g} · {w}",
  "gameForms": {
-  "one": "mchezo",
-  "other": "michezo"
+  "one": "mchezo {n}",
+  "other": "michezo {n}"
  },
  "guessedWordsForms": {
-  "one": "neno lililokisiwa",
-  "other": "maneno yaliyokisiwa"
+  "one": "neno {n} lililokisiwa",
+  "other": "maneno {n} yaliyokisiwa"
  },
  "winForms": {
-  "one": "ushindi",
-  "other": "ushindi"
+  "one": "ushindi {n}",
+  "other": "ushindi {n}"
  },
  "perTurn": "{n} kwa zamu",
  "bestPair": "mwenza bora: {name} · {n} kwa zamu",

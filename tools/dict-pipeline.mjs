@@ -18,7 +18,8 @@ import { checkEntry, keyOf, THEMES } from './lint-dict.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const B = join(ROOT, 'build', 'dict');
-const DIR = { gen: join(B, 'gen'), merged: join(B, 'merged'), review: join(B, 'review'), safety: join(B, 'safety'), freq: join(B, 'freq') };
+// PICKIT_REVIEW=<name> gives a run its own review folder (build/dict/review-<name>), so two runs never clash
+const DIR = { gen: join(B, 'gen'), merged: join(B, 'merged'), review: join(B, process.env.PICKIT_REVIEW ? 'review-' + process.env.PICKIT_REVIEW : 'review'), safety: join(B, 'safety'), freq: join(B, 'freq') };
 const ORDER = new Map(THEMES.map((t, i) => [t.id, i]));
 const AGES = new Map(THEMES.map(t => [t.id, t.ages]));
 const ls = d => (existsSync(d) ? readdirSync(d).sort() : []);

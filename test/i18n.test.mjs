@@ -47,3 +47,13 @@ test('language files have the same keys and the same {placeholders} as English',
     }
   }
 });
+
+test('plural forms: the number goes where a form puts {n}, otherwise in front', () => {
+  for (const [lang, T] of Object.entries(TEXT)) {
+    for (const [k, v] of Object.entries(T)) {
+      if (!k.endsWith('Forms') || typeof v !== 'object') continue;
+      const marks = Object.values(v).map(f => String(f).split('{n}').length - 1);
+      assert.ok(marks.every(m => m === marks[0] && m <= 1), `${lang}.${k}: {n} at most once, in every form or in none`);
+    }
+  }
+});
