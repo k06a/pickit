@@ -1,8 +1,8 @@
 // UI texts. {x} is a substitution, plural(n, forms) picks the plural form for a number.
 const TEXT = {
   ru: {
-    appName: 'ШЛЯПА',
-    tagline: 'Объясни слово — успей до сигнала',
+    appName: 'PICKIT',
+    tagline: 'Вытяни. Объясни. Пойми.',
     continue: 'ПРОДОЛЖИТЬ',
     continueSub: 'ход {n} · в шляпе: {h}',
     repeat: 'ПОВТОРИТЬ',
@@ -117,8 +117,8 @@ const TEXT = {
     noJs: 'Игра не запустилась',
   },
   en: {
-    appName: 'THE HAT',
-    tagline: 'Explain the word before the signal',
+    appName: 'PICKIT',
+    tagline: 'Pick it. Get it.',
     continue: 'CONTINUE',
     continueSub: 'turn {n} · {h} in the hat',
     repeat: 'PLAY AGAIN',

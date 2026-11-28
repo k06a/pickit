@@ -77,9 +77,9 @@ try {
   check('start screen opened', await screen() === 'start');
   check('"failed to start" placeholder removed', await count('#nojs') === 0);
   await click('[data-act="ui-lang"][data-v="ru"]');
-  check('UI switched to Russian', (await text('.logo')) === 'ШЛЯПА');
+  check('UI switched to Russian', (await text('.tag')) === 'Вытяни. Объясни. Пойми.');
   await click('[data-act="ui-lang"][data-v="en"]');
-  check('and back to English', (await text('.logo')) === 'THE HAT');
+  check('and back to English', (await text('.tag')) === 'Pick it. Get it.');
   await click('[data-act="ui-lang"][data-v="ru"]');
   await click('[data-act="new"]');
   check('players screen', await screen() === 'players');

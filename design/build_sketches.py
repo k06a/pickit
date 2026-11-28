@@ -351,7 +351,7 @@ def start_top(lang):
     return f'<div class="top wide"><span class="seg"><span class="{ru}">RU</span><span class="{en}">EN</span></span><span></span>{SND}</div>'
 S('Старт', '«Повторить» открывает настройку уже заполненной: прошлые игроки выбраны, словари и время те же — можно поправить и начать. «Новая игра» — чистая настройка, имена берутся из памяти тегами. «Продолжить» есть, только если партию не доиграли. Слева вверху — язык интерфейса: RU / EN.',
   start_top('ru') +
-  '<div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">ШЛЯПА</h2><p class="tag">Объясни слово — успей до сигнала</p></div>'
+  '<div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">PICKIT</h2><p class="tag">Вытяни. Объясни. Пойми.</p></div>'
   '<button class="btn ink">ПРОДОЛЖИТЬ<small>ход 6 · в шляпе: 28</small></button>'
   '<button class="btn ghost">ПОВТОРИТЬ<small>Маша, Петя, Оля, Папа · 13 словарей · 40 слов</small></button>'
   '<button class="btn ghost">НОВАЯ ИГРА</button>'
@@ -360,7 +360,7 @@ S('Старт', '«Повторить» открывает настройку у
 # 1b Start (EN)
 S('Старт: английский интерфейс', 'Тот же экран после переключения на EN: весь интерфейс игры на английском. Язык слов на карточках выбирается отдельно в настройках. Здесь нет недоигранной партии, поэтому первая кнопка — «Повторить».',
   start_top('en') +
-  '<div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">THE HAT</h2><p class="tag">Explain the word before the signal</p></div>'
+  '<div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">PICKIT</h2><p class="tag">Pick it. Get it.</p></div>'
   '<button class="btn ink">PLAY AGAIN<small>Anna, Ben, Chloe, Dad · 13 decks · 40 words</small></button>'
   '<button class="btn ghost">NEW GAME</button>'
   '<a class="linkc">How to play</a>')
@@ -368,7 +368,7 @@ S('Старт: английский интерфейс', 'Тот же экран
 # 1c-1e Start: deleting saves (swipe on touch screens, ✕ with a mouse, undo toast)
 def start_body(buttons, extra=''):
     return (start_top('ru') +
-      '<div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">ШЛЯПА</h2><p class="tag">Объясни слово — успей до сигнала</p></div>'
+      '<div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">PICKIT</h2><p class="tag">Вытяни. Объясни. Пойми.</p></div>'
       + buttons + extra + '<a class="linkc">Как играть</a>')
 DEL_BG = f'<div class="swipe-bg">{em("TRASH")}УДАЛИТЬ</div>'
 CONT = '<button class="btn ink">ПРОДОЛЖИТЬ<small>ход 6 · в шляпе: 28</small></button>'
@@ -545,7 +545,7 @@ SVGDEFS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 </svg>'''
 
 HEAD = f'''<header class="head">
-  <h1><svg><use href="#hat"/></svg>Шляпа — раскадровка экранов</h1>
+  <h1><svg><use href="#hat"/></svg>PICKIT — раскадровка экранов</h1>
   <p>{len(screens)} экранов в порядке игры, под каждым — что на нём происходит. Ссылка «на весь экран» открывает экран в размер телефона (назад — кнопкой браузера).</p>
   <div class="legend">
     <span>{em("SPEAK")}говорит, объясняет</span>
@@ -577,7 +577,7 @@ html = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<title>Шляпа — раскадровка экранов</title>
+<title>PICKIT — раскадровка экранов</title>
 <style>{CSS}</style>
 </head>
 <body>

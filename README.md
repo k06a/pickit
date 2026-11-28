@@ -1,6 +1,8 @@
-# The Hat
+# PICKIT
 
-A timed word-explaining party game for one phone passed around the circle. The whole game is a single `index.html` file: no server, and it works offline once loaded.
+*Pick it. Get it.*
+
+A timed word-explaining party game (the classic "Hat" game) for one phone passed around the circle. The whole game is a single `index.html` file: no server, and it works offline once loaded.
 
 - Play: https://k06a.github.io/pickit/
 - Screen storyboard: https://k06a.github.io/pickit/design/sketches.html

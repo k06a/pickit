@@ -6,21 +6,18 @@
 генеральный план	master plan
 зонирование	zoning
 градостроитель	urban planner
-промышленная зона	industrial zone
 деловой район	business district
 исторический центр	historic center
-пешеходная зона	pedestrian zone
+пешеходная улица	pedestrian street
 общественное пространство	public space
 зелёная зона	green space
 сетка улиц	street grid
 городская черта	city limits
-город-спутник	satellite town
 моногород	company town
 город-призрак	ghost town
 город-государство	city-state
 трущобы	slums
 коммунальная квартира	communal apartment
-жилой комплекс	housing complex
 снос	demolition
 населённый пункт	settlement
 сельская местность	countryside
@@ -28,22 +25,14 @@
 пешая доступность	walking distance
 безбарьерная среда	barrier-free environment
 тактильная плитка	tactile paving
-городская легенда	urban legend
-городской совет	city council
-технопарк	technology park
 коворкинг	coworking space
 фуд-корт	food court
 автокинотеатр	drive-in theater
-океанариум	aquarium
-тематический парк	theme park
-круглосуточный магазин	convenience store
-телебашня	television tower
 водопровод	water supply
 водоочистная станция	water treatment plant
 очистные сооружения	wastewater treatment plant
 ливневая канализация	storm drain
 центральное отопление	central heating
-котельная	boiler room
 трубопровод	pipeline
 электросеть	power grid
 подстанция	substation
@@ -52,12 +41,9 @@
 пиковая нагрузка	peak load
 коммунальные услуги	utilities
 мусоросжигатель	incinerator
-насосная станция	pumping station
-уличное освещение	street lighting
 плановый ремонт	scheduled maintenance
 запас прочности	safety margin
 общественный транспорт	public transportation
-транспортное средство	vehicle
 пересадка	transfer
 транспортный узел	transport hub
 пассажиропоток	ridership
@@ -77,9 +63,7 @@
 велопрокат	bike share
 электросамокат	electric scooter
 схема метро	subway map
-пешеходный мост	footbridge
 дорога на работу	commute
-автовокзал	bus station
 кресельный подъёмник	chairlift
 фантомная пробка	phantom traffic jam
 транспортный коллапс	gridlock
@@ -95,10 +79,7 @@
 дальний свет	high beams
 гололёд	black ice
 отбойник	guardrail
-дорожный конус	traffic cone
 паркомат	parking meter
-дорожные работы	roadwork
-островок безопасности	traffic island
 нулевой километр	kilometer zero
 дорожная карта	road map
 двигатель внутреннего сгорания	internal combustion engine
@@ -240,7 +221,6 @@
 роуминг	roaming
 обменный курс	exchange rate
 страховка	insurance
-невозвратный билет	nonrefundable ticket
 билет в одну сторону	one-way ticket
 тариф	fare
 мёртвый сезон	off-season
@@ -260,22 +240,18 @@
 консьерж	concierge
 посуточная аренда	short-term rental
 обслуживание номеров	room service
-достопримечательность	tourist attraction
 туристическая ловушка	tourist trap
 массовый туризм	mass tourism
-космический туризм	space tourism
 культурный шок	culture shock
 тоска по дому	homesickness
 языковой барьер	language barrier
 автопутешествие	road trip
 местный житель	local resident
-местная кухня	local cuisine
 сиеста	siesta
 путевые заметки	travelogue
 цифровой кочевник	digital nomad
 студенческий обмен	student exchange
 аудиогид	audio guide
-туроператор	tour operator
 базовый лагерь	base camp
 сплав	rafting
 трекинг	trekking
@@ -287,7 +263,6 @@
 репеллент	insect repellent
 солнцезащитный крем	sunscreen
 налобный фонарь	headlamp
-мультитул	multitool
 спасательное одеяло	emergency blanket
 несущая стена	load-bearing wall
 сейсмостойкость	earthquake resistance
@@ -295,8 +270,6 @@
 противопожарная дверь	fire door
 пожарная сигнализация	fire alarm
 пентхаус	penthouse
-атриум	atrium
-контрфорс	buttress
 висячий мост	suspension bridge
 понтонный мост	pontoon bridge
 виадук	viaduct
@@ -315,8 +288,21 @@
 логистика	logistics
 цепочка поставок	supply chain
 грузоперевозка	freight shipping
-распределительный центр	distribution center
 пункт выдачи	pickup point
 летнее время	daylight saving time
 местное время	local time
 пунктуальность	punctuality
+дом на сваях	stilt house
+квадроцикл	quad bike
+переправа	river crossing
+высотомер	altimeter
+геокэшинг	geocaching
+отопительный сезон	heating season
+субботник	community cleanup
+застройщик	property developer
+конденсационный след	contrail
+воздушное пространство	airspace
+табло	departure board
+камбуз	galley
+кошки	crampons
+сублимированная еда	freeze-dried food

@@ -1,4 +1,4 @@
-// UI of "The Hat" game. Already loaded above: core (core.js), texts (i18n.js), dictionaries (THEMES, DICTS).
+// UI of the PICKIT game (the Hat word game). Already loaded above: core (core.js), texts (i18n.js), dictionaries (THEMES, DICTS).
 const APP_URL = 'https://k06a.github.io/pickit/';
 const AGES = THEMES.ages;
 const E = {
