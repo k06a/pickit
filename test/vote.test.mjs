@@ -19,3 +19,8 @@ test('agreement ignores case, spacing, Arabic vowel marks and invisible joiners'
   assert.equal(norm('کتاب‌خانه'), norm('کتابخانه'));
   assert.notEqual(norm('volcan'), norm('volcán'), 'accents are part of the word');
 });
+
+test('∅ marks a word the language has no word for: a valid, final answer', async () => {
+  const { NONE } = await import('../tools/dict-vote.mjs');
+  assert.ok(valid('hi', NONE) && valid('de', NONE));
+});

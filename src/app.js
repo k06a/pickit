@@ -207,22 +207,26 @@ function dupIndexes(names) {
 }
 
 // Pool of the selected cells without repeated words (the key is the normalised Russian word)
-function pool(sel) {
+// The words of the chosen decks that exist in every chosen card language: a word a language has no translation for
+// (yet, or at all) is simply left out, so a language can be played while its translation is still growing
+const cardLangs = () => (S.setup && S.setup.wordLangs) || [];
+function pool(sel, langs) {
   const ru = Dict.col('ru'), seen = new Set(), out = [];
+  const cols = (langs || cardLangs()).filter(l => l !== 'ru' && l !== 'en').map(l => Dict.col(l)).filter(Boolean);
   for (const id of sel) {
     const c = Dict.cells.get(id);
     if (!c) continue;
     for (let i = c.start; i < c.start + c.n; i++) {
       const k = wordKey(ru[i] || '');
-      if (k && !seen.has(k)) { seen.add(k); out.push({ i, k, c: id }); }
+      if (k && !seen.has(k) && cols.every(col => col[i])) { seen.add(k); out.push({ i, k, c: id }); }
     }
   }
   return out;
 }
 let poolCache = { key: '', size: 0 };
-function poolSize(sel) {
-  const key = sel.slice().sort().join(',');
-  if (poolCache.key !== key) poolCache = { key, size: pool(sel).length };
+function poolSize(sel, langs) {
+  const key = sel.slice().sort().join(',') + '|' + (langs || cardLangs()).join(',');
+  if (poolCache.key !== key) poolCache = { key, size: pool(sel, langs).length };
   return poolCache.size;
 }
 // Texts of a game word in a card language; older saves keep ru/en directly on the word
@@ -232,7 +236,7 @@ const wordText = (w, lang) => (w.t && w.t[lang]) || w[lang] || (w.t && w.t.en) |
 // Expected length of a game for the settings screen. The pace (words per minute of explaining)
 // is learned from finished games on this phone; 4 per minute until then.
 function estimate(st) {
-  const words = Math.min(st.words, poolSize(st.sel)) || 0;
+  const words = Math.min(st.words, poolSize(st.sel, st.wordLangs)) || 0;
   const pace = Math.max(1, Number(Store.get('pace', 4)) || 4);
   const perTurn = Math.max(1, pace * st.explain / 60);
   const turns = Math.max(1, Math.ceil(words / perTurn));
@@ -695,7 +699,7 @@ const SCREENS = {
 
   settings() {
     const st = S.setup;
-    const size = poolSize(st.sel);
+    const size = poolSize(st.sel, st.wordLangs);
     const chips = (key) => {
       const v = st[key], presets = PRESETS[key], isCustom = !presets.includes(v), open = !!S.custom[key];
       const btns = presets.map(p => `<button class="chip ${v === p && !open ? 'on' : ''}" data-act="set" data-k="${key}" data-v="${p}">${key === 'extra' && p === 0 ? t('none') : p}</button>`).join('');
@@ -957,7 +961,7 @@ function langListHtml(mode) {
       return `<button class="lrow ${on ? 'on' : ''}" data-k="l:${id}" data-act="set-uilang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span>${on ? '<b>✓</b>' : ready ? '' : `<small>${t('translating')}</small>`}</button>`;
     }
     const on = pinnedLangs().includes(id), ready = Dict.langs.includes(id);
-    return `<button class="lrow chk ${on ? 'on' : ''}" data-k="l:${id}" data-act="pin-lang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><span class="box">${on ? '✓' : ''}</span><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span>${ready ? '' : `<small>${t('noWordsYet')}</small>`}</button>`;
+    return `<button class="lrow chk ${on ? 'on' : ''}" data-k="l:${id}" data-act="pin-lang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><span class="box">${on ? '✓' : ''}</span><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span><small>${ready ? pl((DICT_INDEX.counts || {})[id] || Dict.total, 'wordForms') : t('noWordsYet')}</small></button>`;
   };
   return `<div class="lsearch"><span class="e">${E.SEARCH}</span><input id="lsearch" type="search" placeholder="${esc(t('search'))}" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(S.sheet.q || '')}"></div>
     <div class="llist" id="llist" data-kl="langs">${first.map(row).join('')}<div class="ldiv" data-k="l:—">${t('otherLangs')}</div>${rest.map(row).join('')}</div>`;
@@ -1329,7 +1333,7 @@ function startGame() {
   const filled = filledNames(st.names);
   const names = normalizedNames(st.names);
   if (dupIndexes(names).size) { go('players'); return; }
-  const picked = pool(st.sel);
+  const picked = pool(st.sel, st.wordLangs);
   if (!picked.length) { go('dicts'); return; }
   const recent = Store.get('recent', []);
   const chosen = pickWords(picked, Math.min(st.words, picked.length), Array.isArray(recent) ? recent : [], RNG);
@@ -1729,7 +1733,7 @@ function Demo(which) {
   const lang = /[#&]lang=(\w+)/.exec(location.hash);
   if (lang && TEXT[lang[1]]) S.ui.lang = lang[1];
   const wl = /[#&]wl=([\w,]+)/.exec(location.hash);
-  const all = pool([...Dict.cells.keys()]);
+  const all = pool([...Dict.cells.keys()], []);
   const ru = Dict.col('ru');
   const pick = ['вулкан', 'лабиринт', 'изобретатель', 'секрет', 'компромисс', 'парадокс'];
   const pickedIdx = pick.map(w => all.find(p => ru[p.i] === w)).filter(Boolean).concat(pickWords(all, 34, [], makeRng(7)));

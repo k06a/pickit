@@ -33,9 +33,12 @@ export const SCRIPT = {
 };
 export const LANGS = ['es', 'fr', 'pt', 'it', 'de', 'uk', 'be', 'tr', 'id', 'fil', 'zh', 'ja', 'ko', 'vi', 'th', 'ar', 'fa', 'ur', 'sw', 'bn', 'hi', 'mr', 'pa', 'ta', 'te'];
 
-// A usable translation: one short line, the right script, no markup
+// "∅" = the language has no word for this (the game skips it, the translation counts as done)
+export const NONE = '∅';
+// A usable translation: one short line, the right script, no markup — or ∅
 export function valid(lang, s) {
   const v = String(s || '').trim();
+  if (v === NONE) return true;
   if (!v || v.length > 40 || /[\t\n<>{}|]/.test(v)) return false;
   const re = SCRIPT[lang] || /\p{Script=Latin}/u;
   return re.test(v);

@@ -36,9 +36,9 @@ for (const id of order) {
 }
 const all = cells.flatMap(c => c.words);
 
-// translations: dicts/tr/<lang>.tsv, "russian<TAB>translation"
+// translations: dicts/tr/<lang>.tsv (a missing word = not translated yet; "∅" = the language has no word for it), "russian<TAB>translation"
 const columns = { ru: all.map(w => w.ru), en: all.map(w => w.en) };
-const trDir = join(root, 'dicts', 'tr');
+const trDir = join(root, 'dicts', 'tr'), NONE = '∅';
 if (existsSync(trDir)) {
   for (const f of readdirSync(trDir).filter(f => /^[a-z]+\.tsv$/.test(f)).sort()) {
     const lang = f.replace('.tsv', ''), map = new Map();
@@ -46,13 +46,16 @@ if (existsSync(trDir)) {
       const [ru, tr] = line.split('\t');
       if (ru && tr && tr.trim()) map.set(ru.trim(), tr.trim());
     }
-    columns[lang] = all.map(w => map.get(w.ru) || '');
+    columns[lang] = all.map(w => { const v = map.get(w.ru) || ''; return v === NONE ? '' : v; }); // the game skips both
   }
 }
-// a word language is offered once at least 90% of the words have a translation
-const coverage = Object.fromEntries(Object.entries(columns).map(([l, c]) => [l, c.filter(Boolean).length / Math.max(1, c.length)]));
-const langs = Object.keys(columns).filter(l => coverage[l] >= 0.9);
-const DICT_INDEX = { cells: cells.map(c => [c.id, c.words.length]), langs };
+// A card language is offered once it has enough words to play; the game only draws words that exist in every
+// chosen card language, so languages can be finished gradually
+const MIN_WORDS = 300;
+const counts = Object.fromEntries(Object.entries(columns).map(([l, c]) => [l, c.filter(Boolean).length]));
+const coverage = Object.fromEntries(Object.entries(counts).map(([l, n]) => [l, n / Math.max(1, all.length)]));
+const langs = Object.keys(columns).filter(l => counts[l] >= MIN_WORDS);
+const DICT_INDEX = { cells: cells.map(c => [c.id, c.words.length]), langs, counts: Object.fromEntries(langs.map(l => [l, counts[l]])) };
 
 // ---------- UI texts of all languages ----------
 const TEXT = {};
@@ -101,8 +104,7 @@ writeFileSync(join(root, 'index.html'), html);
 const total = Buffer.byteLength(html);
 console.log(`index.html: ${kb(total)} (over the network with gzip ≈ ${kb(gzipSync(html, { level: 9 }).length)})`);
 console.log(`  dictionaries: ${cells.length} cells, ${all.length} words; word languages: ${langs.join(', ')}`);
-const partial = Object.entries(coverage).filter(([l, c]) => c < 0.9).map(([l, c]) => `${l} ${Math.round(c * 100)}%`);
-if (partial.length) console.log(`  not offered yet (translation coverage below 90%): ${partial.join(', ')}`);
+console.log(`  card language coverage: ${Object.entries(coverage).filter(([l]) => l !== 'ru' && l !== 'en').map(([l, c]) => `${l} ${Math.round(c * 100)}%${langs.includes(l) ? '' : ' (not offered)'}`).join(', ')}`);
 console.log(`  data: ${Object.entries(blocks).map(([l, b]) => `${l} ${kb(b.length)}`).join(', ')}`);
 console.log(`  UI languages: ${Object.keys(TEXT).join(', ')}`);
 console.log(`  code: ${kb(Buffer.byteLength(js))}, styles: ${kb(Buffer.byteLength(css))}${esbuild ? ' (minified)' : ''}`);
