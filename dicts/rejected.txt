@@ -1,0 +1,56 @@
+# Words taken out of the dictionaries on purpose; imports and merges never bring them back.
+# One Russian word per line; "#" starts a comment.
+# wrong English, rude, archaic or war words (checked by hand, 2026-11-28)
+преступник
+лгун
+скотина
+битва
+люд
+матушка
+гвардия
+средство
+проезд
+грохот
+чета
+бомж
+деревенщина
+глупец
+обманщик
+чёрт
+дитя
+миг
+венец
+куча
+пике
+истребитель
+назначение
+параграф
+передача
+бич
+построение
+плоть
+скальп
+двойка
+война
+общественность
+опора
+# a bookish synonym (подлодка is used instead)
+субмарина
+# vulgar or unsafe for a family game
+чушь
+дерьмо
+задница
+жопа
+сука
+блядь
+хрен
+пиздец
+говно
+секс
+наркотик
+наркоман
+проститутка
+изнасилование
+самоубийство
+порно
+бордель
