@@ -4,6 +4,7 @@
 // agree are final. The rest get a third independent translation (pass c): if it agrees with a or b, that one is
 // final; if all three differ, an editor picks (judged). Everything is kept in files, so a stopped run continues.
 //
+//   split-new [--size N]   adds chunks for the words that are in dicts/ but in no chunk yet (existing chunks stay)
 //   split [--size N]       dicts/*.tsv → build/dict/vote/in/NN.tsv "russian<TAB>english<TAB>theme.age";
 //                          prints {"chunks": [{id, n}]}
 //   compare NN lang...     a/<lang>.NN.tsv + b/<lang>.NN.tsv → final/<lang>.NN.tsv, retry/<lang>.NN.tsv (like in/)
@@ -64,6 +65,27 @@ function split(size) {
     chunks.push({ id, n: part.length });
   }
   console.log(JSON.stringify({ words: all.length, chunks }));
+}
+
+function splitNew(size) {
+  const have = new Set(), ids = [];
+  for (const f of (existsSync(D('in')) ? readdirSync(D('in')) : []).filter(f => /^\d+\.tsv$/.test(f))) {
+    ids.push(+f.slice(0, -4));
+    for (const [ru] of chunkWords(f.slice(0, -4))) have.add(ru);
+  }
+  const fresh = [];
+  for (const t of THEMES) for (const a of t.ages) {
+    const f = join(ROOT, 'dicts', `${t.id}.${a}.tsv`);
+    if (existsSync(f)) for (const e of lintFile(f).entries) if (!have.has(e.ru)) fresh.push(`${e.ru}\t${e.en}\t${t.id}.${a}`);
+  }
+  let next = Math.max(0, ...ids) + 1;
+  const chunks = [];
+  for (let i = 0; i < fresh.length; i += size) {
+    const id = String(next++).padStart(2, '0'), part = fresh.slice(i, i + size);
+    write(D(`in/${id}.tsv`), part);
+    chunks.push({ id, n: part.length });
+  }
+  console.log(JSON.stringify({ words: fresh.length, chunks }));
 }
 
 function compare(id, langs) {
@@ -156,6 +178,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [cmd, ...args] = process.argv.slice(2);
   const id = args[0], langs = args.slice(1);
   if (cmd === 'split') split(+(args[args.indexOf('--size') + 1]) || 400);
+  else if (cmd === 'split-new') splitNew(+(args[args.indexOf('--size') + 1]) || 400);
   else if (cmd === 'compare' && id && langs.length) compare(id, langs);
   else if (cmd === 'decide' && id && langs.length) decide(id, langs);
   else if (cmd === 'settle' && id && langs.length) settle(id, langs);

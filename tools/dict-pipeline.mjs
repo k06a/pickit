@@ -205,6 +205,34 @@ function assemble(allowMissing) {
 
 // Interim dictionaries while review is still running: merged candidates (valid, deduplicated)
 // proposed by at least minVotes independent authors go straight into dicts/
+// Adds to dicts/ only the merged words that are not there yet, keeping every edit made in dicts/ by hand:
+// never a word from dicts/rejected.txt, never a second Russian word with the same English inside a cell
+function append() {
+  const key = s => s.trim().toLowerCase().replace(/ё/g, 'е');
+  const rejected = new Set((existsSync(join(ROOT, 'dicts', 'rejected.txt')) ? lines(join(ROOT, 'dicts', 'rejected.txt')) : []).filter(l => !l.startsWith('#')).map(key));
+  const have = new Set();
+  const cellRows = new Map();
+  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.\d+\.tsv$/.test(f))) {
+    const rows = lines(join(ROOT, 'dicts', f));
+    cellRows.set(f.replace(/\.tsv$/, ''), rows);
+    for (const l of rows) have.add(key(l.split('\t')[0]));
+  }
+  let added = 0, dupEn = 0;
+  for (const f of ls(DIR.merged).filter(f => f.endsWith('.tsv') && f !== 'report.json')) {
+    const cell = f.replace(/\.tsv$/, ''), rows = cellRows.get(cell) || [];
+    const ens = new Set(rows.map(l => (l.split('\t')[1] || '').trim().toLowerCase()));
+    let changed = false;
+    for (const l of lines(join(DIR.merged, f))) {
+      const [ru, en] = l.split('\t');
+      if (!ru || !en || have.has(key(ru)) || rejected.has(key(ru))) continue;
+      if (ens.has(en.trim().toLowerCase())) { dupEn++; continue; }
+      rows.push(`${ru}\t${en}`); have.add(key(ru)); ens.add(en.trim().toLowerCase()); added++; changed = true;
+    }
+    if (changed) writeFileSync(join(ROOT, 'dicts', f), rows.sort((a, b) => a.localeCompare(b, 'ru')).join('\n') + '\n');
+  }
+  console.log(`append: ${added} new words added to dicts/, ${dupEn} skipped (same English already in the cell)`);
+}
+
 function interim(minVotes) {
   const backup = join(B, 'backup', 'interim-' + new Date().toISOString().replace(/[:.]/g, '-'));
   mkdirSync(backup, { recursive: true });
@@ -226,5 +254,6 @@ const [cmd, ...args] = process.argv.slice(2);
 if (cmd === 'merge') merge();
 else if (cmd === 'split') split(+(args[args.indexOf('--size') + 1]) || 350);
 else if (cmd === 'assemble') assemble(args.includes('--allow-missing'));
+else if (cmd === 'append') append();
 else if (cmd === 'interim') interim(+(args[args.indexOf('--min-votes') + 1]) || 1);
 else { console.log('usage: node tools/dict-pipeline.mjs merge | split [--size N] | assemble [--allow-missing] | interim [--min-votes N]'); process.exit(2); }
