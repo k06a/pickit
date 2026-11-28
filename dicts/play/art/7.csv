@@ -1,93 +1,68 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 acrobat,акробат,acróbata,acrobate,acrobata,acrobata,Akrobat,акробат,акрабат,akrobat,akrobat,akrobat,杂技演员,曲芸師,곡예사,diễn viên nhào lộn,นักกายกรรม,بهلوان,?,?,?,?,?,?,?,?,?
-actor,актёр,actor,acteur,ator,attore,Schauspieler,актор,актор,aktör,aktor,aktor,演员,俳優,배우,diễn viên,นักแสดง,ممثل,?,?,?,?,अभिनेता,?,?,?,నటుడు
-actress,актриса,actriz,actrice,atriz,attrice,Schauspielerin,?,актрыса,aktris,aktris,aktres,女演员,女優,여배우,nữ diễn viên,นักแสดงหญิง,ممثلة,?,?,?,?,अभिनेत्री,?,?,?,నటి
-alphabet,алфавит,alfabeto,alphabet,alfabeto,alfabeto,Alphabet,абетка,азбука,alfabe,abjad,alpabeto,字母表,アルファベット,알파벳,bảng chữ cái,ตัวอักษร,أبجد,?,?,?,?,वर्णमाला,मुळाक्षरे,?,நெடுங்கணக்கு,?
-applique,аппликация,?,?,aplicação,applicazione,Applikation,аплікація,аплікацыя,?,?,?,贴画,貼り絵,오려 붙이기,tranh cắt dán,ภาพปะติด,?,?,?,?,?,?,?,?,?,?
-arena,арена,?,?,?,arena,Arena,арена,арэна,arena,arena,arena,竞技场,アリーナ,무대,đấu trường,เวที,?,?,?,?,?,?,?,?,?,?
-artist,художник,pintor,peintre,artista,artista,Künstler,художник,мастак,ressam,seniman,pintor,画家,画家,화가,họa sĩ,จิตรกร,فنان,هنرمند,آرٹسٹ,?,শিল্পী,कलाकार,कलाकार,ਚਿੱਤਰਕਾਰ,கலைஞர்,?
-author,автор,autor,auteur,autor,autore,Autor,автор,аўтар,yazar,?,?,作者,作者,작가,tác giả,ผู้แต่ง,?,?,?,?,?,?,?,?,?,?
-ballet,балет,ballet,ballet,balé,balletto,Ballett,балет,балет,bale,balet,balete,芭蕾,バレエ,발레,ba lê,บัลเลต์,?,?,?,?,?,?,?,?,?,?
-bead,бусина,cuenta,perle,conta,?,Perle,намистина,?,boncuk,manik-manik,kuwintas,珠子,ビーズ,구슬,hạt cườm,ลูกปัด,?,?,?,?,?,?,?,?,?,?
-blot,клякса,borrón,?,borrão,macchia,Klecks,клякса,пляма,?,noda tinta,mantsa,墨渍,インクの染み,잉크 얼룩,vết mực,รอยหมึก,?,?,?,?,?,?,?,?,?,?
-book,книга,libro,livre,livro,libro,Buch,книга,кніга,kitap,buku,?,书,本,책,sách,หนังสือ,كتاب,?,کتاب,?,পুস্তক,किताब,पुस्तक,?,?,?
-book cover,обложка,?,couverture,capa,copertina,?,обкладинка,вокладка,?,?,?,封面,表紙,표지,bìa sách,ปกหนังสือ,?,?,?,?,?,?,?,?,?,?
-bookmark,закладка,marcapáginas,marque-page,marcador de página,segnalibro,Lesezeichen,закладка,закладка,ayraç,pembatas buku,bookmark,书签,しおり,책갈피,thẻ đánh dấu sách,ที่คั่นหนังสือ,?,?,?,alamisho,বুকমার্ক,बुकमार्क,बुकमार्क,ਬੁੱੱਕਮਾਰਕ,புக்மார்க்,బుక్‌మార్క్
-bow,поклон,reverencia,révérence,arco,arco,Bogen,лук,паклон,yay,busur,yuko,鞠躬,お辞儀,인사,cúi chào,การโค้งคำนับ,قوس,?,?,?,?,कमान,?,?,?,?
-cardboard,картон,cartón,carton,papelão,cartone,Karton,картон,картон,karton,?,karton,纸板,厚紙,마분지,bìa các tông,กระดาษแข็ง,?,?,?,?,?,?,?,?,?,?
-carnival,карнавал,carnaval,carnaval,carnaval,carnevale,Fasching,карнавал,карнавал,karnaval,karnaval,karnabal,狂欢节,カーニバル,카니발,lễ hội hóa trang,งานคาร์นิวัล,?,?,?,?,?,?,?,?,?,?
+actor,актёр,actor,acteur,ator,attore,Schauspieler,актор,актор,aktör,aktor,aktor,演员,俳優,배우,diễn viên,นักแสดง,ممثل,بازیگر,اداکار,?,?,अभिनेता,?,?,நடிகன்,నటుడు
+actress,актриса,actriz,actrice,atriz,attrice,Schauspielerin,актриса,актрыса,aktris,aktris,aktres,女演员,女優,여배우,nữ diễn viên,นักแสดงหญิง,ممثلة,?,اداکارہ,?,?,अभिनेत्री,?,?,?,నటి
+arena,арена,arena,arène,arena,arena,Arena,арена,арэна,arena,arena,arena,竞技场,アリーナ,무대,đấu trường,เวที,?,?,?,?,?,?,?,?,?,?
+artist,художник,pintor,peintre,artista,artista,Künstler,художник,мастак,ressam,seniman,pintor,画家,画家,화가,họa sĩ,จิตรกร,فنان,هنرمند,آرٹسٹ,mchoraji,শিল্পী,कलाकार,कलाकार,ਚਿੱਤਰਕਾਰ,கலைஞர்,కళాకారుడు
+author,автор,autor,auteur,autor,autore,Autor,автор,аўтар,yazar,penulis,?,作者,作者,작가,tác giả,ผู้แต่ง,كاتب,نویسنده,مصنف,?,লেখক,लेखक,लेखक,?,நூலாசிரியர்,?
+blot,клякса,borrón,tache,borrão,macchia,Klecks,клякса,пляма,?,noda tinta,mantsa,墨渍,インクの染み,잉크 얼룩,vết mực,รอยหมึก,?,?,?,?,?,?,?,?,?,?
+book,книга,libro,livre,livro,libro,Buch,книга,кніга,kitap,buku,libro,书,本,책,sách,หนังสือ,كتاب,کتاب,کتاب,kitabu,পুস্তক,किताब,पुस्तक,ਪੁਸਤਕ,புத்தகம்,?
+bow,поклон,reverencia,révérence,arco,arco,Bogen,лук,паклон,yay,busur,yuko,鞠躬,お辞儀,인사,cúi chào,การโค้งคำนับ,قوس,کمان,کمان,upinde,?,कमान,?,?,வில்,ధనుస్సు
+cardboard,картон,cartón,carton,papelão,cartone,Karton,картон,картон,karton,karton,karton,纸板,厚紙,마분지,bìa các tông,กระดาษแข็ง,?,?,?,?,?,गत्ता,पुठ्ठा,?,?,?
+carnival,карнавал,carnaval,carnaval,carnaval,carnevale,Fasching,карнавал,карнавал,karnaval,karnaval,karnabal,狂欢节,カーニバル,카니발,lễ hội hóa trang,งานคาร์นิวัล,كرنفال,?,?,?,?,?,?,?,?,జాతర
 cartoon,мультфильм,dibujos animados,dessin animé,desenho animado,cartone animato,Zeichentrickfilm,мультфільм,мультфільм,çizgi film,kartun,?,动画片,アニメ,만화 영화,phim hoạt hình,การ์ตูน,?,?,?,?,?,कार्टून,?,?,?,?
 choreographer,хореограф,coreógrafo,chorégraphe,coreógrafo,coreografo,Choreograf,хореограф,харэограф,koreograf,koreografer,koreograpo,编舞,振付師,안무가,biên đạo múa,นักออกแบบท่าเต้น,?,?,?,?,?,?,?,?,?,?
-cinema,кино,cine,cinéma,cinema,cinema,Kino,кінотеатр,кіно,sinema,bioskop,sine,电影,映画,영화,rạp chiếu phim,หนัง,سينما,?,?,?,?,सिनेमा,?,?,?,?
-collection,коллекция,colección,collection,coleção,collezione,Sammlung,колекція,калекцыя,koleksiyon,koleksi,koleksyon,收藏,コレクション,컬렉션,bộ sưu tập,ของสะสม,?,?,?,?,?,?,?,?,?,?
-color,цвет,color,couleur,cor,colore,Farbe,колір,колер,renk,warna,kulay,颜色,色,색깔,màu,สี,?,?,?,?,?,?,?,?,?,?
+cinema,кино,cine,cinéma,cinema,cinema,Kino,кінотеатр,кіно,sinema,bioskop,sine,电影,映画,영화,rạp chiếu phim,หนัง,سينما,سینما,?,?,?,सिनेमा,?,?,?,?
+color,цвет,color,couleur,cor,colore,Farbe,колір,колер,renk,warna,kulay,颜色,色,색깔,màu,สี,لون,رنگ,رنگ,?,রঙ,रंग,?,ਰੰਗ,நிறம்,?
 coloring book,раскраска,libro para colorear,coloriage,?,?,Malbuch,розмальовка,размалёўка,boyama kitabı,buku mewarnai,?,涂色书,ぬりえ,색칠 공부,sách tô màu,สมุดระบายสี,?,?,?,?,?,?,?,?,?,?
-comic book,комикс,cómic,bande dessinée,?,fumetto,Comic,комікс,?,çizgi roman,komik,komiks,漫画书,漫画,만화책,truyện tranh,หนังสือการ์ตูน,?,?,?,?,?,?,?,?,?,?
-craft,поделка,manualidad,bricolage,artesanato,lavoretto,Bastelarbeit,?,?,el işi,kerajinan,?,手工,工作,만들기,đồ thủ công,งานประดิษฐ์,?,?,?,?,?,?,?,?,?,?
-craftsman,мастер,artesano,artisan,?,?,?,майстер,майстар,usta,?,?,工匠,職人,장인,thợ thủ công,ช่างฝีมือ,?,?,?,?,?,?,?,?,?,?
-crayon,мелок,?,?,pastel,gessetto,Wachsmalstift,пастель,пастэль,tebeşir,krayon,krayola,蜡笔,クレヨン,크레용,bút sáp,สีเทียน,?,مدادشمعی,?,?,ক্রেয়ন,क्रेयॉन,क्रेयॉन,?,கிரேயன்,క్రేయాన్
+comic book,комикс,cómic,bande dessinée,?,fumetto,Comic,комікс,комікс,çizgi roman,komik,komiks,漫画书,漫画,만화책,truyện tranh,หนังสือการ์ตูน,?,?,?,?,?,?,?,?,?,?
+craftsman,мастер,artesano,artisan,artesão,artigiano,Handwerker,майстер,майстар,usta,?,?,工匠,職人,장인,thợ thủ công,ช่างฝีมือ,?,?,?,?,?,कारीगर,कारागीर,?,?,?
 crochet hook,крючок,ganchillo,crochet,?,uncinetto,Häkelnadel,гачок,кручок,tığ,kait rajut,?,钩针,かぎ針,코바늘,kim móc,เข็มโครเชต์,?,?,?,?,?,?,?,?,?,?
-curtain,занавес,telón,rideau,cortina,sipario,Vorhang,завіса,заслона,perde,tirai,kurtina,幕布,幕,막,màn sân khấu,ม่าน,ستارة,?,پردہ,?,?,पर्दा,?,?,?,తెర
-dancing,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-dictionary,словарь,diccionario,dictionnaire,dicionário,dizionario,Wörterbuch,словник,слоўнік,sözlük,kamus,?,词典,辞書,사전,từ điển,พจนานุกรม,معجم,?,?,?,অভিধান,शब्दकोश,?,?,?,?
+curtain,занавес,telón,rideau,cortina,sipario,Vorhang,завіса,заслона,perde,tirai,kurtina,幕布,幕,막,màn sân khấu,ม่าน,ستارة,پرده,پردہ,pazia,?,पर्दा,पडदा,?,?,తెర
 display stand,стенд,?,?,?,stand,Stand,стенд,стэнд,?,?,?,展台,展示台,전시대,giá trưng bày,บอร์ด,?,?,?,?,?,?,?,?,?,?
 drawing paper,ватман,papel de dibujo,papier à dessin,?,?,?,ватман,ватман,?,kertas gambar,?,绘图纸,画用紙,도화지,giấy vẽ,กระดาษวาดเขียน,?,?,?,?,?,?,?,?,?,?
-easel,мольберт,caballete,chevalet,cavalete,cavalletto,Staffelei,мольберт,мальберт,şövale,?,easel,画架,イーゼル,이젤,giá vẽ,ขาตั้งภาพ,?,?,?,?,?,?,?,?,?,?
-encore,бис,bis,rappel,bis,bis,Zugabe,біс,біс,bis,?,encore,返场,アンコール,앙코르,bis,อังกอร์,?,?,?,?,?,?,?,?,?,?
-episode,серия,episodio,épisode,episódio,?,Folge,серія,серыя,bölüm,episode,?,集,エピソード,회,tập,ตอน,?,?,?,?,?,?,?,?,?,?
-eraser,ластик,goma de borrar,gomme,borracha,gomma,Radiergummi,гумка,гумка,silgi,penghapus,pambura,橡皮,消しゴム,지우개,cục tẩy,ยางลบ,مساحة,پاک‌کن,ربڑ,kifutio,রাবার,?,खोडरबर,ਰਬੜ,?,రబ్బర్
-exhibition,выставка,exposición,exposition,exposição,esposizione,Ausstellung,виставка,выстава,sergi,pameran,eksibisyon,展览,展覧会,전시회,triển lãm,นิทรรศการ,معرض,?,?,?,?,?,?,?,?,?
-film,плёнка,?,pellicule,filme,film,Spielfilm,кіно,кіно,film,film,?,胶卷,フィルム,필름,cuộn phim,ฟิล์ม,فيلم,?,فلم,?,ফিল্ম,फ़िल्म,?,?,திரைப்படம்,?
+easel,мольберт,caballete,chevalet,cavalete,cavalletto,Staffelei,мольберт,мальберт,şövale,?,easel,画架,イーゼル,이젤,giá vẽ,ขาตั้งภาพ,حامل,?,?,?,?,?,?,?,?,?
+exhibition,выставка,exposición,exposition,exposição,esposizione,Ausstellung,виставка,выстава,sergi,pameran,eksibisyon,展览,展覧会,전시회,triển lãm,นิทรรศการ,معرض,?,نمائش,?,?,प्रदर्शनी,?,?,?,?
+film,плёнка,película,pellicule,filme,film,Spielfilm,кіно,кіно,film,film,pelikula,胶卷,フィルム,필름,cuộn phim,ฟิล์ม,فيلم,فیلم,فلم,?,ফিল্ম,फ़िल्म,?,?,திரைப்படம்,?
 gouache,гуашь,?,gouache,guache,?,Gouache,гуаш,гуаш,guaş,gouache,gouache,水粉,ポスターカラー,포스터컬러,màu bột,สีโปสเตอร์,?,?,?,?,?,?,?,?,?,?
 imprint,отпечаток,huella,empreinte,marca,impronta,Abdruck,відбиток,адбітак,?,cetakan,?,印迹,跡,자국,dấu vết,รอยประทับ,?,?,?,?,?,?,?,?,?,?
-joke,анекдот,chiste,blague,piada,barzelletta,Witz,анекдот,анекдот,fıkra,?,biro,笑话,小話,유머,truyện cười,เรื่องตลก,?,?,?,?,?,?,?,?,?,?
+joke,анекдот,chiste,blague,piada,barzelletta,Witz,анекдот,анекдот,fıkra,canda,biro,笑话,小話,유머,truyện cười,เรื่องตลก,?,?,?,kasheshe,?,चुटकुला,?,?,?,?
 juggler,жонглёр,malabarista,jongleur,malabarista,giocoliere,Jongleur,жонглер,?,jonglör,?,?,杂耍艺人,ジャグラー,저글러,người tung hứng,นักโยนรับ,?,?,?,?,?,?,?,?,?,?
-letter,буква,letra,lettre,letra,lettera,Brief,літера,пісьмо,mektup,surat,titik,字母,文字,글자,chữ cái,ตัวอักษร,?,?,?,?,চিঠি,ख़त,पत्र,?,?,లేఖ
-line,линия,línea,ligne,linha,linea,Linie,лінія,лінія,çizgi,garis,linya,线,線,선,đường kẻ,เส้น,?,?,?,?,?,रेखा,?,?,?,?
-magazine,журнал,revista,magazine,revista,rivista,Zeitschrift,журнал,часопіс,dergi,majalah,magasin,杂志,雑誌,잡지,tạp chí,นิตยสาร,مجلة,?,?,?,?,पत्रिका,?,?,?,?
-marker,фломастер,rotulador,?,?,pennarello,Filzstift,фломастер,фламастар,keçeli kalem,spidol,marker,水彩笔,マーカー,사인펜,bút dạ,ปากกาเมจิก,?,?,?,?,?,?,?,?,?,?
-mosaic,мозаика,mosaico,mosaïque,mosaico,mosaico,Mosaik,мозаїка,мазаіка,mozaik,mozaik,?,马赛克,モザイク,모자이크,tranh khảm,โมเสก,فسيفساء,?,?,?,?,?,?,?,?,?
-movie,фильм,película,film,filme,film,Film,фільм,фільм,film,film,pelikula,电影,映画,영화,bộ phim,ภาพยนตร์,?,?,?,?,?,?,?,?,?,?
-movie star,кинозвезда,estrella de cine,?,estrela de cinema,stella del cinema,Filmstar,кінозірка,?,film yıldızı,bintang film,artista,影星,映画スター,영화배우,ngôi sao điện ảnh,ดาราภาพยนตร์,?,?,?,?,?,?,?,?,?,?
-narrator,рассказчик,narrador,narrateur,?,narratore,Erzähler,оповідач,апавядальнік,anlatıcı,?,?,讲述者,語り手,이야기꾼,người kể chuyện,ผู้เล่าเรื่อง,?,?,?,?,?,?,?,?,?,?
-nesting doll,матрёшка,matrioska,?,matrioska,matrioska,Matrjoschka,матрьошка,матрошка,matruşka,boneka matryoshka,matryoshka,套娃,マトリョーシカ,마트료시카,búp bê Nga,ตุ๊กตาแม่ลูกดก,?,?,?,?,?,?,?,?,?,?
-origami,оригами,origami,origami,origami,origami,Origami,орігамі,арыгамі,origami,origami,origami,折纸,折り紙,종이접기,gấp giấy,การพับกระดาษ,?,?,?,?,?,?,?,?,?,?
-page,страница,página,page,página,pagina,Seite,сторінка,старонка,sayfa,halaman,pahina,页,ページ,쪽,trang,หน้า,صفحة,?,?,?,?,पृष्ठ,?,?,?,?
+letter,буква,letra,lettre,letra,lettera,Brief,літера,пісьмо,mektup,surat,titik,字母,文字,글자,chữ cái,ตัวอักษร,حرف,حرف,حرف,herufi,চিঠি,ख़त,पत्र,ਅੱਖਰ,எழுத்து,లేఖ
+line,линия,línea,ligne,linha,linea,Linie,лінія,лінія,çizgi,garis,linya,线,線,선,đường kẻ,เส้น,?,?,?,mstari,?,रेखा,रेघ,?,?,రేఖ
+magazine,журнал,revista,magazine,revista,rivista,Zeitschrift,журнал,часопіс,dergi,majalah,magasin,杂志,雑誌,잡지,tạp chí,นิตยสาร,مجلة,مجله,?,jarida,?,पत्रिका,?,?,?,?
+marker,фломастер,rotulador,marqueur,?,pennarello,Filzstift,фломастер,фламастар,keçeli kalem,spidol,marker,水彩笔,マーカー,사인펜,bút dạ,ปากกาเมจิก,?,?,?,?,?,?,?,?,?,?
+modeling,лепка,modelado,modelage,modelagem,modellazione,Modellieren,ліплення,лепка,modelleme,?,?,?,粘土遊び,?,?,?,?,?,مجسمہ سازی,?,?,मूर्तिकला,?,?,?,?
+movie,фильм,película,film,filme,film,Film,фільм,фільм,film,film,pelikula,电影,映画,영화,bộ phim,ภาพยนตร์,فيلم,فیلم,فلم,?,ফিল্ম,सिनेमा,?,?,திரைப்படம்,?
+movie star,кинозвезда,estrella de cine,?,estrela de cinema,stella del cinema,Filmstar,кінозірка,кіназорка,film yıldızı,bintang film,artista,影星,映画スター,영화배우,ngôi sao điện ảnh,ดาราภาพยนตร์,?,?,?,?,?,?,?,?,?,?
+narrator,рассказчик,narrador,narrateur,narrador,narratore,Erzähler,оповідач,апавядальнік,anlatıcı,?,?,讲述者,語り手,이야기꾼,người kể chuyện,ผู้เล่าเรื่อง,?,?,?,msimulizi,?,?,?,?,?,?
+page,страница,página,page,página,pagina,Seite,сторінка,старонка,sayfa,halaman,pahina,页,ページ,쪽,trang,หน้า,صفحة,رویه,صفحہ,ukurasa,?,पृष्ठ,पृष्ठ,ਸਫ਼ਾ,பக்கம்,?
 palette,палитра,paleta,palette,paleta,tavolozza,Palette,палітра,палітра,palet,palet,palette,调色板,パレット,팔레트,bảng màu,จานสี,?,?,?,?,?,?,?,?,?,?
-paper,бумага,papel,papier,papel,carta,Papier,папір,папера,kâğıt,kertas,papel,纸,紙,종이,giấy,กระดาษ,?,?,?,?,?,काग़ज़,?,?,காகிதம்,?
-pattern,узор,?,motif,?,motivo,Muster,узор,узор,desen,?,disenyo,图案,模様,무늬,họa tiết,ลวดลาย,?,?,?,?,?,?,?,?,?,?
-pen,ручка,bolígrafo,stylo,?,penna,Kugelschreiber,ручка,ручка,?,pulpen,?,笔,ペン,펜,bút,ปากกา,?,?,?,?,?,?,?,?,?,?
-pencil,карандаш,lápiz,crayon,lápis,matita,Bleistift,олівець,аловак,kurşun kalem,pensil,lapis,铅笔,鉛筆,연필,bút chì,ดินสอ,قلم,مداد,پنسل,penseli,পেনসিল,पेंसिल,पेन्सिल,ਪੈਨਸਿਲ,பென்சில்,?
-performance,спектакль,?,spectacle,espetáculo,esibizione,Aufführung,вистава,спектакль,temsil,pertunjukan,pagtatanghal,演出,公演,공연,vở diễn,การแสดง,?,?,?,?,?,?,?,?,?,?
+paper,бумага,papel,papier,papel,carta,Papier,папір,папера,kâğıt,kertas,papel,纸,紙,종이,giấy,กระดาษ,ورقة,کاغذ,کاغذ,karatasi,কাগজ,काग़ज़,कागद,?,காகிதம்,కాగితము
+pattern,узор,diseño,motif,padrão,motivo,Muster,узор,узор,desen,?,disenyo,图案,模様,무늬,họa tiết,ลวดลาย,?,?,?,?,?,?,?,?,?,?
+performance,спектакль,actuación,spectacle,espetáculo,esibizione,Aufführung,вистава,спектакль,temsil,pertunjukan,pagtatanghal,演出,公演,공연,vở diễn,การแสดง,?,?,?,?,?,?,?,?,?,?
 performer,артист,artista,artiste,artista,esecutore,Künstler,артист,артыст,sanatçı,?,?,艺人,芸能人,연예인,nghệ sĩ,ศิลปิน,?,?,?,?,?,?,?,?,?,?
-piano,фортепиано,piano,piano,piano,pianoforte,Klavier,фортепіано,?,piyano,?,?,钢琴,ピアノ,피아노,?,เปียโน,بيانو,?,?,?,?,पियानो,?,?,?,?
-picture,картинка,?,?,?,?,Bild,картинка,карцінка,resim,gambar,larawan,图画,絵,그림,bức tranh,รูปภาพ,?,?,?,?,?,?,?,?,?,?
+piano,фортепиано,piano,piano,piano,pianoforte,Klavier,фортепіано,фартэпіяна,piyano,?,piyano,钢琴,ピアノ,피아노,?,เปียโน,بيانو,پیانو,پیانو,kinanda,পিয়ানো,पियानो,पियानो,?,பியானோ,?
+picture,картинка,imagen,image,figura,quadro,Bild,картинка,карцінка,resim,gambar,larawan,图画,絵,그림,bức tranh,รูปภาพ,صورة,تصویر,تصویر,?,?,चित्र,चित्र,?,படம்,బొమ్మ
 picture frame,рама,marco,cadre,moldura,cornice,Rahmen,рама,рама,çerçeve,bingkai,?,画框,額縁,액자,khung tranh,กรอบรูป,?,?,?,?,?,?,?,?,?,?
-poem,стих,poema,poème,poema,poema,Gedicht,вірш,верш,şiir,syair,tula,诗,詩,시,bài thơ,บทกลอน,قصيدة,?,?,?,?,कविता,?,?,?,?
+poem,стих,poema,poème,poema,poema,Gedicht,вірш,верш,şiir,syair,tula,诗,詩,시,bài thơ,บทกลอน,قصيدة,چامه,نظم,shairi,?,कविता,काव्य,ਕਵਿਤਾ,கவிதை,కవిత
 pompom,помпон,pompón,pompon,pompom,?,?,помпон,помпон,ponpon,pompom,pompom,绒球,ポンポン,방울,quả bông len,ปอมปอม,?,?,?,?,?,?,?,?,?,?
-poster,плакат,?,?,cartaz,manifesto,?,плакат,плакат,?,poster,poster,海报,ポスター,포스터,áp phích,โปสเตอร์,?,?,?,?,?,?,?,?,?,?
-puppet,?,marioneta,marionnette,fantoche,marionetta,Marionette,?,?,kukla,boneka,?,木偶,傀儡,꼭두각시,?,หุ่นกระบอก,?,?,?,?,?,?,?,?,?,?
 rhinestone,страз,?,strass,strass,strass,Strass,страз,страз,süs taşı,?,rhinestone,水钻,ラインストーン,큐빅,đá đính,เพชรเทียม,?,?,?,?,?,?,?,?,?,?
-screen,экран,pantalla,écran,?,schermo,Bildschirm,екран,экран,ekran,layar,screen,屏幕,画面,화면,màn hình,จอ,?,?,?,?,?,?,?,?,?,?
+screen,экран,pantalla,écran,tela,schermo,Bildschirm,екран,экран,ekran,layar,screen,屏幕,画面,화면,màn hình,จอ,شاشة,?,?,?,?,?,पडदा,?,?,?
 scribble,каракули,?,gribouillis,?,scarabocchi,Gekritzel,каракулі,каракулі,karalama,coretan,?,涂鸦,落書き,낙서,nét nguệch ngoạc,ลายมือขยุกขยิก,?,?,?,?,?,?,?,?,?,?
-seed beads,бисер,abalorios,perles de rocaille,?,perline,?,бісер,бісер,?,?,?,米珠,ビーズ,비즈,hạt cườm,ลูกปัด,?,?,?,?,?,?,?,?,?,?
-short story,рассказ,?,?,conto,racconto,Erzählung,оповідання,апавяданне,?,?,?,短篇小说,短編小説,단편 소설,truyện ngắn,เรื่องสั้น,?,?,?,?,?,?,?,?,?,?
-show,шоу,show,show,show,show,Show,шоу,?,?,acara,?,表演,ショー,쇼,show,โชว์,?,?,?,?,?,?,?,?,?,?
-spectator,зритель,espectador,spectateur,espectador,spettatore,Zuschauer,глядач,гледач,seyirci,penonton,manonood,观众,観客,관객,khán giả,ผู้ชม,?,?,?,?,?,?,?,?,?,?
-spotlight,прожектор,foco,spot,?,?,Scheinwerfer,прожектор,пражэктар,?,?,spotlight,聚光灯,スポットライト,스포트라이트,đèn chiếu,สปอตไลต์,?,?,?,?,?,?,?,?,?,?
+short story,рассказ,cuento,récit,conto,racconto,Erzählung,оповідання,апавяданне,?,kisah,?,短篇小说,短編小説,단편 소설,truyện ngắn,เรื่องสั้น,حكاية,?,کہانی,hadithi,কাহিনী,कहानी,गोष्ट,ਕਹਾਣੀ,கதை,కథ
+show,шоу,show,show,show,show,Show,шоу,шоу,gösteri,acara,?,表演,ショー,쇼,show,โชว์,عرض,نمایش,?,shoo,?,?,?,?,?,?
+spectator,зритель,espectador,spectateur,espectador,spettatore,Zuschauer,глядач,гледач,seyirci,penonton,manonood,观众,観客,관객,khán giả,ผู้ชม,?,?,?,?,?,दर्शक,?,?,பார்வையாளர்,?
+spotlight,прожектор,foco,spot,lâmpada,riflettore,Scheinwerfer,прожектор,пражэктар,?,?,spotlight,聚光灯,スポットライト,스포트라이트,đèn chiếu,สปอตไลต์,?,?,?,?,?,?,?,?,?,?
 square,квадрат,cuadrado,carré,quadrado,quadrato,Quadrat,квадрат,квадрат,kare,persegi,parisukat,正方形,正方形,정사각형,hình vuông,สี่เหลี่ยมจัตุรัส,ميدان,?,?,?,?,?,?,?,?,?
 stand,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-statue,статуя,estatua,statue,estátua,statua,Standbild,статуя,статуя,heykel,patung,estatwa,雕像,彫像,동상,bức tượng,รูปปั้น,?,?,?,?,?,प्रतिमा,?,?,?,?
-stilts,ходули,zancos,échasses,pernas de pau,trampoli,Stelzen,ходулі,хадулі,tahta bacak,egrang,?,高跷,竹馬,죽마,cà kheo,ไม้ต่อขา,?,?,?,?,?,?,?,?,?,?
+statue,статуя,estatua,statue,estátua,statua,Standbild,статуя,статуя,heykel,patung,estatwa,雕像,彫像,동상,bức tượng,รูปปั้น,تمثال,تندیس,?,sanamu,?,प्रतिमा,?,ਬੁੱਤ,சிலை,ప్రతిమ
 strongman,силач,forzudo,?,forte,forzuto,Kraftprotz,силач,сілач,güçlü adam,pria kuat,?,大力士,力持ち,장사,lực sĩ,จอมพลัง,?,?,?,?,?,?,?,?,?,?
-superhero,супергерой,superhéroe,super-héros,super-herói,supereroe,Superheld,супергерой,супергерой,süper kahraman,?,superhero,超级英雄,スーパーヒーロー,슈퍼히어로,siêu anh hùng,ซูเปอร์ฮีโร่,?,?,?,?,?,?,?,?,?,?
-tape measure,сантиметр,cinta métrica,mètre ruban,?,?,Maßband,?,?,?,meteran,?,软尺,メジャー,줄자,thước dây,สายวัด,?,?,?,?,?,?,?,?,?,?
+superhero,супергерой,superhéroe,super-héros,super-herói,supereroe,Superheld,супергерой,супергерой,süper kahraman,pahlawan super,superhero,超级英雄,スーパーヒーロー,슈퍼히어로,siêu anh hùng,ซูเปอร์ฮีโร่,بطل خارق,ابرقهرمان,سپر ہیرو,shujaa,সুপারহিরো,सुपरहीरो,सुपरहिरो,?,சூப்பர்ஹீரோ,సూపర్‌హీరో
+tape measure,сантиметр,cinta métrica,mètre ruban,?,?,Maßband,сантиметр,сантыметр,?,meteran,?,软尺,メジャー,줄자,thước dây,สายวัด,?,?,?,?,?,?,?,?,?,?
 title,название,título,titre,título,titolo,Titel,назва,назва,ad,judul,pamagat,名称,タイトル,제목,tên,ชื่อเรื่อง,?,?,?,?,?,?,?,?,?,?
-trumpet,?,trompeta,trompette,trompete,tromba,Trompete,труба,труба,trompet,trompet,trumpeta,小号,トランペット,트럼펫,kèn trumpet,ทรัมเป็ต,بوق,ترومپت,ٹرمپٹ,tarumbeta,ভেঁপু,तुरही,ट्रॅम्फेट,ਬਿਗਲ,டிரம்பட்,ట్రంపెట్
-tutu,пачка,tutú,tutu,tutu,tutù,Tutu,пачка,пачка,tütü,?,tutu,芭蕾舞裙,チュチュ,튀튀,váy ba lê,กระโปรงบัลเลต์,?,?,?,?,?,?,?,?,?,?
-video,видео,vídeo,vidéo,vídeo,video,Video,відео,відэа,video,video,video,视频,動画,동영상,video,วิดีโอ,?,?,?,?,?,?,?,?,?,?
+video,видео,vídeo,vidéo,vídeo,video,Video,відео,відэа,video,video,video,视频,動画,동영상,video,วิดีโอ,فيديو,?,?,?,ভিডিও,?,?,?,?,?
 watercolor,акварель,acuarela,aquarelle,aquarela,acquerello,Aquarell,акварель,акварэль,?,cat air,watercolor,水彩,水彩,수채화,màu nước,สีน้ำ,?,?,?,?,?,?,?,?,?,?
-wig,парик,peluca,perruque,peruca,parrucca,Perücke,перука,парык,peruk,?,?,假发,かつら,가발,tóc giả,วิก,باروكة,?,?,?,?,?,?,?,?,?
-wire,проволока,alambre,fil de fer,fio,filo di ferro,Draht,дріт,?,tel,kawat,?,铁丝,針金,철사,dây thép,ลวด,?,?,?,?,?,?,?,?,?,?
-word,слово,palabra,mot,palavra,parola,Wort,слово,слова,kelime,kata,salita,词,言葉,단어,từ,คำ,?,?,?,?,?,?,?,?,?,?
-writer,писатель,escritor,écrivain,autor,autore,Autor,автор,аўтар,yazar,pengarang,manunulat,作家,作家,작가,nhà văn,นักเขียน,كاتب,?,?,?,লেখক,लेखक,लेखक,?,?,?
+wire,проволока,alambre,fil de fer,fio,filo di ferro,Draht,дріт,дрот,tel,kawat,?,铁丝,針金,철사,dây thép,ลวด,سلك,?,تار,waya,তার,तार,?,?,கம்பி,?
+word,слово,palabra,mot,palavra,parola,Wort,слово,слова,kelime,kata,salita,词,言葉,단어,từ,คำ,كلمة,واژه,کلمہ,neno,শব্দ,शब्द,शब्द,ਸ਼ਬਦ,சொல்,పదము
+writer,писатель,escritor,écrivain,autor,autore,Autor,автор,аўтар,yazar,pengarang,manunulat,作家,作家,작가,nhà văn,นักเขียน,كاتب,نویسنده,مصنف,?,লেখক,लेखक,लेखक,?,நூலாசிரியர்,?

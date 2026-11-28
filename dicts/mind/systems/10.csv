@@ -1,22 +1,42 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-benefit,польза,provecho,bienfait,proveito,vantaggio,Nutzen,користь,карысць,?,manfaat,pakinabang,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-capacity,вместимость,capacidad,capacité,capacidade,capacità,Kapazität,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+benefit,польза,provecho,bienfait,proveito,vantaggio,Nutzen,користь,карысць,?,manfaat,pakinabang,?,利益,?,?,?,?,?,فائدہ,?,?,हित,?,?,?,?
+capacity,вместимость,capacidad,capacité,capacidade,capacità,Kapazität,?,умяшчальнасць,?,?,?,?,容量,?,?,?,?,?,?,?,?,सामर्थ्य,?,?,?,?
 catch,подвох,trampa,piège,pegadinha,trabocchetto,Haken,підступ,падвох,?,jebakan,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cell,ячейка,célula,cellule,célula,cellula,Zelle,?,?,hücre,?,?,细胞,細胞,?,?,?,خلية,?,?,?,?,?,?,?,?,?
+cause,причина,causa,cause,causa,causa,Ursache,причина,прычына,?,sebab,sanhi,原因,原因,원인,nguyên nhân,สาเหตุ,سبب,علت,وجہ,sababu,কারণ,कारण,कारण,ਕਾਰਨ,காரணம்,కారణం
+cell,ячейка,célula,cellule,célula,cellula,Zelle,осередок,ячэйка,hücre,sel,selula,细胞,細胞,세포,tế bào,เซลล์,خلية,سلول,خلیہ,seli,?,कोशिका,?,?,?,కణము
+chance,случайность,casualidad,hasard,acaso,caso,Zufall,випадковість,выпадковасць,?,keacakan,pagkakataon,偶然,偶然,우연,?,ความบังเอิญ,صدفة,شانس,اتفاق,bahati,দৈবক্রম,भाग्य,आकस्मिकता,ਇਤਫ਼ਾਕ,தற்செயல்,యాదృచ్ఛికత
 channel,?,?,?,?,?,?,?,?,?,?,?,沟渠,仲介物,?,?,?,?,?,برہا,?,নালা,नाला,नाला,ਨਾਲਾ,சாக்கடை,కాలువ
-cheat sheet,шпаргалка,chuleta,antisèche,cola,bigino,Spickzettel,шпаргалка,шпаргалка,?,contekan,cheat sheet,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-doubling,удвоение,duplicación,doublement,duplicação,raddoppio,Verdopplung,подвоєння,?,?,penggandaan,pagdodoble,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-group,?,grupo,groupe,grupo,gruppo,Gruppe,група,група,?,golongan,?,团体,群,?,?,?,?,?,?,?,?,?,?,?,?,?
-index,?,?,?,?,?,?,індекс,індэкс,indeks,?,?,指数,インデックス,?,?,?,?,?,?,?,?,?,?,?,?,?
+chaos,хаос,caos,chaos,caos,caos,Chaos,хаос,хаос,kaos,kekacauan,kaguluhan,混乱,混沌,혼돈,hỗn loạn,ความโกลาหล,فوضى,آشوب,افراتفری,?,বিশৃঙ্খলা,अराजकता,गोंधळ,ਹਫੜਾ-ਦਫੜੀ,குழப்பம்,గందరగోళం
+condition,условие,condición,condition,condição,condizione,Bedingung,умова,умова,şart,syarat,kondisyon,条件,条件,조건,điều kiện,เงื่อนไข,شرط,شرط,شرط,sharti,শর্ত,शर्त,अट,ਸ਼ਰਤ,நிபந்தனை,పరిస్థితి
+connection,связь,conexión,liaison,conexão,collegamento,Verbindung,зв’язок,сувязь,bağlantı,hubungan,?,联系,つながり,연결,?,การเชื่อมต่อ,اتصال,ارتباط,تعلق,muunganisho,সংযোগ,संबंध,संबंध,?,இணைப்பு,సంబంధం
+cycle,круговорот,ciclo,cycle,ciclo,ciclo,Kreislauf,кругообіг,кругаварот,döngü,siklus,siklo,循环,循環,순환,vòng tuần hoàn,วัฏจักร,دورة,چرخه,چکر,mzunguko,চক্র,चक्र,चक्र,?,?,చక్రం
+development,развитие,desarrollo,développement,desenvolvimento,sviluppo,Entwicklung,розвиток,развіццё,gelişim,perkembangan,pag-unlad,发展,発展,발전,?,การพัฒนา,تطور,رشد,نشوونما,ukuaji,বিকাশ,विकास,विकास,ਵਿਕਾਸ,வளர்ச்சி,అభివృద్ధి
+diagram,схема,esquema,schéma,esquema,schema,Schema,схема,схема,şema,skema,balangkas,示意图,図,도식,sơ đồ,แผนผัง,مخطط,طرح,?,?,নকশা,ख़ाका,आराखडा,ਖ਼ਾਕਾ,வரைபடம்,?
+doubling,удвоение,duplicación,doublement,duplicação,raddoppio,Verdopplung,подвоєння,удваенне,?,penggandaan,pagdodoble,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+element,элемент,elemento,élément,elemento,elemento,Element,елемент,элемент,element,unsur,elemento,元素,元素,원소,nguyên tố,ธาตุ,عنصر,عنصر,عنصر,elementi,মৌল,तत्व,?,ਤੱਤ,தனிமம்,మూలకం
 instruction,?,instrucción,instruction,instrução,istruzione,?,інструкція,?,?,arahan,?,?,?,?,?,?,?,?,?,?,কমাণ্ড,कमांड,?,ਕਮਾਂਡ,?,?
-leap,скачок,salto,saut,salto,salto,Sprung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-method,способ,método,méthode,método,metodo,Methode,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-network,?,red,réseau,emissora,rete,Netzwerk,мережа,сетка,?,jaringan,kalambatan,网络,ネットワーク,웹,mạng,?,شبكة,شبکه,جال,mtandao,জাল,जाल,जाळे,ਨੈੱਟਵਰਕ,வலைப்பின்னல்,వల
+layer,слой,capa,couche,camada,strato,Schicht,шар,слой,katman,lapisan,patong,层,層,층,lớp,ชั้น,طبقة,لایه,تہ,tabaka,স্তর,परत,थर,ਪਰਤ,அடுக்கு,పొర
+leap,скачок,salto,saut,salto,salto,Sprung,стрибок,скок,?,?,?,?,?,?,?,?,?,?,چھلانگ,?,?,छलाँग,?,?,?,?
+limit,предел,límite,limite,limite,limite,Grenze,межа,мяжа,sınır,batas,hangganan,极限,限界,한계,giới hạn,ขีดจำกัด,حد,حد,حد,kikomo,সীমা,सीमा,मर्यादा,ਹੱਦ,எல்லை,పరిమితి
+link,звено,eslabón,maillon,elo,anello,Glied,ланка,звяно,halka,mata rantai,kawing,环节,輪,고리,mắt xích,?,حلقة,حلقه,کڑی,kiungo,কড়া,कड़ी,दुवा,ਕੜੀ,கண்ணி,లంకె
+mechanism,механизм,mecanismo,mécanisme,mecanismo,meccanismo,Mechanismus,механізм,механізм,mekanizma,mekanisme,mekanismo,机械,システム,?,?,กลไก,آلية,سازوکار,میکانزم,?,?,तंत्र,यंत्रणा,ਤੰਤਰ,பொறிமுறை,యంత్రాంగం
+method,способ,método,méthode,método,metodo,Methode,спосіб,спосаб,?,?,?,?,?,?,?,วิธี,طريقة,روش,طریقہ,?,রীতি,तरीक़ा,पद्धत,?,?,?
+model,модель,modelo,modèle,modelo,modello,Modell,модель,мадэль,model,model,modelo,模型,模型,모형,mô hình,แบบจำลอง,نموذج,مدل,ماڈل,?,মডেল,मॉडल,मॉडेल,ਮਾਡਲ,?,మోడల్
 option,вариант,opción,option,opção,opzione,Variante,варіант,варыянт,?,?,opsyon,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 overflow,переполнение,desbordamiento,débordement,transbordamento,traboccamento,Überlauf,переповнення,перапаўненне,?,luapan,overflow,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+phase,фаза,fase,phase,fase,fase,Phase,фаза,фаза,evre,fase,yugto,阶段,段階,?,?,เฟส,طور,فاز,فیز,awamu,দশা,कला,कला,?,கட்டம்,కళ
 purpose,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-row,ряд,fila,rangée,fileira,fila,Reihe,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-sale,продажа,liquidación,liquidation,liquidação,liquidazione,Verkauf,?,?,?,?,?,拍卖,セール,?,?,?,?,?,?,?,?,?,?,?,?,?
+queue,очередь,cola,file,fila,fila,Schlange,черга,чарга,kuyruk,antrean,pila,排队,?,?,?,คิว,طابور,صف,?,?,?,कतार,रांग,?,வரிசை,?
+result,результат,resultado,résultat,resultado,risultato,Ergebnis,результат,вынік,sonuç,hasil,resulta,成绩,結果,결과,kết quả,?,النتيجة,نتیجه,نتیجہ,matokeo,ফলাফল,नतीजा,निकाल,ਨਤੀਜਾ,முடிவு,ఫలితం
+risk,риск,riesgo,risque,risco,rischio,Risiko,ризик,рызыка,risk,risiko,panganib,风险,リスク,위험,rủi ro,ความเสี่ยง,المخاطرة,ریسک,خطرہ,hatari,ঝুঁকি,जोखिम,धोका,?,ஆபத்து,రిస్క్
+rotation,вращение,rotación,rotation,rotação,rotazione,Drehung,обертання,вярчэнне,dönme,rotasi,pag-ikot,旋转,回転,회전,sự quay,การหมุน,دوران,چرخش,گردش,kuzunguka,ঘূর্ণন,घूर्णन,परिवलन,ਘੁੰਮਣ,?,భ్రమణం
+row,ряд,fila,rangée,fileira,fila,Reihe,низка,?,sıra,deret,?,?,?,줄,?,?,صف,سطر,?,safu,?,पंक्ति,ओळ,?,வரிசை,వరుస
+sale,продажа,liquidación,liquidation,liquidação,liquidazione,Verkauf,продажа,продаж,?,?,?,拍卖,セール,?,?,?,?,?,?,?,?,?,?,?,?,?
 scheme,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-spread,распространение,propagación,diffusion,propagação,diffusione,Verbreitung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+spread,распространение,propagación,diffusion,propagação,diffusione,Verbreitung,поширення,распаўсюджванне,?,?,?,?,拡散,?,?,?,?,?,پھیلاو,?,?,?,?,?,?,?
+stage,этап,etapa,étape,etapa,tappa,Etappe,етап,этап,etap,tahap,yugto,?,ステージ,?,chặng,?,المرحلة,مرحله,مرحلہ,hatua,পর্যায়,चरण,टप्पा,ਪੜਾਅ,கட்டம்,దశ
+strategy,стратегия,estrategia,stratégie,estratégia,strategia,Strategie,стратегія,стратэгія,strateji,strategi,estratehiya,策略,戦略,전략,chiến lược,กลยุทธ์,إستراتيجية,راهبرد,?,mbinu,?,रणनीति,रणनीती,?,?,?
+supply,запас,reserva,réserve,reserva,scorta,Vorrat,запас,запас,arz,persediaan,suplay,储备,備蓄,공급,dự trữ,เสบียง,مخزون,ذخیره,ذخیرہ,akiba,স্টক,भंडार,साठा,ਭੰਡਾਰ,கையிருப்பு,నిల్వ
+system,система,sistema,système,sistema,sistema,System,система,сістэма,sistem,sistem,sistema,系统,システム,시스템,hệ thống,ระบบ,نظام,سیستم,نظام,mfumo,ব্যবস্থা,प्रणाली,प्रणाली,ਪ੍ਰਣਾਲੀ,அமைப்பு,వ్యవస్థ
+tactics,тактика,táctica,tactique,tática,tattica,Taktik,тактика,тактыка,taktik,taktik,taktika,战术,戦術,전술,chiến thuật,?,التكتيك,تاکتیک,حکمت عملی,mbinu,কৌশল,रणनीति,डावपेच,ਰਣਨੀਤੀ,உத்தி,వ్యూహం
 web,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?

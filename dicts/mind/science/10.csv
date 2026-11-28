@@ -1,44 +1,57 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-acid,кислота,ácido,acide,ácido,acido,Säure,кислота,?,?,?,?,酸,酸,산,axit,กรด,حامض,?,?,?,?,अम्ल,?,?,?,?
-addition,сложение,suma,addition,adição,addizione,Addition,?,?,?,?,?,加法,足し算,덧셈,phép cộng,การบวก,?,?,?,?,?,?,?,?,?,?
-arithmetic,арифметика,aritmética,arithmétique,aritmética,aritmetica,Arithmetik,?,?,?,aritmetika,?,算术,算数,산수,số học,เลขคณิต,حساب,?,?,?,?,अंकगणित,?,?,?,అంకగణితం
+acceleration,ускорение,aceleración,accélération,aceleração,accelerazione,Beschleunigung,прискорення,паскарэнне,ivme,percepatan,?,加速度,加速度,?,gia tốc,ความเร่ง,تسارع,شتاب,اسراع,mchapuko,ত্বরণ,त्वरण,त्वरण,ਪ੍ਰਵੇਗ,முடுக்கம்,త్వరణం
+acid,кислота,ácido,acide,ácido,acido,Säure,кислота,кіслата,asit,asam,?,酸,酸,산,axit,กรด,حامض,اسید,تیزاب,?,?,अम्ल,?,?,அமிலம்,ఆమ్లము
+amber,янтарь,ámbar,ambre,âmbar,ambra,Bernstein,бурштин,бурштын,kehribar,ambar,amber,琥珀,琥珀,호박,hổ phách,อำพัน,كهرمان,کهربا,کہربا,kaharabu,তৃণমণি,तृणमणि,तृणमणी,?,அம்பர்,అంబర్
+astronomy,астрономия,astronomía,astronomie,astronomia,astronomia,Astronomie,астрономія,астраномія,astronomi,astronomi,astronomiya,天文学,天文学,천문학,thiên văn học,ดาราศาสตร์,علم الفلك,ستاره‌شناسی,فلکیات,falaki,জ্যোতির্বিজ্ঞান,खगोलशास्त्र,खगोलशास्त्र,ਖਗੋਲ ਵਿਗਿਆਨ,வானியல்,ఖగోళశాస్త్రం
+atom,атом,átomo,atome,átomo,atomo,Atom,атом,атам,atom,atom,atomo,原子,原子,원자,nguyên tử,อะตอม,ذرة,اتم,ایٹم,atomi,পরমাণু,परमाणु,अणू,ਪਰਮਾਣੂ,அணு,పరమాణువు
+bacterium,бактерия,bacteria,bactérie,bactéria,batterio,Bakterie,бактерія,бактэрыя,bakteri,bakteri,bakterya,细菌,細菌,세균,vi khuẩn,แบคทีเรีย,بكتيريا,باکتری,بیکٹیریا,bakteria,ব্যাকটেরিয়া,बैक्टीरिया,जीवाणू,ਬੈਕਟੀਰੀਆ,பாக்டீரியா,బ్యాక్టీరియా
+calcium,кальций,calcio,calcium,cálcio,calcio,Kalzium,кальцій,кальцый,kalsiyum,kalsium,?,钙,カルシウム,칼슘,canxi,แคลเซียม,كالسيوم,کلسیم,کیلشیم,kalsiamu,ক্যালসিয়াম,कैल्शियम,कॅल्शियम,ਕੈਲਸ਼ੀਅਮ,கால்சியம்,కాల్షియం
 candlelight,?,?,chandelle,?,?,Kerzenlicht,?,?,?,?,?,烛光,キャンドルライト,촛불,?,?,?,?,?,?,?,?,?,?,?,?
-cleanser,?,?,?,?,detergente,?,?,?,?,?,?,清洁剂,洗剤,?,?,?,?,?,?,?,?,?,?,?,?,?
-difference,разность,diferencia,différend,diferença,differenza,Differenz,?,?,?,?,?,差,差,차,hiệu,ผลต่าง,?,?,?,?,?,?,?,?,?,?
-digit,цифра,cifra,chiffre,dígito,cifra,Ziffer,?,?,?,?,?,数字,数字,숫자,chữ số,ตัวเลข,?,رقم,?,?,?,?,?,?,?,?
+cleanser,очиститель,?,?,?,detergente,?,?,ачышчальнік,?,?,?,清洁剂,洗剤,?,?,?,?,?,?,?,?,?,?,?,?,?
+clone,клон,clon,clone,clone,clone,Klon,клон,клон,klon,klon,clone,克隆人,クローン,클론,?,โคลน,مستنسخ,کلون,کلون,kloni,ক্লোন,क्लोन,क्लोन,ਕਲੋਨ,குளோன்,క్లోన్
+combustion,горение,combustión,combustion,combustão,combustione,Verbrennung,горіння,гарэнне,yanma,pembakaran,pagkasunog,燃烧,燃焼,연소,sự cháy,การเผาไหม้,احتراق,احتراق,احتراق,?,দহন,दहन,ज्वलन,?,எரிதல்,దహనం
+copper,медь,cobre,cuivre,cobre,rame,Kupfer,мідь,медзь,bakır,tembaga,tanso,铜,銅,구리,đồng,ทองแดง,نحاس,مس,تانبا,shaba,তামা,ताँबा,तांबे,ਤਾਂਬਾ,செம்பு,రాగి
+crude oil,нефть,petróleo,pétrole,petróleo,petrolio,Erdöl,нафта,нафта,petrol,minyak bumi,krudo,石油,石油,석유,dầu mỏ,น้ำมันดิบ,نفط,نفت,خام تیل,mafuta ghafi,অপরিশোধিত তেল,कच्चा तेल,कच्चे तेल,ਕੱਚਾ ਤੇਲ,கச்சா எண்ணெய்,?
+crystal,кристалл,cristal,cristal,cristal,cristallo,Kristall,кристал,крышталь,kristal,kristal,kristal,水晶,結晶,결정,tinh thể,ผลึก,بلورة,بلور,کرسٹل,fuwele,স্ফটিক,क्रिस्टल,स्फटिक,ਬਲੌਰ,படிகம்,స్ఫటికం
+discovery,открытие,descubrimiento,découverte,descoberta,scoperta,Entdeckung,відкриття,адкрыццё,keşif,?,?,发现,発見,발견,khám phá,การค้นพบ,اكتشاف,کشف,دریافت,ugunduzi,আবিষ্কার,खोज,शोध,?,?,?
 dishwater,?,?,?,?,broda,?,?,?,?,?,?,洗碗水,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-division,деление,división,division,divisão,divisione,Division,?,?,?,?,?,除法,割り算,나눗셈,phép chia,การหาร,?,?,?,?,?,?,?,?,?,?
 earwax,?,cerumen,cérumen,?,cerume,Ohrenschmalz,?,?,?,curek,tutuli,耳屎,耳垢,귀지,ráy,ขี้หู,صملاخ,?,?,?,কর্ণমল,कनमैल,मळ,?,காதுகுரும்பி,గుబిలి
-elasticity,упругость,elasticidad,élasticité,elasticidade,elasticità,Elastizität,?,?,?,?,?,弹性,弾性,탄성,độ đàn hồi,ความยืดหยุ่น,?,?,?,?,?,?,?,?,?,?
-face,грань,cara,face,cara,faccia,Angesicht,обличчя,твар,yüz,muka,?,面,面,면,mặt,หน้า,وجه,?,?,?,মুখ,चेहरा,चेहरा,ਮੂੰਹ,முகம்,?
-factor,множитель,factor,facteur,fator,fattore,Faktor,?,?,?,?,?,因数,因数,인수,thừa số,ตัวประกอบ,?,?,?,?,?,?,?,?,?,?
-fraction,дробь,fracción,fraction,fração,frazione,Bruch,?,?,?,?,?,分数,分数,분수,phân số,เศษส่วน,?,کسر,?,?,?,?,?,?,?,?
+ecology,экология,ecología,écologie,ecologia,ecologia,Ökologie,екологія,экалогія,ekoloji,ekologi,ekolohiya,生态,生態学,생태학,sinh thái học,นิเวศวิทยา,علم البيئة,بوم‌شناسی,ماحولیات,ikolojia,বাস্তুবিদ্যা,पारिस्थितिकी,?,ਪਰਿਸਥਿਤੀ ਵਿਗਿਆਨ,சூழலியல்,జీవావరణ శాస్త్రం
+elasticity,упругость,elasticidad,élasticité,elasticidade,elasticità,Elastizität,?,пругкасць,esneklik,?,?,弹性,弾性,탄성,độ đàn hồi,ความยืดหยุ่น,?,?,لچک,?,?,लचक,?,?,?,?
+evaporation,испарение,evaporación,évaporation,evaporação,evaporazione,Verdunstung,випаровування,выпарэнне,buharlaşma,penguapan,pagsingaw,蒸发,蒸発,증발,?,การระเหย,تبخر,تبخیر,تبخیر,mvukizo,বাষ্পীভবন,वाष्पीकरण,बाष्पीभवन,ਵਾਸ਼ਪੀਕਰਨ,ஆவியாதல்,బాష్పీభవనం
+experiment,эксперимент,experimento,expérience,experimento,esperimento,Experiment,експеримент,эксперымент,deney,percobaan,eksperimento,实验,実験,실험,thí nghiệm,การทดลอง,تجربة,آزمایش,تجربہ,jaribio,পরীক্ষা,प्रयोग,प्रयोग,ਪ੍ਰਯੋਗ,சோதனை,ప్రయోగం
+face,грань,cara,face,cara,faccia,Angesicht,обличчя,твар,yüz,muka,mukha,面,面,면,mặt,หน้า,وجه,صورت,چہرہ,uso,মুখ,चेहरा,चेहरा,ਮੂੰਹ,முகம்,ముఖము
+flask,колба,matraz,fiole,frasco,beuta,Kolben,колба,колба,?,labu,?,?,フラスコ,플라스크,bình cầu,?,قارورة,?,?,?,?,?,?,?,?,?
 freshwater,?,?,?,?,?,?,?,?,?,?,?,淡水,淡水,민물,?,?,?,?,?,?,?,?,?,?,?,?
 grease,?,grasa,graisse,?,grasso,Fett,?,?,?,?,grasa,润滑油,グリース,?,?,จาระบี,شحم,?,گریس,grisi,?,ग्रीस,?,ਗਰੀਸ,?,?
-hexagon,шестиугольник,hexágono,hexagone,hexágono,esagono,Sechseck,?,?,altıgen,?,?,六边形,六角形,육각형,hình lục giác,รูปหกเหลี่ยม,?,?,?,?,ষড়ভুজ,?,?,?,?,?
-hundred,сотня,centena,centaine,centena,centinaio,Hundert,?,?,?,?,?,一百,百,백,trăm,ร้อย,?,?,?,?,?,?,?,?,?,?
-lamplight,?,?,?,?,lume,?,?,?,?,?,?,灯光,?,등광,?,?,?,?,?,?,?,?,?,?,?,?
-line segment,отрезок,segmento,segment,segmento,segmento,Strecke,?,?,?,?,?,线段,線分,선분,đoạn thẳng,ส่วนของเส้นตรง,?,?,?,?,?,?,?,?,?,?
-liter,литр,litro,litre,litro,litro,Liter,літр,?,?,?,?,升,リットル,리터,lít,ลิตร,?,?,?,?,?,?,?,?,?,?
-maximum,максимум,máximo,maximum,máximo,massimo,Maximum,?,?,?,?,?,最大值,最大値,최댓값,giá trị lớn nhất,ค่าสูงสุด,?,?,?,?,?,?,?,?,?,?
-melting,плавление,fusión,fusion,fusão,fusione,Schmelzen,?,?,?,?,?,熔化,融解,융해,nóng chảy,การหลอมเหลว,?,?,?,?,?,?,?,?,?,?
-minimum,минимум,mínimo,minimum,mínimo,minimo,Minimum,?,?,?,?,?,最小值,最小値,최솟값,giá trị nhỏ nhất,ค่าต่ำสุด,?,?,?,?,?,?,?,?,?,?
-minus,минус,menos,moins,subtração,sottrazione,Minus,мінус,?,eksi,kurang,minus,减号,マイナス,마이너스,dấu trừ,เครื่องหมายลบ,?,تفریق,منفی,kutoa,বিয়োগ,ऋण,वजा,ਘਟਾਓ,?,తీసివేత
-multiplication,умножение,multiplicación,multiplication,multiplicação,moltiplicazione,Multiplikation,?,?,?,?,?,乘法,掛け算,곱셈,phép nhân,การคูณ,ضرب,ضرب,?,?,?,?,?,?,?,?
-perimeter,периметр,perímetro,périmètre,perímetro,perimetro,Umfang,?,?,?,?,?,周长,周の長さ,둘레,chu vi,เส้นรอบรูป,?,?,?,?,?,?,?,?,?,?
-plus,плюс,más,addition,adição,addizione,Addition,?,?,?,?,?,加号,プラス,플러스,dấu cộng,เครื่องหมายบวก,?,?,?,?,?,?,?,?,?,కూడిక
-polygon,многоугольник,polígono,polygone,polígono,poligono,Vieleck,?,?,çokgen,?,?,多边形,多角形,다각형,đa giác,รูปหลายเหลี่ยม,مضلع,چندضلعی,?,?,?,?,?,?,?,?
-product,произведение,producto,produit,produto,prodotto,Produkt,?,?,?,?,?,积,積,곱,tích,ผลคูณ,?,?,?,?,?,?,?,?,?,?
-rainwater,?,?,?,?,?,Regenwasser,?,?,?,?,tubig-ulan,雨水,雨水,빗물,?,?,?,?,?,?,?,?,?,?,மழைநீர்,?
-rectangle,прямоугольник,rectángulo,rectangle,retângulo,rettangolo,Rechteck,?,?,dikdörtgen,?,?,长方形,長方形,직사각형,hình chữ nhật,สี่เหลี่ยมผืนผ้า,مستطيل,مستطیل,?,?,?,आयत,?,?,?,?
-remainder,остаток,resto,reste,resto,resto,Rest,?,?,?,?,?,余数,余り,나머지,số dư,เศษ,?,?,?,?,?,?,?,?,?,?
-rounding,округление,redondeo,arrondi,arredondamento,arrotondamento,Rundung,?,?,?,?,?,四舍五入,四捨五入,반올림,làm tròn,การปัดเศษ,?,?,?,?,?,?,?,?,?,?
+helium,гелий,helio,hélium,hélio,elio,Helium,гелій,гелій,helyum,helium,helyo,氦,ヘリウム,헬륨,heli,ฮีเลียม,هيليوم,هلیوم,ہیلیم,heliamu,হিলিয়াম,हीलियम,हेलियम,ਹੀਲੀਅਮ,ஹீலியம்,హీలియం
+lamplight,свет лампы,?,?,?,lume,?,?,?,?,?,?,灯光,?,등광,?,?,?,?,?,?,?,?,?,?,?,?
+law,закон,ley,loi,lei,legge,Gesetz,закон,закон,yasa,hukum,batas,定律,法則,법칙,định luật,กฎ,قانون,قانون,قانون,sheria,আইন,नियम,नियम,ਨਿਯਮ,விதி,నియమం
+line segment,отрезок,segmento,segment,segmento,segmento,Strecke,відрізок,адрэзак,?,?,?,线段,線分,선분,đoạn thẳng,ส่วนของเส้นตรง,?,?,?,?,?,?,?,?,?,?
+maximum,максимум,máximo,maximum,máximo,massimo,Maximum,максимум,максімум,?,?,?,最大值,最大値,최댓값,giá trị lớn nhất,ค่าสูงสุด,?,?,?,?,?,?,?,?,?,?
+melting,плавление,fusión,fusion,fusão,fusione,Schmelzen,?,плаўленне,erime,?,?,熔化,融解,융해,nóng chảy,การหลอมเหลว,?,?,?,?,?,?,?,?,?,?
+minimum,минимум,mínimo,minimum,mínimo,minimo,Minimum,мінімум,мінімум,?,?,?,最小值,最小値,최솟값,giá trị nhỏ nhất,ค่าต่ำสุด,?,?,?,?,?,?,?,?,?,?
+mold,плесень,moho,moisissure,mofo,muffa,Schimmel,пліснява,цвіль,küf,kapang,amag,霉菌,カビ,곰팡이,nấm mốc,รา,عفن,کپک,پھپھوندی,ukungu,ছত্রাক,?,बुरशी,ਉੱਲੀ,பூஞ்சை,బూజు
+molecule,молекула,molécula,molécule,molécula,molecola,Molekül,молекула,малекула,molekül,molekul,molekula,分子,分子,분자,phân tử,โมเลกุล,جزيء,مولکول,سالمہ,molekuli,অণু,अणु,रेणू,ਅਣੂ,மூலக்கூறு,అణువు
+organism,организм,organismo,organisme,organismo,organismo,Organismus,організм,арганізм,organizma,organisme,organismo,生物体,生物,생물,sinh vật,สิ่งมีชีวิต,كائن حي,موجود زنده,جاندار,kiumbe hai,জীব,जीव,सजीव,ਜੀਵ,உயிரினம்,జీవి
+oxygen,кислород,oxígeno,oxygène,oxigênio,ossigeno,Sauerstoff,кисень,кісларод,oksijen,oksigen,oksiheno,氧气,酸素,산소,oxy,ออกซิเจน,أكسجين,اکسیژن,آکسیجن,oksijeni,অক্সিজেন,ऑक्सीजन,ऑक्सिजन,ਆਕਸੀਜਨ,ஆக்ஸிஜன்,ఆక్సిజన్
+pressure,давление,presión,pression,pressão,pressione,Druck,тиск,ціск,basınç,tekanan,presyon,压力,圧力,압력,áp suất,ความดัน,ضغط,فشار,دباؤ,shinikizo,চাপ,दबाव,दाब,ਦਬਾਅ,அழுத்தம்,పీడనం
+rainwater,дождевая вода,?,?,?,?,Regenwasser,?,?,?,?,tubig-ulan,雨水,雨水,빗물,?,?,?,?,?,?,?,?,?,?,மழைநீர்,?
+reactor,реактор,reactor,réacteur,reator,reattore,Reaktor,реактор,рэактар,reaktör,reaktor,reaktor,反应堆,原子炉,원자로,lò phản ứng,เครื่องปฏิกรณ์,مفاعل,?,ری ایکٹر,kinu,চুল্লি,रिएक्टर,अणुभट्टी,ਰਿਐਕਟਰ,உலை,రియాక్టర్
+research,исследование,investigación,exploration,pesquisa,esplorazione,Forschung,дослідження,даследаванне,araştırma,penelitian,pananaliksik,研究,研究,연구,nghiên cứu,การวิจัย,بحث علمي,پژوهش,تحقیق,utafiti,গবেষণা,शोध,संशोधन,ਖੋਜ,ஆராய்ச்சி,పరిశోధన
+resin,смола,resina,résine,resina,resina,Harz,смола,смала,reçine,getah,dagta,树脂,樹脂,송진,nhựa cây,ยางไม้,راتنج,صمغ,رال,utomvu,রজন,राल,राळ,ਰਾਲ,பிசின்,?
+rounding,округление,redondeo,arrondi,arredondamento,arrotondamento,Rundung,?,акругленне,?,?,?,四舍五入,四捨五入,반올림,làm tròn,การปัดเศษ,?,?,?,?,?,?,?,?,?,?
 seawater,?,salmuera,?,salmoura,?,Meerwasser,?,?,?,?,tubig-alat,海水,海水,바닷물,?,น้ำเค็ม,مضاض,?,?,?,?,?,?,?,கடல்நீர்,?
-seaweed,?,?,?,alga,alga,Tang,?,водарасць,?,?,damong-dagat,海带,海藻,해초,tảo biển,?,?,?,?,?,?,?,?,?,கடற்பாசி,?
-sector,сектор,sector,secteur,setor,settore,Sektor,?,?,?,?,?,扇形,扇形,부채꼴,hình quạt,เซกเตอร์,?,?,?,?,?,?,?,?,?,?
-solid,?,sólido,solide,sólido,solido,Festkörper,?,?,?,padat,siksin,固体,固体,고체,chất rắn,ของแข็ง,?,?,?,mango,কঠিন,ठोस,?,ਠੋਸ,திடம்,?
-solution,раствор,disolución,solution,solução,soluzione,Lösung,?,?,?,?,?,溶液,溶液,용액,dung dịch,สารละลาย,?,?,?,?,?,?,?,?,?,?
-subtraction,вычитание,resta,soustraction,subtração,sottrazione,Subtraktion,?,?,?,?,?,减法,引き算,뺄셈,phép trừ,การลบ,?,?,?,?,?,?,?,?,?,?
-table,таблица,mesa,table,mesa,tavola,Tabelle,стіл,стол,masa,meja,?,表格,表,표,bảng,ตาราง,منضدة,?,?,?,?,मेज़,मेज,?,?,బల్ల
-third,треть,tercio,tiers,terço,terzo,Drittel,?,?,?,?,?,三分之一,三分の一,3분의 1,một phần ba,หนึ่งในสาม,?,?,?,?,?,?,?,?,?,?
-vapor,?,vapor,?,?,gas,?,?,папар,?,?,?,蒸气,蒸気,?,?,ไอ,?,?,?,?,?,?,?,?,?,?
+seaweed,водоросль,?,?,alga,alga,Tang,?,водарасць,?,?,damong-dagat,海带,海藻,해초,tảo biển,?,?,?,?,?,?,?,?,?,கடற்பாசி,?
+sector,сектор,sector,secteur,setor,settore,Sektor,сектор,сектар,?,?,?,扇形,扇形,부채꼴,hình quạt,เซกเตอร์,?,?,?,?,?,?,?,?,?,?
+slush,слякоть,aguanieve,gadoue,neve derretida,fanghiglia,Matsch,сльота,слота,sulu kar,salju becek,putik,泥泞,ぬかるみ,진창,bùn lầy,โคลนเลน,?,?,کیچڑ,?,কাদা,कीचड़,चिखल,ਚਿੱਕੜ,?,?
+solid,твёрдое тело,sólido,solide,sólido,solido,Festkörper,?,?,?,padat,siksin,固体,固体,고체,chất rắn,ของแข็ง,?,?,?,mango,কঠিন,ठोस,?,ਠੋਸ,திடம்,?
+solution,раствор,disolución,solution,solução,soluzione,Lösung,?,росчын,çözelti,larutan,?,溶液,溶液,용액,dung dịch,สารละลาย,?,?,?,?,?,घोल,?,?,?,?
+speed,скорость,velocidad,vitesse,velocidade,velocità,Geschwindigkeit,швидкість,хуткасць,hız,kecepatan,bilis,速度,速度,속도,tốc độ,ความเร็ว,سرعة,سرعت,رفتار,kasi,গতি,गति,वेग,ਰਫ਼ਤਾਰ,வேகம்,వేగం
+stamen,тычинка,estambre,étamine,estame,stame,Staubblatt,тичинка,тычынка,ercik,benang sari,?,雄蕊,雄しべ,수술,nhị hoa,เกสรตัวผู้,سداة,پرچم,?,?,পুংকেশর,पुंकेसर,पुंकेसर,ਪੁੰਕੇਸਰ,மகரந்தத்தாள்,కేసరం
+surgery,хирургия,cirugía,chirurgie,cirurgia,chirurgia,Chirurgie,хірургія,хірургія,cerrahi,?,?,外科学,外科,외과,?,?,جراحة,?,?,?,?,?,?,?,?,?
+temperature,температура,temperatura,température,temperatura,temperatura,Temperatur,температура,тэмпература,sıcaklık,suhu,temperatura,温度,温度,온도,nhiệt độ,อุณหภูมิ,درجة الحرارة,دما,درجہ حرارت,?,তাপমাত্রা,तापमान,तापमान,ਤਾਪਮਾਨ,வெப்பநிலை,ఉష్ణోగ్రత
+test tube,пробирка,tubo de ensayo,éprouvette,tubo de ensaio,provetta,Reagenzglas,пробірка,прабірка,deney tüpü,tabung reaksi,test tube,试管,試験管,시험관,ống nghiệm,หลอดทดลอง,أنبوب اختبار,لوله آزمایشگاه,ٹیسٹ ٹیوب,-,?,?,?,?,?,?
+ultraviolet,ультрафиолет,ultravioleta,ultraviolet,ultravioleta,ultravioletto,Ultraviolett,ультрафіолет,ультрафіялет,morötesi,ultraviolet,ultraviolet,紫外线,紫外線,자외선,tia cực tím,อัลตราไวโอเลต,أشعة فوق بنفسجية,فرابنفش,بالائے بنفشی,urujuanimno,অতিবেগুনি রশ্মি,पराबैंगनी,अतिनील,ਪਰਾਬੈਂਗਣੀ,புற ஊதா,అతినీలలోహితం
+vapor,?,vapor,vapeur,vapor,gas,?,?,папар,?,?,?,蒸气,蒸気,?,?,ไอ,?,?,?,?,?,?,?,?,?,?
+virus,вирус,virus,virus,vírus,virus,Virus,вірус,вірус,virüs,virus,virus,病毒,ウイルス,바이러스,?,ไวรัส,فيروس,ویروس,وائرس,virusi,ভাইরাস,वायरस,विषाणू,ਵਾਇਰਸ,வைரஸ்,వైరస్

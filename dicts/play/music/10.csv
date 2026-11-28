@@ -1,5 +1,48 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-band,группа,banda,groupe,banda,gruppo,Gruppe,?,?,?,?,?,乐队,バンド,밴드,?,?,?,?,?,?,?,?,?,?,?,?
-chorus,припев,estribillo,refrain,refrão,ritornello,Refrain,приспів,прыпеў,nakarat,?,koro,副歌,サビ,후렴,?,?,?,?,?,?,?,?,?,?,?,?
-ringtone,рингтон,tono de llamada,sonnerie,toque,suoneria,Klingelton,рингтон,рынгтон,?,nada dering,ringtone,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-rock,рок,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+anthem,гимн,himno,hymne,hino,inno,Hymne,гімн,гімн,marş,lagu kebangsaan,pambansang awit,国歌,国歌,국가,quốc ca,?,النشيد,سرود,ترانہ,wimbo wa taifa,জাতীয় সংগীত,गान,गीत,ਗੀਤ,கீதம்,గీతం
+applause,аплодисменты,aplausos,applaudissements,aplausos,applausi,Applaus,оплески,апладысменты,alkış,tepuk tangan,palakpakan,掌声,拍手,박수,tràng pháo tay,เสียงปรบมือ,تصفيق,?,تالیاں,makofi,করতালি,तालियाँ,टाळ्या,ਤਾੜੀਆਂ,கைதட்டல்,చప్పట్లు
+band,группа,banda,groupe,banda,gruppo,Gruppe,група,група,?,golongan,?,乐队,バンド,밴드,?,?,?,?,?,bendi,?,?,?,?,?,?
+barrel organ,шарманка,organillo,orgue de Barbarie,realejo,organetto,Drehorgel,шарманка,катрынка,laterna,organ putar,?,手摇风琴,手回しオルガン,손풍금,?,?,?,ارگ دستی,?,?,?,?,?,?,இசைப்பெட்டி,?
+bop,?,?,?,?,bop,?,?,?,?,?,?,?,ビバップ,?,?,?,?,?,?,?,?,?,?,?,?,?
+chapter,глава,capítulo,chapitre,capítulo,capitolo,Kapitel,розділ,раздзел,bölüm,bab,kabanata,章,章,장,chương,บท,فصل,فصل,باب,sura,?,अध्याय,?,?,அத்தியாயம்,?
+chime,?,gong,carillon,?,suoneria,?,?,малаток,?,?,?,钟,チャイム,?,?,?,?,?,?,?,?,?,?,?,?,?
+chord,аккорд,acorde,accord,acorde,accordo,Akkord,акорд,акорд,akor,kord,chord,和弦,コード,코드,hợp âm,คอร์ด,وتر,?,?,?,?,?,?,?,?,?
+choreography,хореография,coreografía,chorégraphie,coreografia,coreografia,Choreografie,хореографія,харэаграфія,koreografi,koreografi,koreograpiya,编舞,?,안무,?,การออกแบบท่าเต้น,?,طراحی رقص,کوریوگرافی,?,কোরিওগ্রাফি,?,नृत्यदिग्दर्शन,ਕੋਰੀਓਗ੍ਰਾਫੀ,நடன அமைப்பு,?
+chorus,припев,estribillo,refrain,refrão,ritornello,Refrain,приспів,прыпеў,nakarat,?,koro,副歌,サビ,후렴,hợp xướng,?,?,?,?,?,?,?,?,?,?,?
+composer,композитор,compositor,compositeur,compositor,compositore,Komponist,композитор,кампазітар,besteci,komposer,kompositor,作曲家,作曲者,작곡가,nhà soạn nhạc,?,ملحن,آهنگساز,?,mtungaji,?,?,?,?,?,?
+conductor,дирижёр,director de orquesta,chef d'orchestre,maestro,direttore d'orchestra,Dirigent,диригент,дырыжор,şef,dirigen,konduktor,指挥,指揮者,지휘자,nhạc trưởng,?,مدير,?,?,kondakta,?,?,?,?,?,?
+cymbals,тарелки,platillos,cymbales,pratos,piatti,Becken,тарілки,талеркі,zil,simbal,?,镲,シンバル,심벌즈,?,?,?,سنج,?,?,?,?,झांज,?,?,?
+ditty,частушка,copla,chansonnette,quadrinha,stornello,Spottlied,частівка,прыпеўка,mani,pantun,awiting-bayan,?,戯れ歌,타령,bài vè,เพลงพื้นบ้าน,?,?,لوک گیت,?,?,?,?,ਬੋਲੀ,?,?
+duet,дуэт,dúo,duo,dueto,duetto,Duett,дует,дуэт,düet,duet,duet,二重唱,デュエット,듀엣,song ca,การร้องคู่,?,?,?,?,?,?,?,?,?,?
+ensemble,ансамбль,conjunto,ensemble,conjunto,complesso,Ensemble,ансамбль,ансамбль,topluluk,ansambel,ensemble,乐团,アンサンブル,앙상블,đoàn nghệ thuật,วงดนตรี,?,?,?,?,?,?,?,?,?,?
+episode,эпизод,episodio,épisode,episódio,episodio,Episode,епізод,эпізод,bölüm,episode,episodyo,?,エピソード,에피소드,?,?,?,?,?,?,?,?,?,?,?,?
+excerpt,отрывок,fragmento,extrait,trecho,brano,Auszug,уривок,урывак,parça,?,sipi,片段,抜粋,발췌,?,?,?,?,?,?,?,?,?,?,?,?
+fanfare,фанфары,fanfarria,fanfare,fanfarra,fanfara,Fanfare,фанфари,фанфары,fanfar,fanfare,fanfare,号角,ファンファーレ,팡파르,?,?,?,شیپور,بگل,tarumbeta,?,तुरही,तुतारी,ਤੁਰ੍ਹੀ,?,?
+folksong,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+gusli,гусли,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+harmonica,-,armónica,harmonica,gaita,armonica,Mundharmonika,?,?,?,?,?,口琴,ハーモニカ,?,?,?,?,?,?,?,?,?,?,?,?,?
+instrument,?,instrumento,instrument,instrumento,strumento,Instrument,?,?,enstrüman,?,?,乐器,楽器,?,?,?,?,?,?,?,বাদ্যযন্ত্র,?,वाद्य,ਬਾਜਾ,இசைக்கருவி,వాద్యయంత్రములు
+jazz,джаз,jazz,jazz,jazz,jazz,Jazz,джаз,джаз,caz,jazz,jazz,爵士乐,ジャズ,재즈,nhạc jazz,แจ๊ส,جاز,?,?,?,?,जैज़,?,?,?,?
+jingle bell,бубенец,cascabel,grelot,guizo,sonaglio,Schelle,бубонець,бомка,çıngırak,giring-giring,?,铃铛,鈴,방울,lục lạc,กระดิ่ง,جلجل,زنگوله,?,?,?,?,घुंगरू,ਘੁੰਗਰੂ,சலங்கை,జింగిల్ బెల్
+lullaby,колыбельная,nana,berceuse,canção de ninar,ninna nanna,Schlaflied,колискова,калыханка,ninni,lagu nina bobo,oyayi,摇篮曲,子守歌,자장가,bài hát ru,เพลงกล่อมเด็ก,تهويدة,لالایی,لوری,?,ঘুমপাড়ানি গান,लोरी,अंगाई,ਲੋਰੀ,தாலாட்டு,జోలపాట
+lute,лютня,laúd,luth,alaúde,liuto,Laute,лютня,лютня,lavta,kecapi,laud,鲁特琴,リュート,류트,đàn luýt,ลูท,عود,عود,عود,?,?,?,?,?,வீணை,?
+melody,мелодия,melodía,mélodie,melodia,melodia,Melodie,мелодія,мелодыя,melodi,melodi,himig,旋律,メロディー,멜로디,giai điệu,ทำนอง,لحن,آهنگ,دھن,?,সুর,धुन,?,ਧੁਨ,மெட்டு,రాగం
+note,нота,nota,note,nota,nota,Note,нота,нота,nota,not,nota,音符,音符,음표,?,?,?,?,?,?,?,?,?,?,?,?
+opera,опера,ópera,opéra,ópera,opera,Oper,опера,опера,opera,opera,opera,歌剧,オペラ,오페라,?,อุปรากร,أوبرا,?,?,?,?,ओपेरा,?,?,?,?
+passage,выдержка,pasaje,passage,passagem,passaggio,Passus,витримка,вытрымка,?,?,?,?,一節,셔터 속도,?,?,?,?,?,?,?,?,?,?,?,?
+piccolo,пикколо,flautín,piccolo,flautim,ottavino,Piccoloflöte,піккало,?,?,?,?,短笛,ピッコロ,?,?,?,?,?,?,?,?,?,?,?,?,?
+preface,предисловие,prólogo,préface,prefácio,prefazione,Vorwort,передмова,прадмова,önsöz,kata pengantar,paunang salita,序言,序文,서문,?,คำนำ,مقدمة,مقدمه,?,?,?,?,?,?,?,?
+rap,рэп,rap,rap,rap,rap,Rap,реп,рэп,rap,rap,rap,说唱,ラップ,랩,?,?,?,?,?,?,?,?,?,?,?,?
+rehearsal,репетиция,ensayo,répétition,ensaio,prova,Probe,репетиція,рэпетыцыя,prova,latihan,?,排练,リハーサル,리허설,buổi tập,การซ้อม,?,?,?,?,?,?,तालीम,?,?,?
+rhythm,ритм,ritmo,rythme,ritmo,ritmo,Rhythmus,ритм,рытм,ritim,irama,ritmo,节奏,リズム,리듬,nhịp điệu,จังหวะ,إيقاع,ریتم,تال,mdundo,ছন্দ,लय,लय,ਤਾਲ,தாளம்,లయ
+ringtone,рингтон,tono de llamada,sonnerie,toque,suoneria,Klingelton,рингтон,рынгтон,?,nada dering,ringtone,铃音,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+rock,рок,rock,rock,rock,rock,Rock,рок,?,?,?,?,?,ロック,록,?,?,?,راک,?,?,?,?,?,?,?,?
+scale,гамма,escala,gamme,escala,scala,Tonleiter,гама,гама,gam,tangga nada,?,音阶,音階,음계,gam,บันไดเสียง,?,?,?,?,?,?,?,?,?,?
+silence,тишина,silencio,silence,silêncio,silenzio,Stille,тиша,цішыня,sessizlik,keheningan,katahimikan,寂静,静けさ,고요,?,ความเงียบ,صمت,سکوت,خاموشی,ukimya,নীরবতা,सन्नाटा,शांतता,ਚੁੱਪ,அமைதி,నిశ్శబ్దం
+solo,соло,solo,solo,solo,assolo,Solo,соло,сола,solo,solo,solo,独奏,ソロ,솔로,?,?,?,?,?,?,?,?,?,?,?,?
+soloist,солист,solista,soliste,solista,solista,Solist,соліст,саліст,solist,?,?,独唱者,ソリスト,?,?,?,?,?,?,?,?,?,?,?,?,?
+tambourine,бубен,pandereta,tambourin,pandeiro,tamburello,Tamburin,бубон,бубен,tef,rebana,?,手鼓,タンバリン,탬버린,trống lục lạc,แทมบูรีน,دف,?,دف,tari,খঞ্জনি,?,डफ,ਡੱਫ,தப்பட்டை,?
+tango,танго,tango,tango,tango,tango,Tango,танго,танга,tango,tango,tango,探戈,タンゴ,탱고,?,แทงโก้,التانغو,تانگو,ٹینگو,tango,ট্যাঙ্গো,टैंगो,टँगो,ਟੈਂਗੋ,டேங்கோ,టాంగో
+trio,трио,trío,trio,trio,trio,Trio,тріо,трыа,?,?,?,三重奏,三重奏,?,?,?,?,?,?,?,?,?,?,?,?,?
+volume,том,tomo,tome,volume,volume,Band,том,том,?,jilid,tomo,?,?,권,?,?,حجم,حجم,?,?,?,आयतन,?,?,?,?
+waltz,вальс,vals,valse,valsa,valzer,Walzer,вальс,вальс,vals,wals,balse,华尔兹,ワルツ,왈츠,?,วอลซ์,فالس,والس,?,?,?,?,वॉल्ट्झ,ਵਾਲਟਜ਼,வால்ட்ஸ்,?

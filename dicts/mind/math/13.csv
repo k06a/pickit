@@ -1,21 +1,56 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-average,среднее,promedio,moyenne,média,media,Durchschnitt,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+acre,акр,acre,acre,acre,acro,Morgen,?,акр,?,?,?,英亩,エーカー,?,?,เอเคอร์,آكر,?,?,ekari,?,एकड़,?,?,?,?
+algebra,алгебра,álgebra,algèbre,álgebra,algebra,Algebra,алгебра,алгебра,cebir,aljabar,?,代数,代数,대수,đại số,พีชคณิต,?,?,الجبرا,aljebra,বীজগণিত,बीजगणित,?,?,?,?
+angle,ракурс,ángulo,angle,ângulo,angolazione,Perspektive,кут,вугал,açı,sudut,angle,角,アングル,각,góc,มุม,زاوية,زاویه,زاویہ,pembe,কোণ,कोण,कोन,ਕੋਣ,கோணம்,కోణము
+arc,дуга,arco,arc,arco,arco,Bogen,дуга,дуга,yay,busur,arko,弧,弧,호,cung,ส่วนโค้ง,قوس,کمان,قوس,tao,বৃত্তচাপ,चाप,कंस,ਚਾਪ,வில்,చాపం
+average,среднее,promedio,moyenne,média,media,Durchschnitt,?,?,?,?,?,?,?,?,?,?,معدل,?,?,wastani,?,?,?,?,?,?
+axiom,аксиома,axioma,axiome,axioma,assioma,Axiom,аксіома,аксіёма,aksiyom,aksioma,aksiyoma,公理,公理,공리,tiên đề,สัจพจน์,بديهية,اصل موضوعه,مسلمہ,kanuni ya msingi,স্বতঃসিদ্ধ,स्वयंसिद्ध,स्वयंसिद्ध,?,அடிக்கோள்,స్వయంసిద్ధం
 centimeter,?,centímetro,centimètre,centímetro,centimetro,?,сантиметр,сантыметр,?,sentimeter,sentimetro,厘米,センチメートル,?,?,เซนติเมตร,سنتمتر,?,?,?,সেন্টিমিটার,सेंटीमीटर,सेंटिमीटर,ਸੈਂਟੀਮੀਟਰ,சென்டிமீட்டர்,?
-cylinder,?,cilindro,cylindre,cilindro,?,?,?,?,silindir,?,?,圆柱,円柱,?,hình trụ,ทรงกระบอก,أسطوانة,?,?,?,?,?,?,?,?,?
+chord,хорда,cuerda,corde,corda,corda,Chorda,?,хорда,?,?,?,?,?,?,?,คอร์ด,?,?,?,?,?,?,?,?,?,?
+circle,окружность,circunferencia,circonférence,circunferência,circonferenza,Kreis,коло,акружнасць,çember,lingkaran,sirkulo,圆周,円周,원,đường tròn,เส้นรอบวง,دائرة,دایره,محیط,mzingo,পরিধি,परिधि,?,?,சுற்றளவு,పరిధి
+computation,вычисление,cálculo,calcul,cálculo,calcolo,Berechnung,обчислення,вылічэнне,hesaplama,perhitungan,?,计算,計算,계산,?,การคำนวณ,تحسيب,محاسبه,حساب,?,গণনা,गणना,गणना,ਗਣਨਾ,கணக்கீடு,గణన
+constant,константа,constante,constante,constante,costante,Konstante,константа,канстанта,sabit,konstanta,konstante,常数,定数,상수,hằng số,ค่าคงที่,ثابت,ثابت,مستقل,konstanti,ধ্রুবক,स्थिरांक,स्थिरांक,?,மாறிலி,స్థిరాంకం
+coordinate,координата,coordenada,coordonnée,coordenada,coordinata,Koordinate,координата,каардыната,koordinat,koordinat,koordinado,坐标,座標,좌표,tọa độ,พิกัด,إحداثية,مختصات,محدد,?,স্থানাঙ্ক,निर्देशांक,निर्देशांक,ਨਿਰਦੇਸ਼ਾਂਕ,ஆயத்தொலைவு,నిరూపకం
+coordinates,координаты,coordenadas,coordonnées,coordenadas,coordinate,Koordinaten,координати,каардынаты,koordinat,koordinat,coordinates,坐标,座標,좌표,?,พิกัด,إحداثيات,مختصات,?,?,?,निर्देशांक,निर्देशांक,?,?,?
+couplet,двустишие,pareado,distique,dístico,distico,Zweizeiler,двовірш,двухрадкоўе,beyit,?,?,?,二行詩,이행시,?,?,?,?,?,?,?,?,?,?,?,?
+cylinder,?,cilindro,cylindre,cilindro,cilindro,Zylinder,?,?,silindir,?,?,圆柱,円柱,?,hình trụ,ทรงกระบอก,أسطوانة,?,?,?,?,?,?,?,?,?
 decimal,?,?,?,decimal,decimale,?,?,?,?,?,?,小数,小数,?,?,?,?,?,?,?,?,?,?,?,?,?
-denominator,знаменатель,denominador,dénominateur,denominador,denominatore,Nenner,?,?,payda,?,?,分母,分母,?,?,?,?,?,?,?,?,?,?,?,?,?
-graph,?,gráfico,graphe,?,grafico,Grafik,графік,?,?,?,?,图表,グラフ,?,?,กราฟ,?,?,?,?,গ্রাফ,ग्राफ,आलेख,ਗ੍ਰਾਫ਼,?,గ్రాఫ్
-horsepower,?,?,?,?,?,Pferdestärke,?,?,?,?,kabalyo,马力,馬力,마력,mã lực,แรงม้า,?,?,?,?,অশ্বশক্তি,अश्वशक्ति,अश्वशक्ती,?,குதிரைத்திறன்,?
-intersection,пересечение,intersección,croisement,interseção,incrocio,Kreuzung,?,?,?,?,?,路口,交差点,?,?,?,?,?,?,?,?,?,?,?,?,?
-milligram,миллиграмм,miligramo,milligramme,miligrama,milligrammo,Milligramm,?,?,?,?,?,毫克,ミリグラム,?,?,?,?,?,?,?,?,?,?,?,?,?
+denominator,знаменатель,denominador,dénominateur,denominador,denominatore,Nenner,?,?,payda,?,?,分母,分母,?,?,?,قاسم,مخرج,?,?,?,?,?,?,?,?
+diagonal,диагональ,diagonal,diagonale,diagonal,diagonale,Diagonale,діагональ,дыяганаль,köşegen,diagonal,?,对角线,対角線,대각선,?,?,?,?,?,?,?,?,?,?,?,?
+divisor,делитель,divisor,diviseur,divisor,divisore,Teiler,?,дзельнік,?,?,?,除数,約数,약수,ước số,ตัวหาร,?,?,?,?,?,?,?,?,?,?
+ellipse,эллипс,elipse,ellipse,elipse,ellisse,Ellipse,еліпс,эліпс,elips,elips,elipse,椭圆,楕円,타원,hình elip,วงรี,قطع ناقص,بیضی,بیضوی,duaradufu,উপবৃত্ত,दीर्घवृत्त,लंबवर्तुळ,ਅੰਡਾਕਾਰ,நீள்வட்டம்,దీర్ఘవృత్తం
+equation,уравнение,ecuación,équation,equação,equazione,Gleichung,рівняння,ураўненне,denklem,persamaan,ekwasyon,方程,方程式,방정식,phương trình,สมการ,معادلة,معادله,مساوات,mlinganyo,সমীকরণ,समीकरण,समीकरण,ਸਮੀਕਰਨ,சமன்பாடு,సమీకరణం
+googol,гугол,gúgol,gogol,googol,googol,Googol,гугол,гугал,googol,googol,googol,古戈尔,グーゴル,구골,googol,กูกอล,غوغول,گوگول,گوگول,gugoli,গুগোল,गूगोल,गूगोल,ਗੂਗੋਲ,கூகோல்,గూగోల్
+graph,?,gráfico,graphe,gráfico,grafico,Grafik,графік,?,?,?,?,图表,グラフ,?,?,กราฟ,?,?,?,?,গ্রাফ,ग्राफ,आलेख,ਗ੍ਰਾਫ਼,?,గ్రాఫ్
+horizontal,горизонталь,curva de nivel,horizontale,curva de nível,curva di livello,Höhenlinie,горизонталь,гарызанталь,?,garis kontur,?,等高线,等高線,등고선,đường đồng mức,เส้นชั้นความสูง,?,?,?,?,?,समोच्च रेखा,समोच्च रेषा,ਸਮਉੱਚ ਰੇਖਾ,?,?
+horsepower,лошадиная сила,?,?,?,?,Pferdestärke,?,?,?,?,kabalyo,马力,馬力,마력,mã lực,แรงม้า,?,?,?,?,অশ্বশক্তি,अश्वशक्ति,अश्वशक्ती,?,குதிரைத்திறன்,?
+hypotenuse,гипотенуза,hipotenusa,hypoténuse,hipotenusa,ipotenusa,Hypotenuse,гіпотенуза,гіпатэнуза,hipotenüs,hipotenusa,?,斜边,斜辺,빗변,cạnh huyền,ด้านตรงข้ามมุมฉาก,?,?,?,?,?,?,?,?,?,?
+intersection,пересечение,intersección,croisement,interseção,incrocio,Kreuzung,перетин,перасячэнне,?,?,?,路口,交差点,?,?,?,?,?,?,?,চৌরাস্তা,चौराहा,चौक,?,?,?
+median,медиана,mediana,médiane,mediana,mediano,Median,?,медыяна,?,?,?,中位数,中央値,중앙값,trung vị,มัธยฐาน,?,?,?,?,?,?,?,?,?,?
+milligram,миллиграмм,miligramo,milligramme,miligrama,milligrammo,Milligramm,?,міліграм,?,?,?,毫克,ミリグラム,?,?,มิลลิกรัม,?,?,?,?,?,?,?,?,?,మిల్లీగ్రాము
 milliliter,миллилитр,mililitro,millilitre,mililitro,millilitro,Milliliter,?,?,?,?,?,?,ミリリットル,?,?,?,?,?,?,?,?,?,?,?,?,?
-millimeter,?,milímetro,millimètre,milímetro,millimetro,?,міліметр,міліметр,?,?,?,毫米,ミリメートル,밀리미터,?,?,?,?,?,?,মিলিমিটার,मिलीमीटर,मिलिमीटर,ਮਿਲੀਮੀਟਰ,மில்லிமீட்டர்,మిల్లీమీటరు
-multiple,?,múltiplo,multiple,múltiplo,multiplo,Vielfaches,?,?,?,?,?,倍数,倍数,배수,bội số,?,?,مضرب,عددضربی,?,অপবর্ত্য,अपवर्त्य,?,ਭਾਜ,?,?
-numeral,?,número,chiffre,numeral,numero,Zahl,цифра,лічба,rakam,angka,?,数词,?,숫자,chữ số,?,رقم,?,?,?,?,अंक,आकडा,?,?,?
-numerator,числитель,numerador,numérateur,numerador,numeratore,Zähler,?,?,?,?,?,?,分子,?,?,?,?,?,?,?,?,?,?,?,?,?
-octagon,восьмиугольник,octágono,octogone,octógono,ottagono,Achteck,?,?,sekizgen,?,?,?,八角形,?,?,?,?,?,?,?,?,?,?,?,?,?
-parallelogram,параллелограмм,paralelogramo,parallélogramme,paralelogramo,parallelogramma,Parallelogramm,?,?,?,?,?,?,平行四辺形,?,?,?,?,?,?,?,?,?,?,?,?,?
+millimeter,миллиметр,milímetro,millimètre,milímetro,millimetro,?,міліметр,міліметр,?,?,?,毫米,ミリメートル,밀리미터,?,?,?,?,?,?,মিলিমিটার,मिलीमीटर,मिलिमीटर,ਮਿਲੀਮੀਟਰ,மில்லிமீட்டர்,మిల్లీమీటరు
+multiple,кратное,múltiplo,multiple,múltiplo,multiplo,Vielfaches,?,?,?,?,?,倍数,倍数,배수,bội số,?,?,مضرب,عددضربی,?,অপবর্ত্য,अपवर्त्य,?,ਭਾਜ,?,?
+numerator,числитель,numerador,numérateur,numerador,numeratore,Zähler,?,лічнік,pay,?,?,?,分子,분자,?,?,?,?,?,?,?,?,?,?,?,?
+octagon,восьмиугольник,octágono,octogone,octógono,ottagono,Achteck,восьмикутник,васьмівугольнік,sekizgen,?,?,?,八角形,?,?,?,?,?,?,?,?,अष्टकोण,?,?,எண்கோணம்,?
+parabola,парабола,parábola,parabole,parábola,parabola,Parabel,парабола,парабала,parabol,parabola,parabola,抛物线,放物線,포물선,parabol,พาราโบลา,قطع مكافئ,سهمی,قطع مکافی,parabola,অধিবৃত্ত,परवलय,अन्वस्त,ਪੈਰਾਬੋਲਾ,பரவளையம்,పరావలయం
+parallel,параллель,paralelo,parallèle,paralelo,parallelo,Breitengrad,паралель,паралель,paralel,?,parallel,纬线,緯線,?,?,?,?,مدار,?,?,?,?,?,?,?,?
+parallelogram,параллелограмм,paralelogramo,parallélogramme,paralelogramo,parallelogramma,Parallelogramm,?,паралелаграм,paralelkenar,jajar genjang,?,?,平行四辺形,?,?,สี่เหลี่ยมด้านขนาน,?,?,?,msambamba,?,?,?,?,?,?
 parenthesis,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+pentagon,пятиугольник,pentágono,pentagone,pentágono,pentagono,Pentagon,?,пяцівугольнік,beşgen,?,?,五角形,五角形,?,?,?,?,?,?,?,?,?,?,?,?,?
 percentage,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+polyhedron,многогранник,poliedro,polyèdre,poliedro,poliedro,Polyeder,?,шматграннік,?,?,?,多面体,多面体,다면체,đa diện,ทรงหลายหน้า,?,?,?,?,?,?,?,?,?,?
 prime,?,?,?,?,?,Prime,штрих,штрых,?,prime,prime,角分符号,プライム,프라임,dấu nháy,ไพรม์เดี่ยว,برايم,پریم,پرائم,tasa,প্রাইম,प्राइम,प्राइम,ਪ੍ਰਾਈਮ,?,ప్రైమ్
-substitution,подстановка,sustitución,substitution,substituição,sostituzione,Substitution,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+probability,вероятность,probabilidad,probabilité,probabilidade,probabilità,Wahrscheinlichkeit,імовірність,верагоднасць,olasılık,peluang,probabilidad,概率,確率,확률,xác suất,ความน่าจะเป็น,احتمال,احتمال,امکان,uwezekano,সম্ভাবনা,संभावना,संभाव्यता,ਸੰਭਾਵਨਾ,நிகழ்தகவு,సంభావ్యత
+proportion,пропорция,proporción,proportion,proporção,proporzione,Proportion,пропорція,прапорцыя,orantı,proporsi,proporsyon,比例,比率,비율,tỷ lệ thức,สัดส่วน,تناسب,تناسب,تناسب,kiwango,সমানুপাত,समानुपात,प्रमाण,ਅਨੁਰੂਪ,?,అనుపాతము
+quotient,частное,cociente,quotient,quociente,quoziente,Quotient,частка,дзель,bölüm,?,?,商,商,몫,thương,ผลหาร,?,?,?,?,?,?,?,?,?,?
+semicircle,полукруг,semicírculo,hémicycle,semicírculo,semicerchio,Halbkreis,півколо,паўкруг,yarım daire,setengah lingkaran,kalahating bilog,半圆,半円,반원,nửa hình tròn,ครึ่งวงกลม,?,?,?,?,অর্ধবৃত্ত,?,?,?,?,?
+sine,синус,seno,sinus,seno,seno,Sinus,?,сінус,sinüs,?,?,正弦,サイン,사인,sin,ไซน์,جيب,?,?,?,?,?,?,?,?,?
+statistics,статистика,estadística,statistiques,estatística,statistica,Statistik,статистика,статыстыка,istatistik,statistik,estadistika,统计,統計,통계,thống kê,สถิติ,إحصاء,آمار,?,takwimu,পরিসংখ্যান,आँकड़े,आकडेवारी,ਅੰਕੜੇ,புள்ளிவிவரம்,గణాంకాలు
+substitution,подстановка,sustitución,substitution,substituição,sostituzione,Substitution,?,падстаноўка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+tangent line,касательная,recta tangente,tangente,tangente,tangente,Tangente,?,?,?,?,?,切线,接線,접선,tiếp tuyến,เส้นสัมผัส,?,?,?,?,?,?,?,?,?,?
+theorem,теорема,teorema,théorème,teorema,teorema,Theorem,теорема,тэарэма,teorem,?,?,定理,定理,정리,định lý,ทฤษฎีบท,مبرهنة,?,?,?,?,प्रमेय,?,?,?,?
+unit,единица,unidad,unité,unidade,unità,Einheit,одиниця,адзінка,birim,satuan,yunit,单位,単位,단위,đơn vị,หน่วย,وحدة,واحد,اکائی,kizio,একক,इकाई,एकक,ਇਕਾਈ,அலகு,ప్రమాణం
+variable,переменная,variable,variable,variável,variabile,Variable,змінна,зменная,değişken,variabel,baryabol,变量,変数,변수,biến số,ตัวแปร,متغير,متغیر,متغیر,?,চলক,चर,चल,ਚਲ,மாறி,చరరాశి
+vector,вектор,vector,vecteur,vetor,vettore,Vektor,вектор,вектар,vektör,vektor,bektor,向量,ベクトル,벡터,vectơ,เวกเตอร์,متجه,بردار,سمتیہ,vekta,ভেক্টর,सदिश,सदिश,?,திசையன்,సదిశ
+volume,объём,volumen,volume,volume,volume,Volumen,об’єм,аб’ём,hacim,volume,bolyum,体积,体積,부피,thể tích,ปริมาตร,حجم,حجم,حجم,ujazo,আয়তন,आयतन,आकारमान,ਆਇਤਨ,கனஅளவு,ఘనపరిమాణం

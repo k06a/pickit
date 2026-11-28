@@ -1,15 +1,42 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-boldness,?,osadía,audace,audácia,audacia,?,сміливість,смеласць,?,?,?,?,不敵,?,?,?,?,?,?,?,?,?,?,?,?,?
+altruism,альтруизм,altruismo,altruisme,altruísmo,altruismo,Altruismus,альтруїзм,альтруізм,özgecilik,altruisme,altruismo,利他主义,利他主義,이타주의,?,ความเห็นแก่ผู้อื่น,إيثار,نوع‌دوستی,?,kujitolea,পরার্থপরতা,परोपकार,परोपकार,ਪਰਉਪਕਾਰ,?,పరోపకారం
+betrayal,предательство,traición,trahison,traição,tradimento,Verrat,зрада,здрада,ihanet,pengkhianatan,pagtataksil,背叛,裏切り,배신,?,การทรยศ,خيانة,خیانت,غداری,usaliti,বিশ্বাসঘাতকতা,विश्वासघात,विश्वासघात,ਗ਼ੱਦਾਰੀ,துரோகம்,ద్రోహం
 briskness,?,vigor,?,furor,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 cautiousness,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-coldness,?,frialdad,froideur,frieza,freddezza,Kälte,холод,холад,soğukluk,?,?,?,寒さ,?,?,?,برود,?,?,?,?,?,?,?,?,?
-dependability,?,fiabilidad,fiabilité,?,affidabilità,Zuverlässigkeit,надійність,надзейнасць,?,?,?,?,信頼度,?,?,?,?,?,?,?,বিশ্বসনীয়তা,विश्वसनीयता,विश्वसनीयता,ਵਿਸ਼ਵਾਸਅਨੀਤਾ,?,విశ్వసనీయత
+coldness,холодность,frialdad,froideur,frieza,freddezza,Kälte,холод,холад,soğukluk,sikap dingin,panlalamig,冷淡,寒さ,?,?,ความเย็นชา,برود,سردی,سرد مہری,ubaridi,শীতলতা,?,थंडपणा,?,?,చల్లదనం
+compassion,сострадание,compasión,compassion,compaixão,compassione,Mitleid,співчуття,спагада,merhamet,belas kasihan,habag,怜悯,?,연민,?,ความเมตตา,شفقة,دلسوزی,?,huruma,করুণা,करुणा,करुणा,ਦਇਆ,இரக்கம்,కరుణ
+decency,порядочность,honradez,honnêteté,honestidade,onestà,Anständigkeit,порядність,сумленнасць,dürüstlük,?,?,正派,?,?,?,?,?,درستکاری,دیانت داری,uadilifu,সততা,शराफ़त,सचोटी,ਸ਼ਰਾਫ਼ਤ,நாணயம்,మంచితనం
+dedication,самоотдача,entrega,dévouement,dedicação,dedizione,Hingabe,самовіддача,самааддача,özveri,dedikasi,dedikasyon,?,献身,헌신,?,?,التفاني,فداکاری,لگن,kujitolea,?,समर्पण,समर्पण,ਸਮਰਪਣ,அர்ப்பணிப்பு,అంకితభావం
+devotion,преданность,fidelidad,dévouement,dedicação,dedizione,Treue,відданість,адданасць,bağlılık,?,debosyon,忠心,献身,헌신,lòng tận tụy,ความทุ่มเท,?,?,?,?,?,निष्ठा,समर्पण,ਸਮਰਪਣ,அர்ப்பணிப்பு,అంకితభావం
+dignity,достоинство,dignidad,dignité,dignidade,dignità,Würde,гідність,годнасць,onur,martabat,dignidad,尊严,尊厳,?,phẩm giá,ศักดิ์ศรี,كرامة,?,وقار,heshima,মর্যাদা,गरिमा,आत्मसन्मान,ਮਾਣ,சுயமரியாதை,ఆత్మగౌరవం
+envy,зависть,envidia,envie,inveja,invidia,Neid,заздрість,зайздрасць,kıskançlık,iri hati,inggit,嫉妒,嫉妬,질투,?,ความอิจฉา,حسد,حسادت,حسد,wivu,হিংসা,ईर्ष्या,मत्सर,ਈਰਖਾ,பொறாமை,అసూయ
+equality,равноправие,igualdad,égalité,igualdade,uguaglianza,Gleichberechtigung,рівноправність,раўнапраўе,eşitlik,kesetaraan,pagkakapantay-pantay,平等,平等,평등,bình đẳng,ความเท่าเทียม,مساواة,برابری,?,usawa,সমানাধিকার,?,समानता,ਬਰਾਬਰੀ,சம உரிமை,సమానత్వం
+ethics,этика,ética,éthique,ética,etica,Ethik,етика,этыка,etik,etika,etika,伦理,倫理,윤리,đạo đức,จริยธรรม,?,اخلاق,اخلاقیات,maadili,?,नैतिकता,?,ਨੈਤਿਕਤਾ,?,?
+evil,зло,mal,mal,mal,male,Böse,зло,зло,kötülük,kejahatan,kasamaan,邪恶,悪,악,cái ác,?,شر,شر,?,uovu,?,बुराई,वाईट,ਬੁਰਾਈ,தீமை,?
 greediness,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-manliness,?,hombría,virilité,hombridade,virilità,Männlichkeit,?,?,erkeklik,kejantanan,?,?,男気,?,?,?,?,مردانگی,مردانگی,?,পুরুষত্ব,मर्दानगी,पुरुषार्थ,?,?,పౌరుషము
-naughtiness,?,maldad,?,?,cattiveria,?,?,пястота,?,?,?,?,わんぱく,?,?,?,?,?,?,?,?,?,?,?,?,?
+heroism,героизм,heroísmo,héroïsme,heroísmo,eroismo,Heldentum,героїзм,гераізм,kahramanlık,kepahlawanan,kabayanihan,英雄主义,?,?,chủ nghĩa anh hùng,ความเป็นวีรบุรุษ,بطولة,قهرمانی,?,ushujaa,বীরত্ব,वीरता,वीरता,?,வீரம்,?
+humanity,человечность,humanidad,humanité,humanidade,umanità,Menschlichkeit,людяність,чалавечнасць,insanlık,kemanusiaan,pagkamakatao,?,人間味,인간미,?,?,إنسانية,انسانیت,انسانیت,ubinadamu,মানবতা,?,माणुसकी,?,மனிதநேயம்,మానవత్వం
+hypocrisy,лицемерие,hipocresía,hypocrisie,hipocrisia,ipocrisia,Heuchelei,лицемірство,крывадушнасць,ikiyüzlülük,kemunafikan,pagkukunwari,虚伪,偽善,위선,đạo đức giả,?,نفاق,ریاکاری,منافقت,unafiki,ভণ্ডামি,पाखंड,?,?,?,కపటం
+ideal,идеал,ideal,idéal,ideal,ideale,Ideal,ідеал,ідэал,ideal,?,?,理想,理想,이상,lý tưởng,อุดมคติ,?,آرمان,?,?,আদর্শ,आदर्श,आदर्श,ਆਦਰਸ਼,இலட்சியம்,ఆదర్శం
+independence,независимость,independencia,indépendance,independência,indipendenza,Unabhängigkeit,незалежність,незалежнасць,bağımsızlık,kemandirian,pagsasarili,独立,独立,독립,độc lập,ความเป็นอิสระ,استقلال,استقلال,آزادی,uhuru,স্বাধীনতা,आज़ादी,स्वातंत्र्य,ਆਜ਼ਾਦੀ,சுதந்திரம்,స్వాతంత్ర్యం
+loyalty,верность,lealtad,fidélité,lealdade,fedeltà,Treue,вірність,вернасць,sadakat,kesetiaan,katapatan,忠诚,忠誠,충성,lòng trung thành,ความซื่อสัตย์,وفاء,وفاداری,وفاداری,uaminifu,বিশ্বস্ততা,वफ़ादारी,निष्ठा,ਵਫ਼ਾਦਾਰੀ,விசுவாசம்,?
+magnanimity,великодушие,generosidad,générosité,generosidade,generosità,Großmut,великодушність,велікадушнасць,yüce gönüllülük,kemurahan hati,?,大度,寛大さ,?,?,ความใจกว้าง,شهامة,?,?,ukarimu,উদারতা,उदारता,उदारपणा,ਦਰਿਆਦਿਲੀ,பெருந்தன்மை,ఔదార్యం
+mercy,милосердие,misericordia,miséricorde,misericórdia,misericordia,Barmherzigkeit,милосердя,міласэрнасць,merhamet,?,habag,仁慈,慈悲,자비,lòng nhân từ,ความเมตตา,رحمة,?,رحم,?,দয়া,दया,करुणा,ਰਹਿਮ,கருணை,దయ
+mutual aid,взаимопомощь,ayuda mutua,entraide,ajuda mútua,aiuto reciproco,gegenseitige Hilfe,взаємодопомога,узаемадапамога,yardımlaşma,gotong royong,bayanihan,互助,助け合い,상부상조,tương trợ,การช่วยเหลือกัน,تعاون,?,?,?,পারস্পরিক সহায়তা,आपसी मदद,परस्पर मदत,ਆਪਸੀ ਮਦਦ,பரஸ்பர உதவி,పరస్పర సహాయం
+naughtiness,баловство,maldad,?,?,cattiveria,?,?,пястота,?,?,?,?,わんぱく,?,?,?,?,شیطانی,?,?,?,?,?,?,?,?
+nobility,благородство,nobleza,noblesse,nobreza,nobiltà,Edelmut,шляхетність,высакароднасць,asalet,kemuliaan,kadakilaan,高尚,気高さ,?,?,ความสูงส่ง,?,?,شرافت,uungwana,মহত্ত্ব,बड़प्पन,थोरपणा,ਵਡੱਪਣ,உயர்குணம்,గొప్పతనం
+peacefulness,миролюбие,pacifismo,pacifisme,pacifismo,pacifismo,Friedfertigkeit,миролюбність,міралюбнасць,barışseverlik,cinta damai,pagkamapayapa,?,?,평화주의,?,ความรักสงบ,مسالمة,صلح‌طلبی,امن پسندی,?,শান্তিপ্রিয়তা,शांतिप्रियता,शांतिप्रियता,?,சமாதானப் பிரியம்,?
+principle,принцип,principio,principe,princípio,principio,Prinzip,принцип,прынцып,ilke,prinsip,prinsipyo,原则,原則,원칙,nguyên tắc,หลักการ,?,اصل,اصول,kanuni,নীতি,उसूल,तत्त्व,ਅਸੂਲ,கொள்கை,సూత్రం
+responsiveness,отзывчивость,empatía,serviabilité,solidariedade,disponibilità,Hilfsbereitschaft,чуйність,спагадлівасць,duyarlılık,kepedulian,malasakit,热心,思いやり,배려,?,ความมีน้ำใจ,?,?,ہمدردی,?,সহানুভূতি,हमदर्दी,सहृदयता,ਹਮਦਰਦੀ,உதவும் மனப்பான்மை,సహాయగుణం
+selflessness,бескорыстие,altruismo,désintéressement,altruísmo,altruismo,Selbstlosigkeit,безкорисливість,бескарыслівасць,?,keikhlasan,?,无私,無私,이타심,lòng vị tha,ความเสียสละ,?,?,?,kujitolea,নিঃস্বার্থতা,निःस्वार्थता,निःस्वार्थपणा,ਨਿਸਵਾਰਥਤਾ,தன்னலமின்மை,నిస్వార్థం
+sincerity,искренность,sinceridad,sincérité,sinceridade,sincerità,Aufrichtigkeit,щирість,шчырасць,içtenlik,ketulusan,sinseridad,真诚,誠意,진심,?,ความจริงใจ,?,صداقت,خلوص,?,আন্তরিকতা,सच्चाई,प्रामाणिकपणा,ਸੁਹਿਰਦਤਾ,நேர்மை,చిత్తశుద్ధి
 sternness,?,?,?,?,rigore,?,?,?,?,?,?,?,厳正,?,?,?,?,?,?,?,?,?,?,?,?,?
+thrift,бережливость,ahorro,économie,economia,parsimonia,Sparsamkeit,ощадливість,ашчаднасць,tutumluluk,kehematan,?,节俭,倹約,절약,?,ความประหยัด,?,صرفه‌جویی,کفایت شعاری,?,মিতব্যয়িতা,किफ़ायत,काटकसर,ਕਿਫ਼ਾਇਤ,சிக்கனம்,పొదుపు
 tidiness,?,?,?,asseio,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 trustworthiness,?,credibilidad,?,?,attendibilità,?,?,?,?,?,?,?,?,?,?,?,?,?,?,uaminifu,?,?,?,?,?,?
-unwillingness,нежелание,desgana,réticence,relutância,riluttanza,Widerwille,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+unwillingness,нежелание,desgana,réticence,relutância,riluttanza,Widerwille,небажання,нежаданне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+vanity,тщеславие,vanidad,vanité,vaidade,vanità,Eitelkeit,марнославство,славалюбства,kibir,kesombongan,kayabangan,虚荣,虚栄心,허영심,?,?,غرور,غرور,?,?,?,?,?,?,?,?
+vocation,призвание,vocación,vocation,vocação,vocazione,Berufung,покликання,пакліканне,meslek,panggilan,?,天职,天職,?,?,?,مهنة,?,?,?,?,?,?,?,?,?
+well-being,благополучие,bienestar,bien-être,bem-estar,benessere,Wohlbefinden,добробут,дабрабыт,refah,kesejahteraan,kapakanan,福利,幸福,?,?,?,رفاه,رفاه,?,ustawi,?,?,कल्याण,?,நலன்,?
 wickedness,?,mal,mal,?,male,Böse,зло,?,kötülük,?,?,邪恶,不正行為,?,?,?,شر,?,?,?,অনৈতিকতা,अनैतिकता,अनैतिकता,ਅਨੈਤਿਕਤਾ,அநீதி,అవినీతి
 willingness,?,complacencia,?,disposição,?,Bereitschaft,?,?,?,?,?,?,快く行うこと,?,?,?,?,?,?,?,?,?,?,?,?,?

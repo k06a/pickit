@@ -24,13 +24,16 @@ One row is one concept, the same thing named in every language. A cell holds:
 
 The game draws a concept only when it has a word in every card language the players chose; `-` and `?`
 are both skipped. Rows are sorted by the English word. `en`, the first column, is always filled and identifies the
-concept inside a file; `ru` may be `?` (a concept that came without a Russian word).
+concept inside a file; `ru` may be `?` (a concept that came without a Russian word) or `-` (Russian has no short
+name for it).
 
 ## Rules for a word
 
 - One concept sits in one file only: the theme it fits best and the youngest age that would know it.
-- Russian: a single noun, no spaces or hyphens, at most 10 letters for 7+, 16 for 10+…16+, 20 for 25+.
-  English: at most two words. Other languages: one word, or the shortest usual name.
+- Russian: a noun, no hyphens; one word, or a firmly established name of two words («зубная щётка», «почтовый
+  ящик») when that is what the thing is called. Each word at most 10 letters for 7+, 16 for 10+…16+, 20 for 25+.
+  English: at most two words. Other languages: one word, or the shortest usual name; an established name of two
+  words is a word, not a reason for a dash.
 - No proper names, countries, brands, rude or frightening words, nothing a family would not explain at the table.
 - The everyday word a native speaker of that age uses; never a transliteration of another language.
 

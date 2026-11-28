@@ -61,7 +61,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 /* press: the button "sinks", the shadow disappears, the color darkens */
 .btn.pressed,.btn:active{transform:translateY(5px);box-shadow:0 0 0 transparent!important;filter:brightness(.88)}
 .btn.ok.pressed,.btn.ok:active,.btn.no.pressed,.btn.no:active{transform:translateY(7px)}
-.ic.pressed,.ic:active,.chip.pressed,.chip:active,.bx.pressed,.th.pressed,.agecol.pressed,.row.pressed,.x.pressed,.link.pressed,.ntag .tx.pressed,.ntag .xx.pressed,.del.pressed,.toast button.pressed,.lrow.pressed{transform:scale(.9);filter:brightness(.85)}
+.ic.pressed,.ic:active,.chip.pressed,.chip:active,.bx.pressed,.th.pressed,.agecol.pressed,.row.pressed,.x.pressed,.link.pressed,.clr.pressed,.ntag .tx.pressed,.ntag .xx.pressed,.del.pressed,.toast button.pressed,.lrow.pressed{transform:scale(.9);filter:brightness(.85)}
 .ic.pressed,.ic:active{background:rgba(127,127,127,.18)}
 .lrow.pressed{transform:scale(.98)}
 .ic.pressed,.ic:active,.chip.pressed,.chip:active,.ic.pressed,.ic:active{background:rgba(127,127,127,.18)}
@@ -166,10 +166,11 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .fnote{font-size:14px;color:var(--muted);text-align:center;flex:none}
 .tags{display:flex;flex-wrap:wrap;gap:8px;flex:none}
 .ntag{display:inline-flex;align-items:stretch;height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700;overflow:hidden;transition:background .1s}
-.ntag .tx{padding:0 8px 0 16px;white-space:nowrap;transition:transform .08s}
+.ntag .tx{padding:0 8px 0 10px;white-space:nowrap;transition:transform .08s}
+.ntag .tx::before{content:"✓ ";visibility:hidden} /* the tick always has its place: choosing a name never moves the others */
 .ntag .xx{width:38px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;border-inline-start:1.5px solid var(--line);transition:transform .08s}
 .ntag.on{background:var(--gold);border-color:var(--ink)}
-.ntag.on .tx::before{content:"✓ "}
+.ntag.on .tx::before{visibility:visible}
 .ntag.on .xx{border-color:rgba(20,18,26,.25);color:var(--ink)}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;display:none}
 
@@ -207,7 +208,6 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .dsum b{font-size:15px}
 
 /* ---------- phone handoff ---------- */
-.spot{flex:1;min-height:60px;display:flex;align-items:center;justify-content:center}
 .circle{height:min(100%,150px);aspect-ratio:1;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center}
 .circle svg{width:72%;height:56%}
 .over{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--gold);text-align:center;flex:none}
@@ -246,7 +246,6 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .tr strong{font-size:24px;font-weight:900}
 .tr .md{font-size:24px;line-height:1;font-style:normal}
 .tr .tl{font-size:12px;font-weight:700}
-.acts{display:flex;flex-direction:column;gap:10px;flex:none}
 .tnote{font-size:13px;color:var(--muted);text-align:center;flex:none}
 
 /* ---------- how to play ---------- */
@@ -283,22 +282,10 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .b2 i+i{margin-left:-.55em;transform:translateY(.04em) rotate(10deg)}
 
 /* ---------- handoff: the explainer and the guesser on both sides of the hat ---------- */
-.duo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:8px}
-.duo .spot{height:100%;min-height:0}
-.duo .circle{width:min(40vw,200px,28vh);height:auto;aspect-ratio:1} /* sized by width: a height-based circle would overflow its grid column */
-.duo .circle svg{width:84%;height:84%}
-.side{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0}
-.side.ex{grid-column:1} .side.gu{grid-column:3}
-.side>.e{font-size:34px;line-height:1}
-.side .nm{max-width:100%;font-size:28px;font-weight:900;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;color:var(--bg)}
-.side small{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);line-height:1.25}
 
 /* ---------- handoff and pause ---------- */
 .hatn{position:relative;width:74%;height:56%}
 .hatn svg{width:100%;height:100%}
-.answer{text-align:center;font-size:17px;font-weight:700;flex:none;color:#C4BAA6;line-height:1.3}
-.answer b{color:var(--bg);font-size:22px;font-weight:900;letter-spacing:.03em}
-.answer .e{font-size:20px;vertical-align:-3px}
 .ruleline{text-align:center;font-size:14px;color:#C4BAA6;flex:none}
 .ruleline .e{font-size:16px;vertical-align:-2px}
 .dark .wordcard.closed,.dark .btn.ghost{color:var(--ink)}
@@ -388,7 +375,6 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
   .th{font-size:14px;gap:5px}
 }
 @media (max-height:640px){
-  .spot{flex:1;height:auto;min-height:64px}
   .hat-xl{width:130px;height:98px}
   .logo{font-size:44px}
 }
@@ -398,34 +384,27 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
   .scr.turn>.top{grid-area:top}
   .scr.turn>.band{grid-area:band}
   .scr.turn>.roles{grid-area:roles}
-  .scr.turn>.wordcard{grid-area:card;min-height:0}
+  .scr.turn>.wordcard,.scr.turn>.stage{grid-area:card;min-height:0}
   .scr.turn>.meta{grid-area:meta}
   .scr.turn>.ask{grid-area:ask;align-self:end}
-  .scr.turn>.actions,.scr.turn>.acts{grid-area:act}
-  .scr.turn>.acts{align-self:end}
-  .scr.turn>.answer{grid-area:roles}
-  .scr.turn>.ruleline{grid-area:meta}
+  .scr.turn>.actions{grid-area:act}
+  .scr.turn>.ruleline,.scr.turn>.fnote,.scr.turn>.next{grid-area:meta}
 }
 /* short screen (phone held sideways): other screens scroll, the hat is smaller */
 @media (orientation:landscape) and (max-height:560px){
   .scr:not(.turn){overflow-y:auto}
   .scr:not(.turn)>.grow{flex:none}
-  .scr .spot{display:none}
   .hat-xl{width:96px;height:72px}
   .logo{font-size:36px;margin-top:4px}
   .tag{margin-top:4px}
   .scr.turn{row-gap:8px}
   .scr.turn .band{padding:8px 12px 10px}
   .scr.turn .clock{font-size:36px}
-  .scr.turn .role{min-height:52px;padding:5px 10px}
+  .scr.turn .role{height:56px;padding:5px 10px}
   .btn.ok,.btn.no{min-height:72px;font-size:23px}
-  .scr.handoff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;grid-template-areas:"top top" "band duo" "rule duo" "btn btn" "link link";column-gap:16px;row-gap:8px}
-  .scr.handoff>.top{grid-area:top}
-  .scr.handoff>.band{grid-area:band}
-  .scr.handoff>.duo{grid-area:duo}
-  .scr.handoff>.ruleline{grid-area:rule;align-self:start}
-  .scr.handoff>.btn{grid-area:btn}
-  .scr.handoff>.link{grid-area:link;padding:4px 12px}
+  .scr.turn>.actions .btn{min-height:72px;font-size:21px}
+  .stage .circle{width:min(30vw,150px,34vh)}
+  .wordcard.closed svg{width:84px;height:63px}
   .actions{padding-bottom:4px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -439,19 +418,16 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
   .scr:not(.turn)>.body{flex:none;overflow:visible}
   .scr:not(.turn)>.sum.top,.scr:not(.turn)>.dsum.top{position:sticky;top:0;z-index:3;box-shadow:0 0 0 6px var(--bg)}
   .scr:not(.turn) .gr.h{top:52px}
-  /* pause: the hidden-word card is decoration, give its column to the actions */
-  .scr.turn.paused{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"top top" "band act" "roles act" "meta act";overflow-y:auto}
-  .scr.turn.paused>.wordcard{display:none}
-  .scr.turn.paused>.acts{align-self:center}
 }
 /* small phones held sideways: equal columns and a smaller band so the title never runs into the clock */
 @media (orientation:landscape) and (max-height:560px) and (max-width:740px){
   .scr.turn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:6px}
   .scr.turn .band-t{font-size:15px} .scr.turn .band-t .e{font-size:22px}
   .scr.turn .clock{font-size:30px}
-  .scr.turn .role{min-height:44px} .scr.turn .role>.e{font-size:24px}
+  .scr.turn .role{height:48px} .scr.turn .role>.e{font-size:24px}
+  .scr.turn .band-row{height:34px}
   .scr.turn .role .nm{font-size:14px} .scr.turn .role .st{font-size:12px}
-  .scr.turn .btn.ok,.scr.turn .btn.no{min-height:58px;font-size:20px}
+  .scr.turn .btn.ok,.scr.turn .btn.no,.scr.turn>.actions .btn{min-height:58px;font-size:20px}
   .scr.turn .ask{font-size:15px}
 }
 
@@ -618,3 +594,47 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .gr.up{display:flex;align-items:center;gap:10px;padding:6px 10px 8px;min-height:40px}
 .gr.up .link{font-size:14.5px;white-space:normal;text-align:start;min-width:0;flex:0 1 auto;overflow-wrap:anywhere}
 .gr.up .err{text-align:start;font-size:13px}
+
+/* dictionaries still loading: their rows wait, a bar in the foot counts the themes that have arrived */
+.gr.tree.wait .th,.gr.tree.wait .bx{opacity:.35}
+.bx:disabled,.th:disabled{pointer-events:none}
+.gr.gh .bx:disabled,.gr.gh .th:disabled{opacity:.35}
+.dload{display:flex;align-items:center;gap:10px;flex:none;font-size:12.5px;color:var(--muted)}
+.dload .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.dload .bar i{display:block;height:100%;background:var(--gold-d);border-radius:3px;transition:width .2s}
+.dload b{font-weight:800;white-space:nowrap}
+.dload .e{font-size:14px}
+
+/* the choice of decks above "next": topics, ages, words in a framed row, "clear" at its end */
+.dsel{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:5px 5px 5px 12px;min-height:46px;flex:none}
+.dsel .stats{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:14.5px;font-weight:700;line-height:1.25}
+.dsel .st{white-space:nowrap}
+.dsel .st .e{font-size:15px;margin-inline-end:5px}
+.dsel .ages{color:var(--muted);white-space:normal}
+.dsel .clr{flex:none;height:32px;padding:0 12px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:13.5px;font-weight:700;white-space:nowrap;transition:transform .08s}
+.dsel.none{justify-content:center;padding:5px 12px;color:var(--muted);font-size:14.5px}
+
+/* ---------- one frame for the screens of a turn: handing over, the turn, the pause, the end of the turn ----------
+   title · time band · two players · main area · one line of state · the main button, in the same places and
+   sizes on all four; only the colours and the content of the main area change */
+.scr.turn .clock{min-height:1em;min-width:1px}
+.scr.turn .band-row{height:44px}
+.scr.turn .band-t span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.scr.turn .role{height:66px;min-height:0}
+.scr.turn .role .st{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.scr.turn .role.pts .st{-webkit-line-clamp:1}
+.stage .fcap{margin:0;justify-content:center;gap:10px}
+.scr.turn>.meta,.scr.turn>.ruleline,.scr.turn>.ask,.scr.turn>.fnote,.scr.turn>.next{min-height:24px;margin:0}
+.scr.turn>.actions .btn{min-height:92px;border-radius:24px;font-size:22px}
+.scr.turn>.actions .btn.ok{font-size:27px}
+.scr.turn>.actions .btn.skip{font-size:16px}
+.scr.turn>.actions .btn.gold{box-shadow:0 7px 0 var(--gold-d)}
+.scr.turn>.actions .btn.ink{box-shadow:0 7px 0 rgba(20,18,26,.3)}
+.scr.turn>.actions .btn.gold.pressed,.scr.turn>.actions .btn.gold:active,.scr.turn>.actions .btn.ink.pressed,.scr.turn>.actions .btn.ink:active{transform:translateY(7px)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
+.stage .circle{width:min(46vw,220px,28vh);height:auto;aspect-ratio:1;flex:none}
+.stage .circle svg{width:84%;height:84%}
+.stage .toast{align-self:stretch}
+.stage.words{justify-content:flex-start;align-items:stretch;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wordcard.closed .less{position:absolute;inset-inline:12px;bottom:10px;display:flex;flex-direction:column;gap:4px}
+.dark .wordcard .link{color:var(--ink)}

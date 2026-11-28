@@ -1,55 +1,47 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 allowance,?,?,?,?,?,?,?,?,?,?,?,评价准备金,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-banknote,купюра,billete,billet,nota,banconota,Geldschein,купюра,?,banknot,uang kertas,?,庄票,?,?,giấy bạc,ธนบัตร,بنكنوت,?,?,?,?,नोट,?,?,?,?
-buyer,?,comprador,acheteur,comprador,compratore,Einkäufer,покупець,пакупнік,?,pembeli,mamimili,买主,買い手,?,?,ผู้ซื้อ,شار,?,?,mnunuzi,?,?,?,?,?,?
-card,карточка,tarjeta,carte,cartão,carta,Karte,?,?,kart,?,?,卡片,カード,카드,thẻ,บัตร,بطاقة,?,?,?,?,कार्ड,?,?,?,?
-cash,наличные,efectivo,espèces,dinheiro vivo,contanti,Bargeld,готівка,наяўныя,nakit,uang tunai,salapi,?,?,?,?,?,نقد,?,?,?,?,?,?,?,?,?
+banknote,купюра,billete,billet,nota,banconota,Geldschein,купюра,банкнота,banknot,uang kertas,?,庄票,?,지폐,giấy bạc,ธนบัตร,بنكنوت,اسکناس,نوٹ,?,?,नोट,?,?,?,?
+cargo,груз,cargamento,cargaison,carga,carico,Fracht,вантаж,груз,yük,kargo,kargamento,货物,貨物,화물,hàng hóa,สัมภาระ,حمولة,محموله,سامان,mzigo,মালপত্র,माल,माल,ਮਾਲ,சரக்கு,సరుకు
+cash,наличные,efectivo,espèces,dinheiro vivo,contanti,Bargeld,готівка,наяўныя,nakit,uang tunai,salapi,?,?,현금,?,?,نقد,?,?,?,?,?,?,?,?,?
 cashback,кешбэк,cashback,cashback,cashback,cashback,Cashback,кешбек,?,?,cashback,cashback,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 cent,цент,céntimo,centime,centavo,centesimo,Cent,цент,цэнт,sent,sen,sentimo,美分,セント,센트,?,เซ็นต์,سنت,سنت,سینٹ,senti,সেন্ট,सेंट,सेंट,ਸੈਂਟ,சென்ட்,సెంట్
-charity,?,?,charité,caridade,?,?,доброчинність,дабрачыннасць,?,amal,?,慈善机构,チャリティ,?,?,?,صدقة,?,?,?,?,?,?,?,?,?
-citizen,гражданин,ciudadano,citoyen,cidadão,cittadino,Bürger,громадянин,грамадзянін,vatandaş,rakyat,mamamayan,公民,公民,?,?,?,مواطن,?,?,?,?,नागरिक,?,?,?,?
 coin collector,нумизмат,numismático,numismate,numismata,numismatico,Münzsammler,нумізмат,нумізмат,?,numismatis,kolektor ng barya,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-comment,комментарий,comentario,commentaire,comentário,commento,Kommentar,коментар,?,yorum,komentar,komento,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-constitution,конституция,constitución,constitution,constituição,costituzione,Verfassung,конституція,Канстытуцыя,anayasa,konstitusi,konstitusyon,宪法,憲法,?,?,?,دستور,?,?,?,?,?,?,?,?,?
-cost,стоимость,costo,coût,custo,costo,Kosten,вартість,кошт,?,biaya,?,成本,費用,?,?,?,?,?,?,?,?,?,?,?,?,?
-coupon,купон,cupón,coupon,cupom,buono,Gutschein,купон,купон,kupon,kupon,kupon,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-credit card,кредитка,tarjeta de crédito,carte de crédit,cartão de crédito,carta di credito,Kreditkarte,кредитка,крэдытка,kredi kartı,kartu kredit,credit card,信用卡,クレジットカード,신용카드,?,บัตรเครดิต,?,?,?,?,?,?,?,?,?,?
-diamond,бриллиант,diamante,diamant,diamante,diamante,Diamant,діамант,брыльянт,?,berlian,brilyante,?,ダイヤモンド,?,?,?,?,?,?,?,?,?,?,?,?,?
-dollar,доллар,dólar,dollar,dólar,dollaro,Dollar,долар,долар,dolar,dolar,dolyar,?,ドル,?,đô la,ดอลลาร์,دولار,دلار,ڈالر,dola,ডলার,डॉलर,डॉलर,ਡਾਲਰ,டாலர்,డాలర్
-election,выборы,elecciones,élections,eleição,elezioni,Wahl,вибори,выбары,seçim,pemilu,halalan,选举,選挙,?,?,การเลือกตั้ง,انتخاب,?,?,?,নির্বাচন,चुनाव,?,?,தேர்தல்,?
+cost,стоимость,costo,coût,custo,costo,Kosten,вартість,кошт,maliyet,biaya,?,成本,費用,비용,?,?,تكلفة,?,?,?,?,लागत,?,?,?,?
+coupon,купон,cupón,coupon,cupom,buono,Gutschein,купон,купон,kupon,kupon,kupon,优惠券,クーポン,?,?,คูปอง,?,?,?,?,?,?,?,?,?,?
+credit card,кредитка,tarjeta de crédito,carte de crédit,cartão de crédito,carta di credito,Kreditkarte,кредитка,крэдытка,kredi kartı,kartu kredit,credit card,信用卡,クレジットカード,신용카드,thẻ tín dụng,บัตรเครดิต,بطاقة ائتمان,کارت اعتباری,?,-,?,?,?,?,?,?
+diamond,бриллиант,diamante,diamant,diamante,diamante,Diamant,діамант,брыльянт,?,berlian,brilyante,钻石,ダイヤモンド,?,?,เพชร,?,?,?,almasi,?,हीरा,हिरा,?,வைரம்,?
+dollar,доллар,dólar,dollar,dólar,dollaro,Dollar,долар,долар,dolar,dolar,dolyar,美元符号,ドル,달러화,đô la,ดอลลาร์,دولار,دلار,ڈالر,dola,ডলার,डॉलर,डॉलर,ਡਾਲਰ,டாலர்,డాలర్
 euro,евро,euro,euro,euro,euro,Euro,євро,еўра,avro,euro,euro,欧元,ユーロ,유로,euro,ยูโร,يورو,یورو,یورو,yuro,ইউরো,यूरो,युरो,ਯੂਰੋ,யூரோ,యూరో
 expenses,траты,gastos,dépenses,gastos,spese,Ausgaben,витрати,выдаткі,harcamalar,pengeluaran,gastos,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 fake,фальшивка,falsificación,faux,falsificação,falso,Fälschung,підробка,падробка,sahte,?,peke,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-fine,?,multa,amende,multa,multa,Bußgeld,штраф,штраф,?,denda,multa,罚款,罰金,?,?,ค่าปรับ,جزاء,جریمه,?,faini,জরিমানা,जुर्माना,?,ਜੁਰਮਾਨਾ,அபராதம்,జరిమానా
-franc,франк,franco,franc,franco,franco,Franken,франк,франк,frank,franc,franc,法郎,?,프랑,?,?,فرنك,?,?,?,?,?,?,?,?,?
+franc,франк,franco,franc,franco,franco,Franken,франк,франк,frank,franc,franc,法郎,?,프랑,?,แฟรงก์,فرنك,فرانک,?,?,?,फ्रैंक,?,?,?,?
 free sample,пробник,muestra,échantillon,amostra,campione,Probe,пробник,пробнік,?,?,sample,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-jury,присяжные,jurado,jury,júri,giuria,Geschworene,присяжні,прысяжныя,jüri,juri,hurado,陪审团,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 kopeck,копейка,kopek,kopeck,copeque,copeco,Kopeke,копійка,капейка,kuruş,sen,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-luxury,роскошь,lujo,luxe,luxo,lusso,Luxus,розкіш,раскоша,lüks,kemewahan,luho,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-majority,большинство,mayoría,majorité,maioria,maggioranza,Mehrheit,більшість,большасць,çoğunluk,mayoritas,mayorya,多数,?,?,?,?,غالبية,?,?,?,?,?,?,?,?,?
+luxury,роскошь,lujo,luxe,luxo,lusso,Luxus,розкіш,раскоша,lüks,kemewahan,luho,豪华,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 marketplace,маркетплейс,marketplace,marketplace,marketplace,marketplace,Marktplatz,маркетплейс,маркетплэйс,pazaryeri,marketplace,marketplace,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-millionaire,миллионер,millonario,millionnaire,milionário,milionario,Millionär,мільйонер,мільянер,milyoner,jutawan,milyonaryo,百万富翁,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-money changer,меняла,cambista,changeur,cambista,cambiavalute,Geldwechsler,?,?,sarraf,penukar uang,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-penny,пенни,penique,penny,pêni,penny,Penny,пенні,?,peni,peni,penny,便士,ペニー,페니,?,?,بنس,?,?,?,?,?,?,?,?,?
+millionaire,миллионер,millonario,millionnaire,milionário,milionario,Millionär,мільйонер,мільянер,milyoner,jutawan,milyonaryo,百万富翁,?,?,?,?,مليونير,?,?,milionea,?,?,?,?,?,?
+minimarket,минимаркет,minimercado,supérette,minimercado,minimarket,Minimarkt,?,?,?,minimarket,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+money changer,меняла,cambista,changeur,cambista,cambiavalute,Geldwechsler,?,мяняла,sarraf,penukar uang,?,?,?,?,?,?,?,صراف,?,?,?,?,?,?,?,?
+penny,пенни,penique,penny,pêni,penny,Penny,пенні,пені,peni,peni,penny,便士,ペニー,페니,?,?,بنس,?,?,?,?,?,?,?,?,?
 peso,песо,peso,peso,peso,peso,Peso,песо,песа,pezo,peso,piso,比索,ペソ,페소,peso,เปโซ,بيزو,پزو,پیسو,peso,পেসো,पेसो,पेसो,ਪੇਸੋ,பேசோ,పెసో
 postage,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-pound,фунт,libra,livre,libra,sterlina,Pfund,фунт,фунт,sterlin,pound,?,?,ポンド,?,?,?,جنيه,?,?,?,?,पाउंड,?,?,?,?
-poverty,бедность,pobreza,pauvreté,pobreza,povertà,Armut,бідність,беднасць,yoksulluk,kemiskinan,kahirapan,贫困,貧乏,가난,?,?,فقر,?,?,?,?,ग़रीबी,?,?,?,?
+pound,фунт,libra,livre,libra,sterlina,Pfund,фунт,фунт,sterlin,pound,libra,?,ポンド,파운드,?,?,جنيه,?,?,?,?,पाउंड,?,?,?,?
+poverty,бедность,pobreza,pauvreté,pobreza,povertà,Armut,бідність,беднасць,yoksulluk,kemiskinan,kahirapan,贫困,貧乏,가난,?,?,فقر,فقر,غریبی,umaskini,?,ग़रीबी,?,?,ஏழ்மை,?
 purse,?,bolsa,bourse,?,borsa,?,скарбниця,казна,?,?,?,奖金,パース,?,?,?,?,?,?,?,?,?,?,?,?,?
 rich,?,?,?,?,?,?,?,?,?,?,?,?,金持,?,?,?,?,?,?,?,?,?,?,?,?,?
-riches,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+rich man,богач,rico,riche,rico,ricco,Reicher,багач,багач,zengin,orang kaya,mayaman,?,金持ち,부자,?,คนรวย,غني,ثروتمند,امیر,tajiri,ধনী,?,श्रीमंत,ਅਮੀਰ,?,?
 royalty,?,regalía,redevance,realeza,royalty,?,?,?,?,?,?,版税,原作料,?,?,?,?,?,?,?,?,?,?,?,?,?
-ruble,рубль,rublo,rouble,rublo,rublo,Rubel,рубль,рубель,ruble,ruble,ruble,卢布,?,?,rúp,รูเบิล,روبل,روبل,روبل,rubo,রুবল,रूबल,रुबल,ਰੂਬਲ,ரூபிள்,రబల్
+ruble,рубль,rublo,rouble,rublo,rublo,Rubel,рубль,рубель,ruble,ruble,ruble,卢布,ルーブル,루블,rúp,รูเบิล,روبل,روبل,روبل,rubo,রুবল,रूबल,रुबल,ਰੂਬਲ,ரூபிள்,రబల్
 saver,?,?,?,?,risparmiatore,?,?,?,?,?,?,?,?,?,?,?,مدخر,?,?,?,?,?,?,?,?,?
-shilling,шиллинг,chelín,shilling,xelim,scellino,Schilling,шилінг,шылінг,?,?,shilling,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-shop,лавка,tienda,boutique,loja,bottega,Laden,крамниця,крама,dükkân,toko,tindahan,商店,商店,?,cửa hàng,?,دكان,?,?,?,দোকান,दुकान,?,?,கடை,?
-small change,мелочь,calderilla,monnaie,trocado,spiccioli,Kleingeld,?,дробязь,bozuk para,uang receh,barya,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-spam,спам,spam,spam,spam,spam,Spam,спам,спам,spam,spam,spam,?,スパム,?,?,?,?,?,?,?,?,?,?,?,?,?
-stock,?,reserva,réserve,estoque,stock,Vorrat,запас,запас,?,?,?,储存,備蓄,?,?,?,مؤونة,?,?,?,স্টক,स्टॉक,साठा,ਸਟਾਕ,?,?
-sum,сумма,suma,somme,soma,somma,Summe,сума,сума,?,jumlah,?,总和,和,합계,?,?,مجموع,?,?,?,?,?,?,?,?,?
+shilling,шиллинг,chelín,shilling,xelim,scellino,Schilling,шилінг,шылінг,?,?,shilling,?,シリング,?,?,?,?,?,?,?,?,?,?,?,?,?
+shop,лавка,tienda,boutique,loja,bottega,Laden,крамниця,крама,dükkân,toko,tindahan,商店,商店,가게,cửa hàng,ร้าน,دكان,دکان,دکان,duka,দোকান,दुकान,दुकान,ਦੁਕਾਨ,கடை,?
+shopping,шопинг,compras,shopping,compras,shopping,Shopping,шопінг,шопінг,?,belanja,shopping,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+small change,мелочь,calderilla,monnaie,trocado,spiccioli,Kleingeld,дрібниця,дробязь,bozuk para,uang receh,barya,零钱,小銭,?,?,?,فراطة,?,?,?,?,?,?,?,?,?
+subway,метрополитен,metro,métro,metropolitano,metrò,Metro,метро,метро,metro,metro,metro,地铁,メトロ,지하철,tàu điện ngầm,เมโทร,مترو,?,?,?,?,?,?,?,?,?
 survey,опрос,encuesta,sondage,pesquisa,sondaggio,Umfrage,опитування,апытанне,anket,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+tenge,тенге,tenge,tenge,tenge,tenge,Tenge,?,тэнге,tenge,tenge,tenge,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 till,?,?,?,?,?,Kasse,каса,каса,?,?,?,公库,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-total,итог,total,total,total,totale,Gesamtbetrag,підсумок,вынік,toplam,total,kabuuan,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-wallet,бумажник,cartera,portefeuille,carteira,portafoglio,Brieftasche,гаманець,кашалёк,cüzdan,dompet,pitaka,皮夹,札入れ,지갑,ví tiền,กระเป๋าสตางค์,محفظة,?,?,?,?,बटुआ,?,?,?,?
-youth,молодёжь,juventud,jeunesse,juventude,gioventù,Jugend,молодь,моладзь,gençlik,?,kabataan,?,?,?,?,?,?,?,?,?,?,जवान,?,?,?,?
-yuan,юань,yuan,yuan,iuane,yuan,Yuan,юань,юань,yuan,yuan,yuan,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+total,итог,total,total,total,totale,Gesamtbetrag,підсумок,вынік,toplam,total,kabuuan,总数,総額,합계,?,?,مجموع,?,?,jumla,?,?,?,?,?,?
+wallet,бумажник,cartera,portefeuille,carteira,portafoglio,Brieftasche,гаманець,кашалёк,cüzdan,dompet,pitaka,皮夹,札入れ,지갑,ví tiền,กระเป๋าสตางค์,محفظة,?,بٹوا,?,?,बटुआ,?,?,?,?
+youth,молодёжь,juventud,jeunesse,juventude,gioventù,Jugend,молодь,моладзь,gençlik,pemuda,kabataan,?,若者,?,?,?,شباب,?,?,kijana,?,जवान,?,?,?,?
+yuan,юань,yuan,yuan,iuane,yuan,Yuan,юань,юань,yuan,yuan,yuan,圆,?,유안,?,หยวน,يوان,?,?,?,?,?,युआन,?,?,?

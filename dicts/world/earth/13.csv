@@ -1,26 +1,65 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-anemometer,анемометр,anemómetro,anémomètre,anemômetro,anemometro,Windmesser,анемометр,анемометр,anemometre,anemometer,anemometro,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+anemometer,анемометр,anemómetro,anémomètre,anemômetro,anemometro,Windmesser,анемометр,анемометр,anemometre,anemometer,anemometro,风速计,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+atoll,атолл,atolón,atoll,atol,atollo,Atoll,атол,атол,atol,atol,atoll,环礁,環礁,환초,đảo san hô vòng,เกาะปะการังวงแหวน,جزيرة مرجانية,?,مرجانی جزیرہ,?,?,प्रवाल द्वीप,?,ਮੂੰਗਾ ਟਾਪੂ,பவளத்தீவு,పగడపు దీవి
+backwoods,глубинка,?,?,interior,entroterra,?,глибинка,глыбінка,taşra,pedalaman,probinsya,偏远地区,田舎,시골,vùng sâu vùng xa,ชนบท,?,?,?,?,?,?,?,?,?,?
+backyard,задворки,traspatio,?,quintal,?,Hinterhof,?,?,arkabahçe,?,?,后院,?,?,?,สวนหลังบ้าน,?,?,?,?,?,?,?,?,?,?
+basalt,базальт,basalto,basalte,basalto,basalto,Basalt,базальт,базальт,bazalt,basal,basalto,玄武岩,玄武岩,현무암,đá bazan,หินบะซอลต์,بازلت,بازالت,بسالٹ,bazalti,ব্যাসল্ট,बेसाल्ट,बेसाल्ट,ਬੇਸਾਲਟ,பசால்ட்,బసాల్ట్
 basin,котловина,cuenca,cuvette,bacia,conca,?,?,катлавіна,?,cekungan,?,盆地,盆地,?,?,?,منخفض,?,?,?,?,?,खोरे,?,?,?
 cloud cover,облачность,nubosidad,nébulosité,nebulosidade,nuvolosità,Bewölkung,хмарність,воблачнасць,bulutluluk,tutupan awan,kaulapan,云量,雲量,운량,lượng mây,?,?,ابرناکی,ابر آلودگی,mawingu,মেঘাচ্ছন্নতা,मेघाच्छादन,ढगाळपणा,ਬੱਦਲਵਾਈ,மேகமூட்டம்,మేఘావృతం
-coastline,?,litoral,littoral,?,marina,Küstenlinie,?,?,?,?,?,海岸线,海岸線,?,?,?,?,?,?,?,?,?,?,?,?,?
+coastline,береговая линия,litoral,littoral,?,marina,Küstenlinie,?,?,?,?,?,海岸线,海岸線,?,?,?,?,?,?,?,?,?,?,?,?,?
+continental shelf,шельф,plataforma continental,plateau continental,plataforma continental,piattaforma continentale,Kontinentalschelf,шельф,шэльф,kıta sahanlığı,paparan benua,continental shelf,大陆架,大陸棚,대륙붕,thềm lục địa,ไหล่ทวีป,جرف قاري,فلات قاره,?,rafu ya bara,মহীসোপান,महाद्वीपीय मग्नतट,?,?,?,ఖండతీరపు అంచు
+dale,?,?,combe,?,convalle,?,?,?,?,?,?,?,沢,?,?,?,?,ماهور,?,?,?,?,?,?,?,?
+delta,дельта,delta,delta,delta,delta,Delta,дельта,дэльта,delta,delta,delta,三角洲,三角州,삼각주,châu thổ,สามเหลี่ยมปากแม่น้ำ,دلتا,دلتا,ڈیلٹا,delta,ব-দ্বীপ,डेल्टा,त्रिभुज प्रदेश,ਡੈਲਟਾ,?,డెల్టా
 deposit,месторождение,yacimiento,gisement,jazida,giacimento,Lagerstätte,родовище,радовішча,maden yatağı,endapan mineral,deposito ng mineral,矿床,鉱床,광상,?,แหล่งแร่,رواسب معدنية,?,معدنی ذخیرہ,?,?,खनिज भंडार,खनिज साठा,ਖਣਿਜ ਭੰਡਾਰ,?,ఖనిజ నిక్షేపం
-drilling,бурение,perforación,forage,perfuração,perforazione,Bohrung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+drilling,бурение,perforación,forage,perfuração,perforazione,Bohrung,буріння,бурэнне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 echo sounder,эхолот,ecosonda,sondeur,ecobatímetro,ecoscandaglio,Echolot,ехолот,эхалот,ekosonda,?,?,测深仪,測深機,측심기,?,เครื่องวัดความลึก,?,?,?,?,?,इको साउंडर,इको साउंडर,ਈਕੋ ਸਾਊਂਡਰ,?,?
 elevation,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 emission,выброс,emisión,émission,emissão,emissione,Ausstoß,викид,выкід,emisyon,emisi,emisyon,排放,排出,배출,khí thải,การปล่อยมลพิษ,انبعاث,?,اخراج,?,নির্গমন,उत्सर्जन,उत्सर्जन,ਨਿਕਾਸ,உமிழ்வு,ఉద్గారం
-flood,паводок,inundación,inondation,cheia,allagamento,Überschwemmung,повінь,?,sel,banjir,?,水灾,洪水,?,lụt,น้ำท่วม,فيضان,?,?,?,?,बाढ़,?,?,வெள்ளம்,?
+erosion,эрозия,erosión,érosion,erosão,erosione,Erosion,ерозія,эрозія,erozyon,erosi,erosyon,侵蚀,浸食,침식,xói mòn,การกัดเซาะ,تعرية,فرسایش,کٹاؤ,mmomonyoko,ক্ষয়,कटाव,जमिनीची धूप,ਖੋਰਾ,?,నేలకోత
+fault,разлом,falla,faille,falha,faglia,Verwerfung,розлом,разлом,fay hattı,?,fault line,断层,断層,단층,đứt gãy,รอยเลื่อน,صدع,گسل,فالٹ لائن,?,চ্যুতি,भ्रंश,भ्रंश,ਭ੍ਰੰਸ਼,பிளவுக்கோடு,భ్రంశ రేఖ
+flood,паводок,inundación,inondation,cheia,allagamento,Überschwemmung,повінь,паводка,sel,banjir,baha,水灾,洪水,홍수,lụt,น้ำท่วม,فيضان,سیل,سیلاب,mafuriko,বন্যা,बाढ़,पूर,?,வெள்ளம்,వరద
+foothill,?,piedemonte,piémont,?,?,?,?,?,?,?,?,?,山麓,?,?,?,?,?,?,?,?,?,?,?,?,?
+foothills,предгорье,piedemonte,contreforts,sopé,pedemonte,Vorgebirge,передгір'я,перадгор'е,dağ eteği,kaki gunung,paanan ng bundok,山麓,?,산기슭,chân núi,เชิงเขา,سفوح,کوهپایه,دامن کوہ,vilima vya chini,?,तलहटी,पायथा,ਤਲਹਟੀ,?,?
 forest tundra,лесотундра,bosque-tundra,toundra boisée,floresta-tundra,tundra boscosa,Waldtundra,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+fossil,ископаемое,fósil,fossile,fóssil,fossile,Fossil,?,выкапень,fosil,fosil,fossil,化石,化石,화석,hóa thạch,ฟอสซิล,أحفورة,?,فوسل,kisukuku,জীবাশ্ম,जीवाश्म,जीवाश्म,ਪਥਰਾਟ,புதைபடிவம்,శిలాజం
 grassland,?,?,?,pradaria,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-highland,нагорье,?,?,planalto,altopiano,Hochland,?,нагор'е,?,dataran tinggi,kabundukan,高原,?,?,?,ที่ราบสูง,مرتفعات,فلات,?,?,?,?,?,?,?,?
-hydropower,гидроэнергетика,hidroelectricidad,hydroélectricité,?,idroelettrico,Wasserkraft,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-landmass,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-moisture,влага,humedad,humidité,umidade,umidità,Feuchtigkeit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+hemisphere,полушарие,hemisferio,hémisphère,hemisfério,emisfero,Halbkugel,півкуля,паўшар'е,yarımküre,belahan bumi,?,半球,半球,반구,bán cầu,ซีกโลก,نصف الكرة,نیمکره,?,?,?,गोलार्ध,गोलार्ध,?,?,?
+highland,нагорье,lomerío,?,planalto,altopiano,Hochland,?,нагор'е,?,dataran tinggi,kabundukan,高原,?,?,?,ที่ราบสูง,مرتفعات,فلات,?,?,?,?,?,?,?,?
+hydropower,гидроэнергетика,hidroelectricidad,hydroélectricité,?,idroelettrico,Wasserkraft,?,гідраэнергетыка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+icecap,?,?,?,?,?,?,?,?,?,?,?,?,アイスキャップ,?,?,?,?,?,?,?,?,?,?,?,?,?
+inlet,?,abra,?,?,insenatura,?,?,?,?,?,?,?,入り江,?,?,?,خور,?,?,?,খাঁড়ি,उपखाड़ी,?,?,?,?
+isthmus,перешеек,istmo,isthme,istmo,istmo,Landenge,перешийок,перашыек,kıstak,tanah genting,istmo,地峡,地峡,지협,eo đất,คอคอด,برزخ,?,خاکنائے,shingo ya nchi,যোজক,स्थलडमरूमध्य,संयोगभूमी,?,நிலச்சந்தி,భూసంధి
+jasper,яшма,jaspe,jaspe,jaspe,diaspro,Jaspis,яспис,яшма,yeşim,jasper,?,碧玉,碧玉,벽옥,đá jasper,?,يشب,یشم,یشب,yaspi,?,यशब,?,ਯਸ਼ਬ,ஜாஸ்பர்,జాస్పర్
+lakeshore,?,?,?,?,lungolago,?,?,?,?,?,?,?,湖岸,?,?,?,?,?,?,?,?,?,?,?,?,?
+landmass,?,?,?,?,?,?,?,?,?,?,?,陆地,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+limestone,известняк,caliza,calcaire,calcário,calcare,Kalkstein,вапняк,вапняк,kireçtaşı,batu kapur,batong-apog,石灰岩,石灰岩,석회암,đá vôi,หินปูน,حجر جيري,سنگ آهک,?,?,চুনাপাথর,चूना पत्थर,चुनखडी,ਚੂਨਾ ਪੱਥਰ,சுண்ணாம்புக்கல்,సున్నపురాయి
+magma,магма,magma,magma,magma,magma,Magma,магма,магма,magma,magma,magma,岩浆,マグマ,마그마,?,แมกมา,صهارة,ماگما,میگما,magma,ম্যাগমা,मैग्मा,शिलारस,ਮੈਗਮਾ,பாறைக்குழம்பு,శిలాద్రవం
+moisture,влага,humedad,humidité,umidade,umidità,Feuchtigkeit,волога,вільгаць,nem,?,?,湿气,?,?,?,?,?,نم,?,?,?,नमी,?,?,ஈரம்,?
+monsoon,муссон,monzón,mousson,monção,monsone,Monsun,мусон,мусон,muson,muson,habagat,季风,モンスーン,계절풍,gió mùa,มรสุม,رياح موسمية,بارسات,مون سون,monsuni,মৌসুমি বায়ু,मानसून,मान्सून,ਮਾਨਸੂਨ,பருவமழை,రుతుపవనం
+mountain range,хребет,cordillera,chaîne de montagnes,cordilheira,catena montuosa,Gebirge,хребет,хрыбет,?,pegunungan,bulubundukin,山脉,山脈,산맥,dãy núi,เทือกเขา,سلسلة جبال,رشته‌کوه,?,?,পর্বতমালা,?,पर्वतरांग,?,?,?
 oceania,?,Oceanía,Océanie,Oceania,Oceania,Ozeanien,?,?,Okyanusya,?,?,大洋洲,オセアニア,오세아니아,châu Úc,โอเชียเนีย,أوقيانوسيا,?,?,?,ওশিয়ানিয়া,ओशिआनिया,ओसेनिया,ਓਸਨੀਆ,?,?
-rapids,стремнина,rápidos,rapides,corredeira,rapida,Stromschnelle,?,?,çağlayan,arus deras,?,急流,急流,급류,?,?,?,?,?,?,?,तेज़ धारा,?,ਤੇਜ਼ ਧਾਰਾ,?,?
-river bend,излучина,recodo,boucle,curva,ansa,Flussbiegung,закрут,?,nehir kıvrımı,kelokan sungai,liko ng ilog,河湾,川の湾曲,강굽이,khúc quanh sông,คุ้งน้ำ,?,?,دریا کا موڑ,kona ya mto,নদীর বাঁক,नदी का मोड़,नदीचे वळण,ਦਰਿਆ ਦਾ ਮੋੜ,?,?
-sediment,отложения,sedimento,sédiment,sedimento,sedimento,Sediment,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-source,?,?,source,nascente,fonte,?,джерело,крыніца,?,?,?,根源,出始め,?,?,?,مصدر,?,?,?,উদ্গম,उद्गम,उगमस्थान,ਉਦਗਮ,தோன்றியஇடம்,?
-southwest,?,suroeste,?,sudoeste,?,Südwesten,?,?,güneybatı,?,?,西南,南西,남서,?,ตะวันตกเฉียงใต้,?,?,?,?,?,?,नैऋत्य,?,தென்மேற்கு,?
+permafrost,мерзлота,permafrost,permafrost,permafrost,permafrost,Permafrost,мерзлота,мерзлата,donmuş toprak,permafrost,permafrost,永久冻土,永久凍土,?,?,ดินเยือกแข็ง,?,یخ دائمی,?,?,?,?,पर्माफ्रॉस्ट,?,?,?
+province,провинция,provincia,province,província,provincia,Provinz,провінція,вобласць,eyalet,provinsi,lalawigan,省份,地方,?,?,จังหวัด,ولاية,استان,ریاست,mkoa,প্রদেশ,प्रदेश,प्रांत,?,மாநிலம்,?
+rapids,стремнина,rápidos,rapides,corredeira,rapida,Stromschnelle,?,строма,çağlayan,arus deras,?,急流,急流,급류,?,?,?,?,?,?,?,तेज़ धारा,?,ਤੇਜ਼ ਧਾਰਾ,?,?
+ridge,?,dorsal,crête,aresta,cresta,Grat,?,?,?,?,?,?,隆起線,줄기,?,?,?,?,?,?,?,मुँडेर,?,?,?,?
+river bend,излучина,recodo,boucle,curva,ansa,Flussbiegung,закрут,лукавіна,nehir kıvrımı,kelokan sungai,liko ng ilog,河湾,川の湾曲,강굽이,khúc quanh sông,คุ้งน้ำ,?,?,دریا کا موڑ,kona ya mto,নদীর বাঁক,नदी का मोड़,नदीचे वळण,ਦਰਿਆ ਦਾ ਮੋੜ,?,?
+sandstone,песчаник,arenisca,grès,arenito,arenaria,Sandstein,пісковик,пясчанік,kumtaşı,batu pasir,sandstone,砂岩,砂岩,사암,sa thạch,หินทราย,حجر رملي,ماسه‌سنگ,ریتلا پتھر,?,বেলেপাথর,बलुआ पत्थर,वालुकाश्म,ਰੇਤਲਾ ਪੱਥਰ,மணற்கல்,ఇసుకరాయి
+sapphire,сапфир,zafiro,saphir,safira,zaffiro,Saphir,сапфір,сапфір,safir,nilam,?,蓝宝石,サファイア,사파이어,sapphire,ไพลิน,ياقوت,یاقوت کبود,?,?,?,नीलम,नीलम,?,நீலக்கல்,?
+scree,осыпь,pedregal,éboulis,pedregal,ghiaione,Geröllhalde,осип,асыпак,moloz,talus,scree,碎石坡,ガレ場,?,bãi đá vụn,?,ركام صخري,واریزه,?,kifusi cha mawe,?,?,?,ਪੱਥਰਾਂ ਦਾ ਮਲਬਾ,?,?
+seaside,приморье,costa,bord de mer,litoral,litorale,Küste,?,?,?,?,?,海边,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+sediment,отложения,sedimento,sédiment,sedimento,sedimento,Sediment,?,?,çökerti,endapan,?,沉积物,堆積物,?,?,?,?,?,?,?,?,?,?,?,?,?
+semi-desert,полупустыня,semidesierto,semi-désert,semideserto,semideserto,Halbwüste,напівпустеля,паўпустыня,yarı çöl,semigurun,?,半荒漠,半砂漠,반사막,?,กึ่งทะเลทราย,شبه صحراء,نیمه‌بیابان,نیم صحرا,nusu jangwa,?,अर्ध-मरुस्थल,अर्धवाळवंट,ਅਰਧ-ਮਾਰੂਥਲ,அரைப்பாலைவனம்,?
+settlement,поселение,asentamiento,colonie,assentamento,insediamento,Siedlung,поселення,пасяленне,yerleşim,permukiman,pamayanan,定居点,?,정착지,khu định cư,?,مستوطنة,سکونتگاه,بستی,makazi,বসতি,बस्ती,वसाहत,ਬਸਤੀ,குடியிருப்பு,?
+shale,сланец,pizarra,schiste,xisto,scisto,Schiefer,сланець,сланец,?,serpih,shale,页岩,頁岩,셰일,?,หินดินดาน,طفل صفحي,شیل,شیل,?,শেল,शेल,?,ਸ਼ੇਲ,களிப்பாறை,?
+southwest,?,suroeste,?,sudoeste,?,Südwesten,?,?,güneybatı,barat daya,?,西南,南西,남서,?,ตะวันตกเฉียงใต้,?,?,?,?,?,?,नैऋत्य,?,தென்மேற்கு,?
+subtropics,субтропики,subtrópicos,?,subtrópicos,?,Subtropen,субтропіки,?,?,subtropis,subtropiko,亚热带,亜熱帯,?,?,?,?,?,?,?,?,?,उपोष्ण प्रदेश,?,?,?
+swamp,топь,pantano,marais,pântano,palude,Sumpf,болото,твань,bataklık,rawa,lusak,沼泽,沼地,늪,đầm lầy,พรุ,مستنقع,باطلاق,دلدلی زمین,bwawa,?,?,?,?,?,చిత్తడి నేల
+terrain,рельеф,relieve,relief,relevo,rilievo,Relief,рельєф,рэльеф,arazi,relief,?,地形,地形,지형,địa hình,ภูมิประเทศ,تضاريس,پستی و بلندی,زمینی خدوخال,?,ভূপ্রকৃতি,भूभाग,?,ਧਰਾਤਲ,நிலவமைப்பு,భూస్వరూపం
+topaz,топаз,topacio,topaze,topázio,topazio,Topas,топаз,тапаз,topaz,topaz,topaz,黄玉,トパーズ,토파즈,hoàng ngọc,บุษราคัม,توباز,توپاز,پکھراج,yakuti manjano,পোখরাজ,पुखराज,पुष्कराज,ਪੁਖਰਾਜ,புஷ்பராகம்,పుష్యరాగం
 trench,впадина,fosa oceánica,fosse océanique,fossa oceânica,fossa oceanica,Tiefseegraben,западина,упадзіна,okyanus çukuru,palung laut,trinsera,海沟,海溝,해구,rãnh đại dương,ร่องลึกก้นสมุทร,خندق محيطي,گودال اقیانوسی,سمندری کھائی,?,সমুদ্রখাত,?,?,ਸਮੁੰਦਰੀ ਖਾਈ,கடல் அகழி,సముద్ర అగాధం
-vent,жерло,chimenea,cheminée,chaminé,camino,Schlot,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-weather report,метеосводка,parte meteorológico,bulletin météo,boletim meteorológico,bollettino meteo,Wetterbericht,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+tropic,тропик,trópico,tropique,trópico,tropico,Wendekreis,тропік,тропік,dönence,garis balik,tropiko,回归线,回帰線,회귀선,chí tuyến,เส้นทรอปิก,مدار,مدار,منطقہ حارہ,tropiki,?,उष्णकटिबंध,?,?,?,ఉష్ణమండలం
+turquoise,бирюза,turquesa,turquoise,turquesa,turchese,Türkis,бірюза,біруза,firuze,pirus,turkesa,绿松石,トルコ石,터키석,ngọc lam,เทอร์ควอยซ์,فيروز,فیروزه,فیروزہ,?,ফিরোজা,फ़िरोज़ा,?,ਫ਼ਿਰੋਜ਼ਾ,?,ఫిరోజా
+vent,жерло,chimenea,cheminée,chaminé,camino,Schlot,?,жарало,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+waterway,?,?,?,hidrovia,?,?,?,?,?,?,?,?,水路,?,?,?,?,?,?,?,জলধারা,जलमार्ग,जलप्रवाह,ਜਲਧਾਰਾ,நீர்வழி,జలప్రవాహము
+weather report,метеосводка,parte meteorológico,bulletin météo,boletim meteorológico,bollettino meteo,Wetterbericht,?,метэазводка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+wormhole,червоточина,agujero de gusano,trou de ver,buraco de minhoca,wormhole,Wurmloch,?,чарвяточына,solucan deliği,lubang cacing,wormhole,虫洞,ワームホール,웜홀,lỗ sâu,รูหนอน,ثقب دودي,کرم‌چاله,ورم ہول,shimo la minyoo,ওয়ার্মহোল,वर्महोल,वर्महोल,ਵਰਮਹੋਲ,புழுத்துளை,?

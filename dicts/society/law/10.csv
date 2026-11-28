@@ -1,24 +1,39 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-access,доступ,acceso,accès,acesso,accesso,Zugang,?,?,?,?,?,权限,アクセス,접근 권한,quyền truy cập,สิทธิ์เข้าถึง,?,?,?,?,?,?,?,?,?,?
-administration,администрация,administración,administration,administração,amministrazione,Verwaltung,?,?,?,?,?,行政机关,行政,행정부,chính quyền,ฝ่ายบริหาร,?,?,?,?,?,?,?,?,?,?
-application,заявление,solicitud,demande,requerimento,domanda,Antrag,?,?,?,?,?,申请,申請,신청서,đơn,คำร้อง,?,?,?,?,?,?,?,?,?,?
-army,армия,ejército,armée,exército,esercito,Armee,армія,армія,ordu,?,?,军队,軍隊,군대,quân đội,กองทัพ,جيش,?,?,?,?,?,?,?,?,?
-arrest,арест,arresto,arrestation,prisão,arresto,Verhaftung,?,?,?,?,?,逮捕,逮捕,체포,bắt giữ,การจับกุม,?,?,?,?,?,?,?,?,?,?
-class monitor,староста,delegado,délégué,representante de turma,capoclasse,Klassensprecher,?,?,?,?,?,班长,学級委員,반장,lớp trưởng,หัวหน้าห้อง,?,?,?,?,?,?,?,?,?,?
-commissioner,комиссар,comisario,commissaire,comissário,commissario,Kommissar,?,?,?,?,?,警长,警視,경찰서장,cảnh sát trưởng,ผู้บังคับการ,?,?,?,?,?,?,?,?,?,?
-congress,конгресс,congreso,congrès,congresso,congresso,Kongress,?,?,?,?,?,国会,議会,의회,quốc hội,รัฐสภา,?,?,?,?,?,?,?,?,?,?
-crime,преступление,delito,crime,crime,reato,Verbrechen,злочин,злачынства,suç,?,?,犯罪,犯罪,범죄,tội ác,อาชญากรรม,جريمة,?,?,?,?,अपराध,?,?,?,?
-detention,задержание,detención,interpellation,detenção,fermo,Festnahme,?,?,?,?,?,拘留,拘束,구금,tạm giữ,การควบคุมตัว,?,?,?,?,?,?,?,?,?,?
+access,доступ,acceso,accès,acesso,accesso,Zugang,доступ,доступ,?,?,?,权限,アクセス,접근 권한,quyền truy cập,สิทธิ์เข้าถึง,?,?,?,?,?,?,?,?,?,?
+administration,администрация,administración,administration,administração,amministrazione,Verwaltung,адміністрація,адміністрацыя,?,?,?,行政机关,行政,행정부,chính quyền,ฝ่ายบริหาร,?,?,?,?,প্রশাসন,?,?,?,ஆட்சி,?
+alibi,алиби,coartada,alibi,álibi,alibi,Alibi,алібі,алібі,mazeret,alibi,alibi,不在场证明,アリバイ,알리바이,?,อาลิบาย,?,آلیبی,?,?,?,अलीबी,अलिबी,?,?,?
+application,заявление,solicitud,demande,requerimento,domanda,Antrag,заява,заява,?,?,?,申请,申請,신청서,đơn,คำร้อง,?,?,?,?,?,अर्ज़ी,?,?,?,?
+army,армия,ejército,armée,exército,esercito,Armee,армія,армія,ordu,?,?,军队,軍隊,군대,quân đội,กองทัพ,جيش,?,فوج,?,?,सेना,?,?,?,?
+arrest,арест,arresto,arrestation,prisão,arresto,Verhaftung,арешт,арышт,?,penangkapan,?,逮捕,逮捕,체포,bắt giữ,การจับกุม,?,?,?,?,?,?,?,?,கைது,?
+ban,запрет,prohibición,interdiction,proibição,divieto,Verbot,заборона,забарона,yasak,larangan,pagbabawal,禁令,禁止,금지,lệnh cấm,ข้อห้าม,منع,ممنوعیت,پابندی,marufuku,নিষেধ,?,बंदी,ਪਾਬੰਦੀ,தடை,నిషేధం
+citizen,гражданин,ciudadano,citoyen,cidadão,cittadino,Bürger,громадянин,грамадзянін,vatandaş,rakyat,mamamayan,公民,公民,?,?,พลเมือง,مواطن,شهروند,شہری,mwananchi,?,नागरिक,?,?,?,?
+clue,улика,prueba,preuve,pista,prova,Beweis,доказ,доказ,delil,bukti,?,?,ヒント,단서,?,?,?,?,?,?,?,?,पुरावा,?,?,?
+commissioner,комиссар,comisario,commissaire,comissário,commissario,Kommissar,комісар,камісар,?,?,?,警长,警視,경찰서장,cảnh sát trưởng,ผู้บังคับการ,?,?,?,kamishna,?,?,?,?,?,?
+congress,конгресс,congreso,congrès,congresso,congresso,Kongress,конгрес,кангрэс,?,?,?,国会,議会,의회,quốc hội,รัฐสภา,?,?,?,?,?,?,?,?,?,?
+constitution,конституция,constitución,constitution,constituição,costituzione,Verfassung,конституція,Канстытуцыя,anayasa,konstitusi,konstitusyon,宪法,憲法,헌법,?,รัฐธรรมนูญ,دستور,قانون اساسی,آئین,katiba,?,संविधान,?,?,?,?
+crime,преступление,delito,crime,crime,reato,Verbrechen,злочин,злачынства,suç,kejahatan,?,犯罪,犯罪,범죄,tội ác,อาชญากรรม,جريمة,جرم,جرم,?,অপরাধ,अपराध,गुन्हा,ਅਪਰਾਧ,குற்றம்,?
+decree,указ,decreto,décret,decreto,decreto,Erlass,указ,указ,ferman,titah,?,?,勅令,칙령,sắc lệnh,พระราชโองการ,مرسوم,فرمان,فرمان,amri,?,फ़रमान,फर्मान,?,ஆணை,?
+detention,задержание,detención,interpellation,detenção,fermo,Festnahme,затримання,затрыманне,?,tahanan,?,拘留,拘束,구금,tạm giữ,การควบคุมตัว,حجز,?,?,?,?,?,?,?,?,?
+diplomat,дипломат,diplomático,diplomate,diplomata,diplomatico,Diplomat,дипломат,дыпламат,diplomat,diplomat,diplomatiko,外交官,外交官,외교관,nhà ngoại giao,นักการทูต,?,?,?,?,?,?,?,?,?,?
+district,район,distrito,district,distrito,distretto,Bezirk,район,раён,?,kecamatan,distrito,领土,地区,?,lãnh thổ,เขต,إقليم,سرزمین,?,wilaya,জেলা,जनपद,विभाग,?,மாவட்டம்,జిల్లా
+document,документ,documento,document,documento,documento,Dokument,документ,дакумент,belge,dokumen,dokumento,文件,書類,서류,tài liệu,เอกสาร,وثيقة,سند,?,?,দস্তাবেজ,?,?,?,?,?
 drill,учения,maniobras,manœuvres,manobras,esercitazione,Manöver,?,?,?,?,?,演习,演習,훈련,diễn tập,การซ้อมรบ,?,?,?,?,?,?,?,?,?,?
-flashing light,мигалка,luz giratoria,gyrophare,giroflex,lampeggiante,Blaulicht,?,?,?,?,?,警灯,回転灯,경광등,đèn nháy,ไฟไซเรน,?,?,?,?,?,?,?,?,?,?
-incident,происшествие,incidente,incident,ocorrência,incidente,Vorfall,?,?,?,?,?,事故,事件,사건,sự cố,เหตุการณ์,?,?,?,?,?,?,?,?,?,?
-intruder,злоумышленник,intruso,malfaiteur,invasor,malintenzionato,Eindringling,?,?,?,?,?,不法分子,侵入者,침입자,kẻ gian,ผู้ไม่หวังดี,?,?,?,?,?,?,?,?,?,?
-lieutenant,лейтенант,teniente,lieutenant,tenente,tenente,Leutnant,?,?,?,?,?,中尉,中尉,중위,trung úy,ร้อยโท,?,?,?,?,?,?,?,?,?,?
-manhunt,розыск,búsqueda,recherches,busca,ricerche,Fahndung,?,?,?,?,?,通缉,指名手配,수배,truy nã,การตามล่า,?,?,?,?,?,?,?,?,?,?
-membership,членство,afiliación,adhésion,filiação,iscrizione,Mitgliedschaft,?,?,?,?,?,会员资格,会員資格,회원 자격,tư cách thành viên,สมาชิกภาพ,?,?,?,?,?,?,?,?,?,?
-prisoner,заключённый,preso,prisonnier,preso,detenuto,Häftling,?,?,?,?,?,囚犯,囚人,죄수,tù nhân,นักโทษ,?,?,?,?,?,?,?,?,?,?
-release,освобождение,liberación,libération,libertação,liberazione,Freilassung,?,?,?,?,?,释放,釈放,석방,phóng thích,การปล่อยตัว,?,?,?,?,?,?,?,?,?,?
-robber,грабитель,ladrón,voleur,ladrão,rapinatore,Räuber,?,?,?,?,?,强盗,強盗,강도,kẻ cướp,โจร,?,?,?,?,?,?,?,?,?,?
-rule breaker,нарушитель,infractor,contrevenant,infrator,trasgressore,Täter,?,?,?,?,?,违规者,違反者,위반자,người vi phạm,ผู้กระทำผิด,?,?,?,?,?,?,?,?,?,?
-ruler,правитель,gobernante,souverain,governante,sovrano,Herrscher,?,?,cetvel,?,?,统治者,支配者,통치자,người cai trị,ผู้ปกครอง,مسطرة,?,?,?,?,?,?,?,?,?
-theft,кража,robo,vol,furto,furto,Diebstahl,?,?,hırsızlık,?,?,盗窃,窃盗,절도,trộm cắp,การขโมย,?,?,?,?,?,चोरी,चोरी,?,?,?
+duty,обязанность,deber,devoir,dever,dovere,Pflicht,обов’язок,абавязак,görev,kewajiban,tungkulin,义务,義務,의무,?,หน้าที่,واجب,وظیفه,فرض,wajibu,কর্তব্য,कर्तव्य,कर्तव्य,ਫ਼ਰਜ਼,கடமை,కర్తవ్యం
+election,выборы,elecciones,élections,eleição,elezioni,Wahl,вибори,выбары,seçim,pemilu,halalan,选举,選挙,선거,?,การเลือกตั้ง,انتخاب,انتخاب,انتخاب,uchaguzi,নির্বাচন,चुनाव,निवडणूक,?,தேர்தல்,ఎన్నిక
+flashing light,мигалка,luz giratoria,gyrophare,giroflex,lampeggiante,Blaulicht,мигалка,мігалка,?,?,?,警灯,回転灯,경광등,đèn nháy,ไฟไซเรน,?,?,?,?,?,?,?,?,?,?
+incident,происшествие,incidente,incident,ocorrência,incidente,Vorfall,інцидент,здарэнне,hadise,kejadian,?,事故,事件,사건,sự cố,เหตุการณ์,حادث,?,واقعہ,mkasa,?,घटना,?,?,நிகழ்ச்சி,?
+intruder,злоумышленник,intruso,malfaiteur,invasor,malintenzionato,Eindringling,зловмисник,зламыснік,?,?,?,不法分子,侵入者,침입자,kẻ gian,ผู้ไม่หวังดี,?,?,?,?,?,?,?,?,?,?
+jury,присяжные,jurado,jury,júri,giuria,Geschworene,присяжні,прысяжныя,jüri,juri,hurado,陪审团,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+lieutenant,лейтенант,teniente,lieutenant,tenente,tenente,Leutnant,лейтенант,лейтэнант,?,?,?,中尉,中尉,중위,trung úy,ร้อยโท,?,?,?,?,?,?,?,?,?,?
+majority,большинство,mayoría,majorité,maioria,maggioranza,Mehrheit,більшість,большасць,çoğunluk,mayoritas,mayorya,多数,?,?,?,?,غالبية,?,?,?,?,बहुमत,?,?,?,?
+manhunt,розыск,búsqueda,recherches,busca,ricerche,Fahndung,розшук,вышук,?,?,?,通缉,指名手配,수배,truy nã,การตามล่า,?,?,?,?,?,?,?,?,?,?
+membership,членство,afiliación,adhésion,filiação,iscrizione,Mitgliedschaft,членство,членства,?,keanggotaan,?,会员资格,会員資格,회원 자격,tư cách thành viên,สมาชิกภาพ,?,?,?,?,?,सदस्यता,?,?,?,?
+penalty,штраф,penalización,pénalité,penalidade,penalità,Strafe,штраф,штраф,ceza,penalti,parusa,罚款,ペナルティ,형벌,?,ค่าปรับ,العقوبة,جریمه,جرمانہ,adhabu,জরিমানা,जुर्माना,दंड,ਜੁਰਮਾਨਾ,அபராதம்,జరిమానా
+permission,разрешение,permiso,permission,permissão,permesso,Erlaubnis,дозвіл,дазвол,izin,izin,pahintulot,?,許可,허락,sự cho phép,การอนุญาต,إذن,اجازه,اجازت,ruhusa,অনুমতি,इजाज़त,परवानगी,ਇਜਾਜ਼ਤ,அனுமதி,అనుమతి
+prisoner,заключённый,preso,prisonnier,preso,detenuto,Häftling,в'язень,вязень,mahkûm,?,?,囚犯,囚人,죄수,tù nhân,นักโทษ,سجين,زندانی,بندی,habusu,?,बंदी,?,?,?,?
+punishment,наказание,castigo,punition,castigo,punizione,Strafe,покарання,пакаранне,ceza,hukuman,parusa,惩罚,罰,벌,hình phạt,การลงโทษ,عقاب,تنبیه,سزا,adhabu,শাস্তি,सज़ा,शिक्षा,ਸਜ਼ਾ,தண்டனை,శిక్ష
+release,освобождение,liberación,libération,libertação,liberazione,Freilassung,звільнення,вызваленне,?,?,?,释放,釈放,석방,phóng thích,การปล่อยตัว,تحرير,?,?,?,?,रिहाई,?,?,?,విడుదల
+robber,грабитель,ladrón,voleur,ladrão,rapinatore,Räuber,грабіжник,грабежнік,soyguncu,perampok,?,强盗,強盗,강도,kẻ cướp,โจร,?,?,ڈاکو,mnyang'anyi,?,डाकू,?,?,?,?
+rule breaker,нарушитель,infractor,contrevenant,infrator,trasgressore,Täter,порушник,парушальнік,?,?,?,违规者,違反者,위반자,người vi phạm,ผู้กระทำผิด,?,?,?,?,?,?,?,?,?,?
+ruler,правитель,gobernante,souverain,governante,sovrano,Herrscher,правитель,правіцель,cetvel,penguasa,?,统治者,支配者,통치자,người cai trị,ผู้ปกครอง,مسطرة,?,?,mtawala,?,शासक,?,?,?,?
+theft,кража,robo,vol,furto,furto,Diebstahl,крадіжка,крадзеж,hırsızlık,?,?,盗窃,窃盗,절도,trộm cắp,การขโมย,?,دزدی,چوری,wizi,চুরি,चोरी,चोरी,?,திருட்டு,?

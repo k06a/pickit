@@ -1,84 +1,53 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-abacus,счёты,ábaco,boulier,ábaco,pallottoliere,Abakus,рахівниця,лічыльнік,abaküs,sempoa,abakus,?,?,주판,bàn tính,?,?,?,?,?,?,?,?,?,?,?
-assistant,ассистент,asistente,assistant,assistente,assistente,Assistent,асистент,асістэнт,asistan,asisten,?,助理,助手,조수,trợ lý,?,مساعد,?,?,?,?,?,?,?,?,?
-ballerina,балерина,bailarina,ballerine,bailarina,ballerina,Ballerina,балерина,балерына,balerin,balerina,ballerina,?,バレリーナ,발레리나,?,?,?,?,?,?,?,?,?,?,?,?
-barcode,штрихкод,código de barras,code-barres,código de barras,codice a barre,Strichcode,штрихкод,штрыхкод,barkod,?,barcode,?,?,바코드,mã vạch,?,?,?,?,?,?,?,?,?,?,?
-cashier,кассир,cajero,caissier,caixa,cassiere,Kassierer,касир,касір,kasiyer,kasir,kahera,?,レジ係,계산원,thu ngân,?,?,?,?,?,?,?,?,?,?,?
+abacus,счёты,ábaco,boulier,ábaco,pallottoliere,Abakus,рахівниця,лічыльнік,abaküs,sempoa,abakus,?,算盤,주판,bàn tính,?,?,چرتکه,?,?,?,गिनतारा,?,?,?,?
+assistant,ассистент,asistente,assistant,assistente,assistente,Assistent,асистент,асістэнт,asistan,asisten,?,助理,助手,조수,trợ lý,ผู้ช่วย,مساعد,دستیار,?,?,?,सहायक,?,?,?,?
+barcode,штрихкод,código de barras,code-barres,código de barras,codice a barre,Strichcode,штрихкод,штрыхкод,barkod,?,barcode,条形码,?,바코드,mã vạch,?,?,?,?,?,?,?,?,?,?,?
+cashier,кассир,cajero,caissier,caixa,cassiere,Kassierer,касир,касір,kasiyer,kasir,kahera,出纳员,レジ係,계산원,thu ngân,?,صراف,?,?,?,?,?,?,?,?,?
 change,сдача,cambio,monnaie,troco,resto,Wechselgeld,решта,рэшта,?,kembalian,sukli,?,?,거스름돈,tiền thừa,?,?,?,?,?,?,?,?,?,?,?
-classroom,класс,aula,salle de classe,sala de aula,aula,Klassenzimmer,клас,клас,sınıf,?,silid-aralan,教室,教室,교실,lớp học,?,?,?,?,?,?,?,?,?,?,?
-cleaner,уборщик,limpiador,agent d'entretien,faxineiro,addetto alle pulizie,Reinigungskraft,прибиральник,прыбіральшчык,temizlikçi,petugas kebersihan,janitor,?,?,청소부,?,?,?,?,?,?,?,?,?,?,?,?
-coach,тренер,entrenador,entraîneur,treinador,allenatore,Trainer,тренер,трэнер,koç,pelatih,?,教练,コーチ,코치,huấn luyện viên,?,مدرب,?,?,?,?,?,?,?,?,?
-counter,прилавок,mostrador,comptoir,balcão,bancone,Ladentheke,прилавок,прылавак,tezgâh,?,?,?,?,?,quầy hàng,?,?,?,?,?,?,?,?,?,?,?
-cowshed,коровник,establo,étable,estábulo,stalla,Kuhstall,корівник,?,ahır,kandang sapi,kulungan ng baka,牛舍,牛舎,외양간,chuồng bò,?,?,?,?,?,?,?,?,?,?,?
+cleaner,уборщик,limpiador,agent d'entretien,faxineiro,addetto alle pulizie,Reinigungskraft,прибиральник,прыбіральшчык,temizlikçi,petugas kebersihan,janitor,清洁工,?,청소부,?,คนทำความสะอาด,?,?,?,?,?,?,?,?,?,?
+coach,тренер,entrenador,entraîneur,treinador,allenatore,Trainer,тренер,трэнер,koç,pelatih,?,教练,コーチ,코치,huấn luyện viên,?,مدرب,?,?,kocha,?,?,?,?,பயிற்சியாளர்,?
+counter,прилавок,mostrador,comptoir,balcão,bancone,Ladentheke,прилавок,прылавак,tezgâh,?,?,柜台,カウンタ,?,quầy hàng,?,?,?,?,?,?,?,?,?,?,?
+cowshed,коровник,establo,étable,estábulo,stalla,Kuhstall,корівник,абора,ahır,kandang sapi,kulungan ng baka,牛舍,牛舎,외양간,chuồng bò,?,?,?,?,?,?,गौशाला,गोठा,?,?,?
 crane operator,крановщик,gruista,grutier,operador de guindaste,gruista,Kranführer,кранівник,крановшчык,vinççi,operator derek,?,?,?,크레인 기사,?,?,?,?,?,?,?,?,?,?,?,?
-customer,покупатель,comprador,acheteur,comprador,cliente,Käufer,покупець,пакупнік,alıcı,pembeli,mamimili,顾客,クライアント,손님,người mua,ลูกค้า,زبون,?,?,?,?,?,?,?,?,?
-dancer,танцор,bailarín,danseur,dançarino,ballerino,Tänzer,танцюрист,танцор,dansçı,penari,mananayaw,?,ダンサー,춤꾼,vũ công,?,راقص,?,?,?,?,?,?,?,?,నర్తకి
-dentist,дантист,dentista,dentiste,dentista,dentista,Zahnarzt,?,?,?,?,?,牙医,歯医者,?,?,ทันตแพทย์,?,?,?,?,?,?,?,?,?,?
-doctor,доктор,médico,docteur,doutor,dottore,Arzt,лікар,?,doktor,dokter,?,医生,医師,의사,bác sĩ,แพทย์,دكتور,?,?,?,ডাক্তার,डॉक्टर,?,?,மருத்துவர்,వైద్యుడు
-double bass,контрабас,contrabajo,contrebasse,contrabaixo,contrabbasso,Kontrabass,контрабас,кантрабас,?,kontrabas,?,?,コントラバス,콘트라베이스,?,?,?,?,?,?,?,?,?,?,?,?
-driver,шофёр,chófer,chauffeur,motorista,autista,Chauffeur,водій,шафёр,şoför,sopir,drayber,?,?,운전사,tài xế,?,?,?,?,?,?,?,?,?,?,?
-drummer,барабанщик,baterista,batteur,baterista,batterista,Schlagzeuger,барабанщик,барабаншчык,davulcu,pemain drum,?,?,ドラマー,?,tay trống,?,?,?,?,?,?,?,?,?,?,?
-fireman,?,?,?,?,alimentatore,Heizer,?,качагар,?,?,?,?,?,?,?,?,?,?,جھونکیا,?,ঝোঁকিয়া,झोंकवा,?,ਝੋਕਵਾ,?,?
-fisher,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-fisherman,рыбак,pescador,pêcheur,pescador,pescatore,Fischer,рибалка,рыбак,balıkçı,nelayan,mangingisda,鱼夫,漁師,어부,ngư dân,ชาวประมง,صياد,?,?,?,?,?,?,?,?,?
+customer,покупатель,comprador,acheteur,comprador,cliente,Käufer,покупець,пакупнік,alıcı,pembeli,mamimili,顾客,クライアント,손님,người mua,ลูกค้า,زبون,مشتری,?,mnunuzi,?,ग्राहक,?,?,?,?
+dentist,дантист,dentista,dentiste,dentista,dentista,Zahnarzt,дантист,дантыст,dişçi,dokter gigi,dentista,牙医,歯医者,?,?,ทันตแพทย์,طبيب الأسنان,دندان‌پزشک,?,?,?,?,?,?,?,?
+doctor,доктор,médico,docteur,doutor,dottore,Arzt,лікар,доктар,doktor,dokter,doktor,医生,医師,의사,bác sĩ,แพทย์,دكتور,دکتر,ڈاکٹر,?,ডাক্তার,डॉक्टर,चिकित्सक,ਡਾਕਟਰ,மருத்துவர்,వైద్యుడు
+driver,шофёр,chófer,chauffeur,motorista,autista,Chauffeur,водій,шафёр,şoför,sopir,drayber,司机,運転手,운전사,tài xế,คนขับ,سائق,راننده,ڈرائیور,?,?,चालक,?,?,?,?
+fisher,рыболов,pescador,pêcheur,pescador,pescatore,Fischer,рибалка,рыбалоў,balıkçı,pemancing,mangingisda,鱼夫,釣り人,낚시꾼,ngư dân,ชาวประมง,صياد,ماهیگیر,مچھیرا,mvuvi,মাছশিকারি,मछुआरा,मच्छीमार,ਮਛੇਰਾ,தூண்டில்காரர்,జాలరి
+fisherman,рыбак,pescador,pêcheur,pescador,pescatore,Fischer,рибалка,рыбак,balıkçı,nelayan,mangingisda,鱼夫,漁師,어부,ngư dân,ชาวประมง,صياد,ماهی‌گیر,?,mvuvi,?,मछुआरा,?,?,?,జాలరి
 folder,папка,carpeta,dossier,pasta,cartella,Mappe,папка,папка,?,map,folder,?,パンフレット,팸플릿,bìa hồ sơ,?,?,?,?,?,?,?,?,?,?,?
 garbage man,мусорщик,basurero,éboueur,lixeiro,spazzino,Müllmann,сміттяр,смеццяр,çöpçü,tukang sampah,basurero,?,ごみ収集員,환경미화원,?,?,?,?,?,?,?,?,?,?,?,?
-gardener,садовник,jardinero,jardinier,jardineiro,giardiniere,Gärtner,садівник,садавод,bahçıvan,tukang kebun,hardinero,园丁,?,정원사,người làm vườn,?,?,?,?,?,?,?,?,?,?,?
-grand piano,рояль,piano de cola,piano à queue,piano de cauda,pianoforte a coda,Flügel,рояль,раяль,?,piano ekor,grand piano,三角钢琴,グランドピアノ,?,?,?,?,?,?,?,?,?,?,?,?,?
-guitarist,гитарист,guitarrista,guitariste,guitarrista,chitarrista,Gitarrist,гітарист,гітарыст,gitarist,gitaris,gitarista,?,ギタリスト,기타리스트,?,?,?,?,?,?,?,?,?,?,?,?
-gymnast,гимнаст,gimnasta,gymnaste,ginasta,ginnasta,Turner,гімнаст,гімнаст,jimnastikçi,pesenam,?,体操运动员,体操選手,체조 선수,vận động viên thể dục,?,?,?,?,?,?,?,?,?,?,?
-hairdresser,парикмахер,peluquero,coiffeur,cabeleireiro,parrucchiere,Friseur,перукар,цырульнік,berber,tukang cukur,barbero,美发师,?,미용사,thợ cắt tóc,ช่างแต่งผม,?,?,?,?,?,?,?,?,?,?
-hard hat,каска,casco,casque,capacete,elmetto,Schutzhelm,каска,каска,baret,helm,?,?,ヘルメット,안전모,mũ bảo hiểm,?,?,?,?,?,?,?,?,?,?,?
-hockey player,хоккеист,jugador de hockey,hockeyeur,jogador de hóquei,hockeista,Eishockeyspieler,хокеїст,хакеіст,hokeyci,pemain hoki,?,?,?,아이스하키 선수,cầu thủ khúc côn cầu,?,?,?,?,?,?,?,?,?,?,?
+gardener,садовник,jardinero,jardinier,jardineiro,giardiniere,Gärtner,садівник,садавод,bahçıvan,tukang kebun,hardinero,园丁,庭師,정원사,người làm vườn,คนสวน,?,?,?,?,?,?,?,?,?,?
+hairdresser,парикмахер,peluquero,coiffeur,cabeleireiro,parrucchiere,Friseur,перукар,цырульнік,berber,tukang cukur,barbero,美发师,?,미용사,thợ cắt tóc,ช่างแต่งผม,مزين,آرایشگر,?,msusi,?,?,?,?,?,?
 hole punch,дырокол,perforadora,perforatrice,furador,perforatrice,Locher,?,?,delgeç,pelubang kertas,?,?,穴あけパンチ,펀치,?,?,?,?,?,?,?,?,?,?,?,?
 host,ведущий,presentador,présentateur,apresentador,presentatore,Moderator,ведучий,вядучы,sunucu,pembawa acara,?,主人,司会者,진행자,người dẫn chương trình,?,مضيف,?,?,?,?,?,?,?,?,?
 hotel,отель,hotel,hôtel,hotel,albergo,Hotel,готель,гасцініца,otel,hotel,hotel,旅馆,ホテル,호텔,khách sạn,โรงแรม,فندق,هتل,ہوٹل,hoteli,হোটেল,होटल,हॉटेल,ਹੋਟਲ,ஹோட்டல்,హోటల్
-iceman,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-judge,судья,juez,juge,juiz,giudice,Richter,суддя,суддзя,hakim,hakim,hukom,法官,裁判官,판사,thẩm phán,ผู้พิพากษา,قاضي,قاضی,جج,?,বিচারপতি,जज,?,ਜੱਜ,நீதிபதி,న్యాయమూర్తి
-lesson,урок,clase,leçon,aula,lezione,Schulstunde,урок,урок,ders,pelajaran,aralin,?,?,수업,bài học,?,?,?,?,?,?,?,?,?,?,?
-lifeguard,?,socorrista,sauveteur,?,bagnino,Rettungsschwimmer,рятівник,выратавальнік,?,?,?,救生员,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+judge,судья,juez,juge,juiz,giudice,Richter,суддя,суддзя,hakim,hakim,hukom,法官,裁判官,판사,thẩm phán,ผู้พิพากษา,قاضي,قاضی,جج,hakimu,বিচারপতি,जज,?,ਜੱਜ,நீதிபதி,న్యాయమూర్తి
 lion tamer,укротитель,domador,dompteur,domador,domatore,Dompteur,укротитель,дрэсіроўшчык,hayvan terbiyecisi,?,?,?,?,?,người thuần thú,?,?,?,?,?,?,?,?,?,?,?
-lumberjack,лесоруб,leñador,bûcheron,lenhador,boscaiolo,Holzfäller,лісоруб,лесаруб,oduncu,penebang kayu,?,?,木こり,벌목꾼,?,?,حطاب,?,?,?,?,?,?,?,?,?
-mailman,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-microphone,микрофон,micrófono,micro,microfone,microfono,Mikrofon,мікрофон,мікрафон,mikrofon,mikrofon,mikropono,麦克风,マイク,마이크,micrô,ไมโครโฟน,ميكروفون,میکروفون,مائیکروفون,maikrofoni,মাইক্রোফোন,माइक्रोफ़ोन,मायक्रोफोन,ਮਾਈਕ੍ਰੋਫ਼ੋਨ,மைக்ரோஃபோன்,మైక్రోఫోన్
-microscope,микроскоп,microscopio,microscope,microscópio,microscopio,Mikroskop,мікроскоп,мікраскоп,mikroskop,mikroskop,microscope,显微镜,顕微鏡,현미경,kính hiển vi,กล้องจุลทรรศน์,مجهر,میکروسکوپ,?,hadubini,মাইক্রোস্কোপ,?,मायक्रोस्कोप,ਮਾਈਕਰੋੋਸਕੋਪ,மைக்ரோஸ்கோப்,?
+lumberjack,лесоруб,leñador,bûcheron,lenhador,boscaiolo,Holzfäller,лісоруб,лесаруб,oduncu,penebang kayu,?,伐木工,木こり,벌목꾼,?,?,حطاب,?,?,?,?,?,?,?,?,?
+microscope,микроскоп,microscopio,microscope,microscópio,microscopio,Mikroskop,мікроскоп,мікраскоп,mikroskop,mikroskop,microscope,显微镜,顕微鏡,현미경,kính hiển vi,กล้องจุลทรรศน์,مجهر,میکروسکوپ,مائیکروسکوپ,hadubini,মাইক্রোস্কোপ,माइक्रोस्कोप,मायक्रोस्कोप,ਮਾਈਕਰੋੋਸਕੋਪ,மைக்ரோஸ்கோப்,మైక్రోస్కోప్
 milkmaid,доярка,lechera,trayeuse,ordenhadeira,mungitrice,Melkerin,доярка,даярка,?,pemerah susu,tagagatas,?,搾乳係,착유원,người vắt sữa,?,?,?,?,?,?,?,?,?,?,?
-monitor,монитор,monitor,écran,monitor,monitor,Bildschirm,монітор,манітор,monitör,monitor,monitor,?,モニター,모니터,màn hình,?,?,?,?,?,?,?,?,?,?,?
-musician,музыкант,músico,musicien,músico,musicista,Musiker,музикант,музыкант,müzisyen,musisi,musikero,?,?,음악가,nhạc công,?,?,?,?,?,?,?,?,?,?,?
-notepad,блокнот,libreta,carnet,bloco,taccuino,Notizblock,блокнот,блакнот,?,buku catatan,?,记事本,メモ帳,메모장,sổ tay,?,?,?,?,?,?,?,?,?,?,?
-paper clip,скрепка,clip,trombone,clipe,graffetta,Büroklammer,скріпка,скрэпка,ataç,klip kertas,paper clip,?,?,클립,kẹp giấy,?,?,?,?,?,?,?,?,?,?,?
-photographer,фотограф,fotógrafo,photographe,fotógrafo,fotografo,Fotograf,фотограф,фатограф,fotoğrafçı,fotografer,litratista,摄影师,写真家,?,nhiếp ảnh gia,ช่างภาพ,مصور,?,?,?,?,?,?,?,?,?
-pianist,пианист,pianista,pianiste,pianista,pianista,Pianist,піаніст,піяніст,piyanist,pianis,pianista,?,?,피아니스트,nghệ sĩ piano,?,?,?,?,?,?,?,?,?,?,?
-poet,поэт,poeta,poète,poeta,poeta,Dichter,поет,паэт,ozan,penyair,makata,诗人,詩人,시인,nhà thơ,?,شاعر,?,?,?,?,कवि,?,?,?,కవి
-pointer,указка,puntero,baguette,ponteiro,bacchetta,Zeigestock,указка,?,işaret çubuğu,penunjuk,pointer,?,?,지시봉,thước chỉ,?,?,?,?,?,?,?,?,?,?,?
-policeman,?,?,policier,policial,poliziotto,Polizist,поліцейський,паліцыянт,?,?,pulis,警官,警官,경찰관,cảnh sát,ตำรวจ,شرطي,پاسبان,?,?,সেপাই,पुलिसवाला,पोलीस,ਸਿਪਾਹੀ,காவலாளி,సిపాయి
-postman,?,cartero,facteur,carteiro,postino,Briefträger,листоноша,паштальён,postacı,?,?,邮差,郵便屋,?,bưu tá,บุรุษไปรษณีย์,?,پستچی,ڈاکیہ,?,পত্রবাহক,पत्रवाहक,पत्रवाहक,ਡਾਕੀਆ,கடிததூதுவன்,?
-price tag,ценник,etiqueta de precio,étiquette,etiqueta de preço,cartellino,Preisschild,цінник,цэннік,fiyat etiketi,label harga,price tag,?,?,가격표,?,?,?,?,?,?,?,?,?,?,?,?
-principal,директор,director,directeur,diretor,direttore,Direktor,директор,дырэктар,müdür,direktur,direktor,校长,校長,교장,hiệu trưởng,?,?,?,?,?,?,?,?,?,?,?
-recess,перемена,recreo,récréation,recreio,ricreazione,Pause,перерва,перапынак,teneffüs,istirahat,recess,?,?,쉬는 시간,giờ ra chơi,?,?,?,?,?,?,?,?,?,?,?
-reporter,репортёр,reportero,reporter,repórter,reporter,Reporter,репортер,рэпарцёр,muhabir,reporter,reporter,记者,?,리포터,phóng viên,?,مراسل,?,?,?,?,?,?,?,?,?
-sailor,моряк,marinero,marin,marinheiro,marinaio,Seemann,моряк,марак,mellah,pelaut,?,水手,セーラー,선원,thủy thủ,?,?,?,?,?,?,?,?,?,?,నావికుడు
-salesperson,продавец,vendedor,vendeur,vendedor,commesso,Verkäufer,продавець,прадавец,satıcı,penjual,tindero,?,?,판매원,người bán hàng,?,?,?,?,?,?,?,?,?,?,?
-salon,салон,salón,salon,salão,salone,Salon,салон,салон,salon,salon,salon,沙龙,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+monitor,монитор,monitor,écran,monitor,monitor,Bildschirm,монітор,манітор,monitör,monitor,monitor,?,モニター,모니터,màn hình,?,?,?,?,?,মনিটর,?,?,?,?,?
+musician,музыкант,músico,musicien,músico,musicista,Musiker,музикант,музыкант,müzisyen,musisi,musikero,?,音楽家,음악가,nhạc công,นักดนตรี,موسيقي,?,?,?,বাদক,संगीतकार,?,?,?,?
+notepad,блокнот,libreta,carnet,bloco,taccuino,Notizblock,блокнот,блакнот,?,buku catatan,?,记事本,メモ帳,메모장,sổ tay,?,مفكرة,?,?,?,?,?,?,?,?,?
+paper clip,скрепка,clip,trombone,clipe,graffetta,Büroklammer,скріпка,скрэпка,ataç,klip kertas,paper clip,回形针,クリップ,클립,kẹp giấy,คลิปหนีบกระดาษ,?,?,?,kishikizo,পেপারক্লিপ,पेपरक्लिप,पेपरक्लिप,?,?,?
+photographer,фотограф,fotógrafo,photographe,fotógrafo,fotografo,Fotograf,фотограф,фатограф,fotoğrafçı,fotografer,litratista,摄影师,写真家,?,nhiếp ảnh gia,ช่างภาพ,مصور,عکاس,فوٹوگرافر,?,?,छायाकार,?,?,?,?
+poet,поэт,poeta,poète,poeta,poeta,Dichter,поет,паэт,ozan,penyair,makata,诗人,詩人,시인,nhà thơ,?,شاعر,شاعر,شاعر,mshairi,কবি,कवि,?,?,கவிஞர்,కవి
+price tag,ценник,etiqueta de precio,étiquette,etiqueta de preço,cartellino,Preisschild,цінник,цэннік,fiyat etiketi,label harga,price tag,?,値札,가격표,?,?,?,?,?,?,?,?,?,?,?,?
+principal,директор,director,directeur,diretor,direttore,Direktor,директор,дырэктар,müdür,direktur,direktor,校长,校長,교장,hiệu trưởng,?,?,?,?,?,?,प्रधानाचार्य,?,?,?,?
+reporter,репортёр,reportero,reporter,repórter,reporter,Reporter,репортер,рэпарцёр,muhabir,reporter,reporter,记者,?,리포터,phóng viên,นักข่าว,مراسل,خبرنگار,?,ripota,?,संवाददाता,?,?,?,?
+sailor,моряк,marinero,marin,marinheiro,marinaio,Seemann,моряк,марак,mellah,pelaut,?,水手,セーラー,선원,thủy thủ,กะลาสี,بحار,ملاح,ملاح,baharia,?,नाविक,खलाशी,?,?,నావికుడు
+salesperson,продавец,vendedor,vendeur,vendedor,commesso,Verkäufer,продавець,прадавец,satıcı,penjual,tindero,推销员,セールスマン,판매원,người bán hàng,ผู้ขาย,بياع,?,کنجڑہ,?,?,विक्रेता,?,?,?,?
+salon,салон,salón,salon,salão,salone,Salon,салон,салон,salon,salon,salon,沙龙,サロン,살롱,?,?,صالون,سالن,?,?,?,?,?,?,?,?
 schoolteacher,?,maestra,?,?,?,?,?,?,?,?,?,?,学校教師,?,?,?,?,?,?,?,?,?,?,?,?,?
-seamstress,швея,costurera,couturière,costureira,sarta,Näherin,швачка,швачка,dikişçi,penjahit,mananahi,?,?,재봉사,thợ may,?,?,?,?,?,?,?,?,?,?,?
-security guard,охранник,vigilante,vigile,segurança,vigilante,Wachmann,охоронець,ахоўнік,?,satpam,guwardiya,?,警備員,경비원,bảo vệ,?,?,?,?,?,?,?,?,?,?,?
-sheet music,ноты,partitura,partition,partitura,spartito,Noten,ноти,ноты,nota,?,?,?,楽譜,악보,bản nhạc,?,?,?,?,?,?,?,?,?,?,?
-shepherd,пастух,pastor,berger,pastor,pastore,Hirte,пастух,пастух,çoban,gembala,pastol,?,羊飼い,목자,?,?,?,?,?,?,?,गड़ेरिया,?,?,?,?
-shoemaker,сапожник,zapatero,cordonnier,sapateiro,calzolaio,Schuster,?,шавец,ayakkabıcı,tukang sepatu,sapatero,?,靴屋,구두 수선공,thợ đóng giày,?,?,?,?,?,?,?,?,?,?,?
-singer,певец,cantante,chanteur,cantor,cantante,Sänger,співак,спявак,şarkıcı,penyanyi,mang-aawit,歌手,歌手,가수,ca sĩ,นักร้อง,?,خواننده,گلوکار,mwimbaji,গায়ক,गायक,?,ਗਵੱਈਆ,பாடகர்,?
+security guard,охранник,vigilante,vigile,segurança,vigilante,Wachmann,охоронець,ахоўнік,?,satpam,guwardiya,警卫,警備員,경비원,bảo vệ,?,?,?,?,?,?,?,?,?,?,?
+shepherd,пастух,pastor,berger,pastor,pastore,Hirte,пастух,пастух,çoban,gembala,pastol,牧羊人,羊飼い,목자,?,?,?,چوپان,چوپان,mchungaji,?,गड़ेरिया,?,?,?,?
+shoemaker,сапожник,zapatero,cordonnier,sapateiro,calzolaio,Schuster,швець,шавец,ayakkabıcı,tukang sepatu,sapatero,鞋匠,靴屋,구두 수선공,thợ đóng giày,ช่างทำรองเท้า,?,کفاش,?,?,?,मोची,?,?,?,?
 skydiver,парашютист,paracaidista,parachutiste,paraquedista,paracadutista,Fallschirmspringer,парашутист,парашутыст,paraşütçü,penerjun payung,?,?,スカイダイバー,스카이다이버,?,?,?,?,?,?,?,?,?,?,?,?
-soccer player,футболист,futbolista,footballeur,jogador de futebol,calciatore,Fußballer,футболіст,футбаліст,futbolcu,pemain sepak bola,?,?,?,축구 선수,cầu thủ bóng đá,?,?,?,?,?,?,?,?,?,?,?
-stall,стойло,cuadra,stalle,baia,box,Box,стійло,стойла,ahır gözü,kandang,?,?,?,마구간,chuồng ngựa,?,?,?,?,?,?,?,?,?,?,?
-stapler,степлер,grapadora,agrafeuse,grampeador,spillatrice,Tacker,степлер,?,zımba,stapler,stapler,?,ホッチキス,스테이플러,?,?,?,?,?,?,?,?,?,?,?,?
-swimmer,пловец,nadador,nageur,nadador,nuotatore,Schwimmer,плавець,?,yüzücü,perenang,manlalangoy,?,?,수영 선수,vận động viên bơi lội,?,?,?,?,?,?,?,?,?,?,?
+stall,стойло,cuadra,stalle,baia,box,Box,стійло,стойла,ahır gözü,kandang,?,牛棚,?,마구간,chuồng ngựa,?,?,آخور,?,?,?,?,?,?,?,?
 taxi driver,таксист,taxista,chauffeur de taxi,taxista,tassista,Taxifahrer,таксист,таксіст,taksici,sopir taksi,?,?,?,택시 기사,tài xế taxi,?,?,?,?,?,?,?,?,?,?,?
-teacher,учитель,maestro,professeur,professor,insegnante,Lehrer,?,выкладчык,öğretmen,guru,guro,教师,教師,교사,giáo viên,ครู,مدرس,معلم,استاد,mwalimu,অধ্যাপক,अध्यापक,शिक्षक,?,ஆசிரியர்,?
-tool,инструмент,herramienta,outil,ferramenta,attrezzo,Werkzeug,інструмент,інструмент,araç,alat,kasangkapan,工具,道具,도구,dụng cụ,?,?,?,?,?,?,?,?,?,?,?
+tool,инструмент,herramienta,outil,ferramenta,attrezzo,Werkzeug,інструмент,інструмент,araç,alat,kasangkapan,工具,道具,도구,dụng cụ,เครื่องมือ,أداة,ابزار,?,kifaa,?,?,?,?,?,?
 tractor driver,тракторист,tractorista,conducteur de tracteur,tratorista,trattorista,Traktorfahrer,тракторист,трактарыст,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-veterinarian,ветеринар,veterinario,vétérinaire,veterinário,veterinario,Tierarzt,ветеринар,ветэрынар,veteriner,dokter hewan,beterinaryo,兽医,獣医,수의사,bác sĩ thú y,สัตวแพทย์,?,?,?,?,?,?,?,?,?,?
-violinist,скрипач,violinista,violoniste,violinista,violinista,Geiger,скрипаль,скрыпач,kemancı,pemain biola,biyolinista,?,バイオリニスト,바이올리니스트,nghệ sĩ vĩ cầm,?,?,?,?,?,?,?,?,?,?,?
 visitor,посетитель,visitante,visiteur,visitante,visitatore,Besucher,відвідувач,наведвальнік,ziyaretçi,pengunjung,bisita,访客,訪問者,방문객,?,?,زائر,?,?,?,?,?,?,?,?,?
-watchman,сторож,guarda,gardien,vigia,guardiano,Wächter,сторож,вартаўнік,bekçi,penjaga,bantay,?,?,?,người gác,?,?,?,?,?,?,?,?,?,?,?
-work,?,trabajo,travail,trabalho,impiego,Arbeit,праця,праца,meslek,?,?,劳动,労働,일,việc làm,?,عمل,کار,کام,kazi,?,काम,?,?,?,ఉద్యోగము
-worker,рабочий,obrero,ouvrier,operário,operaio,Arbeiter,робітник,рабочы,işçi,buruh,manggagawa,劳动者,?,노동자,công nhân,คนงาน,عامل,?,?,?,?,?,?,?,?,?
+watchman,сторож,guarda,gardien,vigia,guardiano,Wächter,сторож,вартаўнік,bekçi,penjaga,bantay,看守者,?,?,người gác,?,حارس,?,?,?,?,पहरेदार,?,?,?,?
+worker,рабочий,obrero,ouvrier,operário,operaio,Arbeiter,робітник,рабочы,işçi,buruh,manggagawa,劳动者,労働者,노동자,công nhân,คนงาน,عامل,کارگر,?,?,?,कार्यकर्ता,?,?,?,?

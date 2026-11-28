@@ -1,38 +1,69 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-alternation,чередование,alternancia,alternance,alternância,alternanza,Wechsel,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-analog,аналог,análogo,analogue,análogo,analogo,Analogon,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-boundary,?,límite,frontière,?,?,?,?,?,?,?,?,境界,境界,?,?,?,?,?,سرحد,mpaka,?,सीमा,सीमा,ਸੀਮਾ,எல்லை,హద్దు
-branching,ветвление,bifurcación,ramification,ramificação,ramificazione,Verzweigung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-circulation,обращение,circulación,circulation,circulação,circolazione,Umlauf,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-communication,коммуникация,comunicación,communication,comunicação,comunicazione,Kommunikation,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-criterion,критерий,criterio,critère,critério,criterio,Kriterium,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-degradation,деградация,degradación,dégradation,degradação,degrado,Degradation,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-dependence,?,?,?,dependência,dipendenza,Abhängigkeit,?,залежнасць,?,?,?,成瘾,依存,?,?,?,?,?,?,?,বদভ্যেস,कुव्यसन,व्यसन,?,கெட்டபழக்கம்,?
-disinformation,дезинформация,desinformación,désinformation,desinformação,disinformazione,Desinformation,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-duplicate,дубликат,duplicado,doublon,duplicata,duplicato,Duplikat,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-durability,долговечность,durabilidad,longévité,durabilidade,longevità,Langlebigkeit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-fading,затухание,atenuación,affaiblissement,atenuação,attenuazione,Dämpfung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+accumulation,накопление,acumulación,accumulation,acúmulo,accumulo,Ansammlung,накопичення,назапашванне,birikim,penumpukan,pag-iipon,积累,蓄積,축적,tích lũy,การสะสม,تراكم,انباشت,?,mlimbikizo,সঞ্চয়,संचय,संचय,?,?,సంచయనం
+adaptation,адаптация,adaptación,adaptation,adaptação,adattamento,Anpassung,адаптація,адаптацыя,adaptasyon,adaptasi,adaptasyon,适应,適応,적응,thích nghi,การปรับตัว,تكيف,سازگاری,مطابقت,?,অভিযোজন,अनुकूलन,अनुकूलन,ਅਨੁਕੂਲਨ,தகவமைப்பு,అనుకూలనం
+alternation,чередование,alternancia,alternance,alternância,alternanza,Wechsel,чергування,чаргаванне,almaş,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+analog,аналог,análogo,analogue,análogo,analogo,Analogon,аналог,адпаведнік,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+balance,баланс,equilibrio,équilibre,equilíbrio,equilibrio,Gleichgewicht,рівновага,раўнавага,denge,keseimbangan,balanse,平衡,バランス,균형,?,สมดุล,توازن,تعادل,توازن,usawa,ভারসাম্য,संतुलन,तोल,ਸੰਤੁਲਨ,சமநிலை,సమతుల్యత
+benefit,выгода,beneficio,avantage,vantagem,vantaggio,Vorteil,вигода,выгада,fayda,?,?,?,利益,?,?,?,?,?,فائدہ,?,?,हित,?,?,?,?
+branching,ветвление,bifurcación,ramification,ramificação,ramificazione,Verzweigung,?,разгалінаванне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+circulation,обращение,circulación,circulation,circulação,circolazione,Umlauf,звернення,зваротак,?,peredaran,?,血液循环,?,?,?,?,?,?,گردش,?,?,?,?,?,?,?
+cluster,скопление,cúmulo,amas,aglomerado,ammasso,Sternhaufen,скупчення,скопішча,küme,gugus,kumpol,星团,星団,성단,cụm sao,กระจุกดาว,عنقود,خوشه,جھرمٹ,kundi,গুচ্ছ,गुच्छ,पुंज,ਝੁੰਡ,கொத்து,గుచ్ఛం
+communication,коммуникация,comunicación,communication,comunicação,comunicazione,Kommunikation,комунікація,камунікацыя,?,komunikasi,?,?,通信,커뮤니케이션,?,?,إتصالات,?,?,mawasiliano,?,संचार,?,?,?,?
+compatibility,совместимость,compatibilidad,compatibilité,compatibilidade,compatibilità,Kompatibilität,сумісність,сумяшчальнасць,uyum,kecocokan,pagkakatugma,合拍,相性,궁합,?,ความเข้ากันได้,?,سازگاری,ہم آہنگی,upatanifu,সামঞ্জস্য,?,सुसंगती,ਮੇਲ,பொருத்தம்,అనుకూలత
+complexity,сложность,complejidad,complexité,complexidade,complessità,Komplexität,складність,складанасць,karmaşıklık,kerumitan,?,复杂性,複雑さ,복잡성,độ phức tạp,ความซับซ้อน,تعقيد,پیچیدگی,پیچیدگی,utata,জটিলতা,जटिलता,गुंतागुंत,?,சிக்கல்,సంక్లిష్టత
+component,компонент,componente,composant,componente,componente,Komponente,компонент,кампанент,bileşen,komponen,?,?,?,?,thành phần,ส่วนประกอบ,مكون,جزء,جزو,kijenzi,উপাদান,घटक,घटक,ਹਿੱਸਾ,கூறு,భాగం
+consequence,следствие,consecuencia,conséquence,consequência,conseguenza,Folge,наслідок,наступства,sonuç,akibat,bunga,后果,結果,결과,hệ quả,ผลที่ตามมา,نتيجة,پیامد,نتیجہ,matokeo,পরিণাম,परिणाम,परिणाम,ਨਤੀਜਾ,?,పర్యవసానం
+cycle,цикл,ciclo,cycle,ciclo,ciclo,Zyklus,цикл,цыкл,döngü,siklus,siklo,?,周期,주기,chu kỳ,วัฏจักร,دورة,چرخه,چکر,mzunguko,চক্র,चक्र,चक्र,ਚੱਕਰ,சுழற்சி,చక్రం
+data leak,утечка,fuga,fuite,vazamento,perdita,Leck,витік,уцечка,sızıntı,kebocoran,tagas,泄漏,漏れ,누출,?,การรั่วไหล,تسرب,نشت,رساؤ,uvujaji,?,रिसाव,गळती,ਰਿਸਾਅ,கசிவு,?
+degradation,деградация,degradación,dégradation,degradação,degrado,Degradation,деградація,дэградацыя,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+diagram,диаграмма,diagrama,diagramme,diagrama,diagramma,Diagramm,діаграма,дыяграма,diyagram,diagram,dayagram,图表,図表,도표,biểu đồ,?,رسم بياني,نمودار,?,?,রেখাচিত্র,आरेख,आकृती,?,விளக்கப்படம்,?
+disinformation,дезинформация,desinformación,désinformation,desinformação,disinformazione,Desinformation,дезінформація,дэзынфармацыя,dezenformasyon,?,?,误传,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+diversity,разнообразие,diversidad,diversité,diversidade,diversità,Vielfalt,різноманіття,разнастайнасць,çeşitlilik,keragaman,pagkakaiba-iba,多样性,多様性,다양성,?,ความหลากหลาย,تنوع,تنوع,تنوع,?,বৈচিত্র্য,विविधता,विविधता,?,பன்முகத்தன்மை,వైవిధ్యం
+duplicate,дубликат,duplicado,doublon,duplicata,duplicato,Duplikat,дублікат,дублікат,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+durability,долговечность,durabilidad,longévité,durabilidade,longevità,Langlebigkeit,?,даўгавечнасць,dayanıklılık,?,?,?,?,?,?,?,?,دوام,?,?,?,टिकाऊपन,?,?,?,?
+effect,эффект,efecto,effet,efeito,effetto,Effekt,ефект,эфект,etki,efek,epekto,效应,効果,효과,hiệu ứng,?,تأثير,اثر,اثر,athari,প্রভাব,प्रभाव,प्रभाव,ਪ੍ਰਭਾਵ,விளைவு,ప్రభావం
+exception,исключение,excepción,exception,exceção,eccezione,Ausnahme,виняток,выключэнне,istisna,pengecualian,eksepsiyon,例外,例外,예외,ngoại lệ,ข้อยกเว้น,استثناء,استثنا,استثنا,?,ব্যতিক্রম,अपवाद,अपवाद,ਅਪਵਾਦ,விதிவிலக்கு,మినహాయింపు
+factor,фактор,factor,facteur,fator,fattore,Faktor,фактор,фактар,etken,faktor,salik,因素,要因,요인,yếu tố,ปัจจัย,عامل,عامل,عنصر,kigezo,নিয়ামক,कारक,घटक,ਕਾਰਕ,காரணி,కారకం
+fading,затухание,atenuación,affaiblissement,atenuação,attenuazione,Dämpfung,?,згасанне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+flow,поток,flujo,flux,fluxo,flusso,Strom,потік,паток,akış,aliran,daloy,流动,流れ,흐름,dòng chảy,กระแส,تدفق,جریان,بہاؤ,mtiririko,প্রবাহ,प्रवाह,प्रवाह,ਵਹਾਅ,ஓட்டம்,ప్రవాహం
+function,функция,función,fonction,função,funzione,Zweck,функція,функцыя,fonksiyon,fungsi,?,函数,関数,함수,hàm số,ฟังก์ชัน,وظيفة,تابع,?,?,?,?,?,?,?,?
 hashtag,хэштег,hashtag,hashtag,hashtag,hashtag,Hashtag,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-imbalance,перекос,desequilibrio,déséquilibre,desequilíbrio,squilibrio,Schieflage,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+imbalance,перекос,desequilibrio,déséquilibre,desequilíbrio,squilibrio,Schieflage,перекіс,перакос,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 imitation,имитация,imitación,imitation,imitação,imitazione,Nachahmung,імітація,імітацыя,taklit,imitasi,imitasyon,模仿,模倣,모방,?,?,?,?,?,?,?,?,?,?,?,?
-impact,воздействие,impacto,impact,impacto,impatto,Einfluss,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-inevitability,неизбежность,inevitabilidad,inévitabilité,inevitabilidade,inevitabilità,Unvermeidlichkeit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-input,ввод,insumo,saisie,entrada,input,Eingabe,?,?,girdi,?,?,输入,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-institution,заведение,institución,institution,instituição,istituzione,Einrichtung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-intervention,вмешательство,intervención,intervention,intervenção,intervento,Eingriff,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-management,управление,gestión,administration,administração,amministrazione,Verwaltung,?,?,?,?,?,?,?,?,?,?,إدارة,?,?,?,?,?,?,?,?,?
+impact,воздействие,impacto,impact,impacto,impatto,Einfluss,?,уздзеянне,etki,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+incentive,стимул,incentivo,motivation,incentivo,stimolo,Anreiz,стимул,стымул,teşvik,insentif,insentibo,动力,誘因,?,động lực,?,حافز,انگیزه,محرک,?,?,प्रोत्साहन,प्रोत्साहन,?,ஊக்கம்,ప్రోత్సాహం
+inevitability,неизбежность,inevitabilidad,inévitabilité,inevitabilidade,inevitabilità,Unvermeidlichkeit,?,непазбежнасць,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+influence,влияние,influencia,influence,influência,influenza,Einfluss,вплив,уплыў,etki,pengaruh,?,影响,影響,영향,ảnh hưởng,อิทธิพล,نفوذ,تأثیر,اثر,ushawishi,প্রভাব,प्रभाव,प्रभाव,ਅਸਰ,செல்வாக்கு,ప్రభావం
+input,ввод,insumo,saisie,entrada,input,Eingabe,?,увод,girdi,?,?,输入,入力,?,?,?,?,?,?,?,?,?,?,?,?,?
+institution,заведение,institución,institution,instituição,istituzione,Einrichtung,заклад,завод,?,?,?,?,?,?,?,?,?,?,?,taasisi,?,?,?,?,?,?
+interaction,взаимодействие,interacción,interaction,interação,interazione,Wechselwirkung,взаємодія,узаемадзеянне,etkileşim,interaksi,interaksiyon,相互作用,相互作用,상호작용,tương tác,ปฏิสัมพันธ์,تفاعل,?,تعامل,mwingiliano,মিথস্ক্রিয়া,अंतःक्रिया,?,?,இடைவினை,పరస్పర చర్య
+intervention,вмешательство,intervención,intervention,intervenção,intervento,Eingriff,втручання,умяшанне,?,?,?,?,?,?,?,?,تدخل,?,مداخلت,?,?,हस्तक्षेप,?,?,?,?
+management,управление,gestión,administration,administração,amministrazione,Verwaltung,управління,упраўленне,?,?,?,?,?,?,?,?,إدارة,?,?,?,?,?,?,?,?,?
+matrix,матрица,matriz,matrice,matriz,matrice,Matrix,матриця,матрыца,matris,matriks,matris,矩阵,行列,행렬,ma trận,เมทริกซ์,مصفوفة,ماتریس,میٹرکس,matriki,ম্যাট্রিক্স,मैट्रिक्स,मॅट्रिक्स,ਮੈਟ੍ਰਿਕਸ,அணி,మాత్రిక
+metabolism,метаболизм,metabolismo,métabolisme,metabolismo,metabolismo,Stoffwechsel,метаболізм,метабалізм,metabolizma,metabolisme,metabolismo,新陈代谢,代謝,신진대사,trao đổi chất,การเผาผลาญ,أيض,سوخت‌وساز,میٹابولزم,umetaboli,বিপাক,चयापचय,चयापचय,ਮੈਟਾਬੋਲਿਜ਼ਮ,வளர்சிதை மாற்றம்,జీవక్రియ
 moderation,модерация,moderación,modération,moderação,moderazione,Moderation,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-necessity,необходимость,necesidad,nécessité,necessidade,necessità,Notwendigkeit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-omission,упущение,omisión,omission,omissão,omissione,Unterlassung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-outflow,отток,salida,fuite,evasão,deflusso,Abfluss,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-overspending,перерасход,sobregasto,dépassement,estouro,sforamento,Überschreitung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-periodicity,периодичность,periodicidad,périodicité,periodicidade,periodicità,Periodizität,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-precaution,предосторожность,precaución,précaution,precaução,precauzione,Vorsicht,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-precondition,предпосылка,premisa,prémisse,premissa,premessa,Voraussetzung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-ratio,соотношение,proporción,rapport,proporção,rapporto,Verhältnis,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-root cause,первопричина,causa raíz,cause première,causa raiz,causa prima,Grundursache,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-self-sufficiency,самообеспечение,autosuficiencia,autosuffisance,autossuficiência,autosufficienza,Autarkie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-shift,сдвиг,turno,décalage,deslocamento,spostamento,Verschiebung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-spread,разброс,dispersión,dispersion,dispersão,dispersione,Streuung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-subsystem,подсистема,subsistema,sous-système,subsistema,sottosistema,Teilsystem,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-view,просмотр,visualización,visionnage,visualização,revisione,Ansicht,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+necessity,необходимость,necesidad,nécessité,necessidade,necessità,Notwendigkeit,необхідність,неабходнасць,lüzum,?,?,?,?,필요성,?,?,?,?,?,?,?,?,?,?,?,?
+omission,упущение,omisión,omission,omissão,omissione,Unterlassung,?,недагляд,?,?,?,?,?,?,?,?,إغفال,?,?,?,?,?,?,?,?,?
+organization,организованность,organización,organisation,organização,organizzazione,Organisation,організованість,арганізаванасць,düzenlilik,pengaturan,pagkaorganisado,?,団体,체계성,?,ความเป็นระเบียบ,تنظيم,نظم,?,shirika,শৃঙ্খলা,?,?,ਤਰਤੀਬ,ஒழுங்கு,?
+outflow,отток,salida,fuite,evasão,deflusso,Abfluss,?,адток,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+overspending,перерасход,sobregasto,dépassement,estouro,sforamento,Überschreitung,?,перарасход,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+part,часть,parte,partie,parte,parte,Teil,частина,частка,parça,bagian,bahagi,部分,部分,부분,phần,ส่วน,جزء,بخش,حصہ,sehemu,অংশ,हिस्सा,भाग,ਹਿੱਸਾ,பகுதி,భాగం
+pattern,закономерность,patrón,régularité,padrão,regolarità,Gesetzmäßigkeit,закономірність,заканамернасць,örüntü,pola,padron,规律,規則性,규칙성,quy luật,แบบแผน,نمط,الگو,?,ruwaza,?,?,?,?,ஒழுங்குமுறை,క్రమబద్ధత
+periodicity,периодичность,periodicidad,périodicité,periodicidade,periodicità,Periodizität,періодичність,перыядычнасць,?,?,?,周期性,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+precaution,предосторожность,precaución,précaution,precaução,precauzione,Vorsicht,?,засцярога,önlem,?,?,?,?,?,?,?,?,?,احتیاط,?,?,सावधानी,?,?,?,?
+precondition,предпосылка,premisa,prémisse,premissa,premessa,Voraussetzung,передумова,прадпасылка,?,?,?,假设,?,?,tiền đề,?,?,?,?,?,?,?,?,?,?,?
+process,процесс,proceso,processus,processo,processo,Prozess,процес,працэс,süreç,proses,proseso,过程,過程,과정,quá trình,กระบวนการ,عملية,فرایند,عمل,mchakato,প্রক্রিয়া,प्रक्रिया,प्रक्रिया,ਪ੍ਰਕਿਰਿਆ,செயல்முறை,ప్రక్రియ
+ratio,соотношение,proporción,rapport,proporção,rapporto,Verhältnis,співвідношення,суадносіны,oran,rasio,ratio,比率,比,비율,tỉ số,อัตราส่วน,نسبة,نسبت,نسبت,uwiano,অনুপাত,अनुपात,गुणोत्तर,ਅਨੁਪਾਤ,விகிதம்,నిష్పత్తి
+regulator,регулятор,regulador,régulateur,regulador,regolatore,Regulierungsbehörde,?,рэгулятар,?,?,?,监管机构,規制当局,규제 기관,cơ quan quản lý,หน่วยงานกำกับดูแล,?,?,?,?,?,?,?,?,?,?
+reliability,надёжность,fiabilidad,fiabilité,confiabilidade,affidabilità,Zuverlässigkeit,надійність,надзейнасць,güvenilirlik,keandalan,pagiging maaasahan,可靠,頼もしさ,믿음직함,?,ความน่าไว้วางใจ,?,?,?,?,নির্ভরযোগ্যতা,विश्वसनीयता,विश्वासार्हता,ਭਰੋਸੇਯੋਗਤਾ,நம்பகத்தன்மை,విశ్వసనీయత
+resource,ресурс,recurso,ressource,recurso,risorsa,Ressource,ресурс,рэсурс,kaynak,sumber daya,rekurso,资源,資源,자원,tài nguyên,ทรัพยากร,مورد,?,?,?,?,संसाधन,साधन,ਸਰੋਤ,?,?
+root cause,первопричина,causa raíz,cause première,causa raiz,causa prima,Grundursache,?,першапрычына,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+scale,масштаб,escala,échelle,escala,scala,Maßstab,масштаб,маштаб,ölçek,skala,?,比例尺,縮尺,?,?,มาตราส่วน,?,مقیاس,?,?,?,पैमाना,?,?,?,?
+self-sufficiency,самообеспечение,autosuficiencia,autosuffisance,autossuficiência,autosufficienza,Autarkie,самодостатність,самазабеспячэнне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+shift,сдвиг,turno,décalage,deslocamento,spostamento,Verschiebung,зрушення,зрух,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+spread,разброс,dispersión,dispersion,dispersão,dispersione,Streuung,?,раскіданне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+structure,структура,estructura,structure,estrutura,struttura,Struktur,структура,структура,yapı,struktur,?,结构,構造,구조,cấu trúc,โครงสร้าง,بنية,ساختار,?,muundo,গঠন,संरचना,रचना,ਬਣਤਰ,கட்டமைப்பு,నిర్మాణం
+subsystem,подсистема,subsistema,sous-système,subsistema,sottosistema,Teilsystem,підсистема,падсістэма,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+surplus,избыток,sobra,surplus,excesso,avanzo,Überschuss,надлишок,лішніца,?,kelebihan,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+view,просмотр,visualización,visionnage,visualização,revisione,Ansicht,перегляд,прагляд,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+whole,целое,todo,tout,todo,intero,Ganze,ціле,цэлае,bütün,keseluruhan,kabuuan,整体,全体,전체,tổng thể,องค์รวม,كل,کل,کل,kizima,সমগ্র,संपूर्ण,संपूर्ण,?,முழுமை,సంపూర్ణం

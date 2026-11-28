@@ -1,62 +1,106 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 aardvark,трубкозуб,cerdo hormiguero,oryctérope,oricteropo,oritteropo,Erdferkel,трубкозуб,трубказуб,yerdomuzu,babi tanah,aardvark,土豚,ツチブタ,땅돼지,lợn đất,อาร์ดวาร์ก,خنزير الأرض,خوک خاکی,زمینی سور,muhanga,আর্ডভার্ক,आर्डवार्क,आर्डवार्क,ਆਰਡਵਾਰਕ,ஆர்ட்வார்க்,ఆర్డ్‌వార్క్
+animal training,дрессировка,adiestramiento,dressage,adestramento,addestramento,Dressur,дресирування,дрэсіроўка,hayvan eğitimi,pelatihan hewan,pagsasanay ng hayop,驯兽,調教,조련,huấn luyện thú,การฝึกสัตว์,ترويض,?,سدھائی,?,পশু প্রশিক্ষণ,?,प्राणी प्रशिक्षण,?,விலங்குப் பயிற்சி,జంతు శిక్షణ
+arctic fox,песец,zorro ártico,renard polaire,raposa-do-ártico,volpe artica,Polarfuchs,песець,пясец,kutup tilkisi,?,?,北极狐,ホッキョクギツネ,북극여우,cáo Bắc Cực,สุนัขจิ้งจอกอาร์กติก,ثعلب قطبي,روباه قطبی,قطبی لومڑی,mbweha wa aktiki,মেরু শিয়াল,आर्कटिक लोमड़ी,आर्क्टिक कोल्हा,ਆਰਕਟਿਕ ਲੂੰਬੜੀ,பனிநரி,మంచు నక్క
 barracuda,барракуда,barracuda,barracuda,barracuda,barracuda,Barrakuda,барракуда,баракуда,barakuda,barakuda,barakuda,梭鱼,バラクーダ,바라쿠다,cá nhồng,ปลาสาก,باراكودا,باراکودا,باراکوڈا,mzia,ব্যারাকুডা,बाराकुडा,बाराकुडा,ਬਾਰਾਕੂਡਾ,?,?
 beagle,бигль,beagle,beagle,beagle,beagle,Beagle,бігль,бігль,beagle,beagle,beagle,比格犬,ビーグル,비글,chó beagle,บีเกิล,بيغل,بیگل,بیگل,?,বিগল,बीगल,बीगल,ਬੀਗਲ,பீகிள்,బీగల్
+bear,медведица,oso,ours,urso,orso,Bär,ведмідь,мядзведзь,ayı,beruang,oso,熊,熊,곰,gấu,หมี,دب,خرس,بھالو,dubu,ভালুক,भालू,अस्वल,ਰਿੱਛਣੀ,கரடி,ఎలుగుబంటి
+bedbug,клоп,chinche,punaise,percevejo,cimice,Wanze,клоп,клоп,tahtakurusu,kutu busuk,surot,臭虫,?,빈대,rệp,ตัวเรือด,بق الفراش,ساس,کھٹمل,kunguni,ছারপোকা,खटमल,ढेकूण,ਖਟਮਲ,மூட்டைப்பூச்சி,నల్లి
 blowhole,дыхало,espiráculo,évent,espiráculo,sfiatatoio,Atemloch,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-bobcat,?,?,?,?,?,?,?,?,?,?,?,红猫,ボブキャット,?,?,?,?,?,?,?,?,?,?,?,?,?
+bobcat,?,lince rojo,?,?,lince rossa,?,?,?,?,?,?,红猫,ボブキャット,?,?,?,?,?,?,?,?,?,?,?,?,?
+breed,порода,raza,race,raça,razza,Rasse,порода,парода,cins,ras,lahi,品种,品種,품종,giống,สายพันธุ์,سلالة,نژاد,نسل,aina,জাত,नस्ल,जात,ਨਸਲ,இனம்,జాతి
 breeder,заводчик,criador,éleveur,criador,allevatore,Züchter,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 bridle,уздечка,brida,bride,brida,briglia,Zaumzeug,вуздечка,вуздэчка,yular,tali kekang,renda,马笼头,?,굴레,?,บังเหียน,لجام,افسار,لگام,?,লাগাম,लगाम,लगाम,ਲਗਾਮ,கடிவாளம்,?
-bullfrog,?,?,?,?,?,?,?,?,?,?,?,牛蛙,ウシガエル,?,?,?,?,?,?,?,?,?,?,?,?,?
-centipede,сороконожка,ciempiés,mille-pattes,centopeia,millepiedi,Tausendfüßer,стоніжка,сараканожка,kırkayak,lipan,alupihan,蜈蚣,ムカデ,지네,rết,ตะขาบ,?,هزارپا,?,tandu,কেন্নো,कनखजूरा,गोम,ਕੰਨਖਜੂਰਾ,பூரான்,జెర్రి
+brood hen,наседка,clueca,mère poule,galinha choca,chioccia,Glucke,квочка,квактуха,kuluçka tavuğu,induk ayam,?,老母鸡,めんどり,암탉,gà mái ấp,แม่ไก่,دجاجة حاضنة,مرغ کرچ,کڑک مرغی,kuku mlezi,?,?,खुडूक कोंबडी,ਕੁੜਕ ਮੁਰਗੀ,அடைக்கோழி,తల్లికోడి
+bullfrog,?,rana toro,?,?,?,?,?,?,?,?,?,牛蛙,ウシガエル,?,?,?,?,?,?,?,?,?,?,?,?,?
+buzz,жужжание,zumbido,bourdonnement,zumbido,ronzio,Summen,дзижчання,гудзенне,vızıltı,dengung,haging,嗡嗡声,羽音,?,tiếng vo ve,เสียงหึ่ง,طنين,وزوز,بھنبھناہٹ,mvumo,গুনগুন,भिनभिनाहट,गुणगुण,ਭਿਣਭਿਣਾਹਟ,ரீங்காரம்,?
+carapace,панцирь,caparazón,carapace,carapaça,carapace,Panzer,панцир,панцыр,kabuk,cangkang,?,甲壳,甲羅,등딱지,mai,กระดอง,?,لاک,خول,gamba,খোলস,कवच,कवच,?,ஓடு,డిప్ప
+catfish,сом,siluro,silure,bagre,pesce gatto,Wels,сом,сом,yayın balığı,ikan lele,hito,鲶鱼,ナマズ,메기,cá trê,ปลาดุก,سلور,گربه‌ماهی,?,kambare,?,मांगुर,?,?,கெளுத்தி,జెల్ల చేప
+centipede,сороконожка,ciempiés,mille-pattes,centopeia,millepiedi,Tausendfüßer,стоніжка,сараканожка,kırkayak,lipan,alupihan,蜈蚣,ムカデ,지네,rết,ตะขาบ,حريش,هزارپا,?,tandu,কেন্নো,कनखजूरा,गोम,ਕੰਨਖਜੂਰਾ,பூரான்,జెర్రి
 chaffinch,зяблик,pinzón,pinson,tentilhão,fringuello,Buchfink,зяблик,зяблік,ispinoz,burung finch,pipit,苍头燕雀,ズアオアトリ,푸른머리되새,?,?,شرشور,سهره جنگلی,?,?,চ্যাফিঞ্চ,चैफ़िंच,चॅफिंच,ਚੈਫ਼ਿੰਚ,சாஃபிஞ்ச்,చాఫించ్
-chimp,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-chirp,чириканье,gorjeo,gazouillis,?,cinguettio,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+chirp,чириканье,gorjeo,gazouillis,?,cinguettio,?,?,цырыканне,?,?,?,?,?,?,?,?,تغريدة,?,?,?,?,?,?,?,?,?
 clam,?,almeja,palourde,amêijoa,vongola,?,?,малюск,?,?,?,啦啦,蛤,?,nghêu,?,?,?,?,?,?,?,?,?,?,?
-cluck,кудахтанье,cacareo,?,cacarejo,chioccolio,Gackern,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+clothes moth,моль,polilla,mite,traça,tarma,Motte,міль,моль,güve,ngengat,gamugamo,衣蛾,イガ,옷좀나방,nhậy,แมลงกินผ้า,عثة,بید,کپڑے کا کیڑا,nondo,মথ,पतंगा,?,?,?,చిమ్మట
+cluck,кудахтанье,cacareo,gloussement,cacarejo,chioccolio,Gackern,?,сокат,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 corral,загон,corral,enclos,curral,recinto,Pferch,загін,загон,ağıl,kandang,kural,畜栏,囲い,?,?,?,زريبة,آغل,?,boma,খোঁয়াড়,बाड़ा,?,ਵਾੜਾ,பட்டி,దొడ్డి
-crossbreed,помесь,cruce,?,mestiço,meticcio,Mischling,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-dodo,додо,dodo,dodo,dodô,dodo,Dodo,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-doe,?,?,biche,corça,cerva,Hirschkuh,?,?,maral,?,?,?,牝鹿,?,?,?,?,?,?,?,?,?,?,?,?,?
-dove,?,?,colombe,?,colomba,Taube,голуб,голуб,güvercin,?,kalapati,鸽,ハト,비둘기,bồ câu,นกพิราบขาว,?,کبوتر,فاختہ,njiwa,পায়রা,?,?,ਘੁੱਗੀ,மணிப்புறா,గువ్వ
+crane,журавль,grulla,grue,grou,gru,Kranich,журавель,журавель,turna,burung jenjang,tagak,鹤,ツル,두루미,sếu,นกกระเรียน,كركي,درنا,?,korongo,সারস,?,सारस,ਕੂੰਜ,கொக்கு,కొంగ
+croak,кваканье,croar,coassement,coaxar,gracidio,Quaken,кумкання,кваканне,vıraklama,suara katak,kokak,蛙鸣,カエルの鳴き声,개구리 울음소리,tiếng ếch kêu,เสียงกบร้อง,نقيق,قورقور,?,mlio wa chura,?,टर्र-टर्र,?,?,?,?
+crossbreed,помесь,cruce,?,mestiço,meticcio,Mischling,суржик,помесь,?,?,?,杂种,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+cuckoo,кукушка,cuclillo,coucou,cuco,cucù,Kuckuck,зозуля,зязюля,guguk,burung kukuk,cuckoo,杜鹃,カッコウ,두견새,chim cu cu,?,وقواق,فاخته,کوئل,kekeo,কোকিল,कोयल,कोकिळा,ਕੋਇਲ,குயில்,కోకిల
+cyclops,циклоп,cíclope,cyclope,ciclope,ciclope,Zyklop,циклоп,цыклоп,tepegöz,siklops,?,独眼巨人,?,?,người một mắt,ยักษ์ตาเดียว,سيكلوب,?,?,?,?,साइक्लॉप्स,?,?,சைக்ளோப்ஸ்,?
+dalmatian,далматинец,dálmata,dalmatien,dálmata,dalmata,Dalmatiner,далматинець,?,dalmaçyalı,dalmatian,dalmatian,斑点狗,ダルメシアン,달마시안,chó đốm,ดัลเมเชียน,دلماسي,?,ڈالمیشن,?,ডালমেশিয়ান,डालमेशियन,?,?,?,డాల్మేషియన్
+dodo,додо,dodo,dodo,dodô,dodo,Dodo,?,?,?,?,?,嘟嘟鸟,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+doe,ланка,?,biche,corça,cerva,Hirschkuh,?,?,maral,?,?,?,牝鹿,?,?,?,?,?,?,?,?,?,?,?,?,?
+dormouse,соня,lirón,loir,arganaz,ghiro,Siebenschläfer,вовчок,соня,kakırca,?,dormouse,睡鼠,ヤマネ,겨울잠쥐,chuột sóc,หนูดอร์เมาส์,زغبة,موش خرما,ڈورماؤس,panya wa miti,ডরমাউস,डॉरमाउस,डॉरमाउस,?,டார்மவுஸ்,డార్మౌస్
 dovecote,голубятня,palomar,pigeonnier,pombal,colombaia,Taubenschlag,голубник,галубятня,güvercinlik,kandang merpati,?,鸽舍,鳩小屋,비둘기장,chuồng bồ câu,กรงนกพิราบ,برج حمام,کبوترخانه,کابک,banda la njiwa,পায়রার খোপ,कबूतरख़ाना,कबुतरखाना,?,?,పావురాల గూడు
-draft horse,тяжеловоз,caballo de tiro,cheval de trait,cavalo de tração,cavallo da tiro,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-elk,?,alce,élan,alce,alce,Elch,лось,лось,sığın,?,moose,驼鹿,ヘラジカ,무스,nai anxet,มูส,موظ,موس,?,kongoni,মুস,मूस,मूस,ਮੂਸ,முனிவர்,లేడి
-flipper,ласта,aleta,nageoire,nadadeira,pinna,Flosse,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-gander,гусак,ganso,jars,ganso,?,Gänserich,?,гусак,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+draft horse,тяжеловоз,caballo de tiro,cheval de trait,cavalo de tração,cavallo da tiro,?,?,цяжкавоз,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+fennec,фенек,fénec,fennec,feneco,fennec,Fennek,фенек,фенек,çöl tilkisi,?,?,耳廓狐,フェネック,사막여우,cáo sa mạc,สุนัขจิ้งจอกเฟนเนก,فنك,?,فینک لومڑی,?,ফেনেক শিয়াল,?,फेनेक कोल्हा,?,பாலைவன நரி,ఎడారి నక్క
+flipper,ласта,aleta,nageoire,nadadeira,pinna,Flosse,?,?,?,sirip,?,?,?,?,?,ตีนกบ,?,?,?,?,?,?,?,?,?,?
+flying squirrel,летяга,ardilla voladora,écureuil volant,esquilo-voador,scoiattolo volante,Flughörnchen,летяга,палятуха,uçan sincap,tupai terbang,lumilipad na ardilya,鼯鼠,モモンガ,하늘다람쥐,sóc bay,กระรอกบิน,سنجاب طائر,سنجاب پرنده,اڑن گلہری,?,উড়ুক্কু কাঠবিড়ালি,उड़न गिलहरी,?,?,பறக்கும் அணில்,ఎగిరే ఉడుత
+gander,гусак,ganso,jars,ganso,?,Gänserich,гусак,гусак,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 gerbil,песчанка,gerbo,gerbille,gerbil,gerbillo,Rennmaus,піщанка,пясчанка,gerbil,gerbil,gerbil,沙鼠,スナネズミ,저빌,chuột cát,เจอร์บิล,جربيل,جربیل,جربیل,panya wa jangwani,জারবিল,?,जर्बिल,ਜਰਬਿਲ,?,?
-grizzly,?,?,grizzli,?,grizzly,?,?,?,?,?,?,灰熊,灰色熊,?,?,?,?,?,?,?,?,?,?,?,?,?
-harness,упряжь,?,harnais,?,bardatura,Geschirr,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+giant,гигант,gigante,géant,gigante,gigante,Riese,гігант,гігант,dev,raksasa,higante,巨人,巨人,거인,người khổng lồ,ยักษ์,عملاق,غول,دیو,jitu,?,दैत्य,राक्षस,ਦੈਂਤ,?,?
+goat,козёл,chivo,bouc,bode,caprone,Ziegenbock,цап,казёл,teke,kambing jantan,kambing,山羊,ヤギ,염소,dê,แพะ,تيس,بز,بکری,mbuzi,ছাগল,बकरी,बकरी,ਬੱਕਰੀ,ஆடு,మేక
+golden eagle,беркут,águila real,aigle royal,águia-real,aquila reale,Steinadler,беркут,беркут,kaya kartalı,elang emas,gintong agila,金雕,イヌワシ,검독수리,đại bàng vàng,นกอินทรีทอง,عقاب ذهبي,عقاب طلایی,سنہری عقاب,tai wa dhahabu,সোনালি ঈগল,सुनहरा गरुड़,सोनेरी गरुड,ਸੁਨਹਿਰੀ ਉਕਾਬ,பொன்னாங்கழுகு,బంగారు గద్ద
+growl,рычание,gruñido,grognement,rosnado,ringhio,Knurren,гарчання,рык,hırlama,geraman,angil,低吼,うなり声,으르렁거림,tiếng gầm gừ,เสียงขู่,زمجرة,خرناس,غراہٹ,?,?,गुर्राहट,गुरगुरणे,ਘੁਰਕੀ,உறுமல்,?
+harness,упряжь,arnés,harnais,?,bardatura,Geschirr,?,вупраж,koşum,?,?,挽具,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 herbivore,травоядное,herbívoro,herbivore,herbívoro,erbivoro,Pflanzenfresser,травоїдне,траваеднае,otobur,herbivora,?,食草动物,草食動物,초식동물,động vật ăn cỏ,สัตว์กินพืช,عاشب,گیاه‌خوار,سبزی خور,?,তৃণভোজী,?,?,?,தாவர உண்ணி,శాకాహారి
 hound,гончая,sabueso,chien courant,cão de caça,segugio,Jagdhund,гончак,ганчак,tazı,anjing pemburu,asong pangaso,猎犬,猟犬,사냥개,chó săn,?,كلب صيد,سگ شکاری,شکاری کتا,?,শিকারি কুকুর,शिकारी कुत्ता,शिकारी कुत्रा,ਸ਼ਿਕਾਰੀ ਕੁੱਤਾ,?,?
+humanity,человечество,humanidad,humanité,humanidade,umanità,Menschheit,людство,чалавецтва,insanlık,umat manusia,sangkatauhan,人类,人類,인류,nhân loại,มนุษยชาติ,بشرية,بشریت,انسانیت,ubinadamu,মানবজাতি,मानवता,मानवजात,ਮਨੁੱਖਤਾ,மனிதகுலம்,మానవజాతి
+hydra,гидра,hidra,hydre,hidra,idra,Hydra,гідра,гідра,hidra,hidra,hydra,九头蛇,ヒドラ,히드라,?,ไฮดรา,هيدرا,هیدرا,ہائیڈرا,?,হাইড্রা,हाइड्रा,हायड्रा,ਹਾਈਡਰਾ,ஹைட்ரா,?
 incubator,инкубатор,incubadora,incubateur,incubadora,incubatrice,Brutkasten,інкубатор,інкубатар,kuluçka makinesi,inkubator,?,?,インキュベーター,?,?,?,?,?,?,?,?,?,?,?,?,?
+instinct,инстинкт,instinto,instinct,instinto,istinto,Instinkt,інстинкт,інстынкт,içgüdü,naluri,instinto,本能,本能,본능,bản năng,สัญชาตญาณ,غريزة,غریزه,جبلت,silika,সহজাত প্রবৃত্তি,?,?,ਸਹਿਜ ਬਿਰਤੀ,உள்ளுணர்வு,సహజ ప్రవృత్తి
 jackrabbit,?,?,?,?,?,?,?,?,?,?,?,北美野兔,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-lapdog,болонка,bichón,bichon,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+lapdog,болонка,bichón,bichon,?,?,?,?,балонка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+leopard,барс,leopardo,léopard,leopardo,leopardo,Leopard,барс,барс,leopar,macan tutul salju,leopardo,雪豹,ユキヒョウ,표범,báo,เสือดาว,فهد,پلنگ,تیندوا,chui,তুষার চিতা,तेन्दुआ,हिमबिबट्या,?,பனிச்சிறுத்தை,చిరుతపులి
 loon,гагара,colimbo,plongeon,mergulhão,strolaga,Seetaucher,гагара,гагара,dalgıç kuşu,burung loon,loon,潜鸟,アビ,아비,chim lặn,นกลูน,?,غواص,?,?,লুন পাখি,लून,लून,ਲੂਨ,?,?
 manatee,ламантин,manatí,lamantin,peixe-boi,lamantino,Seekuh,ламантин,ламанцін,deniz ineği,manati,manatee,海牛,マナティー,매너티,lợn biển,แมนาที,خروف البحر,گاو دریایی,سمندری گائے,nguva,ম্যানাটি,समुद्री गाय,समुद्री गाय,ਸਮੁੰਦਰੀ ਗਾਂ,?,సముద్ర ఆవు
+mane,грива,crin,crinière,juba,chioma,Mähne,грива,грыва,yele,surai,kiling,鬃毛,たてがみ,갈기,bờm,แผงคอ,?,یال,ایال,?,কেশর,अयाल,आयाळ,ਅਯਾਲ,?,జూలు
 marsupial,сумчатое,marsupial,marsupial,marsupial,marsupiale,Beuteltier,сумчасте,сумчатае,keseli,hewan berkantung,?,有袋动物,有袋類,유대류,thú có túi,สัตว์มีกระเป๋าหน้าท้อง,جرابي,کیسه‌دار,تھیلی دار جانور,?,থলিযুক্ত প্রাণী,शिशुधानी,?,ਥੈਲੀਦਾਰ ਜਾਨਵਰ,பைம்மா,సంచి జంతువు
+megalodon,мегалодон,megalodón,mégalodon,megalodonte,megalodonte,Megalodon,мегалодон,мегаладон,megalodon,megalodon,megalodon,巨齿鲨,メガロドン,메갈로돈,cá mập megalodon,เมกาโลดอน,ميغالودون,مگالودون,میگالوڈون,megalodoni,মেগালোডন,मेगालोडन,?,ਮੈਗਾਲੋਡਨ,மெகலோடான்,మెగాలోడాన్
 migration,перелёт,vuelo,vol,voo,volo,Flug,переліт,пералёт,uçuş,?,?,航班,フライト,비행,chuyến bay,เที่ยวบิน,?,?,?,?,?,?,?,?,?,?
-milking,доение,ordeño,traite,ordenha,mungitura,Melken,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+milking,доение,ordeño,traite,ordenha,mungitura,Melken,?,даенне,sağım,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+moo,мычание,mugido,meuglement,mugido,muggito,Muhen,мукання,мыканне,böğürme,lenguhan,unga,?,牛の鳴き声,소 울음소리,?,เสียงวัวร้อง,خوار,ماغ,?,mlio wa ng'ombe,হাম্বা,रँभाना,हंबरणे,ਅੜਿੰਗਣਾ,மாட்டுக் கத்தல்,?
+mosquito,москит,mosquito,moustique,mosquito,zanzara,Moskito,москіт,маскіт,sivrisinek,nyamuk,lamok,蚊子,蚊,모기,muỗi,ยุง,بعوضة,پشه,مچھر,mbu,মশা,मच्छर,डास,ਮੱਛਰ,கொசு,దోమ
 mount,?,montura,monture,montaria,cavalcatura,?,?,?,?,?,?,骑乘马,乗り馬,?,?,?,مطية,?,?,?,?,?,?,?,?,?
-ox,вол,buey,bœuf,boi,bue,Ochse,віл,вол,öküz,lembu,baka,耕牛,?,황소,bò đực,?,ثور,گاو نر,بیل,maksai,বলদ,बैल,बैल,ਬਲਦ,எருது,ఎద్దు
-pack,свора,jauría,meute,matilha,?,Meute,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-pet name,кличка,nombre de mascota,surnom,apelido,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-possum,?,?,opossum,gambá,opossum,Possum,?,апосум,?,?,?,负鼠,袋鼠,?,?,?,?,?,?,?,?,?,?,?,?,?
+mustang,мустанг,mustang,mustang,mustangue,mustang,Mustang,мустанг,мустанг,mustang,?,mustang,野马,ムスタング,무스탕,ngựa mustang,?,?,?,?,?,?,मस्टैंग,मस्टँग,?,?,?
+muzzle,намордник,bozal,muselière,focinheira,museruola,Maulkorb,намордник,наморднік,ağızlık,berangus,busal,嘴套,口輪,입마개,rọ mõm,ตะกร้อครอบปาก,كمامة,پوزه‌بند,منہ بند,kifunga mdomo,মুখবন্ধনী,?,?,?,?,?
+neigh,ржание,relincho,hennissement,relincho,nitrito,Wiehern,іржання,іржанне,kişneme,ringkikan,halinghing,?,いななき,말 울음소리,tiếng ngựa hí,เสียงม้าร้อง,صهيل,شیهه,ہنہناہٹ,mlio wa farasi,?,हिनहिनाहट,खिंकाळणे,?,கனைப்பு,సకిలింపు
+otter,выдра,nutria,loutre,lontra,lontra,Otter,видра,выдра,lutr,berang-berang,otter,水獭,獺,수달,rái cá,นาก,قضاعة,سمور آبی,اودبلاؤ,fisi maji,ভোঁদড়,ऊदबिलाव,पाणमांजर,?,நீர்நாய்,నీటికుక్క
+owl,филин,búho,chouette,coruja,gufo,Eule,сова,сава,baykuş,burung hantu,kuwago,猫头鹰,フクロウ,올빼미,cú,นกฮูก,?,جغد,الو,bundi,পেঁচা,उल्लू,घुबड,ਉੱਲੂ,ஆந்தை,గుడ్లగూబ
+ox,вол,buey,bœuf,boi,bue,Ochse,віл,вол,öküz,lembu,baka,耕牛,牡牛,황소,bò đực,วัวตัวผู้,ثور,گاو نر,بیل,maksai,বলদ,बैल,बैल,ਬਲਦ,எருது,ఎద్దు
+oxen,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+pack,свора,jauría,meute,matilha,branco,Meute,?,зграя,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+perch,насест,percha,perchoir,poleiro,trespolo,Sitzstange,сідало,курасадня,tünek,tenggeran,dapuan,栖木,止まり木,횃대,?,คอน,مجثم,نشیمنگاه,اڈا,?,দাঁড়,?,दांडी,?,?,?
+pet name,кличка,nombre de mascota,surnom,apelido,?,?,кличка,мянушка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+poultry farm,птицеферма,granja avícola,ferme avicole,granja,allevamento avicolo,Geflügelfarm,птахоферма,птушкаферма,tavuk çiftliği,peternakan ayam,manukan,养鸡场,養鶏場,양계장,trại gà,ฟาร์มไก่,مزرعة دواجن,مرغداری,پولٹری فارم,shamba la kuku,?,मुर्गी फार्म,पोल्ट्री फार्म,ਮੁਰਗੀ ਫਾਰਮ,கோழிப்பண்ணை,కోళ్ల ఫారం
 pterodactyl,птеродактиль,pterodáctilo,ptérodactyle,pterodáctilo,pterodattilo,Pterodaktylus,птеродактиль,птэрадактыль,pterodaktil,pterodaktil,pterodactyl,翼龙,プテロダクティルス,익룡,thằn lằn bay,เทอโรแด็กทิล,تيروداكتيل,پتروداکتیل,?,?,টেরোড্যাকটিল,टेरोडैक्टिल,टेरोडॅक्टिल,?,டெரோடாக்டில்,టెరోడాక్టిల్
-racehorse,?,?,?,?,?,Rennpferd,?,скакун,?,?,?,?,競走馬,?,?,?,?,?,?,?,?,?,?,?,?,?
+pupa,куколка,crisálida,chrysalide,crisálida,crisalide,Puppe,лялечка,лялечка,pupa,kepompong,pupa,蛹,さなぎ,번데기,nhộng,ดักแด้,شرنقة,شفیره,?,?,মূককীট,प्यूपा,कोष,ਪਿਊਪਾ,கூட்டுப்புழு,ప్యూపా
+racehorse,?,?,-,?,?,Rennpferd,?,скакун,?,?,?,赛马,競走馬,?,?,?,?,?,?,?,?,?,?,?,?,?
 rattler,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-rattlesnake,?,cascabel,crotale,cascavel,crotalo,Klapperschlange,?,?,?,?,?,响尾蛇,ガラガラヘビ,방울뱀,?,?,?,?,?,?,?,?,?,?,?,?
+rattlesnake,гремучая змея,cascabel,crotale,cascavel,crotalo,Klapperschlange,?,?,?,?,?,响尾蛇,ガラガラヘビ,방울뱀,?,?,?,?,?,?,?,?,?,?,?,?
+reins,вожжи,riendas,rênes,rédeas,?,Zügel,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 retriever,ретривер,retriever,retriever,retriever,retriever,Retriever,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-rhino,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 roadrunner,?,correcaminos,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-roar,рык,rugido,?,rugido,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+roar,рык,rugido,rugissement,rugido,ruggito,?,?,рык,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+ruff,ёрш,acerina,grémille,acerina,acerina,Kaulbarsch,йорж,ёрш,dikenli levrek,ikan ruffe,ruffe,?,?,?,?,ปลารัฟฟ์,?,سوف خاردار,رف مچھلی,?,রাফ মাছ,रफ़ मछली,रफ मासा,ਰਫ਼ ਮੱਛੀ,ரஃப் மீன்,రఫ్ చేప
+shell,оболочка,envoltura,enveloppe,casca,involucro,Hülle,оболонка,абалонка,kabuk,cangkang,balat,外壳,殻,껍질,vỏ,เปลือก,غلاف,پوسته,خول,ganda,খোলস,खोल,कवच,ਖੋਲ,உறை,కవచం
+snort,фырканье,resoplido,ébrouement,bufada,sbuffo,Schnauben,пирхання,чмыханне,homurdanma,dengusan,singhal,?,鼻息,콧방귀,?,?,?,فین‌فین,پھنکار,kukoroma,ফোঁস,?,फुत्कार,?,?,?
 songbird,?,?,?,?,?,Singvogel,?,?,?,?,?,鸣禽,鳴鳥,명금,?,?,?,?,?,?,?,?,?,?,பாடும்பறவை,గానపక్షి
+stable,конюшня,establo,écurie,estábulo,scuderia,Stall,стайня,стайня,ahır,kandang kuda,kuwadra,马厩,馬小屋,마구간,chuồng ngựa,คอกม้า,إسطبل,اصطبل,اصطبل,zizi,আস্তাবল,अस्तबल,तबेला,ਤਬੇਲਾ,?,గుర్రపుశాల
 stallion,жеребец,semental,étalon,garanhão,stallone,Hengst,жеребець,жарабец,aygır,kuda jantan,kabayong lalaki,公马,雄馬,수말,ngựa đực,ม้าพ่อพันธุ์,فحل,اسب نر,نر گھوڑا,farasi dume,মদ্দা ঘোড়া,?,?,?,ஆண் குதிரை,మగ గుర్రం
+swallow,ласточка,golondrina,hirondelle,andorinha,rondine,Schwalbe,ластівка,ластаўка,kırlangıç,burung layang-layang,?,燕子,燕,제비,chim én,นกนางแอ่น,سنونو,پرستو,ابابیل,mbayuwayu,আবাবিল,अबाबील,पाकोळी,ਅਬਾਬੀਲ,தகைவிலான்,వానకోయిల
+terrarium,террариум,terrario,terrarium,terrário,terrario,Terrarium,тераріум,тэрарыум,teraryum,terarium,terrarium,饲养箱,テラリウム,테라리움,?,เทอร์ราเรียม,تيراريوم,تراریوم,ٹیریریم,terariamu,টেরারিয়াম,?,टेरॅरियम,ਟੈਰੇਰੀਅਮ,டெர்ரேரியம்,టెర్రేరియం
 terrier,терьер,terrier,terrier,terrier,terrier,Terrier,тер'єр,тэр'ер,teriyer,terrier,terrier,梗犬,テリア,테리어,chó sục,เทอร์เรีย,تيرير,تریر,ٹیریئر,?,টেরিয়ার,टेरियर,टेरियर,ਟੈਰੀਅਰ,டெரியர்,టెర్రియర్
-tomcat,?,?,?,?,?,Kater,?,?,?,?,?,公猫,男猫,?,?,?,?,?,?,?,হুলো,बिल्ला,बोका,ਬਿੱਲਾ,ஆண்பூனை,పోతుపిల్లి
+tick,клещ,garrapata,tique,carrapato,zecca,Zecke,кліщ,клешч,kene,caplak,garapata,蜱虫,ダニ,진드기,bọ ve,เห็บ,قراد,کنه,چیچڑی,kupe,এঁটুলি,किलनी,गोचीड,ਚਿੱਚੜ,உண்ணி,గోమారి
+tomcat,?,gato,chat,?,?,Kater,?,?,?,?,?,公猫,男猫,?,?,?,?,?,?,?,হুলো,बिल्ला,बोका,ਬਿੱਲਾ,ஆண்பூனை,పోతుపిల్లి
 triceratops,трицератопс,triceratops,tricératops,tricerátops,triceratopo,Triceratops,трицератопс,трыцэратопс,?,triceratops,triceratops,三角龙,トリケラトプス,트리케라톱스,khủng long ba sừng,ไทรเซราท็อปส์,ترايسيراتوبس,تریسراتوپس,?,triseratopsi,ট্রাইসেরাটপস,ट्राइसेराटॉप्स,ट्रायसेराटॉप्स,?,?,?
-tyrannosaur,?,tiranosaurio,tyrannosaure,tiranossauro,tirannosauro,Tyrannosaurus,?,?,?,?,?,暴龙,ティラノサウルス,티라노사우루스,?,?,?,?,?,?,?,?,?,?,?,?
+tusk,?,marfil,ivoire,marfim,avorio,Elfenbein,?,?,fildişi,gading,garing,象牙,象牙,?,ngà,งาช้าง,عاج,عاج,?,?,?,गजदंत,?,?,?,?
 tyrannosaurus,тираннозавр,tiranosaurio,tyrannosaure,tiranossauro,tirannosauro,Tyrannosaurus,тиранозавр,тыраназаўр,tiranozor,tiranosaurus,tyrannosaurus,霸王龙,ティラノサウルス,티라노사우루스,khủng long bạo chúa,?,تيرانوصور,تیرانوسور,ٹائرنوسار,tiranosauri,?,टायरानोसॉरस,टायरानोसॉरस,ਟਾਇਰਾਨੋਸੌਰਸ,டைரனோசரஸ்,టైరనోసారస్
-vertebrate,позвоночное,vertebrado,vertébré,vertebrado,vertebrato,Wirbeltier,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-vulture,гриф,buitre,vautour,abutre,avvoltoio,Geier,?,?,akbaba,hering,?,兀鹰,?,?,kền kền,แร้ง,?,?,?,?,?,गिद्ध,?,?,?,?
+venom,яд,veneno,venin,veneno,veleno,Gift,отрута,яд,zehir,bisa,kamandag,毒液,毒,독,nọc độc,พิษ,سم,زهر,زہر,sumu,বিষ,ज़हर,विष,ਜ਼ਹਿਰ,?,విషం
+vertebrate,позвоночное,vertebrado,vertébré,vertebrado,vertebrato,Wirbeltier,?,?,omurgalı,vertebrata,?,脊椎动物,脊椎動物,?,?,?,?,?,?,?,?,?,?,?,?,?
+vulture,гриф,buitre,vautour,abutre,avvoltoio,Geier,гриф,грыф,akbaba,hering,?,兀鹰,?,독수리,kền kền,แร้ง,نسر,کرکس,گدھ,tumbusi,শকুন,गिद्ध,गिधाड,?,கழுகு,?
 warthog,бородавочник,facóquero,phacochère,javali-africano,facocero,Warzenschwein,бородавочник,барадаўочнік,siğilli domuz,babi kutil,warthog,疣猪,イボイノシシ,혹멧돼지,lợn bướu,?,خنزير الثآليل,گراز زگیل‌دار,?,ngiri,ওয়ার্টহগ,?,?,?,வார்தாக்,?
+weasel,ласка,comadreja,belette,doninha,donnola,Wiesel,ласка,ласка,gelincik,cerpelai,weasel,黄鼠狼,イタチ,족제비,chồn,เพียงพอน,ابن عرس,راسو,ویزل,?,উইজেল,वीज़ल,वीझल,ਵੀਜ਼ਲ,?,వీసెల్
+wolf,волчица,lobo,loup,lobo,lupo,Wolf,вовк,воўк,kurt,serigala,babaeng lobo,狼,狼,늑대,chó sói,หมาป่า,ذئب,گرگ,بھیڑیا,mbwa mwitu,নেকড়ে,भेड़िया,लांडगा,ਬਘਿਆੜੀ,ஓநாய்,తోడేలు
 woodchuck,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?

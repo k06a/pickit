@@ -5,22 +5,23 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseCsv, cellFiles, COLUMNS, TODO } from './dict-store.mjs'
+import { parseCsv, cellFiles, COLUMNS, TODO, NONE } from './dict-store.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const meta = JSON.parse(readFileSync(join(root, 'dicts/themes.json'), 'utf8'))
 const themeIds = new Set(meta.themes.map(t => t.id))
 
-// Every entry is a single Russian noun (one word, lowercase, no hyphen); the English side is
-// a noun or an established compound noun of at most two words ("traffic light")
+// Every entry is a Russian noun, lowercase, no hyphen: one word, or a firmly established name of two words
+// ("зубная щётка"); the English side is a noun or an established compound noun of at most two words
+// ("traffic light"). ruChars limits each Russian word.
 export const LIMITS = {
-  7:  { ruWords: 1, ruChars: 10, enWords: 2, enChars: 16 },
-  10: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 22 },
-  13: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 26 },
-  16: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 26 },
-  25: { ruWords: 1, ruChars: 20, enWords: 2, enChars: 30 }, // university and philosophy terms run longer
+  7:  { ruWords: 2, ruChars: 10, enWords: 2, enChars: 22 },
+  10: { ruWords: 2, ruChars: 16, enWords: 2, enChars: 22 },
+  13: { ruWords: 2, ruChars: 16, enWords: 2, enChars: 26 },
+  16: { ruWords: 2, ruChars: 16, enWords: 2, enChars: 26 },
+  25: { ruWords: 2, ruChars: 20, enWords: 2, enChars: 30 }, // university and philosophy terms run longer
 }
-const RU = /^[а-яё]+$/
+const RU = /^[а-яё]+(?: [а-яё]+)?$/
 const EN = /^[A-Za-z]+(?:[' -][A-Za-z]+)*(?:')?$/
 export const keyOf = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я]/g, '')
 export const THEMES = meta.themes
@@ -28,12 +29,11 @@ export const THEMES = meta.themes
 // Problems of a single entry for the given age (empty array if the entry is fine)
 export function checkEntry(ru, en, age) {
   const lim = LIMITS[age], errors = []
-  if (!RU.test(ru)) errors.push(`Russian field must be one lowercase word (Cyrillic letters only, no space or hyphen): «${ru}»`)
+  if (!RU.test(ru)) errors.push(`Russian field must be one or two lowercase words (Cyrillic letters only, no hyphen): «${ru}»`)
   if (!EN.test(en)) errors.push(`English field allows only Latin letters, space, hyphen, apostrophe: «${en}»`)
   const ruW = ru.split(/[ ]/), enW = en.split(/[ ]/)
   if (ruW.length > lim.ruWords) errors.push(`too many words (${ruW.length} > ${lim.ruWords}): «${ru}»`)
-  if (ru.length > lim.ruChars) errors.push(`too long (${ru.length} > ${lim.ruChars}): «${ru}»`)
-  if (ru.split(/[ -]/).some(w => w.length > 16)) errors.push(`word longer than 16 letters: «${ru}»`)
+  if (ruW.some(w => w.length > lim.ruChars)) errors.push(`too long (a word of more than ${lim.ruChars} letters): «${ru}»`)
   if (enW.length > lim.enWords) errors.push(`too many English words (${enW.length} > ${lim.enWords}): «${en}»`)
   if (en.length > lim.enChars) errors.push(`English too long (${en.length} > ${lim.enChars}): «${en}»`)
   return errors
@@ -74,7 +74,7 @@ export function lintFile(path) {
       if (r.some(v => v !== v.trim() || v === '')) errors.push(`${n}: an empty field or spaces around a value (write ${TODO} for "not translated yet")`)
       const en = (r[0] || '').trim(), ru = (r[1] || '').trim()
       if (!en || en === TODO) errors.push(`${n}: the English word is required`)
-      else if (ru && ru !== TODO) pairs.push({ ru, en, n })
+      else if (ru && ru !== TODO && ru !== NONE) pairs.push({ ru, en, n })
     })
     return lintPairs(label, theme, age, pairs, errors)
   }

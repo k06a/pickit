@@ -1,16 +1,43 @@
 #!/usr/bin/env node
 // End-to-end check of the built index.html in real headless Chrome.
 // The page clock is stubbed so turn time can be fast-forwarded instantly.
-// Usage: node tools/e2e.mjs [path to Chrome]
+// Usage: node tools/e2e.mjs [path to Chrome] [--part=<name>]     (all the parts run side by side by default)
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CHROME = process.argv[2] || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const PORT = 9300 + Math.floor(Math.random() * 600);
+const ARGS = process.argv.slice(2);
+const CHROME = ARGS.find(a => !a.startsWith('--')) || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+// The checks are independent parts; each runs in its own Chrome, all at once. "--part=<name>" runs one of them.
+const WIDE = 4; // the "nothing is wider than the screen" pass is the longest: it is cut in this many slices
+const PARTS = ['game', 'demo', ...Array.from({ length: WIDE }, (_, i) => 'wide' + i), 'frame', 'slow'];
+const PART = (ARGS.find(a => a.startsWith('--part=')) || '').slice(7);
+if (!PART) {
+  const t0 = Date.now();
+  const port0 = 9300 + Math.floor(Math.random() * 500);
+  const runs = await Promise.all(PARTS.map((part, i) => new Promise(res => {
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...ARGS, '--part=' + part, '--port=' + (port0 + i)], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '';
+    child.stdout.on('data', d => { out += d; });
+    child.stderr.on('data', d => { out += d; });
+    child.on('close', code => res({ part, out, code }));
+  })));
+  let passed = 0, failed = 0;
+  for (const r of runs) {
+    const m = /Checks: (\d+), passed: (\d+), failed: (\d+)/.exec(r.out);
+    if (m) { passed += +m[2]; failed += +m[3]; } else failed++; // a part that died without a count is a failure
+    process.stdout.write(r.out.replace(/\nChecks: .*\n?$/, '\n') + (m ? '' : `  ✗ the part "${r.part}" did not finish (exit code ${r.code})\n`));
+  }
+  console.log(`\nChecks: ${passed + failed}, passed: ${passed}, failed: ${failed} (${PARTS.length} parts side by side, ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+  process.exit(failed ? 1 : 0);
+}
+if (!PARTS.includes(PART)) { console.log(`unknown part "${PART}": ${PARTS.join(', ')}`); process.exit(2); }
+// every part gets its own debugging port from the parent: two Chromes on one port would read each other's pages
+const PORT = +(ARGS.find(a => a.startsWith('--port=')) || '').slice(7) || 9300 + Math.floor(Math.random() * 600);
 const profile = mkdtempSync(join(tmpdir(), 'hat-e2e-'));
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -73,6 +100,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const real = Date.now.bind(Date); let off = +(sessionStorage.getItem('off') || 0); Date.now = () => real() + off; window.__adv = ms => { off += ms; sessionStorage.setItem('off', off); }; window.confirm = () => true; })();` });
   const url = 'file://' + join(root, 'index.html');
+  if (PART === 'game') {
   await open(url);
 
   console.log('Start screen and setup');
@@ -139,6 +167,7 @@ try {
   await click('[data-act="go"][data-v="settings"]');
   check('settings screen', await screen() === 'settings');
   check('settings show the consequences', /≈/.test(await text('#cons')));
+  check('the turn line carries no marks but the bells', await count('#flow .rib .nt') === 0 && await count('#flow .rib .mk') === 2);
 
   check('default explain time is 60 s', await count('[data-act="set"][data-k="explain"][data-v="60"].on') === 1);
   check('default extra time is 10 s', await count('[data-act="set"][data-k="extra"][data-v="10"].on') === 1);
@@ -158,13 +187,13 @@ try {
   await click('[data-act="set"][data-k="extra"][data-v="10"]');
   await click('[data-act="start-game"]');
   check('game started: phone handoff screen', await screen() === 'handoff');
-  check('20 words in the hat, as 20 paper slips', (await text('.duo svg text')) === '20' && await count('.duo svg rect') === 20);
-  check('handoff shows how the turn goes, like the settings', await count('.band .fc') === 2);
+  check('20 words in the hat, as 20 paper slips', (await text('.stage svg text')) === '20' && await count('.stage svg rect') === 20);
+  check('handoff shows how the turn goes, like the settings', await count('.handoff .fc') === 2);
   await click('[data-act="back-setup"]');
   check('before the first turn "back" returns to the settings at once', await screen() === 'settings');
   await click('[data-act="start-game"]');
   check('handoff shows who explains and who answers on both sides of the hat',
-    (await text('.side.ex small')) === 'Вытяни. Объясни.' && (await text('.side.gu small')) === 'Пойми.' && (await text('.side.gu .nm')) !== (await text('.side.ex .nm')));
+    (await text('.role.ex .st')) === 'Вытяни. Объясни.' && (await text('.role.gu .st')) === 'Пойми.' && (await text('.role.gu .nm')) !== (await text('.role.ex .nm')));
 
   console.log('Turn: main time, double tap, extra time');
   await click('[data-act="start-turn"]');
@@ -224,8 +253,14 @@ try {
   await click('[data-act="guess"]');
   await open(url);
   check('after reload the same turn comes back, paused', await screen() === 'turn' && await count('.wordcard.closed') === 1);
-  await click('[data-act="go"][data-v="start"]');
-  check('the home screen offers "Continue"', await count('[data-act="continue"]') === 1);
+  await click('[data-act="ask-leave"]');
+  check('the main menu from a paused turn asks first', await screen() === 'turn' && (await text('.sheet h3')).includes('меню') && await count('[data-act="leave-yes"]') === 1);
+  await click('[data-act="sheet-close"]');
+  check('…"back to the game" stays on the paused turn', await screen() === 'turn' && await count('.sheet') === 0 && await count('.wordcard.closed') === 1);
+  await click('[data-act="ask-leave"]');
+  await click('[data-act="leave-yes"]');
+  check('the home screen offers "Continue"', await screen() === 'start' && await count('[data-act="continue"]') === 1);
+  check('…and says when the game was saved', /сейчас|назад/.test(await text('[data-act="continue"] small')), await text('[data-act="continue"] small'));
   await click('[data-act="continue"]');
   check('continue: turn is paused', await count('.wordcard.closed') === 1);
   await click('[data-act="end-turn"]');
@@ -234,12 +269,12 @@ try {
   await click('[data-act="confirm"]');
 
   console.log('Skipping a turn and playing until the hat is empty');
-  const before = await text('.side.ex .nm');
+  const before = await text('.role.ex .nm');
   await click('[data-act="skip-turn"]');
-  check('skipping a turn passes the phone on', (await text('.side.ex .nm')) !== before);
+  check('skipping a turn passes the phone on', (await text('.role.ex .nm')) !== before);
   check('a skipped turn can be undone', (await text('.toast')).includes(before));
   await click('[data-act="unskip"]');
-  check('undo gives the phone back', (await text('.side.ex .nm')) === before && await count('.toast') === 0);
+  check('undo gives the phone back', (await text('.role.ex .nm')) === before && await count('.toast') === 0);
   await click('[data-act="back-setup"]');
   check('"back" during a game asks: pause or stop', await count('.sheet [data-act="pause-game"]') === 1 && await count('.sheet [data-act="stop-game"]') === 1);
   await click('.sheet [data-act="sheet-close"]');
@@ -327,7 +362,8 @@ try {
   check('new game started', await screen() === 'handoff' && (await text('.tt b')).includes('1'));
   await click('[data-act="start-turn"]');
   await click('[data-act="pause"]');
-  await click('[data-act="go"][data-v="start"]');
+  await click('[data-act="ask-leave"]');
+  await click('[data-act="leave-yes"]');
   check('ratings list the three players of the finished game', await (async () => { await click('[data-act="open-ratings"]'); const n = await count('.pcard'); await click('[data-act="go"][data-v="start"]'); return n === 3; })());
   check('start screen has "Play again"', await count('[data-act="repeat"]') === 1);
   check('and "Continue" for the game in progress', await count('[data-act="continue"]') === 1);
@@ -337,8 +373,11 @@ try {
   check('"New game" starts with the last players and an empty row', JSON.stringify(await js(`${live('.inp')}.map(e => e.value)`)) === JSON.stringify(['Аня', 'Боря', 'Вика', '']));
   check('…and with the last settings', await js(`(() => { const d = JSON.parse(localStorage.getItem('hat.v1.draft')); return d.words === 20 && d.explain === 30 && d.extra === 10 && d.sel.length > 0; })()`));
   check('known names shown as tags, the players\' ones selected', await count('.ntag') === 3 && await count('.ntag.on') === 3);
+  const tagBoxes = () => js(`JSON.stringify([...document.querySelectorAll('.ntag')].map(t => { const r = t.getBoundingClientRect(); return [t.dataset.n, Math.round(r.left), Math.round(r.width)]; }).sort())`);
+  const tagsOn = await tagBoxes();
   for (const n of ['Аня', 'Боря', 'Вика']) await click(`.ntag[data-n="${n}"] .tx`);
   check('tapping a selected tag takes the name out', JSON.stringify(await filled()) === JSON.stringify([]) && await count('.ntag.on') === 0);
+  check('choosing or dropping a name changes no tag\'s size or its place in the row', await tagBoxes() === tagsOn, `${tagsOn} → ${await tagBoxes()}`);
   await click('.ntag[data-n="Боря"] .tx');
   await click('.ntag[data-n="Аня"] .tx');
   await click('.ntag[data-n="Вика"] .tx');
@@ -382,6 +421,8 @@ try {
   check('rules: the first step has its text', (await text('.step.w')).includes(await js(`document.documentElement.lang === 'en' ? 'Only you' : 'Слово видишь'`)) || (await text('.step.w')).includes('Слово видишь'));
   check('no JavaScript errors', errors.length === 0, errors.join(' | '));
 
+  }
+  if (PART === 'demo') {
   console.log('Right to left: the time bar runs from right to left');
   for (const lang of ['ar', 'fa']) {
     await open(`${url}?r=rtl${lang}#demo=main&lang=${lang}`);
@@ -441,7 +482,7 @@ try {
   console.log('Words exist in every chosen card language');
   await open(`${url}?r=pool#demo=results&lang=ru`);
   for (const langs of [['ru'], ['en'], ['ru', 'en'], ['ru', 'de'], ['ja', 'es']]) {
-    const bad = await js(`(() => { const { pool, Dict } = window.__pickit, ls = ${JSON.stringify(langs)}; const p = pool([...Dict.cells.keys()], ls); return p.length ? p.filter(w => ls.some(l => !Dict.col(l)[w.i])).length : -1; })()`);
+    const bad = await js(`(() => { const { pool, Dict } = window.__pickit, ls = ${JSON.stringify(langs)}; const p = pool([...Dict.cells.keys()], ls); return p.length ? p.filter(w => ls.some(l => !Dict.text(l, w.i))).length : -1; })()`);
     check(`${langs.join('+')}: every word of the pool has a text in each language`, bad === 0);
   }
   check('concepts without a Russian word are played without Russian', await js(`(() => { const { pool, Dict } = window.__pickit, all = [...Dict.cells.keys()]; return pool(all, ['en']).length > pool(all, ['ru', 'en']).length; })()`));
@@ -462,8 +503,8 @@ try {
   await click('[data-act="replay"][data-v="gestures"]');
   check('another round: the handoff says round 2, the same words, gestures', await screen() === 'handoff'
     && (await text('.tt small')).includes('раунд 2') && (await text('.ruleline')).includes('жест'));
-  check('…every word of the game is back in the hat', (await text('.duo svg text')) === '40');
-  check('…the explainer shows the way to explain', (await text('.side.ex')).includes('\u{1F450}'));
+  check('…every word of the game is back in the hat', (await text('.stage svg text')) === '40');
+  check('…the explainer shows the way to explain', (await text('.role.ex')).includes('\u{1F450}'));
   await click('[data-act="back-setup"]');
   check('"back" before another round starts returns to the results of the game', await screen() === 'results');
   await click('[data-act="again"]');
@@ -471,6 +512,8 @@ try {
   await click('[data-act="start-turn"]');
   check('…and so does the turn', (await text('.role.ok .st')).includes('показывает') && (await text('.tt small')).includes('жестами'));
 
+  }
+  if (PART.startsWith('wide')) {
   // Nothing may be wider than its scroll area on any screen: a sideways scroll (or content cut off at the edge)
   // is a layout bug. Every demo screen, in languages with long words and right to left, narrow and wide, landscape.
   console.log('Nothing is wider than the screen');
@@ -479,9 +522,11 @@ try {
   const PASSES = [[320, 640, ['ru', 'en', 'de', 'ta', 'ar', 'fa', 'fil']], [390, 844, ['ru', 'de', 'ta']], [844, 390, ['ru', 'de']]];
   const wide = [];
   let n = 0;
-  for (const [w, h, langs] of PASSES) {
+  // every size × language is one job; this slice takes its share of them
+  const jobs = PASSES.flatMap(([w, h, langs]) => langs.map(lang => [w, h, lang])).filter((_, i) => i % WIDE === +PART.slice(4));
+  for (const [w, h, lang] of jobs) {
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: true });
-    for (const lang of langs) for (const scr of SCREENS) {
+    for (const scr of SCREENS) {
       await open(`${url}?n=${++n}#demo=${scr}&lang=${lang}`);
       const bad = await js(`(() => {
         const out = [], W = document.documentElement.clientWidth;
@@ -503,6 +548,94 @@ try {
   }
   check(`no screen is wider than its area (${n} screens checked)`, wide.length === 0, wide.slice(0, 12).join(' | '));
   check('no JavaScript errors on the demo screens', errors.length === 0, errors.join(' | '));
+
+  }
+  if (PART === 'frame') {
+  // The screens of a turn keep one frame: the band, the players and the main button never move or change size
+  console.log('One frame for the screens of a turn');
+  for (const [w, h, name] of [[390, 844, 'upright'], [844, 390, 'sideways'], [1180, 820, 'tablet']]) {
+    await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: true });
+    const frames = {};
+    for (const scr of ['handoff', 'main', 'extra', 'over', 'pause', 'summary']) {
+      await open(`${url}?frame=${name}-${scr}#demo=${scr}&lang=ru`);
+      frames[scr] = await js(`['.top', '.band', '.roles', '.actions', '.actions .btn:last-child'].map(q => { const e = document.querySelector('.scr.turn > ' + q) || document.querySelector('.scr.turn ' + q); if (!e) return 'none'; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)].join(); }).join(' | ')`);
+    }
+    const kinds = new Set(Object.values(frames).map(f => f.split(' | ').slice(0, 4).join(' | ')));
+    check(`${name}: the title, the band, the players and the buttons sit in the same place on all six screens`, kinds.size === 1 && !Object.values(frames).join().includes('none'),
+      Object.entries(frames).map(([k, v]) => k + ': ' + v).join('  ·  '));
+    const ends = new Set(Object.values(frames).map(f => f.split(' | ')[4].split(',').slice(1).join()));
+    check(`${name}: the main button keeps its height and its right edge`, new Set(Object.values(frames).map(f => f.split(' | ')[4].split(',').slice(1).join())).size === 1, [...ends].join(' / '));
+  }
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+
+  }
+  if (PART === 'slow') {
+  // A slow network: a local server hands the page out piece by piece, as far as the test tells it to
+  console.log('Playing while the page is still loading');
+  {
+    const html = readFileSync(join(root, 'index.html'));
+    const starts = [...html.toString('latin1').matchAll(/<script type="application\/octet-stream" id="dz-t-([a-z]+)">/g)].map(m => ({ id: m[1], at: m.index, body: m.index + m[0].length }));
+    let res = null, sent = 0, want = 0;
+    const pump = () => { if (res && want > sent) { res.write(html.subarray(sent, want)); sent = want; if (sent >= html.length) res.end(); } };
+    const upTo = async n => { want = Math.min(n, html.length); pump(); await sleep(400); };
+    const server = createServer((req, r) => {
+      if (req.url !== '/') { r.writeHead(404); r.end(); return; }
+      r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      res = r; sent = 0; pump();
+    });
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    try {
+      await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+      const before = errors.length;
+      check('the code sits before the dictionaries in the page', html.indexOf('id="dz-ui"') < starts[0].at && html.lastIndexOf('</script>', starts[0].at) > html.indexOf('id="dz-ui"') && starts.length >= 25);
+      want = starts[0].at; // everything up to the first dictionary
+      await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
+      for (let i = 0; i < 50 && !(await js(`!!document.querySelector('#app .scr')`).catch(() => false)); i++) await sleep(100);
+      check('the game starts before any dictionary has arrived', await screen() === 'start' && await count('#nojs') === 0
+        && await js(`document.readyState`) === 'loading' && await count('script[id^="dz-t-"]') === 0, `${Math.round(starts[0].at / 1024)} of ${Math.round(html.length / 1024)} KB`);
+      await click('[data-act="new"]');
+      const typeName = name => js(`(() => { const all = ${live('.inp')}; const el = all[all.length - 1]; el.value = ${JSON.stringify(name)}; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+      await typeName('Аня'); await typeName('Боря');
+      await click('#next');
+      const rows = () => js(`[...document.querySelectorAll('.gr.tree[data-th]')].map(r => r.dataset.th + (r.classList.contains('wait') ? '-' : '+')).join(' ')`);
+      const bar = () => text('#dload b');
+      check('no dictionaries yet: every theme waits, its boxes are off, the bar says 0', await screen() === 'dicts' && !(await rows()).includes('+')
+        && await count('.gr.tree [data-act="cell"]:not([disabled])') === 0 && /\b0 \/ \d+/.test(await bar()), await bar());
+      check('the themes on the screen go in the order of the page', (await rows()).replace(/[-+]/g, '').split(' ').join() === starts.map(s => s.id).join());
+      await click('[data-act="go"][data-v="settings"]');
+      check('the usual choice of decks is kept, and the game waits for them: "start" is off, with the bar', await screen() === 'settings'
+        && await js(`document.querySelector('[data-act="start-game"]').disabled`) === true && await count('#dload') === 1);
+      await click('[data-act="go"][data-v="dicts"]');
+      await click('[data-act="clear"]');
+      await click('.agecol[data-age="10"]');
+      check('…and choosing a column picks nothing', await count('.bx.on') === 0 && await js(`document.querySelector('[data-v="settings"]').disabled`) === true);
+
+      await upTo(starts[3].body + 2000); // three themes whole, the fourth cut in the middle
+      const three = starts.slice(0, 3).map(s => s.id + '+').join(' ');
+      check('three themes arrived: their rows wake up in place, the fourth still waits', (await rows()).startsWith(three + ' ' + starts[3].id + '-')
+        && (await rows()).split('+').length === 4 && /\b3 \/ \d+/.test(await bar()), `${await rows()} | ${await bar()}`);
+      check('…their boxes can be tapped, the others cannot', await count(`.gr.tree[data-th="${starts[0].id}"] [data-act="cell"]:not([disabled])`) > 0
+        && await count(`.gr.tree[data-th="${starts[3].id}"] [data-act="cell"]:not([disabled])`) === 0);
+      await click('.agecol[data-age="10"]');
+      const picked = await js(`[...document.querySelectorAll('[data-act="cell"].on')].map(b => b.dataset.id.split('.')[0])`);
+      check('a column picks only what has arrived', picked.length > 0 && picked.every(id => starts.slice(0, 3).some(s => s.id === id)), picked.join());
+      check('…and the summary counts their words', /[1-9]\d*/.test((await text('#dsel span')).replace(/10\+/, '')), await text('#dsel span'));
+      await click('[data-act="go"][data-v="settings"]');
+      check('a game can start while the rest is loading', await screen() === 'settings' && await js(`document.querySelector('[data-act="start-game"]').disabled`) === false
+        && await js(`document.readyState`) === 'loading');
+      await click('[data-act="start-game"]');
+      check('…and it does', await screen() === 'handoff');
+      await click('[data-act="start-turn"]');
+      check('…with a word on the card', (await text('.word')).trim().length > 0, await text('.word'));
+
+      await upTo(html.length);
+      for (let i = 0; i < 30 && await js(`document.readyState`) === 'loading'; i++) await sleep(100);
+      check('the whole page arrives while a turn is played, and the turn goes on', await js(`document.readyState`) !== 'loading' && await screen() === 'turn');
+      check('every dictionary block is in the page, in the same order', await js(`[...document.querySelectorAll('script[id^="dz-t-"]')].map(e => e.id.slice(5)).join()`) === starts.map(s => s.id).join());
+      check('no JavaScript errors while loading', errors.length === before, errors.slice(before).join(' | '));
+    } finally { server.close(); if (res) res.destroy(); }
+  }
+  }
 } catch (e) {
   failed++;
   console.log('  ✗ crash: ' + e.message);

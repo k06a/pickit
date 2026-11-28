@@ -26,28 +26,6 @@ export function shuffle(arr, rng) {
 // ---------- words ----------
 export const wordKey = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я]/g, '');
 
-export function parseDict(text) {
-  const out = [];
-  for (const line of text.split('\n')) {
-    if (!line.trim()) continue;
-    const [ru, en] = line.split('\t');
-    if (!ru || !en) continue;
-    out.push({ ru: ru.trim(), en: en.trim(), k: wordKey(ru) });
-  }
-  return out;
-}
-
-// All words of the selected "theme.age" cells, without duplicates
-export function buildPool(dicts, selected) {
-  const seen = new Set(), out = [];
-  for (const id of selected) {
-    const text = dicts[id];
-    if (!text) continue;
-    for (const w of parseDict(text)) if (!seen.has(w.k)) { seen.add(w.k); out.push(w); }
-  }
-  return out;
-}
-
 // n words: least recently seen first (recent: keys, oldest to newest)
 export function pickWords(pool, n, recent, rng) {
   const rank = new Map(recent.map((k, i) => [k, i + 1]));
@@ -350,6 +328,21 @@ export function estimateTurns({ words, explainSec, names, stats, pace }) {
   let left = words, turns = 0;
   while (left > 1e-9 && turns < 10000) { left -= perTurn[turns % n]; turns++; }
   return turns;
+}
+
+// ---------- "2 minutes ago" ----------
+// How long ago something happened, in the words of the language (the browser knows them: Intl.RelativeTimeFormat):
+// "now", "2 min. ago", "3 hr. ago", "yesterday", "2 days ago", "last month"… An empty string when the time is
+// unknown, in the future by more than a minute, or the language cannot be formatted.
+export function ago(then, now, lang) {
+  const s = (now - then) / 1000;
+  if (!Number.isFinite(s) || s < -60) return '';
+  let f;
+  try { f = new Intl.RelativeTimeFormat(lang, { numeric: 'auto', style: 'short' }); } catch (e) { return ''; }
+  if (s < 45) return f.format(0, 'second');
+  const steps = [[60, 'minute', 60], [3600, 'hour', 24], [86400, 'day', 30], [2592000, 'month', 12], [31536000, 'year', Infinity]];
+  for (const [sec, unit, upTo] of steps) { const n = Math.max(1, Math.round(s / sec)); if (n < upTo) return f.format(-n, unit); }
+  return '';
 }
 
 // ---------- remembered player names ----------

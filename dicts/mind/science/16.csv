@@ -1,85 +1,145 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 aeronautics,?,aeronáutica,aéronautique,aeronáutica,aeronautica,Luftfahrt,авіабудування,паветраплаванне,?,?,?,航空学,航空学,?,?,?,?,?,?,uanahewa,?,?,?,?,?,?
-allele,аллель,alelo,allèle,alelo,allele,Allel,?,?,?,?,?,等位基因,対立遺伝子,대립유전자,alen,อัลลีล,?,?,?,?,?,?,?,?,?,?
-anode,анод,ánodo,anode,ânodo,anodo,Anode,?,?,?,?,?,阳极,陽極,양극,anot,แอโนด,?,?,?,?,?,?,?,?,?,?
+allele,аллель,alelo,allèle,alelo,allele,Allel,?,?,?,alel,?,等位基因,対立遺伝子,대립유전자,alen,อัลลีล,?,?,?,?,?,?,?,?,?,?
+ammonia,аммиак,amoníaco,ammoniac,amoníaco,ammoniaca,Ammoniak,аміак,аміяк,amonyak,amonia,amonya,氨气,アンモニア,암모니아,amoniac,แอมโมเนีย,أمونيا,آمونیاک,امونیا,amonia,অ্যামোনিয়া,अमोनिया,अमोनिया,ਅਮੋਨੀਆ,அம்மோனியா,అమ్మోనియా
+ammonium,аммоний,amonio,ammonium,amônio,ammonio,Ammonium,?,амоній,?,?,?,铵,アンモニウム,암모늄,amoni,แอมโมเนียม,?,?,?,?,?,?,?,?,?,?
+anode,анод,ánodo,anode,ânodo,anodo,Anode,?,анод,?,?,?,阳极,陽極,양극,anot,แอโนด,?,?,?,?,?,?,?,?,?,?
 antiparticle,античастица,antipartícula,antiparticule,antipartícula,antiparticella,Antiteilchen,?,?,?,?,?,反粒子,反粒子,반입자,phản hạt,ปฏิยานุภาค,?,?,?,?,?,?,?,?,?,?
 arsenic,?,?,?,arsénio,arsenico,?,?,?,?,?,?,氧化砷,ヒ素,?,?,สารหนู,?,?,?,?,আর্সেনিক,संखिया,?,ਸੰਖੀਆ,பாசானம்,పాషాణం
-asymptote,асимптота,asíntota,asymptote,assíntota,asintoto,Asymptote,?,?,?,?,?,渐近线,漸近線,점근선,tiệm cận,เส้นกำกับ,?,?,?,?,?,?,?,?,?,?
-bacteriophage,бактериофаг,bacteriófago,bactériophage,bacteriófago,batteriofago,Bakteriophage,?,?,?,?,?,噬菌体,バクテリオファージ,박테리오파지,thể thực khuẩn,แบคเทอริโอเฟจ,?,?,?,?,?,?,?,?,?,?
+astrobiology,астробиология,astrobiología,astrobiologie,astrobiologia,astrobiologia,Astrobiologie,астробіологія,астрабіялогія,astrobiyoloji,astrobiologi,astrobiyolohiya,天体生物学,宇宙生物学,우주생물학,sinh học vũ trụ,ชีวดาราศาสตร์,علم الأحياء الفلكي,اخترزیست‌شناسی,?,?,জ্যোতির্জীববিজ্ঞান,?,खगोलजीवशास्त्र,ਖਗੋਲ ਜੀਵ ਵਿਗਿਆਨ,வானுயிரியல்,?
+asymptote,асимптота,asíntota,asymptote,assíntota,asintoto,Asymptote,асимптота,асімптота,asimptot,?,?,渐近线,漸近線,점근선,tiệm cận,เส้นกำกับ,?,?,?,?,?,?,?,?,?,?
+bacteriophage,бактериофаг,bacteriófago,bactériophage,bacteriófago,batteriofago,Bakteriophage,?,бактэрыяфаг,?,?,?,噬菌体,バクテリオファージ,박테리오파지,thể thực khuẩn,แบคเทอริโอเฟจ,?,?,?,?,?,?,?,?,?,?
+ballistics,баллистика,balística,balistique,balística,balistica,Ballistik,балістика,балістыка,balistik,?,balistika,弹道学,弾道学,탄도학,đạn đạo học,ขีปนวิธี,علم المقذوفات,بالستیک,بیلسٹکس,balistiki,?,प्राक्षेपिकी,?,ਬੈਲਿਸਟਿਕਸ,எறியியல்,ప్రక్షేపకశాస్త్రం
+benchmark,эталон,patrón,étalon,padrão,campione,Maßstab,еталон,эталон,standart,?,pamantayan,标准,基準,기준,?,มาตรฐาน,معيار,معیار,معیار,kiwango,মানদণ্ড,मानक,मानक,ਮਿਆਰ,தரநிலை,ప్రమాణం
+biochemistry,биохимия,bioquímica,biochimie,bioquímica,biochimica,Biochemie,біохімія,біяхімія,biyokimya,biokimia,?,生物化学,生化学,생화학,hóa sinh,ชีวเคมี,كيمياء حيوية,بیوشیمی,بائیو کیمسٹری,biokemia,প্রাণরসায়ন,जैव रसायन,जैवरसायनशास्त्र,ਜੀਵ-ਰਸਾਇਣ,உயிர்வேதியியல்,జీవరసాయన శాస్త్రం
 biodegradation,биодеградация,biodegradación,biodégradation,biodegradação,biodegradazione,Biodegradation,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-biotechnology,биотехнология,biotecnología,biotechnologie,biotecnologia,biotecnologia,Biotechnologie,?,?,?,?,?,生物技术,バイオテクノロジー,생명공학,công nghệ sinh học,เทคโนโลยีชีวภาพ,?,?,?,?,?,?,?,?,?,?
-brimstone,?,?,?,?,?,?,?,?,?,?,?,硫磺,?,?,?,?,?,?,?,?,?,?,?,?,?,గంధకాశ్మము
-cathode,катод,cátodo,cathode,cátodo,catodo,Kathode,?,?,?,?,?,阴极,陰極,음극,catot,แคโทด,?,?,?,?,?,?,?,?,?,?
+biophysics,биофизика,biofísica,biophysique,biofísica,biofisica,Biophysik,біофізика,біяфізіка,biyofizik,biofisika,?,生物物理学,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+biotechnology,биотехнология,biotecnología,biotechnologie,biotecnologia,biotecnologia,Biotechnologie,біотехнологія,?,biyoteknoloji,?,?,生物技术,バイオテクノロジー,생명공학,công nghệ sinh học,เทคโนโลยีชีวภาพ,?,?,?,?,?,?,?,?,?,?
+boson,бозон,bosón,boson,bóson,bosone,Boson,бозон,базон,bozon,boson,boson,玻色子,ボソン,보손,boson,โบซอน,بوزون,بوزون,?,bosoni,বোসন,बोसॉन,बोसॉन,ਬੋਸੋਨ,போசான்,బోసాన్
+brimstone,?,?,soufre,?,zolfo,?,?,?,?,?,?,硫磺,?,?,?,?,?,?,?,?,?,?,?,?,?,గంధకాశ్మము
+carbon dioxide,углекислота,dióxido de carbono,gaz carbonique,gás carbônico,anidride carbonica,Kohlendioxid,вуглекислота,вуглякіслата,karbondioksit,karbon dioksida,carbon dioxide,二氧化碳,二酸化炭素,이산화탄소,khí cacbonic,คาร์บอนไดออกไซด์,ثاني أكسيد الكربون,دی‌اکسید کربن,کاربن ڈائی آکسائیڈ,kaboni dioksidi,কার্বন ডাই অক্সাইড,कार्बन डाइऑक्साइड,कार्बन डायऑक्साइड,ਕਾਰਬਨ ਡਾਈਆਕਸਾਈਡ,கார்பன் டை ஆக்சைடு,?
+carbonate,карбонат,carbonato,carbonate,carbonato,carbonato,Karbonat,карбонат,карбанат,karbonat,?,?,碳酸盐,炭酸塩,탄산염,cacbonat,คาร์บอเนต,?,?,?,?,?,?,?,?,?,?
+cathode,катод,cátodo,cathode,cátodo,catodo,Kathode,?,катод,?,katode,?,阴极,陰極,음극,catot,แคโทด,?,?,?,?,?,?,?,?,?,?
 chloride,?,cloruro,chlorure,cloreto,cloruro,Chlorid,?,?,?,?,?,?,塩化,?,?,?,الكلوريد,?,?,?,?,?,?,?,?,?
-chromatography,хроматография,cromatografía,chromatographie,cromatografia,cromatografia,Chromatografie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-citation,цитирование,citación,citation,citação,citazione,Zitat,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-colloid,коллоид,coloide,colloïde,colóide,colloide,Kolloid,?,?,?,?,?,胶体,コロイド,콜로이드,chất keo,คอลลอยด์,?,?,?,?,?,?,?,?,?,?
-combinatorics,комбинаторика,combinatoria,combinatoire,combinatória,combinatoria,Kombinatorik,?,?,?,?,?,组合数学,組合せ論,조합론,tổ hợp,การจัดหมู่,?,?,?,?,?,?,?,?,?,?
-continuity,непрерывность,continuidad,continuité,continuidade,continuità,Stetigkeit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-convergence,сходимость,convergencia,convergence,convergência,convergenza,Konvergenz,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+chloroform,хлороформ,cloroformo,chloroforme,clorofórmio,cloroformio,Chloroform,хлороформ,хлараформ,kloroform,kloroform,chloroform,氯仿,クロロホルム,클로로포름,cloroform,คลอโรฟอร์ม,كلوروفورم,کلروفرم,کلوروفارم,klorofomu,ক্লোরোফর্ম,क्लोरोफॉर्म,क्लोरोफॉर्म,?,குளோரோஃபார்ம்,క్లోరోఫామ్
+chromatography,хроматография,cromatografía,chromatographie,cromatografia,cromatografia,Chromatografie,?,?,?,kromatografi,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+citation,цитирование,citación,citation,citação,citazione,Zitat,?,цытаванне,?,?,?,?,引用,인용,?,?,?,?,?,?,?,?,?,?,?,?
+climatology,климатология,climatología,climatologie,climatologia,climatologia,Klimatologie,кліматологія,кліматалогія,?,?,?,气候学,気候学,기후학,khí hậu học,?,?,اقلیم‌شناسی,?,?,?,?,?,?,?,?
+cobalt,кобальт,cobalto,cobalt,cobalto,cobalto,Kobalt,кобальт,кобальт,kobalt,?,?,钴,コバルト,코발트,coban,โคบอลต์,?,?,?,?,?,केत्वातु,?,?,மென்வெள்ளி,?
+collagen,коллаген,colágeno,collagène,colágeno,collagene,Kollagen,колаген,калаген,kolajen,kolagen,collagen,胶原蛋白,コラーゲン,콜라겐,collagen,คอลลาเจน,كولاجين,کلاژن,?,kolajeni,কোলাজেন,कोलेजन,?,ਕੋਲੇਜਨ,கொலாஜன்,కొల్లాజెన్
+colloid,коллоид,coloide,colloïde,colóide,colloide,Kolloid,?,калоід,?,koloid,?,胶体,コロイド,콜로이드,chất keo,คอลลอยด์,?,?,?,?,?,?,?,?,?,?
+combinatorics,комбинаторика,combinatoria,combinatoire,combinatória,combinatoria,Kombinatorik,?,камбінаторыка,?,?,?,组合数学,組合せ論,조합론,tổ hợp,การจัดหมู่,?,?,?,?,?,?,?,?,?,?
+continuity,непрерывность,continuidad,continuité,continuidade,continuità,Stetigkeit,?,бесперапыннасць,süreklilik,?,?,?,?,?,?,?,استمرارية,?,?,?,?,?,?,?,?,?
+convergence,сходимость,convergencia,convergence,convergência,convergenza,Konvergenz,?,збежнасць,?,konvergensi,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 correlation,корреляция,correlación,corrélation,correlação,correlazione,Korrelation,кореляція,карэляцыя,korelasyon,korelasi,korelasyon,相关性,相関,상관관계,tương quan,สหสัมพันธ์,ارتباط,همبستگی,?,uhusiano,সহসম্পর্ক,सहसंबंध,सहसंबंध,?,?,సహసంబంధం
-cryptography,криптография,criptografía,cryptographie,criptografia,crittografia,Kryptografie,?,?,?,?,?,密码学,暗号学,암호학,mật mã học,วิทยาการเข้ารหัสลับ,?,?,?,?,?,?,?,?,?,?
-derivative,производная,derivada,dérivée,derivada,derivata,Ableitung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-dielectric,диэлектрик,dieléctrico,diélectrique,dielétrico,dielettrico,Dielektrikum,?,?,?,?,?,电介质,誘電体,유전체,chất điện môi,ไดอิเล็กทริก,?,?,?,?,?,?,?,?,?,?
+cryonics,крионика,criónica,cryonie,criônica,crionica,Kryonik,кріоніка,крыёніка,kriyonik,krionika,cryonics,人体冷冻,人体冷凍保存,인체 냉동 보존,?,การแช่แข็งร่างกาย,حفظ بالتجميد,انجماد بدن,کرائیونکس,?,ক্রায়োনিক্স,क्रायोनिक्स,क्रायोनिक्स,ਕ੍ਰਾਇਓਨਿਕਸ,கிரையோனிக்ஸ்,క్రయోనిక్స్
+cryptography,криптография,criptografía,cryptographie,criptografia,crittografia,Kryptografie,криптографія,крыптаграфія,?,?,?,密码学,暗号学,암호학,mật mã học,วิทยาการเข้ารหัสลับ,?,?,?,?,?,?,?,?,?,?
+cytoplasm,цитоплазма,citoplasma,cytoplasme,citoplasma,citoplasma,Zytoplasma,цитоплазма,цытаплазма,sitoplazma,sitoplasma,?,细胞质,細胞質,세포질,tế bào chất,ไซโทพลาซึม,سيتوبلازم,سیتوپلاسم,سائٹوپلازم,saitoplazimu,সাইটোপ্লাজম,कोशिकाद्रव्य,पेशीद्रव्य,ਸਾਈਟੋਪਲਾਜ਼ਮ,சைட்டோபிளாசம்,?
+derivative,производная,derivada,dérivée,derivada,derivata,Ableitung,похідна,?,türev,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+dermatology,дерматология,dermatología,dermatologie,dermatologia,dermatologia,Dermatologie,дерматологія,дэрматалогія,?,dermatologi,?,皮肤病学,皮膚科学,피부과학,da liễu học,ตจวิทยา,?,پوست‌شناسی,?,?,?,?,?,?,?,?
+dielectric,диэлектрик,dieléctrico,diélectrique,dielétrico,dielettrico,Dielektrikum,?,дыэлектрык,?,?,?,电介质,誘電体,유전체,chất điện môi,ไดอิเล็กทริก,?,?,?,?,?,?,?,?,?,?
 diffraction,дифракция,difracción,diffraction,difração,diffrazione,Beugung,дифракція,дыфракцыя,kırınım,difraksi,diffraction,衍射,回折,회절,nhiễu xạ,การเลี้ยวเบน,حيود,پراش,?,?,অপবর্তন,विवर्तन,विवर्तन,ਵਿਵਰਤਨ,விளிம்பு விளைவு,వివర్తనం
-dimension,размерность,dimensión,dimension,dimensão,dimensione,Dimension,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-discharge,разряд,descarga,décharge,descarga,scarica,Entladung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-distillation,перегонка,destilación,distillation,destilação,distillazione,Destillation,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-distribution,распределение,distribución,distribution,distribuição,distribuzione,Verteilung,?,?,?,?,?,分布,分布,분포,phân phối,การแจกแจง,?,?,?,?,?,?,?,?,?,?
-electromagnetism,электромагнетизм,electromagnetismo,électromagnétisme,eletromagnetismo,elettromagnetismo,Elektromagnetismus,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-extremum,экстремум,extremo,extremum,extremo,estremo,Extremum,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+diffusion,диффузия,difusión,diffusion,difusão,diffusione,Diffusion,дифузія,дыфузія,difüzyon,difusi,diffusion,扩散,拡散,확산,khuếch tán,การแพร่,انتشار,پخش,نفوذ,?,ব্যাপন,विसरण,विसरण,ਵਿਸਰਣ,?,వ్యాపనం
+dimension,размерность,dimensión,dimension,dimensão,dimensione,Dimension,?,?,?,dimensi,?,?,?,?,?,?,بعد,?,?,?,মাত্রা,?,?,?,?,?
+dioxide,диоксид,dióxido,dioxyde,dióxido,diossido,Dioxid,?,?,dioksit,?,?,二氧化物,二酸化物,이산화물,đioxit,ไดออกไซด์,?,?,?,dioksidi,?,?,?,?,?,?
+discharge,разряд,descarga,décharge,descarga,scarica,Entladung,розряд,разрад,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+distillation,перегонка,destilación,distillation,destilação,distillazione,Destillation,?,перагонка,?,?,?,蒸馏,蒸留,?,?,?,?,?,?,?,?,आसवन,?,?,?,?
+distribution,распределение,distribución,distribution,distribuição,distribuzione,Verteilung,розподіл,размеркаванне,?,distribusi,?,分布,分布,분포,phân phối,การแจกแจง,?,?,?,?,?,?,?,?,?,?
+dopamine,дофамин,dopamina,dopamine,dopamina,dopamina,Dopamin,дофамін,дафамін,dopamin,dopamin,dopamine,多巴胺,ドーパミン,도파민,dopamine,โดพามีน,دوبامين,دوپامین,ڈوپامین,dopamini,ডোপামিন,?,डोपामाइन,ਡੋਪਾਮਾਈਨ,டோபமைன்,డోపమైన్
+electromagnetism,электромагнетизм,electromagnetismo,électromagnétisme,eletromagnetismo,elettromagnetismo,Elektromagnetismus,електромагнетизм,электрамагнетызм,elektromanyetizma,?,?,电磁学,電磁気学,?,?,?,?,الکترومغناطیس,?,?,?,?,?,?,?,?
+endorphin,эндорфин,endorfina,endorphine,endorfina,endorfina,Endorphin,ендорфін,эндарфін,endorfin,endorfin,endorphin,内啡肽,エンドルフィン,엔도르핀,endorphin,เอ็นดอร์ฟิน,إندورفين,اندورفین,اینڈورفن,endofini,এন্ডোরফিন,एंडोर्फिन,एंडॉर्फिन,ਐਂਡੋਰਫਿਨ,எண்டார்பின்,ఎండార్ఫిన్
+extremum,экстремум,extremo,extremum,extremo,estremo,Extremum,?,экстрэмум,ekstremum,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 filtration,?,?,filtration,filtração,filtraggio,?,?,?,?,filtrasi,?,过滤,?,?,?,?,ترشيح,?,?,?,?,?,?,?,?,?
 fluorescence,флуоресценция,fluorescencia,fluorescence,fluorescência,fluorescenza,Fluoreszenz,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-fusion,?,fusión,fusion,?,?,?,?,?,?,fusi,?,核聚变,合併,?,?,?,?,?,?,?,?,?,?,?,?,?
-gelatine,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+fluoride,фторид,fluoruro,fluorure,fluoreto,fluoruro,Fluorid,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+forestry,лесоводство,silvicultura,sylviculture,silvicultura,silvicoltura,Forstwirtschaft,лісівництво,?,ormancılık,?,?,林业,?,?,?,วนศาสตร์,?,?,?,?,?,?,?,?,?,?
+fusion,?,fusión,fusion,?,fusione,?,?,?,?,fusi,?,核聚变,合併,?,?,?,?,?,?,?,?,?,?,?,?,?
+genetics,генетика,genética,génétique,genética,genetica,Genetik,генетика,генетыка,genetik,genetika,henetika,遗传学,遺伝学,유전학,di truyền học,พันธุศาสตร์,علم الوراثة,ژنتیک,جینیات,jenetiki,?,आनुवंशिकी,अनुवंशशास्त्र,?,மரபியல்,జన్యుశాస్త్రం
+genome,геном,genoma,génome,genoma,genoma,Genom,геном,геном,genom,genom,genome,基因组,ゲノム,게놈,bộ gen,จีโนม,جينوم,ژنوم,جینوم,jenomu,জিনোম,जीनोम,जीनोम,ਜੀਨੋਮ,?,జీనోమ్
+gerontology,геронтология,gerontología,gérontologie,gerontologia,gerontologia,Gerontologie,геронтологія,геранталогія,gerontoloji,gerontologi,gerontology,老年学,老年学,?,lão học,ชราวิทยา,علم الشيخوخة,سالمندشناسی,جیرونٹولوجی,elimu ya uzee,বার্ধক্যবিদ্যা,जराविज्ञान,?,ਬੁਢਾਪਾ ਵਿਗਿਆਨ,முதுமையியல்,వృద్ధాప్య శాస్త్రం
+glycogen,гликоген,glucógeno,glycogène,glicogênio,glicogeno,Glykogen,глікоген,глікаген,glikojen,glikogen,glycogen,糖原,グリコーゲン,글리코겐,glycogen,ไกลโคเจน,غليكوجين,گلیکوژن,گلائکوجن,glikojeni,গ্লাইকোজেন,ग्लाइकोजन,ग्लायकोजेन,ਗਲਾਈਕੋਜਨ,?,గ్లైకోజెన్
 graphene,графен,grafeno,graphène,grafeno,grafene,Graphen,?,?,?,?,?,石墨烯,グラフェン,그래핀,graphene,กราฟีน,?,?,?,?,?,?,?,?,?,?
-histogram,гистограмма,histograma,histogramme,histograma,istogramma,Histogramm,?,?,?,?,?,直方图,ヒストグラム,히스토그램,biểu đồ tần suất,ฮิสโทแกรม,?,?,?,?,?,?,?,?,?,?
+graphite,графит,grafito,graphite,grafite,grafite,Graphit,графіт,графіт,grafit,grafit,grapito,石墨,黒鉛,흑연,than chì,แกรไฟต์,غرافيت,گرافیت,گریفائٹ,grafiti,গ্রাফাইট,ग्रेफाइट,ग्रॅफाइट,ਗ੍ਰੇਫਾਈਟ,காரீயம்,గ్రాఫైట్
+hadron,адрон,hadrón,hadron,hádron,adrone,Hadron,адрон,адрон,hadron,hadron,hadron,强子,ハドロン,강입자,hadron,แฮดรอน,هادرون,هادرون,ہیڈران,hadroni,হ্যাড্রন,हैड्रॉन,हॅड्रॉन,ਹੈਡਰੋਨ,?,హాడ్రాన్
+hertz,герц,hertz,hertz,hertz,hertz,Hertz,герц,герц,?,?,?,?,ヘルツ,헤르츠,?,?,هرتز,هرتز,?,?,?,?,?,?,?,?
+histamine,гистамин,histamina,histamine,histamina,istamina,Histamin,гістамін,гістамін,histamin,histamin,histamine,组胺,ヒスタミン,히스타민,histamin,ฮิสตามีน,هيستامين,هیستامین,ہسٹامین,histamini,হিস্টামিন,?,हिस्टामाइन,?,ஹிஸ்டமின்,హిస్టమిన్
+histogram,гистограмма,histograma,histogramme,histograma,istogramma,Histogramm,?,гістаграма,?,?,?,直方图,ヒストグラム,히스토그램,biểu đồ tần suất,ฮิสโทแกรม,?,?,?,?,?,?,?,?,?,?
 incandescence,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 induction,индукция,inducción,induction,indução,induzione,Induktion,індукція,індукцыя,tümevarım,induksi,induksiyon,?,?,?,?,?,?,?,?,?,?,प्रेरण,प्रवर्तन,ਪ੍ਰੇਰਣ,தூண்டல்,ప్రేరణ
 infrared,?,infrarrojo,infrarouge,infravermelho,infrarosso,Infrarot,?,?,?,inframerah,?,?,赤外線,?,?,?,?,?,?,?,?,?,?,?,?,?
-inhibitor,ингибитор,inhibidor,inhibiteur,inibidor,inibitore,Inhibitor,?,?,?,?,?,抑制剂,阻害剤,억제제,chất ức chế,สารยับยั้ง,?,?,?,?,?,?,?,?,?,?
-integral,интеграл,integral,intégrale,integral,integrale,Integral,?,?,?,?,?,积分,積分,적분,tích phân,ปริพันธ์,?,?,?,?,?,?,?,?,?,?
+inhibitor,ингибитор,inhibidor,inhibiteur,inibidor,inibitore,Inhibitor,інгібітор,?,?,?,?,抑制剂,阻害剤,억제제,chất ức chế,สารยับยั้ง,?,?,?,?,?,?,?,?,?,?
 interference,интерференция,interferencia,interférence,interferência,interferenza,Interferenz,інтерференція,інтэрферэнцыя,girişim,interferensi,interperensiya,干涉,干渉,간섭,giao thoa,การแทรกสอด,تداخل,تداخل,مداخلت,mwingiliano,ব্যতিচার,व्यतिकरण,व्यतिकरण,?,குறுக்கீடு,వ్యతికరణం
 interpolation,интерполяция,interpolación,interpolation,interpolação,interpolazione,Interpolation,?,?,?,?,?,插值,補間,보간,nội suy,การประมาณค่าในช่วง,?,?,?,?,?,?,?,?,?,?
-isomer,изомер,isómero,isomère,isômero,isomero,Isomer,?,?,?,?,?,同分异构体,異性体,이성질체,đồng phân,ไอโซเมอร์,?,?,?,?,?,?,?,?,?,?
+iodine,иод,yodo,iode,iodo,iodio,Jod,йод,ёд,iyot,yodium,?,?,ヨウ素,요오드,iot,ไอโอดีน,يود,?,?,iodini,?,?,?,?,?,?
+isomer,изомер,isómero,isomère,isômero,isomero,Isomer,?,?,izomer,?,?,同分异构体,異性体,이성질체,đồng phân,ไอโซเมอร์,?,?,?,?,?,?,?,?,?,?
+isotope,изотоп,isótopo,isotope,isótopo,isotopo,Isotop,ізотоп,ізатоп,izotop,isotop,?,同位素,同位体,동위원소,đồng vị,ไอโซโทป,نظير,ایزوتوپ,ہم جا,isotopu,আইসোটোপ,समस्थानिक,समस्थानिक,ਆਈਸੋਟੋਪ,ஓரிடத்தான்,ఐసోటోప్
 kelp,?,?,kelp,?,fuco,Kelp,?,?,?,?,?,?,?,?,tảo bẹ,?,?,?,?,?,?,?,?,?,?,?
-kinematics,кинематика,cinemática,cinématique,cinemática,cinematica,Kinematik,?,?,?,?,?,运动学,運動学,운동학,động học,จลนศาสตร์,?,?,?,?,?,?,?,?,?,?
-logarithm,логарифм,logaritmo,logarithme,logaritmo,logaritmo,Logarithmus,?,?,logaritma,?,?,对数,対数,로그,lôgarit,ลอการิทึม,?,?,?,?,?,?,?,?,?,?
-meiosis,мейоз,meiosis,méiose,meiose,meiosi,Meiose,?,?,?,?,?,减数分裂,減数分裂,감수분열,giảm phân,ไมโอซิส,?,?,?,?,?,?,?,?,?,?
+keratin,кератин,queratina,kératine,queratina,cheratina,Keratin,кератин,кератын,keratin,keratin,keratin,角蛋白,ケラチン,케라틴,keratin,เคราติน,كيراتين,کراتین,کیراٹین,keratini,কেরাটিন,केराटिन,केराटिन,ਕੇਰਾਟਿਨ,கெரட்டின்,కెరాటిన్
+kinematics,кинематика,cinemática,cinématique,cinemática,cinematica,Kinematik,кінематика,кінематыка,kinematik,?,?,运动学,運動学,운동학,động học,จลนศาสตร์,?,?,?,?,?,?,?,?,?,?
+magnesium,магний,magnesio,magnésium,magnésio,magnesio,Magnesium,магній,магній,magnezyum,magnesium,magnesium,镁,マグネシウム,마그네슘,?,แมกนีเซียม,مغنسيوم,منیزیم,میگنیشیم,magnesiamu,ম্যাগনেসিয়াম,भ्राजातु,मॅग्नेशियम,ਮੈਗਨੀਸ਼ੀਅਮ,மெக்னீசியம்,మెగ్నీషియం
+meiosis,мейоз,meiosis,méiose,meiose,meiosi,Meiose,?,меёз,?,?,?,减数分裂,減数分裂,감수분열,giảm phân,ไมโอซิส,?,?,?,?,?,?,?,?,?,?
 menthol,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-methodology,методология,metodología,méthodologie,metodologia,metodologia,Methodologie,?,?,?,?,?,方法论,方法論,방법론,phương pháp luận,ระเบียบวิธี,?,?,?,?,?,?,?,?,?,?
-monograph,монография,monografía,monographie,monografia,monografia,Monografie,?,?,?,?,?,专著,モノグラフ,모노그래프,chuyên khảo,เอกสารเฉพาะเรื่อง,?,?,?,?,?,?,?,?,?,?
-monomer,мономер,monómero,monomère,monômero,monomero,Monomer,?,?,?,?,?,单体,単量体,단량체,monome,มอนอเมอร์,?,?,?,?,?,?,?,?,?,?
-nanotube,нанотрубка,nanotubo,nanotube,nanotubo,nanotubo,Nanoröhre,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-nucleus,?,?,?,núcleo,?,?,?,?,?,?,?,?,?,?,?,นิวเคลียส,?,?,?,?,?,?,?,?,?,?
+meteorology,метеорология,meteorología,météorologie,meteorologia,meteorologia,Meteorologie,метеорологія,метэаралогія,meteoroloji,meteorologi,meteorolohiya,气象学,気象学,기상학,khí tượng học,อุตุนิยมวิทยา,أرصاد جوية,هواشناسی,موسمیات,elimu ya hali ya hewa,?,मौसम विज्ञान,हवामानशास्त्र,ਮੌਸਮ ਵਿਗਿਆਨ,வானிலையியல்,వాతావరణ శాస్త్రం
+methodology,методология,metodología,méthodologie,metodologia,metodologia,Methodologie,методологія,метадалогія,?,?,?,方法论,方法論,방법론,phương pháp luận,ระเบียบวิธี,?,?,?,?,?,?,?,?,?,?
+microflora,микрофлора,microbiota,microbiote,microbiota,microbiota,Mikrobiom,мікрофлора,мікрафлора,mikroflora,mikroflora,microflora,菌群,?,미생물총,hệ vi sinh,จุลินทรีย์ประจำถิ่น,نبيت جرثومي,فلور میکروبی,?,?,?,?,मायक्रोफ्लोरा,ਮਾਈਕ੍ਰੋਫਲੋਰਾ,?,?
+monograph,монография,monografía,monographie,monografia,monografia,Monografie,монографія,манаграфія,?,?,?,专著,モノグラフ,모노그래프,chuyên khảo,เอกสารเฉพาะเรื่อง,?,?,?,?,?,?,?,?,?,?
+monomer,мономер,monómero,monomère,monômero,monomero,Monomer,?,?,?,monomer,?,单体,単量体,단량체,monome,มอนอเมอร์,?,?,?,?,?,?,?,?,?,?
+myrrh,мирра,mirra,myrrhe,mirra,mirra,Myrrhe,?,?,mür,mur,mira,没药,没薬,몰약,?,มดยอบ,مر,مُر,مُر,manemane,গন্ধরস,गंधरस,गंधरस,ਗੰਧਰਸ,வெள்ளைப்போளம்,బోళం
+nanotube,нанотрубка,nanotubo,nanotube,nanotubo,nanotubo,Nanoröhre,?,?,?,?,?,纳米管,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+naphthalene,нафталин,naftalina,naphtalène,naftalina,naftalina,Naphthalin,нафталін,нафталін,naftalin,kapur barus,alkampor,樟脑丸,防虫剤,좀약,băng phiến,ลูกเหม็น,نفتالين,نفتالین,فینائل کی گولیاں,vidonge vya nondo,ন্যাপথলিন,?,डांबरगोळ्या,?,?,?
+natural science,естествознание,ciencias naturales,sciences naturelles,ciências naturais,scienze naturali,Naturkunde,природознавство,прыродазнаўства,doğa bilimi,ilmu pengetahuan alam,agham pangkalikasan,自然科学,自然科学,?,khoa học tự nhiên,วิทยาศาสตร์ธรรมชาติ,علوم طبيعية,علوم طبیعی,?,sayansi asilia,প্রকৃতিবিজ্ঞান,प्रकृति विज्ञान,निसर्गविज्ञान,ਕੁਦਰਤੀ ਵਿਗਿਆਨ,இயற்கை அறிவியல்,ప్రకృతి శాస్త్రం
+neuroscience,нейробиология,neurociencia,neurosciences,neurociência,neuroscienze,Neurowissenschaft,нейробіологія,нейрабіялогія,?,neurobiologi,?,神经科学,神経科学,신경과학,khoa học thần kinh,ประสาทวิทยาศาสตร์,علم الأعصاب,علوم اعصاب,نیورو سائنس,sayansi ya neva,স্নায়ুবিজ্ঞান,तंत्रिका विज्ञान,चेताविज्ञान,ਤੰਤੂ ਵਿਗਿਆਨ,நரம்பியல்,నాడీశాస్త్రం
+neurotransmitter,нейромедиатор,neurotransmisor,neurotransmetteur,neurotransmissor,neurotrasmettitore,Neurotransmitter,нейромедіатор,нейрамедыятар,nörotransmitter,neurotransmiter,neurotransmitter,神经递质,神経伝達物質,신경전달물질,chất dẫn truyền thần kinh,สารสื่อประสาท,ناقل عصبي,انتقال‌دهنده عصبی,نیورو ٹرانسمیٹر,kisafirishaji neva,নিউরোট্রান্সমিটার,न्यूरोट्रांसमीटर,न्यूरोट्रान्समीटर,ਨਿਊਰੋਟ੍ਰਾਂਸਮੀਟਰ,?,న్యూరోట్రాన్స్మిటర్
+neutrino,нейтрино,neutrino,neutrino,neutrino,neutrino,Neutrino,нейтрино,нейтрына,nötrino,neutrino,neutrino,中微子,ニュートリノ,중성미자,neutrino,นิวทริโน,نيوترينو,نوترینو,نیوٹرینو,nyutrino,নিউট্রিনো,न्यूट्रिनो,न्यूट्रिनो,ਨਿਊਟ੍ਰੀਨੋ,நியூட்ரினோ,న్యూట్రినో
+nicotine,никотин,nicotina,nicotine,nicotina,nicotina,Nikotin,нікотин,нікацін,nikotin,nikotin,nikotina,尼古丁,ニコチン,니코틴,?,นิโคติน,نيكوتين,نیکوتین,نکوٹین,nikotini,নিকোটিন,निकोटीन,?,ਨਿਕੋਟੀਨ,நிக்கோட்டின்,నికోటిన్
+nucleus,?,núcleo,noyau,núcleo,nucleo,?,?,?,?,?,?,?,?,?,?,นิวเคลียส,?,?,?,?,?,?,?,?,?,?
+oceanography,океанология,oceanografía,océanographie,oceanografia,oceanografia,Ozeanografie,океанологія,акіяналогія,oşinografi,oseanografi,oseanograpiya,海洋学,海洋学,해양학,hải dương học,สมุทรศาสตร์,علم المحيطات,اقیانوس‌شناسی,بحریات,elimu ya bahari,সমুদ্রবিজ্ঞান,समुद्र विज्ञान,समुद्रशास्त्र,ਸਮੁੰਦਰ ਵਿਗਿਆਨ,கடலியல்,సముద్ర శాస్త్రం
+oncology,онкология,oncología,oncologie,oncologia,oncologia,Onkologie,онкологія,анкалогія,onkoloji,onkologi,onkolohiya,肿瘤学,腫瘍学,종양학,?,มะเร็งวิทยา,علم الأورام,انکولوژی,آنکولوجی,onkolojia,অনকোলজি,?,कर्करोगशास्त्र,ਕੈਂਸਰ ਵਿਗਿਆਨ,புற்றுநோயியல்,?
 opacity,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-optical fiber,световод,fibra óptica,fibre optique,fibra óptica,fibra ottica,Lichtleiter,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-organelle,органелла,orgánulo,organite,organela,organello,Organelle,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+optical fiber,световод,fibra óptica,fibre optique,fibra óptica,fibra ottica,Lichtleiter,?,святлавод,?,?,?,?,光ファイバー,?,?,?,?,?,?,?,?,?,?,?,?,?
+organelle,органелла,orgánulo,organite,organela,organello,Organelle,?,?,organel,organel,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 orthodontics,?,ortodoncia,orthodontie,ortodontia,?,Kieferorthopädie,?,?,?,?,?,?,歯科矯正学,?,?,?,?,?,?,?,?,?,?,?,?,?
-particle accelerator,ускоритель,acelerador de partículas,accélérateur de particules,acelerador de partículas,acceleratore di particelle,Teilchenbeschleuniger,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-pathogen,патоген,patógeno,pathogène,patógeno,patogeno,Erreger,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-peer review,рецензирование,revisión por pares,évaluation par les pairs,revisão por pares,revisione paritaria,Peer-Review,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+orthopedics,ортопедия,ortopedia,orthopédie,ortopedia,ortopedia,Orthopädie,ортопедія,артапедыя,ortopedi,ortopedi,ortopedya,骨科,整形外科,정형외과,chỉnh hình,ศัลยกรรมกระดูก,جراحة العظام,ارتوپدی,آرتھوپیڈکس,tiba ya mifupa,অস্থিচিকিৎসা,ऑर्थोपेडिक्स,अस्थिरोगशास्त्र,ਆਰਥੋਪੈਡਿਕਸ,எலும்பியல்,ఎముకల వైద్యం
+osmosis,осмос,ósmosis,osmose,osmose,osmosi,Osmose,осмос,осмас,osmoz,osmosis,osmosis,渗透,浸透,삼투,thẩm thấu,ออสโมซิส,تناضح,اسمز,اوسموسس,osmosisi,অভিস্রবণ,परासरण,परासरण,ਪਰਾਸਰਣ,?,ద్రవాభిసరణ
+particle accelerator,ускоритель,acelerador de partículas,accélérateur de particules,acelerador de partículas,acceleratore di particelle,Teilchenbeschleuniger,?,паскаральнік,parçacık hızlandırıcı,?,?,粒子加速器,?,?,?,เครื่องเร่งอนุภาค,معجل جسيمات,?,?,?,?,?,?,?,?,?
+pathogen,патоген,patógeno,pathogène,patógeno,patogeno,Erreger,патоген,?,patojen,?,?,病原体,病原体,?,?,?,?,بیماری‌زا,?,?,?,?,?,?,?,?
+peer review,рецензирование,revisión por pares,évaluation par les pairs,revisão por pares,revisione paritaria,Peer-Review,?,рэцэнзаванне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 percentile,перцентиль,percentil,centile,percentil,percentile,Perzentil,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-photoelectric effect,фотоэффект,efecto fotoeléctrico,effet photoélectrique,efeito fotoelétrico,effetto fotoelettrico,Photoeffekt,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-popularizer,популяризатор,divulgador,vulgarisateur,divulgador,divulgatore,Popularisierer,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-potential,потенциал,potencial,potentiel,potencial,potenziale,Potenzial,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-precipitate,?,?,?,precipitado,precipitato,?,осад,асадак,çökelek,?,?,沉淀物,沈殿物,?,?,?,?,?,?,?,?,?,?,?,?,?
+pharmacology,фармакология,farmacología,pharmacologie,farmacologia,farmacologia,Pharmakologie,фармакологія,фармакалогія,farmakoloji,farmakologi,parmakolohiya,药理学,薬理学,약리학,dược lý học,เภสัชวิทยา,علم الأدوية,داروشناسی,علم الادویہ,famasia,ঔষধবিজ্ঞান,?,औषधशास्त्र,ਔਸ਼ਧ ਵਿਗਿਆਨ,மருந்தியல்,?
+photoelectric effect,фотоэффект,efecto fotoeléctrico,effet photoélectrique,efeito fotoelétrico,effetto fotoelettrico,Photoeffekt,?,фотаэфект,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+physiology,физиология,fisiología,physiologie,fisiologia,fisiologia,Physiologie,фізіологія,фізіялогія,fizyoloji,fisiologi,pisyolohiya,生理学,生理学,생리학,sinh lý học,สรีรวิทยา,علم وظائف الأعضاء,فیزیولوژی,فعلیات,fiziolojia,শারীরবিদ্যা,?,शरीरक्रियाशास्त्र,?,?,శరీరధర్మ శాస్త్రం
+plankton,планктон,plancton,plancton,plâncton,plancton,Plankton,планктон,планктон,plankton,plankton,plankton,浮游生物,プランクトン,플랑크톤,sinh vật phù du,แพลงก์ตอน,عوالق,پلانکتون,?,planktoni,প্ল্যাঙ্কটন,प्लवक,प्लवक,ਪਲੈਂਕਟਨ,?,?
+platinum,платина,platino,platine,platina,platino,Platin,платина,плаціна,platin,platina,platino,铂,白金,백금,platin,แพลทินัม,بلاتين,?,?,?,?,?,?,?,?,?
+popularizer,популяризатор,divulgador,vulgarisateur,divulgador,divulgatore,Popularisierer,?,папулярызатар,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+positron,позитрон,positrón,positron,pósitron,positrone,Positron,позитрон,пазітрон,pozitron,positron,positron,正电子,陽電子,양전자,positron,โพซิตรอน,بوزيترون,پوزیترون,پوزیٹرون,positroni,পজিট্রন,पॉज़िट्रॉन,पॉझिट्रॉन,ਪੋਜ਼ੀਟ੍ਰੋਨ,பாசிட்ரான்,పాజిట్రాన్
+potential,потенциал,potencial,potentiel,potencial,potenziale,Potenzial,потенціал,патэнцыял,potansiyel,?,?,潜力,ポテンシャル,?,?,?,?,?,?,?,?,?,?,?,?,?
 preprint,препринт,preprint,prépublication,preprint,preprint,Preprint,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 propulsion,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 quantum tunneling,туннелирование,efecto túnel,effet tunnel,tunelamento,effetto tunnel,Tunneleffekt,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+quark,кварк,quark,quark,quark,quark,Quark,кварк,кварк,kuark,kuark,quark,夸克,クォーク,쿼크,quark,ควาร์ก,كوارك,کوارک,کوارک,kwaki,কোয়ার্ক,क्वार्क,क्वार्क,ਕੁਆਰਕ,குவார்க்,క్వార్క్
 qubit,кубит,cúbit,qubit,qubit,qubit,Qubit,?,?,?,?,?,量子比特,量子ビット,큐비트,qubit,คิวบิต,?,?,?,?,?,?,?,?,?,?
+refraction,рефракция,refracción,réfraction,refração,rifrazione,Lichtbrechung,рефракція,рэфракцыя,kırılma,?,repraksiyon,折射,屈折,굴절,khúc xạ,การหักเห,انكسار,شکست نور,انعطاف,mpindo wa mwanga,প্রতিসরণ,अपवर्तन,अपवर्तन,ਅਪਵਰਤਨ,ஒளிவிலகல்,వక్రీభవనం
 reluctance,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 sample,выборка,muestra,échantillon,amostra,campione,Stichprobe,вибірка,выбарка,örneklem,sampel,sampol,样本,サンプル,표본,?,กลุ่มตัวอย่าง,عينة,نمونه,نمونہ,sampuli,নমুনা,नमूना,नमुना,ਨਮੂਨਾ,மாதிரி,నమూనా
-significance,значимость,significancia,importance,significância,significatività,Signifikanz,?,?,?,?,?,显著性,有意性,유의성,ý nghĩa thống kê,นัยสำคัญ,?,?,?,?,?,?,?,?,?,?
+serotonin,серотонин,serotonina,sérotonine,serotonina,serotonina,Serotonin,серотонін,сератанін,serotonin,serotonin,serotonin,血清素,セロトニン,세로토닌,serotonin,เซโรโทนิน,سيروتونين,سروتونین,سیروٹونن,serotonini,সেরোটোনিন,सेरोटोनिन,सेरोटोनिन,ਸੇਰੋਟੋਨਿਨ,?,సెరోటోనిన్
+significance,значимость,significancia,importance,significância,significatività,Signifikanz,значущість,вызначальнасць,?,?,?,显著性,有意性,유의성,ý nghĩa thống kê,นัยสำคัญ,?,?,?,?,?,?,?,?,?,?
+silicon,кремний,silicio,silicium,silício,silicio,Silizium,кремній,крэмній,silisyum,silikon,silikon,硅,ケイ素,실리콘,silic,ซิลิคอน,سليكون,سیلیسیم,?,silikoni,সিলিকন,सिलिकॉन,सिलिकॉन,ਸਿਲੀਕਾਨ,சிலிக்கான்,సిలికాన్
 snuff,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-solubility,растворимость,solubilidad,solubilité,solubilidade,solubilità,Löslichkeit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-statics,статика,estática,statique,estática,statica,Statik,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+solubility,растворимость,solubilidad,solubilité,solubilidade,solubilità,Löslichkeit,?,растваральнасць,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+staphylococcus,стафилококк,estafilococo,staphylocoque,estafilococo,stafilococco,Staphylokokkus,стафілокок,стафілакок,stafilokok,stafilokokus,staphylococcus,葡萄球菌,ブドウ球菌,포도상구균,tụ cầu,?,مكورات عنقودية,استافیلوکوک,اسٹیفیلوکوکس,stafilokokasi,স্ট্যাফাইলোকক্কাস,स्टैफिलोकोकस,स्टॅफिलोकोकस,ਸਟੈਫ਼ੀਲੋਕੋਕਸ,ஸ்டேஃபிலோகாக்கஸ்,?
+statics,статика,estática,statique,estática,statica,Statik,статика,статыка,?,?,?,静力学,?,정역학,?,?,?,?,?,?,?,?,?,?,?,?
+steroid,стероид,esteroide,stéroïde,esteroide,steroide,Steroid,стероїд,стэроід,steroid,steroid,steroid,类固醇,ステロイド,스테로이드,steroid,สเตียรอยด์,ستيرويد,استروئید,اسٹیرائیڈ,steroidi,স্টেরয়েড,स्टेरॉयड,स्टिरॉइड,ਸਟੀਰੌਇਡ,ஸ்டீராய்டு,స్టెరాయిడ్
 strobe,?,?,?,?,?,?,?,?,?,?,?,?,ストロボスコープ,?,?,?,?,?,?,?,?,?,?,?,?,?
-syllogism,силлогизм,silogismo,syllogisme,silogismo,sillogismo,Syllogismus,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+tectonics,тектоника,tectónica,tectonique,tectônica,tettonica,Tektonik,тектоніка,тэктоніка,tektonik,tektonik,tektonika,板块构造,プレートテクトニクス,판 구조론,kiến tạo mảng,ธรณีแปรสัณฐาน,تكتونية,زمین‌ساخت,ٹیکٹونکس,tektoniki,?,विवर्तनिकी,विवर्तनिकी,ਟੈਕਟੋਨਿਕਸ,புவித்தட்டு இயக்கம்,?
 tenderizer,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 tesseract,тессеракт,teseracto,tesseract,tesseracto,tesseratto,Tesserakt,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 test subject,испытуемый,sujeto de prueba,sujet,cobaia,cavia,Versuchsperson,?,?,?,?,?,受试者,被験者,피험자,đối tượng thử nghiệm,ผู้เข้ารับการทดลอง,?,?,?,?,?,?,?,?,?,?
-theorist,теоретик,teórico,théoricien,teórico,teorico,Theoretiker,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-velocity,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-vulcanization,вулканизация,vulcanización,vulcanisation,vulcanização,vulcanizzazione,Vulkanisation,?,?,?,?,?,硫化,加硫,가황,lưu hóa,การวัลคาไนซ์,?,?,?,?,?,?,?,?,?,?
-wavelength,?,?,?,?,?,Wellenlänge,хвиля,?,?,?,?,波长,波長,파장,bước sóng,ความยาวคลื่น,?,?,?,?,?,?,?,?,?,?
+theorist,теоретик,teórico,théoricien,teórico,teorico,Theoretiker,теоретик,тэарэтык,?,?,?,?,?,?,?,?,منظر,?,?,?,?,?,?,?,?,?
+thermodynamics,термодинамика,termodinámica,thermodynamique,termodinâmica,termodinamica,Thermodynamik,термодинаміка,тэрмадынаміка,termodinamik,termodinamika,termodinamika,热力学,熱力学,열역학,nhiệt động lực học,อุณหพลศาสตร์,ديناميكا حرارية,ترمودینامیک,?,?,তাপগতিবিদ্যা,ऊष्मागतिकी,?,?,வெப்ப இயக்கவியல்,ఉష్ణగతిక శాస్త్రం
+trace element,микроэлемент,oligoelemento,oligoélément,oligoelemento,oligoelemento,Spurenelement,мікроелемент,мікраэлемент,?,?,trace element,微量元素,微量元素,미량 원소,vi chất,ธาตุอาหารรอง,عنصر نزر,ریزمغذی,?,?,অণুপুষ্টি,?,?,?,நுண்ணூட்டச்சத்து,సూక్ష్మ పోషకం
+tungsten,вольфрам,tungsteno,tungstène,tungsténio,tungsteno,Wolfram,вольфрам,вальфрам,volfram,wolfram,?,钨,タングステン,텅스텐,vonfam,ทังสเตน,تنجستين,?,?,?,?,टंगस्टन,?,?,?,?
+uranium,уран,uranio,uranium,urânio,uranio,Uran,уран,уран,uranyum,?,uranyo,铀,ウラン,우라늄,urani,ยูเรเนียม,يورانيوم,اورانیوم,یورینیم,?,ইউরেনিয়াম,यूरेनियम,युरेनियम,ਯੂਰੇਨਿਯਮ,யுரேனியம்,?
+volcanology,вулканология,vulcanología,volcanologie,vulcanologia,vulcanologia,Vulkanologie,вулканологія,вулканалогія,?,vulkanologi,?,火山学,?,화산학,?,?,?,?,?,?,?,?,?,?,?,?
+vulcanization,вулканизация,vulcanización,vulcanisation,vulcanização,vulcanizzazione,Vulkanisation,вулканізація,вулканізацыя,?,?,?,硫化,加硫,가황,lưu hóa,การวัลคาไนซ์,?,?,?,?,?,?,?,?,?,?
+wavelength,?,-,longueur d'onde,?,lunghezza d'onda,Wellenlänge,хвиля,?,?,?,?,波长,波長,파장,bước sóng,ความยาวคลื่น,?,?,?,?,?,?,?,?,?,?
+zinc,цинк,cinc,zinc,zinco,zinco,Zink,цинк,цынк,çinko,seng,zinc,锌,亜鉛,아연,kẽm,สังกะสี,خارصين,روی,جست,zinki,দস্তা,जस्ता,जस्त,?,துத்தநாகம்,జింక్

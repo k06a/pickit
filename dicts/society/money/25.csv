@@ -1,10 +1,17 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-assets,активы,activos,actifs,ativos,attività,Aktiva,?,?,?,?,?,资产,資産,자산,tài sản,สินทรัพย์,?,?,?,?,?,?,?,?,?,?
+assets,активы,activos,actifs,ativos,attività,Aktiva,?,?,?,aset,?,资产,資産,자산,tài sản,สินทรัพย์,?,?,?,?,?,?,?,?,?,?
+charity,благотворительность,caridad,charité,caridade,carità,Wohltätigkeit,доброчинність,дабрачыннасць,?,amal,?,慈善机构,チャリティ,자선,?,?,صدقة,?,?,?,?,परोपकार,?,?,?,?
 dollarization,долларизация,dolarización,dollarisation,dolarização,dollarizzazione,Dollarisierung,?,?,?,?,?,美元化,ドル化,달러화,đô la hóa,การใช้ดอลลาร์แทน,?,?,?,?,?,?,?,?,?,?
+drachma,драхма,dracma,drachme,dracma,dracma,Drachme,драхма,драхма,drahmi,drachma,?,?,ドラクマ,?,?,?,?,?,?,?,?,?,?,?,?,?
 fintech,финтех,fintech,fintech,fintech,fintech,Fintech,?,?,?,?,?,金融科技,フィンテック,핀테크,công nghệ tài chính,ฟินเทค,?,?,?,?,?,?,?,?,?,?
-forgery,подлог,falsificación,faux,falsificação,falso,Fälschung,?,?,?,?,?,伪造,偽造,위조,giả mạo,การปลอมแปลง,?,?,?,?,?,?,?,?,?,?
+forgery,подлог,falsificación,faux,falsificação,falso,Fälschung,підроблення,?,?,?,?,伪造,偽造,위조,giả mạo,การปลอมแปลง,?,?,?,?,?,?,?,?,?,?
+insemination,посев,inseminación,insémination,semeadura,semina,Aussaat,посів,пасеў,ekim,penyemaian,?,授精,種まき,파종,gieo hạt,การหว่านเมล็ด,بذر,کاشت,بوائی,?,বপন,?,पेरणी,ਬਿਜਾਈ,விதைப்பு,విత్తడం
 kleptocracy,клептократия,cleptocracia,kleptocratie,cleptocracia,cleptocrazia,Kleptokratie,?,?,?,?,?,盗贼统治,泥棒政治,도둑정치,chế độ đạo tặc,โจราธิปไตย,?,?,?,?,?,?,?,?,?,?
 microcredit,микрокредит,microcrédito,microcrédit,microcrédito,microcredito,Mikrokredit,?,?,?,?,?,小额贷款,マイクロクレジット,소액대출,tín dụng vi mô,สินเชื่อรายย่อย,?,?,?,?,?,?,?,?,?,?
 overconsumption,сверхпотребление,sobreconsumo,surconsommation,consumo excessivo,iperconsumo,Überkonsum,?,?,?,?,?,过度消费,過剰消費,과소비,tiêu dùng quá mức,การบริโภคเกินพอดี,?,?,?,?,?,?,?,?,?,?
 petrodollars,нефтедоллары,petrodólares,pétrodollars,petrodólares,petrodollari,Petrodollars,?,?,?,?,?,石油美元,オイルダラー,오일달러,đô la dầu mỏ,ปิโตรดอลลาร์,?,?,?,?,?,?,?,?,?,?
-sequestration,секвестр,recorte presupuestario,coupe budgétaire,corte orçamentário,taglio della spesa,Haushaltssperre,?,?,?,?,?,预算削减,歳出削減,예산 삭감,cắt giảm ngân sách,การตัดงบประมาณ,?,?,?,?,?,?,?,?,?,?
+piastre,пиастр,piastra,piastre,piastra,piastra,Piaster,піастр,піястр,piyastre,?,?,比索,ピアストル,?,đồng piastre,?,?,?,?,?,?,पियास्टर,पियास्टर,?,?,?
+prototype,прообраз,prototipo,prototype,protótipo,prototipo,Prototyp,прототип,правобраз,prototip,prototipe,?,原型,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+sequestration,секвестр,recorte presupuestario,coupe budgétaire,corte orçamentário,taglio della spesa,Haushaltssperre,?,секвестр,?,?,?,预算削减,歳出削減,예산 삭감,cắt giảm ngân sách,การตัดงบประมาณ,?,?,?,?,?,?,?,?,?,?
+subsidiary,дочка,filial,filiale,?,filiale,Tochtergesellschaft,дочка,дачка,?,?,?,?,子会社,?,?,?,?,?,?,?,?,?,?,?,?,?
+zloty,злотый,zloty,zloty,zloty,zloty,Zloty,злотий,злоты,zloti,zloty,zloty,兹罗提,?,즐로티,?,?,?,?,?,?,?,?,?,?,?,?

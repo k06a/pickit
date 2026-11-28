@@ -1,40 +1,39 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 adolescence,отрочество,adolescencia,adolescence,adolescência,adolescenza,Jugendalter,отроцтво,падлеткавы ўзрост,ergenlik,masa remaja,?,?,少年時代,?,tuổi niên thiếu,วัยแรกรุ่น,مراهقة,نوجوانی,لڑکپن,ubalehe,কৈশোর,किशोरावस्था,?,ਅੱਲ੍ਹੜ ਉਮਰ,?,కౌమారం
-adoption,удочерение,adopción,adoption,adoção,adozione,Adoption,удочеріння,?,?,?,?,收养,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+adoption,удочерение,adopción,adoption,adoção,adozione,Adoption,удочеріння,удачарэнне,?,?,?,收养,?,입양,?,?,?,?,?,?,?,?,?,?,?,దత్తత
 alimony,алименты,pensión alimenticia,pension alimentaire,pensão alimentícia,alimenti,Unterhalt,аліменти,аліменты,nafaka,nafkah,sustento,抚养费,養育費,양육비,tiền cấp dưỡng,?,نفقة,نفقه,?,?,ভরণপোষণ,गुज़ारा भत्ता,पोटगी,ਗੁਜ਼ਾਰਾ ਭੱਤਾ,ஜீவனாம்சம்,భరణం
-ancestor,пращур,ancestro,ancêtre,ancestral,antenato,Urahn,предок,продак,ata,leluhur,?,?,先祖,?,?,?,سلف,?,?,?,?,?,?,?,?,?
+ancestor,пращур,ancestro,ancêtre,ancestral,antenato,Urahn,предок,продак,ata,leluhur,?,?,先祖,?,tổ tiên,?,سلف,نیا,?,mhenga,?,?,?,?,?,?
 authority,авторитет,autoridad,autorité,autoridade,autorità,Autorität,авторитет,аўтарытэт,otorite,wibawa,awtoridad,威信,権威,권위,uy tín,บารมี,?,?,?,mamlaka,কর্তৃত্ব,रुतबा,दबदबा,ਰੋਹਬ,மதிப்பு,పలుకుబడి
+baby talk,сюсюканье,lenguaje de bebé,parler bébé,manhês,linguaggio da bebè,Babysprache,сюсюкання,сюсюканне,bebek ağzı,bahasa bayi,baby talk,儿语,赤ちゃん言葉,아기 말투,giọng nựng,?,?,?,?,?,?,तोतली बोली,बोबडे बोल,ਤੋਤਲੀ ਬੋਲੀ,?,?
 best man,шафер,padrino,garçon d'honneur,padrinho,testimone,Trauzeuge,дружба,шафер,sağdıç,?,best man,伴郎,?,들러리,phù rể,เพื่อนเจ้าบ่าว,?,ساقدوش,?,?,বরের বন্ধু,सहबाला,करवला,ਸਰਬਾਲਾ,?,?
-branch,ветвь,rama,branche,ramo,ramo,Zweig,гілка,галіна,dal,cabang,sanga,分支,分家,?,nhánh,สายตระกูล,فرع,شاخه,شاخ,tawi,শাখা,शाखा,शाखा,ਸ਼ਾਖ਼ਾ,கிளை,?
+branch,ветвь,rama,branche,ramo,ramo,Zweig,гілка,галіна,dal,cabang,sanga,分支,分家,나뭇가지,nhánh,สายตระกูล,فرع,شاخه,شاخ,tawi,শাখা,शाखा,शाखा,ਸ਼ਾਖ਼ਾ,கிளை,కొమ్మ
 breadwinner,кормилец,proveedor,soutien de famille,provedor,capofamiglia,Ernährer,годувальник,карміцель,evin direği,tulang punggung keluarga,breadwinner,顶梁柱,大黒柱,가장,trụ cột gia đình,เสาหลักครอบครัว,معيل,نان‌آور,?,?,?,?,कमावता,?,சம்பாதிப்பவர்,కుటుంబ పోషకుడు
-bridesmaid,дружка,dama de honor,demoiselle d'honneur,dama de honra,damigella,Brautjungfer,дружка,?,nedime,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+bridesmaid,дружка,dama de honor,demoiselle d'honneur,dama de honra,damigella,Brautjungfer,дружка,шафер,nedime,?,?,伴娘,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 budget,бюджет,presupuesto,budget,orçamento,bilancio,Budget,бюджет,бюджэт,bütçe,anggaran,badyet,预算,予算,예산,ngân sách,งบประมาณ,ميزانية,بودجه,بجٹ,bajeti,বাজেট,बजट,बजेट,ਬਜਟ,பட்ஜெட்,బడ్జెట్
 buffet,фуршет,bufé,buffet,bufê,buffet,Buffet,фуршет,фуршэт,açık büfe,prasmanan,buffet,自助餐,立食パーティー,뷔페,tiệc đứng,บุฟเฟต์,بوفيه,بوفه,بوفے,?,বুফে,बुफ़े,बुफे,ਬੁਫ਼ੇ,பஃபே,బఫే
-burial,захоронение,entierro,enterrement,enterro,sepoltura,Begräbnis,поховання,?,?,?,?,?,埋葬,?,?,?,?,?,?,?,?,?,?,?,?,?
-carol,колядка,villancico,chant de Noël,canção de Natal,canto natalizio,Weihnachtslied,колядка,калядка,Noel ilahisi,lagu Natal,?,圣诞颂歌,キャロル,캐럴,bài hát mừng Giáng sinh,?,ترنيمة,سرود کریسمس,?,wimbo wa Krismasi,বড়দিনের গান,?,?,ਕੈਰਲ,?,?
+burial,захоронение,entierro,enterrement,enterro,sepoltura,Begräbnis,поховання,пахаванне,?,?,?,?,埋葬,?,?,?,?,?,?,maziko,?,दफ़न,?,?,?,?
 centenarian,долгожитель,centenario,centenaire,centenário,centenario,Hundertjähriger,довгожитель,доўгажыхар,asırlık,orang berumur panjang,centenarian,?,長寿者,장수 노인,người sống thọ,คนอายุยืน,معمر,?,?,mkongwe,?,शतायु,शतायुषी,ਲੰਮੀ ਉਮਰ ਵਾਲਾ,நூற்றாண்டு கண்டவர்,?
-certificate,свидетельство,certificado,certificat,certidão,certificato,Urkunde,свідоцтво,пасведчанне,belge,akta,sertipiko,证书,証明書,증명서,giấy chứng nhận,ใบรับรอง,شهادة,گواهی,?,cheti,সনদ,प्रमाणपत्र,प्रमाणपत्र,?,சான்றிதழ்,?
 christening,крестины,bautizo,baptême,batizado,battesimo,Taufe,хрестини,хрысціны,vaftiz töreni,pembaptisan,?,?,洗礼式,세례식,lễ rửa tội,พิธีล้างบาป,?,?,?,sherehe ya ubatizo,?,बपतिस्मा समारोह,?,?,?,?
 church wedding,венчание,boda religiosa,mariage religieux,casamento religioso,matrimonio religioso,kirchliche Trauung,вінчання,вянчанне,kilise nikâhı,pemberkatan nikah,kasal sa simbahan,教堂婚礼,教会式,교회 결혼식,?,พิธีแต่งงานในโบสถ์,إكليل,عقد کلیسایی,?,?,গির্জার বিয়ে,चर्च विवाह,चर्च विवाह,ਚਰਚ ਵਿਆਹ,?,చర్చి పెళ్లి
-club,кружок,club,club,clube,corso,AG,гурток,гурток,kulüp,?,samahan,兴趣小组,サークル,동아리,câu lạc bộ,ชมรม,نادي,?,کلب,klabu,ক্লাব,क्लब,मंडळ,ਕਲੱਬ,?,?
 community,община,comunidad,communauté,comunidade,comunità,Gemeinde,громада,абшчына,topluluk,komunitas,?,社区,共同体,공동체,cộng đồng,ชุมชน,جماعة,?,برادری,jumuiya,সম্প্রদায়,समुदाय,समुदाय,ਭਾਈਚਾਰਾ,சமுதாயம்,సముదాయం
 compromise,компромисс,término medio,compromis,meio-termo,compromesso,Kompromiss,компроміс,кампраміс,uzlaşma,kompromi,kompromiso,妥协,妥協,타협,thỏa hiệp,การประนีประนอม,?,سازش,?,?,আপস,समझौता,तडजोड,ਸਮਝੌਤਾ,சமரசம்,రాజీ
 control,контроль,control,contrôle,controle,controllo,Kontrolle,контроль,кантроль,kontrol,kontrol,kontrol,控制,管理,통제,sự kiểm soát,การควบคุม,?,کنترل,کنٹرول,udhibiti,নিয়ন্ত্রণ,नियंत्रण,नियंत्रण,?,கட்டுப்பாடு,నియంత్రణ
-copycat,имитатор,imitador,imitateur,imitador,imitatore,Nachahmer,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-culture,культура,cultura,culture,cultura,cultura,Kultur,культура,культура,kültür,budaya,kultura,文化,文化,문화,văn hóa,วัฒนธรรม,ثقافة,فرهنگ,ثقافت,utamaduni,সংস্কৃতি,संस्कृति,संस्कृती,ਸੱਭਿਆਚਾਰ,?,సంస్కృతి
+copycat,имитатор,imitador,imitateur,imitador,imitatore,Nachahmer,імітатор,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+culture,культура,cultura,culture,cultura,cultura,Kultur,культура,культура,kültür,budaya,kultura,文化,文化,문화,văn hóa,วัฒนธรรม,ثقافة,فرهنگ,ثقافت,utamaduni,সংস্কৃতি,संस्कृति,संस्कृती,ਸੱਭਿਆਚਾਰ,பண்பாடு,సంస్కృతి
 dance floor,танцпол,pista de baile,piste de danse,pista de dança,pista da ballo,Tanzfläche,танцпол,танцпол,dans pisti,lantai dansa,dance floor,舞池,ダンスフロア,댄스 플로어,sàn nhảy,ฟลอร์เต้นรำ,?,پیست رقص,ڈانس فلور,?,ডান্স ফ্লোর,डांस फ़्लोर,डान्स फ्लोर,ਡਾਂਸ ਫ਼ਲੋਰ,?,?
-daughter-in-law,невестка,nuera,belle-fille,nora,nuora,Schwiegertochter,невістка,нявестка,gelin,menantu perempuan,manugang na babae,儿媳,嫁,며느리,con dâu,ลูกสะใภ้,كنة,عروس,بہو,?,?,बहू,सून,ਨੂੰਹ,மருமகள்,కోడలు
+daughter-in-law,невестка,nuera,belle-fille,nora,nuora,Schwiegertochter,невістка,нявестка,gelin,menantu perempuan,manugang na babae,儿媳,嫁,며느리,con dâu,ลูกสะใภ้,كنة,عروس,بہو,?,বউ,बहू,सून,ਨੂੰਹ,மருமகள்,కోడలు
 debt,долг,deuda,dette,dívida,debito,Schulden,борг,доўг,borç,utang,utang,债务,借金,빚,món nợ,หนี้,دين,بدهی,قرض,deni,ঋণ,क़र्ज़,कर्ज,ਕਰਜ਼ਾ,கடன்,అప్పు
-divorce,развод,divorcio,divorce,divórcio,divorzio,Scheidung,розлучення,развод,boşanma,perceraian,diborsyo,离婚,離婚,이혼,ly hôn,?,طلاق,طلاق,طلاق,talaka,বিবাহবিচ্ছেদ,तलाक़,घटस्फोट,ਤਲਾਕ,விவாகரத்து,విడాకులు
-dowry,приданое,dote,dot,dote,dote,Mitgift,посаг,пасаг,çeyiz,harta bawaan,dote,嫁妆,嫁入り道具,혼수,của hồi môn,สินเดิม,جهاز العروس,جهیزیه,جہیز,?,যৌতুক,दहेज,हुंडा,ਦਾਜ,சீர்வரிசை,కట్నం
-dunce,неуч,ignorante,cancre,ignorante,ignorante,Ignorant,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+divorce,развод,divorcio,divorce,divórcio,divorzio,Scheidung,розлучення,развод,boşanma,perceraian,diborsyo,离婚,離婚,이혼,ly hôn,การหย่า,طلاق,طلاق,طلاق,talaka,বিবাহবিচ্ছেদ,तलाक़,घटस्फोट,ਤਲਾਕ,விவாகரத்து,విడాకులు
+dowry,приданое,dote,dot,dote,dote,Mitgift,посаг,пасаг,çeyiz,harta bawaan,dote,嫁妆,嫁入り道具,혼수,của hồi môn,สินเดิม,جهاز العروس,جهیزیه,جہیز,mahari,যৌতুক,दहेज,हुंडा,ਦਾਜ,சீர்வரிசை,కట్నం
+dunce,неуч,ignorante,cancre,ignorante,ignorante,Ignorant,?,невук,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 dynasty,династия,dinastía,dynastie,dinastia,dinastia,Dynastie,династія,дынастыя,hanedan,dinasti,dinastiya,王朝,王朝,왕조,triều đại,ราชวงศ์,سلالة,سلسله,?,nasaba,রাজবংশ,राजवंश,घराणे,?,?,రాజవంశం
 encouragement,поощрение,estímulo,encouragement,incentivo,incoraggiamento,Ermutigung,заохочення,заахвочванне,teşvik,dorongan,?,鼓励,励まし,격려,?,กำลังใจ,تشجيع,?,حوصلہ افزائی,?,উৎসাহ,प्रोत्साहन,प्रोत्साहन,?,?,ప్రోత్సాహం
 engagement,помолвка,compromiso,fiançailles,noivado,fidanzamento,Verlobung,заручини,заручыны,nişan,pertunangan,engagement,订婚,婚約,약혼,lễ đính hôn,การหมั้น,خطوبة,نامزدی,منگنی,uchumba,বাগদান,सगाई,साखरपुडा,ਮੰਗਣੀ,நிச்சயதார்த்தம்,నిశ్చితార్థం
-expense,расход,gasto,dépense,gasto,spesa,Ausgabe,витрата,выдатак,?,biaya,gastos,?,?,비용,khoản chi,รายจ่าย,مصروف,?,خرچ,?,ব্যয়,ख़र्च,?,?,செலவு,ఖర్చు
+expense,расход,gasto,dépense,gasto,spesa,Ausgabe,витрата,выдатак,gider,biaya,gastos,?,?,비용,khoản chi,รายจ่าย,مصروف,?,خرچ,?,ব্যয়,ख़र्च,?,?,செலவு,ఖర్చు
 family man,семьянин,padre de familia,père de famille,pai de família,padre di famiglia,Familienmensch,сім’янин,сем’янін,aile babası,?,padre de pamilya,顾家男人,家庭人,가정적인 남자,?,คนรักครอบครัว,رب أسرة,?,?,?,?,गृहस्थ,संसारी,?,?,?
-father-in-law,тесть,suegro,beau-père,sogro,suocero,Schwiegervater,тесть,цесць,kayınpeder,?,biyenang lalaki,岳父,義父,장인,bố vợ,พ่อตา,حمو,پدرزن,سسر,baba mkwe,শ্বশুর,ससुर,सासरा,ਸਹੁਰਾ,மாமனார்,?
+father-in-law,тесть,suegro,beau-père,sogro,suocero,Schwiegervater,тесть,цесць,kayınpeder,?,biyenang lalaki,岳父,義父,장인,bố vợ,พ่อตา,حمو,پدرزن,سسر,baba mkwe,শ্বশুর,ससुर,सासरा,ਸਹੁਰਾ,மாமனார்,మామ
 fatherhood,отцовство,paternidad,paternité,paternidade,paternità,Vaterschaft,батьківство,бацькоўства,babalık,kebapakan,pagiging ama,?,父性,부성,?,ความเป็นพ่อ,أبوة,پدری,?,ubaba,পিতৃত্ব,पितृत्व,पितृत्व,ਪਿਤਾਪਣ,தந்தைமை,పితృత్వం
+fellow countryman,земляк,paisano,compatriote,conterrâneo,compaesano,Landsmann,земляк,зямляк,hemşehri,orang sekampung,kababayan,老乡,同郷の人,?,đồng hương,คนบ้านเดียวกัน,ابن البلد,?,ہم وطن,?,?,हमवतन,?,ਗਰਾਈਂ,ஊர்க்காரர்,ఊరివాడు
 festivity,?,festividad,?,festividade,festività,?,?,?,?,?,?,庆典,祝儀,?,?,?,?,?,?,?,?,समारोह,समारंभ,ਸਮਾਗਮ,?,?
 fiancee,?,?,?,?,?,?,?,?,yavuklu,?,?,?,婚約者,?,?,?,?,?,?,?,বাগ্দত্তা,वाग्दत्ता,?,ਵਾਗਦੱਤਾ,?,?
 firstborn,первенец,primogénito,premier-né,primogênito,primogenito,Erstgeborener,первісток,першынец,ilk çocuk,anak sulung,panganay,头胎,第一子,첫째,con đầu lòng,ลูกคนแรก,بكر,?,پہلوٹھا,?,প্রথম সন্তান,पहलौठा,?,ਜੇਠਾ,?,మొదటి సంతానం
@@ -44,82 +43,78 @@ forefather,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 fortune telling,гадание,adivinación,voyance,adivinhação,divinazione,Wahrsagerei,ворожіння,варажба,fal,ramalan,panghuhula,算命,占い,점,bói toán,การดูดวง,?,?,فال,?,গণনা,?,?,?,குறி சொல்லுதல்,జోస్యం
 freeloader,нахлебник,gorrón,pique-assiette,parasita,scroccone,Schmarotzer,дармоїд,дармаед,?,benalu,palamunin,吃白饭的,居候,?,kẻ ăn bám,?,?,?,مفت خور,?,পরজীবী,मुफ़्तख़ोर,?,?,ஒட்டுண்ணி,పరాన్నజీవి
 gathering,?,colectividad,rassemblement,?,accolta,Zusammenkunft,?,?,?,?,?,?,人集,?,?,?,?,?,?,?,?,?,?,?,?,?
-gift,презент,regalo,présent,presente,dono,Geschenk,подарунок,падарунак,hediye,?,?,礼物,ギフト,?,quà,?,هدية,?,?,?,?,उपहार,?,?,பரிசு,కానుక
-godchild,?,ahijado,?,?,?,Patenkind,?,хроснік,?,?,inaanak,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-goddaughter,?,ahijada,filleule,afilhada,figlioccia,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-godson,крестник,ahijado,filleul,afilhado,figlioccio,Patenkind,хрещеник,?,vaftiz oğlu,anak baptis,inaanak,教子,名付け子,대자,con đỡ đầu,ลูกทูนหัว,?,?,?,?,?,धर्मपुत्र,धर्मपुत्र,?,ஞானமகன்,?
-gossip,сплетник,chismoso,commère,fofoqueiro,pettegolo,Klatschmaul,пліткар,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+gift,презент,regalo,présent,presente,dono,Geschenk,подарунок,падарунак,hediye,hadiah,regalo,礼物,ギフト,선물,quà,ของขวัญ,هدية,هدیه,تحفہ,zawadi,উপহার,उपहार,?,?,பரிசு,కానుక
+goddaughter,крестница,ahijada,filleule,afilhada,figlioccia,?,?,хросніца,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+godson,крестник,ahijado,filleul,afilhado,figlioccio,Patenkind,хрещеник,хроснік,vaftiz oğlu,anak baptis,inaanak,教子,名付け子,대자,con đỡ đầu,ลูกทูนหัว,?,?,?,?,?,धर्मपुत्र,धर्मपुत्र,?,ஞானமகன்,?
+gossip,сплетник,chismoso,commère,fofoqueiro,pettegolo,Klatschmaul,пліткар,пляткар,dedikoducu,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 governess,гувернантка,institutriz,gouvernante,governanta,governante,Gouvernante,гувернантка,гувернантка,mürebbiye,pengasuh,yaya,家庭教师,家庭教師,가정교사,gia sư,ครูพี่เลี้ยง,مربية,?,?,?,গৃহশিক্ষিকা,?,?,?,?,?
-grandnephew,?,?,?,?,pronipote,Großneffe,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+grandnephew,внучатый племянник,?,?,?,pronipote,Großneffe,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 great-granddaughter,правнучка,bisnieta,arrière-petite-fille,bisneta,pronipote,Urenkelin,правнучка,праўнучка,torunun kızı,?,apo sa tuhod,曾孙女,ひ孫娘,증손녀,chắt gái,เหลนสาว,?,?,?,?,প্রপৌত্রী,परपोती,पणती,ਪੜਪੋਤੀ,?,ముని మనవరాలు
 great-grandfather,прадед,bisabuelo,arrière-grand-père,bisavô,bisnonno,Urgroßvater,прадід,прадзед,büyük dede,buyut,lolo sa tuhod,曾祖父,曽祖父,증조부,cụ ông,ปู่ทวด,?,?,?,?,প্রপিতামহ,?,?,ਪੜਦਾਦਾ,?,ముత్తాత
 growing up,взросление,crecimiento,croissance,amadurecimento,crescita,Erwachsenwerden,дорослішання,сталенне,büyüme,pendewasaan,paglaki,成长,成長,성장,?,การเติบโต,?,?,بڑا ہونا,kukua,বড় হওয়া,बड़ा होना,?,ਵੱਡਾ ਹੋਣਾ,?,ఎదుగుదల
 grumbler,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 guardian,опекун,tutor,tuteur,tutor,tutore,Vormund,опікун,апякун,vasi,wali,tagapangalaga,监护人,後見人,후견인,người giám hộ,ผู้พิทักษ์,وصي,سرپرست,سرپرست,?,অভিভাবক,संरक्षक,संरक्षक,ਸਰਪ੍ਰਸਤ,பாதுகாவலர்,సంరక్షకుడు
 guardianship,опека,tutela,tutelle,tutela,tutela,Vormundschaft,опіка,апека,vesayet,perwalian,?,监护,後見,후견,?,?,وصاية,سرپرستی,سرپرستی,ulezi,?,?,पालकत्व,ਸਰਪ੍ਰਸਤੀ,பாதுகாவல்,సంరక్షకత్వం
-hassle,хлопоты,trajín,tracas,trabalheira,grattacapi,Aufwand,?,клопаты,uğraş,kerepotan,abala,?,手間,수고,sự lo toan,ความยุ่งยาก,?,دردسر,?,?,ঝামেলা,झंझट,दगदग,ਝੰਜਟ,?,?
-hearth,очаг,hogar,foyer,lareira,focolare,Feuerstelle,вогнище,ачаг,ocak,perapian,dapugan,?,?,?,bếp lửa,เตาผิง,موقد,?,آتش دان,?,উনুন,चूल्हा,चूल,ਚੁੱਲ੍ਹਾ,அடுப்பு,పొయ్యి
-honeymoon,?,?,?,?,?,Flitterwochen,?,?,balayı,?,pulut-gata,蜜月,ハネムーン,신혼여행,?,?,?,?,?,?,?,हनीमून,?,?,?,?
+hassle,хлопоты,trajín,tracas,trabalheira,grattacapi,Aufwand,клопіт,клопаты,uğraş,kerepotan,abala,?,手間,수고,sự lo toan,ความยุ่งยาก,?,دردسر,?,?,ঝামেলা,झंझट,दगदग,ਝੰਜਟ,?,?
+hearth,очаг,hogar,foyer,lareira,focolare,Feuerstelle,вогнище,ачаг,ocak,perapian,dapugan,炉床,?,부뚜막,bếp lửa,เตาผิง,موقد,?,آتش دان,?,উনুন,चूल्हा,चूल,ਚੁੱਲ੍ਹਾ,அடுப்பு,పొయ్యి
+honeymoon,медовый месяц,?,-,?,-,Flitterwochen,?,?,balayı,?,pulut-gata,蜜月,ハネムーン,신혼여행,?,?,?,?,?,?,?,हनीमून,?,?,?,?
 honors,почести,honores,honneurs,honras,onori,Ehrungen,почесті,?,?,penghormatan,parangal,荣誉,栄誉,예우,vinh dự,เกียรติยศ,تكريم,?,اعزاز,?,সম্মান,?,मानसन्मान,?,?,గౌరవాలు
-hubby,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-illumination,иллюминация,iluminación,illuminations,iluminação,luminarie,Festbeleuchtung,ілюмінація,ілюмінацыя,ışıklandırma,lampu hias,pailaw,?,イルミネーション,조명 장식,đèn trang trí,ไฟประดับ,?,چراغانی,چراغاں,?,আলোকসজ্জা,रोशनी,रोषणाई,ਦੀਪਮਾਲਾ,?,?
+household,домочадцы,familia,ménage,familiares,famiglia,Haushalt,домочадці,дамачадцы,?,seisi rumah,sambahayan,户,家庭,식구,người trong nhà,คนในบ้าน,أهل البيت,اهل خانه,خاندان,?,?,परिवार,घरची मंडळी,?,குடும்பம்,ఇంటివారు
+illumination,иллюминация,iluminación,illuminations,iluminação,luminarie,Festbeleuchtung,ілюмінація,ілюмінацыя,ışıklandırma,lampu hias,pailaw,照明,イルミネーション,조명 장식,đèn trang trí,ไฟประดับ,?,چراغانی,چراغاں,?,আলোকসজ্জা,रोशनी,रोषणाई,ਦੀਪਮਾਲਾ,?,?
 income,доход,ingresos,revenu,renda,reddito,Einkommen,дохід,даход,gelir,penghasilan,kita,收入,収入,수입,thu nhập,รายได้,دخل,درآمد,آمدنی,mapato,আয়,आमदनी,उत्पन्न,ਆਮਦਨ,வருமானம்,ఆదాయం
 infancy,младенчество,primera infancia,petite enfance,primeira infância,prima infanzia,Säuglingsalter,немовлятство,немаўляцтва,bebeklik,masa bayi,pagkasanggol,婴儿期,乳児期,유아기,tuổi sơ sinh,วัยทารก,?,نوزادی,?,uchanga,শিশুকাল,शैशव,शैशव,ਸ਼ਿਸ਼ੂ ਅਵਸਥਾ,?,శైశవం
-ingratitude,неблагодарность,ingratitud,ingratitude,ingratidão,ingratitudine,Undankbarkeit,невдячність,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+ingratitude,неблагодарность,ingratitud,ingratitude,ingratidão,ingratitudine,Undankbarkeit,невдячність,няўдзячнасць,?,?,?,?,?,?,?,?,?,?,?,?,অকৃতজ্ঞতা,?,?,?,?,కృతఘ్నత
 inheritance,наследство,herencia,héritage,herança,eredità,Erbe,спадщина,спадчына,miras,warisan,mana,遗产,遺産,유산,?,มรดก,ميراث,ارث,وراثت,urithi,উত্তরাধিকার,विरासत,वारसा,ਵਿਰਾਸਤ,?,వారసత్వం
-keepsake,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 kinfolk,?,?,?,?,razza,?,?,?,?,?,?,亲属,一族,?,?,?,أهل,?,?,?,বংশ,कुल,?,ਕੁੱਲ,குலம்,వంశం
 kinsfolk,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 legal age,совершеннолетие,mayoría de edad,majorité,maioridade,maggiore età,Volljährigkeit,повноліття,паўналецце,reşitlik,usia dewasa,hustong gulang,成年,成人,성년,tuổi thành niên,การบรรลุนิติภาวะ,سن الرشد,سن قانونی,?,utu uzima,?,वयस्कता,सज्ञानता,ਬਾਲਗ਼ ਉਮਰ,?,?
 lineage,род,linaje,lignée,linhagem,stirpe,Abstammung,рід,род,soy,garis keturunan,lahi,家族,家系,가문,dòng họ,วงศ์ตระกูล,نسب,?,نسل,ukoo,বংশ,?,वंश,ਵੰਸ਼,?,?
 lore,предание,leyenda,légende,lenda,leggenda,Überlieferung,переказ,паданне,?,legenda,alamat,传说,言い伝え,전설,truyền thuyết,ตำนาน,?,?,?,?,কিংবদন্তি,किंवदंती,आख्यायिका,?,?,?
-mankind,?,humanidad,?,humanidade,umanità,Menschheit,людство,чалавецтва,insanoğlu,?,?,?,人類,인류,loài người,?,بشرية,?,?,?,মানবজাতি,मानवता,मानवजात,ਮਾਨਵਜਾਤੀ,?,మానవజాతి
-marriage,брак,matrimonio,mariage,matrimônio,matrimonio,Ehe,шлюб,шлюб,evlilik,perkawinan,?,婚姻,婚姻,?,hôn nhân,การสมรส,?,زناشویی,ازدواج,ndoa,বিবাহ,विवाह,विवाह,?,?,వివాహం
-matchmaker,сват,casamentero,entremetteur,casamenteiro,sensale,Kuppler,сват,?,çöpçatan,?,?,?,仲人,?,?,?,?,?,?,?,?,?,?,?,?,?
+marriage,брак,matrimonio,mariage,matrimônio,matrimonio,Ehe,шлюб,шлюб,evlilik,perkawinan,?,婚姻,婚姻,결혼,hôn nhân,การสมรส,زواج,زناشویی,ازدواج,ndoa,বিবাহ,विवाह,विवाह,?,?,వివాహం
+matchmaker,сват,casamentero,entremetteur,casamenteiro,sensale,Kuppler,сват,сват,çöpçatan,?,?,媒人,仲人,?,?,แม่สื่อ,?,?,?,?,?,?,?,?,?,?
 matchmaking,сватовство,casamentera,demande en mariage,casamenteiro,sensale,Brautwerbung,сватання,сватанне,kız isteme,perjodohan,pamamanhikan,提亲,縁談,중매,mai mối,การสู่ขอ,?,خواستگاری,?,?,ঘটকালি,?,?,ਵਿਚੋਲਗੀ,?,?
 maturity,зрелость,madurez,maturité,maturidade,maturità,Reife,зрілість,сталасць,olgunluk,kedewasaan,?,成熟,成熟,성숙,sự chín chắn,?,نضج,?,پختگی,ukomavu,পরিপক্বতা,परिपक्वता,परिपक्वता,?,முதிர்ச்சி,పరిపక్వత
-meeting,собрание,reunión,réunion,reunião,riunione,Versammlung,збори,сход,toplantı,rapat,pulong,会议,?,회의,cuộc họp,การประชุม,اجتماع,جلسه,اجلاس,mkutano,সভা,सभा,सभा,?,கூட்டம்,సమావేశం
+meeting,собрание,reunión,réunion,reunião,riunione,Versammlung,збори,сход,toplantı,rapat,pulong,会议,会合,회의,cuộc họp,การประชุม,اجتماع,جلسه,اجلاس,mkutano,সভা,सभा,सभा,?,கூட்டம்,సమావేశం
 memoirs,мемуары,memorias,mémoires,memórias,memorie,Memoiren,мемуари,мемуары,hatırat,memoar,gunita,回忆录,回顧録,회고록,hồi ký,บันทึกความทรงจำ,مذكرات,خاطرات,یادداشتیں,kumbukumbu za maisha,স্মৃতিকথা,संस्मरण,संस्मरणे,ਸੰਸਮਰਣ,நினைவுக் குறிப்புகள்,?
-mob,сброд,turba,racaille,ralé,plebaglia,Pöbel,?,?,?,?,?,?,暴徒,?,?,?,?,?,?,?,?,?,?,?,?,?
+mob,сброд,turba,racaille,ralé,plebaglia,Pöbel,?,зброд,?,?,?,?,暴徒,?,?,?,?,?,?,?,?,?,?,?,?,?
 mother-in-law,свекровь,suegra,belle-mère,sogra,suocera,Schwiegermutter,свекруха,свякроў,kaynana,ibu mertua,?,婆婆,姑,시어머니,mẹ chồng,แม่สามี,حماة,مادرشوهر,ساس,mama mkwe,শাশুড়ি,सास,सासू,ਸੱਸ,மாமியார்,అత్త
 motherhood,материнство,maternidad,maternité,maternidade,maternità,Mutterschaft,материнство,мацярынства,annelik,keibuan,pagiging ina,?,母性,모성,?,ความเป็นแม่,أمومة,مادری,?,umama,মাতৃত্ব,मातृत्व,मातृत्व,?,தாய்மை,మాతృత్వం
-mutual aid,взаимопомощь,ayuda mutua,entraide,ajuda mútua,aiuto reciproco,gegenseitige Hilfe,взаємодопомога,узаемадапамога,yardımlaşma,gotong royong,bayanihan,互助,助け合い,상부상조,tương trợ,การช่วยเหลือกัน,تعاون,?,?,?,পারস্পরিক সহায়তা,आपसी मदद,परस्पर मदत,ਆਪਸੀ ਮਦਦ,பரஸ்பர உதவி,పరస్పర సహాయం
+mummer,ряженый,disfrazado,déguisé,mascarado,maschera,Maskierter,ряджений,пераапрануты,maskeli,?,nakamaskara,?,仮装者,분장한 사람,người hóa trang,คนแต่งแฟนซี,?,?,بہروپیا,?,?,बहुरूपिया,बहुरूपी,ਬਹੁਰੂਪੀਆ,வேடதாரி,వేషధారి
 nag,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,डंटैया,?,ਦੰਡਕ,திட்டுபவன்,?
 name day,именины,onomástica,fête du prénom,onomástico,onomastico,Namenstag,іменини,імяніны,isim günü,hari nama,araw ng pangalan,命名日,名の日,?,ngày bổn mạng,?,?,?,?,?,-,नाम दिवस,?,ਨਾਮ ਦਿਵਸ,பெயர் நாள்,?
-newbie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-nobility,дворянство,nobleza,noblesse,nobreza,nobiltà,Adel,дворянство,дваранства,soyluluk,kebangsawanan,maharlika,?,貴族階級,귀족 계급,?,?,?,?,?,?,?,कुलीन वर्ग,कुलीन वर्ग,?,?,?
+newbie,?,?,?,iniciante,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+nobility,дворянство,nobleza,noblesse,nobreza,nobiltà,Adel,дворянство,дваранства,soyluluk,kebangsawanan,maharlika,贵族,貴族階級,귀족 계급,?,?,?,?,?,?,?,कुलीन वर्ग,कुलीन वर्ग,?,?,?
 norm,норма,norma,norme,norma,norma,Norm,норма,норма,norm,norma,pamantayan,规范,規範,규범,chuẩn mực,บรรทัดฐาน,معيار,هنجار,معیار,?,নিয়ম,मानदंड,निकष,ਮਾਪਦੰਡ,?,?
-nostalgia,ностальгия,nostalgia,nostalgie,nostalgia,nostalgia,Nostalgie,ностальгія,настальгія,nostalji,nostalgia,nostalgia,怀旧,?,향수,?,ความโหยหาอดีต,حنين,?,?,?,নস্টালজিয়া,पुरानी यादें,?,ਹੇਰਵਾ,ஏக்கம்,?
+nostalgia,ностальгия,nostalgia,nostalgie,nostalgia,nostalgia,Nostalgie,ностальгія,настальгія,nostalji,nostalgia,nostalgia,怀旧,郷愁,향수,?,ความโหยหาอดีต,حنين,نوستالژی,?,?,নস্টালজিয়া,पुरानी यादें,?,ਹੇਰਵਾ,ஏக்கம்,?
 nuisance,?,?,nuisance,chato,ossessione,?,?,?,?,gangguan,?,讨厌的人,いやな人,?,?,?,مضايق,?,?,?,?,?,?,?,?,?
-onlooker,?,curioso,badaud,?,curioso,Schaulustiger,спостерігач,наглядальнік,?,?,?,?,傍観者,?,?,?,?,?,?,?,?,?,?,?,?,?
-organizer,организатор,organizador,organisateur,organizador,organizzatore,Organisator,організатор,арганізатар,organizatör,penyelenggara,tagapag-organisa,组织者,?,주최자,người tổ chức,ผู้จัดงาน,منظم,برگزارکننده,منتظم,mratibu,আয়োজক,आयोजक,आयोजक,ਪ੍ਰਬੰਧਕ,ஏற்பாட்டாளர்,నిర్వాహకుడు
-pediatrics,педиатрия,pediatría,pédiatrie,pediatria,pediatria,Pädiatrie,педіатрія,?,?,?,?,?,小児科,?,?,?,?,?,?,?,?,?,?,?,?,?
+onlooker,зевака,curioso,badaud,curioso,curioso,Schaulustiger,спостерігач,наглядальнік,?,penonton,usisero,旁观者,傍観者,?,?,?,متفرج,?,?,?,?,तमाशबीन,?,?,?,?
+organizer,организатор,organizador,organisateur,organizador,organizzatore,Organisator,організатор,арганізатар,organizatör,penyelenggara,tagapag-organisa,组织者,組織者,주최자,người tổ chức,ผู้จัดงาน,منظم,برگزارکننده,منتظم,mratibu,আয়োজক,आयोजक,आयोजक,ਪ੍ਰਬੰਧਕ,ஏற்பாட்டாளர்,నిర్వాహకుడు
+pediatrics,педиатрия,pediatría,pédiatrie,pediatria,pediatria,Pädiatrie,педіатрія,педыятрыя,?,?,?,儿科,小児科,?,?,?,?,?,?,?,?,?,?,?,?,?
 people,народ,pueblo,peuple,povo,popolo,Volk,народ,народ,halk,rakyat,?,人民,国民,국민,nhân dân,ประชาชน,شعب,مردم,قوم,?,জনগণ,जनता,?,ਲੋਕ,மக்கள்,ప్రజలు
-person,индивидуум,individuo,individu,indivíduo,individuo,Individuum,людина,дарослы,birey,orang,tao,个人,人,사람,người,คน,شخص,شخص,شخص,?,ব্যক্তি,व्यक्ति,?,ਵਿਅਕਤੀ,?,వ్యక్తి
+person,индивидуум,individuo,individu,indivíduo,individuo,Individuum,людина,дарослы,birey,orang,tao,个人,人,사람,người,คน,شخص,شخص,شخص,mtu,ব্যক্তি,व्यक्ति,तरूण,ਵਿਅਕਤੀ,ஆள்,వ్యక్తి
 potluck,?,?,?,?,?,?,?,?,?,?,?,?,持ち寄り,?,?,?,?,?,?,?,?,?,?,?,?,?
 property,имущество,bienes,biens,bens,beni,Besitz,майно,маёмасць,mülk,?,ari-arian,财产,財産,재산,tài sản,ทรัพย์สิน,ممتلكات,دارایی,جائیداد,mali,সম্পত্তি,संपत्ति,मालमत्ता,ਜਾਇਦਾਦ,சொத்து,ఆస్తి
 rebellion,бунт,rebelión,révolte,revolta,ribellione,Aufstand,бунт,бунт,isyan,pemberontakan,?,叛逆,反抗,반항,sự nổi loạn,?,تمرد,شورش,بغاوت,uasi,বিদ্রোহ,बग़ावत,बंड,ਬਗ਼ਾਵਤ,கலகம்,తిరుగుబాటు
-reception,приём,recepción,réception,recepção,ricevimento,Empfang,прийом,прыём,resepsiyon,resepsi,salu-salo,招待会,レセプション,리셉션,tiệc chiêu đãi,งานเลี้ยงรับรอง,?,مهمانی,?,?,অভ্যর্থনা,स्वागत समारोह,स्वागत समारंभ,?,வரவேற்பு,రిసెప్షన్
-report card,табель,boletín de notas,bulletin,boletim,pagella,Zeugnis,табель,табель,karne,rapor,report card,成绩单,通知表,성적표,?,สมุดพก,?,کارنامه,رپورٹ کارڈ,ripoti ya shule,?,रिपोर्ट कार्ड,प्रगतिपुस्तक,ਰਿਪੋਰਟ ਕਾਰਡ,மதிப்பெண் அட்டை,?
+reception,приём,recepción,réception,recepção,ricevimento,Empfang,прийом,прыём,resepsiyon,resepsi,salu-salo,招待会,レセプション,리셉션,tiệc chiêu đãi,งานเลี้ยงรับรอง,?,مهمانی,استقبال,?,অভ্যর্থনা,स्वागत समारोह,स्वागत समारंभ,ਆਉਭਗਤ,வரவேற்பு,రిసెప్షన్
 reunion,воссоединение,reencuentro,retrouvailles,reencontro,ricongiungimento,Wiedervereinigung,возз’єднання,уз’яднанне,kavuşma,reuni,reunion,团聚,再会,상봉,?,การรวมญาติ,لم الشمل,?,دوبارہ ملاپ,kuungana tena,পুনর্মিলন,पुनर्मिलन,?,?,?,పునఃకలయిక
-rite,обряд,rito,rite,rito,rito,Ritus,обряд,абрад,ayin,upacara adat,rito,仪式,儀式,?,?,?,طقس,آیین,رسم,?,আচার,रस्म,?,ਰਸਮ,சடங்கு,?
+rite,обряд,rito,rite,rito,rito,Ritus,обряд,абрад,ayin,upacara adat,rito,仪式,儀式,?,?,พิธี,طقس,آیین,رسم,?,আচার,रस्म,?,ਰਸਮ,சடங்கு,?
 ritual,ритуал,ritual,rituel,ritual,rituale,Ritual,ритуал,рытуал,ritüel,ritual,ritwal,仪式,儀礼,의례,?,พิธีกรรม,شعيرة,?,?,?,?,अनुष्ठान,?,ਰੀਤ,?,?
 rookie,салага,novato,bleu,novato,novellino,Grünschnabel,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-roommate,сожитель,conviviente,concubin,companheiro,convivente,Lebensgefährte,співмешканець,?,?,?,?,?,ルームメイト,?,?,?,?,?,?,?,?,?,?,?,?,?
+roommate,сожитель,conviviente,concubin,companheiro,convivente,Lebensgefährte,співмешканець,сужыцель,?,?,?,?,ルームメイト,룸메이트,?,เพื่อนร่วมห้อง,?,هم‌اتاقی,?,?,?,?,?,?,?,?
 roots,корни,raíces,racines,raízes,radici,Wurzeln,коріння,карані,kökler,akar,?,根,ルーツ,뿌리,cội nguồn,รากเหง้า,جذور,ریشه‌ها,جڑیں,mizizi,শিকড়,जड़ें,मुळे,ਜੜ੍ਹਾਂ,வேர்கள்,మూలాలు
-routine,распорядок,rutina,routine,rotina,routine,Tagesablauf,розпорядок,распарадак,günlük düzen,?,?,作息,日課,일과,thời gian biểu,?,?,?,معمول,ratiba,রুটিন,दिनचर्या,दिनक्रम,ਦਿਨਚਰਿਆ,?,దినచర్య
-self-esteem,самооценка,autoestima,estime de soi,autoestima,autostima,Selbstwertgefühl,самооцінка,самаацэнка,özsaygı,harga diri,pagpapahalaga sa sarili,?,自己肯定感,자존감,lòng tự trọng,?,تقدير الذات,عزت نفس,?,kujithamini,?,आत्मसम्मान,आत्मसन्मान,?,?,ఆత్మగౌరవం
+routine,распорядок,rutina,routine,rotina,routine,Tagesablauf,розпорядок,распарадак,günlük düzen,rutin,?,作息,日課,일과,thời gian biểu,?,نمط,?,معمول,ratiba,রুটিন,दिनचर्या,दिनक्रम,ਦਿਨਚਰਿਆ,?,దినచర్య
+self-esteem,самооценка,autoestima,estime de soi,autoestima,autostima,Selbstwertgefühl,самооцінка,самаацэнка,özsaygı,harga diri,pagpapahalaga sa sarili,自尊,自己肯定感,자존감,lòng tự trọng,?,تقدير الذات,عزت نفس,?,kujithamini,আত্মমর্যাদা,आत्मसम्मान,आत्मसन्मान,?,சுயமரியாதை,ఆత్మగౌరవం
 show-off,позёр,exhibicionista,poseur,exibido,esibizionista,Angeber,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 son-in-law,зять,yerno,gendre,genro,genero,Schwiegersohn,зять,зяць,damat,?,?,女婿,婿,사위,con rể,ลูกเขย,صهر,داماد,داماد,mkwe,জামাই,दामाद,जावई,ਜਵਾਈ,மாப்பிள்ளை,అల్లుడు
-stepchild,?,?,?,enteado,?,Stiefkind,?,?,?,?,?,?,連っ児,?,?,?,?,?,?,?,?,?,?,?,?,?
+stepchild,?,hijastro,?,enteado,?,Stiefkind,?,?,üvey çocuk,?,?,?,連っ児,?,?,?,?,?,?,?,?,?,?,?,?,?
 stepson,пасынок,hijastro,beau-fils,enteado,figliastro,Stiefsohn,пасинок,пасынак,üvey oğul,?,anak-anakang lalaki,继子,継息子,의붓아들,con trai riêng,?,ربيب,پسر ناتنی,سوتیلا بیٹا,mwana wa kambo,সৎ ছেলে,सौतेला बेटा,सावत्र मुलगा,ਮਤਰੇਆ ਪੁੱਤ,வளர்ப்பு மகன்,సవతి కొడుకు
-superstition,суеверие,superstición,superstition,superstição,superstizione,Aberglaube,забобон,?,batıl inanç,takhayul,pamahiin,迷信,迷信,미신,mê tín,ความเชื่อโชคลาง,خرافة,?,?,ushirikina,কুসংস্কার,अंधविश्वास,अंधश्रद्धा,ਵਹਿਮ,மூடநம்பிக்கை,మూఢనమ్మకం
-swaddling,пеленание,fajado,emmaillotement,enfaixamento,fasciatura,Wickeln,сповивання,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+superstition,суеверие,superstición,superstition,superstição,superstizione,Aberglaube,забобон,забабоны,batıl inanç,takhayul,pamahiin,迷信,迷信,미신,mê tín,ความเชื่อโชคลาง,خرافة,?,?,ushirikina,কুসংস্কার,अंधविश्वास,अंधश्रद्धा,ਵਹਿਮ,மூடநம்பிக்கை,మూఢనమ్మకం
+swaddling,пеленание,fajado,emmaillotement,enfaixamento,fasciatura,Wickeln,сповивання,спавіванне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 teasing,?,?,?,?,?,?,?,?,?,?,?,取笑,揶揄,?,?,?,?,?,?,?,?,?,?,?,?,?
-title,титул,título,titre,título,titolo,Titel,титул,тытул,unvan,gelar,titulo,头衔,称号,칭호,tước hiệu,บรรดาศักดิ์,?,عنوان,خطاب,cheo,উপাধি,उपाधि,?,ਖ਼ਿਤਾਬ,பட்டம்,బిరుదు
-trait,черта,rasgo,trait,traço,tratto,Charakterzug,риса,рыса,özellik,sifat,katangian,特征,特徴,특징,đặc điểm,ลักษณะนิสัย,?,ویژگی,?,?,বৈশিষ্ট্য,?,?,?,குணம்,లక్షణం
-troublemaker,смутьян,alborotador,perturbateur,desordeiro,piantagrane,Störenfried,смутьян,?,?,?,?,调皮鬼,トラブルメーカー,?,?,?,?,?,?,?,?,?,?,?,?,?
-uncle,дядька,tío,oncle,tio,zio,Onkel,дядько,дзядзька,?,paman,?,伯父,伯父,아저씨,?,?,?,?,?,?,?,?,?,?,?,?
-union,союз,unión,union,união,unione,Bund,союз,саюз,birlik,persatuan,unyon,结合,?,?,?,?,اتحاد,اتحاد,?,?,ইউনিয়ন,बंधन,बंधन,?,?,యూనియన్
+title,титул,título,titre,título,titolo,Titel,титул,тытул,unvan,gelar,titulo,头衔,称号,칭호,tước hiệu,บรรดาศักดิ์,لقب,عنوان,خطاب,cheo,উপাধি,उपाधि,?,ਖ਼ਿਤਾਬ,பட்டம்,బిరుదు
+trait,черта,rasgo,trait,traço,tratto,Charakterzug,риса,рыса,özellik,sifat,katangian,特征,特徴,특징,đặc điểm,ลักษณะนิสัย,سمة,ویژگی,?,?,বৈশিষ্ট্য,?,?,?,குணம்,లక్షణం
+troublemaker,смутьян,alborotador,perturbateur,desordeiro,piantagrane,Störenfried,смутьян,баламут,?,?,?,调皮鬼,トラブルメーカー,?,?,?,?,?,?,?,?,?,?,?,?,?
+uncle,дядька,tío,oncle,tio,zio,Onkel,дядько,дзядзька,?,paman,?,伯父,伯父,아저씨,?,ลุง,?,عمو,?,?,?,अंकल,?,?,?,?
+union,союз,unión,union,união,unione,Bund,союз,саюз,birlik,persatuan,unyon,结合,同盟,연맹,liên minh,?,اتحاد,اتحاد,?,muungano,ইউনিয়ন,बंधन,बंधन,?,?,యూనియన్
 weirdo,?,excéntrico,loufoque,?,?,?,?,?,?,?,?,?,クリープ,?,?,?,?,?,?,?,?,?,?,?,?,?
 wrapping,?,envoltorio,emballage,invólucro,involucro,?,?,?,?,?,?,?,包装,?,?,?,غلاف,?,?,?,?,?,?,?,?,?

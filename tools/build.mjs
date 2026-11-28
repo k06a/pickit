@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 // Builds the whole game into one compact index.html: template + styles + core + unpacker + texts + UI,
-// plus compressed data blocks — UI texts of all languages and one dictionary column per word language.
+// plus compressed data blocks — UI texts of all languages before the code, one dictionary block per theme after it.
 // Run: node tools/build.mjs [--no-minify]
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { Worker } from 'node:worker_threads';
+import { availableParallelism } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { deflateRawSync, gzipSync } from 'node:zlib';
+import { deflateRawSync, inflateRawSync, gzipSync } from 'node:zlib';
 import { checkEntry } from './lint-dict.mjs';
 import { cellIds, readCell, LANGS, NONE, META } from './dict-store.mjs';
 
@@ -24,7 +28,47 @@ if (process.argv.includes('--release')) {
 const BUILD = { version, at: new Date().toISOString(), tag: `${REPO}/releases/tag/v${version}` };
 const minify = !process.argv.includes('--no-minify');
 const kb = n => (n / 1024).toFixed(0) + ' KB';
-const pack = text => deflateRawSync(Buffer.from(text, 'utf8'), { level: 9, memLevel: 9 }).toString('base64');
+// Data blocks are DEFLATE streams. A release ("--release", or "--zopfli" to try) squeezes them with Zopfli, the
+// npm package @gfx/zopfli (WebAssembly, installed by "npm install" like esbuild): many times slower to pack, the
+// same format and the same unpacker, about 6% smaller. Every block is packed in its own thread, unpacked and
+// compared with the source; packed blocks are kept in build/zcache, so an unchanged theme costs nothing.
+const zlibPack = buf => deflateRawSync(buf, { level: 9, memLevel: 9 });
+const ZOPFLI = process.argv.includes('--release') || process.argv.includes('--zopfli');
+let zopfliPath = null, zopfliUsed = 0;
+if (ZOPFLI) {
+  try { zopfliPath = createRequire(import.meta.url).resolve('@gfx/zopfli'); }
+  catch (e) { console.log('@gfx/zopfli is not installed (npm install): data blocks packed with zlib'); }
+}
+const zopfliPack = buf => new Promise((resolve, reject) => {
+  const w = new Worker(`const { parentPort, workerData } = require('node:worker_threads');
+    require(workerData.lib).deflateAsync(workerData.buf, { numiterations: 1000 }).then(out => parentPort.postMessage(out));`,
+  { eval: true, workerData: { lib: zopfliPath, buf } });
+  w.once('message', out => resolve(Buffer.from(out)));
+  w.once('error', reject);
+});
+// at most one packing thread per processor
+let running = 0;
+const waiting = [];
+const slot = async job => {
+  if (running >= Math.max(1, availableParallelism() - 1)) await new Promise(r => waiting.push(r));
+  running++;
+  try { return await job(); } finally { running--; const next = waiting.shift(); if (next) next(); }
+};
+async function pack(text) {
+  const buf = Buffer.from(text, 'utf8'), small = zlibPack(buf);
+  if (!zopfliPath) return small.toString('base64');
+  const dir = join(root, 'build', 'zcache'), f = join(dir, createHash('sha256').update(buf).digest('hex') + '.z');
+  try {
+    if (!existsSync(f)) {
+      const out = await slot(() => zopfliPack(buf));
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(f, out);
+    }
+    const z = readFileSync(f);
+    if (z.length < small.length && inflateRawSync(z).equals(buf)) { zopfliUsed++; return z.toString('base64'); }
+  } catch (e) { console.log('  Zopfli failed for a block, zlib used: ' + e.message); }
+  return small.toString('base64');
+}
 
 let esbuild = null;
 if (minify) {
@@ -37,7 +81,9 @@ if (minify) {
 // have no Russian word. A cell of a language is empty when the word is not translated yet ("?") or the language has
 // no word for it ("-"): the game skips both.
 const themes = META;
-const order = cellIds();
+// themes in the order of the decks screen, top to bottom: group by group; the page is laid out in this order too
+const themeOrder = themes.groups.flatMap(g => themes.themes.filter(t => t.group === g.id));
+const order = themeOrder.flatMap(t => t.ages.map(a => `${t.id}.${a}`));
 const cells = [];
 const problems = [];
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -60,16 +106,35 @@ const MIN_WORDS = 300;
 const counts = Object.fromEntries(Object.entries(columns).map(([l, c]) => [l, c.filter(Boolean).length]));
 const coverage = Object.fromEntries(Object.entries(counts).map(([l, n]) => [l, n / Math.max(1, all.length)]));
 const langs = Object.keys(columns).filter(l => counts[l] >= MIN_WORDS);
-const DICT_INDEX = { cells: cells.map(c => [c.id, c.words.length]), langs, counts: Object.fromEntries(langs.map(l => [l, counts[l]])) };
+// Inside a block the languages that share words sit next to each other, which packs about 3% better
+const NEAR = ['ru', 'uk', 'be', 'en', 'de', 'fr', 'es', 'pt', 'it', 'tr', 'id', 'fil', 'sw', 'vi', 'zh', 'ja', 'ko', 'th', 'ar', 'fa', 'ur', 'hi', 'mr', 'pa', 'bn', 'ta', 'te'];
+const cols = langs.slice().sort((a, b) => (NEAR.indexOf(a) + 1 || 99) - (NEAR.indexOf(b) + 1 || 99));
+const DICT_INDEX = { cells: cells.map(c => [c.id, c.words.length]), langs, cols, counts: Object.fromEntries(langs.map(l => [l, counts[l]])) };
 
 // ---------- UI texts of all languages ----------
 const TEXT = {};
 for (const f of readdirSync(join(root, 'src', 'i18n')).filter(f => f.endsWith('.json')).sort()) TEXT[f.replace('.json', '')] = JSON.parse(read('src/i18n/' + f));
 
 // ---------- data blocks ----------
-const blocks = { ui: pack(JSON.stringify(TEXT)) };
-for (const l of langs) blocks[l] = pack(columns[l].join('\n'));
-const dataHtml = Object.entries(blocks).map(([id, b]) => `<script type="application/octet-stream" id="dz-${id}">${b}</script>`).join('\n');
+// One block per theme, in the order of the decks screen, so the page can be played while it is still loading:
+// the code comes before the blocks, and a theme can be chosen as soon as its block has arrived. A block holds the
+// words of the theme language by language (DICT_INDEX.cols), every language the same number of lines: the words of
+// its youngest age first. An empty line: the language has no such word (yet).
+const themeBlocks = [];
+{
+  let at = 0;
+  for (const th of themeOrder) {
+    const n = cells.filter(c => c.id.split('.')[0] === th.id).reduce((s, c) => s + c.words.length, 0);
+    if (n) themeBlocks.push(['t-' + th.id, cols.map(l => columns[l].slice(at, at + n).join('\n')).join('\n')]);
+    at += n;
+  }
+  if (at !== all.length) throw new Error('theme blocks do not cover the dictionaries');
+}
+const sources = [['ui', JSON.stringify(TEXT)], ...themeBlocks];
+const blocks = Object.fromEntries(await Promise.all(sources.map(async ([id, text]) => [id, await pack(text)])));
+const blockHtml = id => `<script type="application/octet-stream" id="dz-${id}">${blocks[id]}</script>`;
+const uiHtml = blockHtml('ui');
+const dataHtml = themeBlocks.map(([id]) => blockHtml(id)).join('\n') + '\n<i id="dz-end" hidden></i>';
 
 // ---------- styles: all sizes in rem, so the whole UI scales with one number ----------
 // (inside @media conditions px stay: rem there is always 16px)
@@ -101,6 +166,7 @@ if (esbuild) {
 let html = read('src/template.html')
   .replace('/*CSS*/', () => css)
   .replace('/*JS*/', () => js.replace(/<\/script/gi, '<\\/script'))
+  .replace('/*UI*/', () => uiHtml)
   .replace('/*DATA*/', () => dataHtml)
   .replaceAll('/*URL*/', URL)
   // the favicon: the hat with the name on the background of the game (design/brand/icon.svg), inside the file
@@ -113,6 +179,7 @@ const total = Buffer.byteLength(html);
 console.log(`index.html: ${kb(total)} (over the network with gzip ≈ ${kb(gzipSync(html, { level: 9 }).length)})`);
 console.log(`  dictionaries: ${cells.length} cells, ${all.length} words; word languages: ${langs.join(', ')}`);
 console.log(`  card language coverage: ${Object.entries(coverage).filter(([l]) => l !== 'ru' && l !== 'en').map(([l, c]) => `${l} ${Math.round(c * 100)}%${langs.includes(l) ? '' : ' (not offered)'}`).join(', ')}`);
+if (zopfliPath) console.log(`  Zopfli packed ${zopfliUsed} of ${sources.length} data blocks`);
 console.log(`  data: ${Object.entries(blocks).map(([l, b]) => `${l} ${kb(b.length)}`).join(', ')}`);
 console.log(`  UI languages: ${Object.keys(TEXT).join(', ')}`);
 console.log(`  code: ${kb(Buffer.byteLength(js))}, styles: ${kb(Buffer.byteLength(css))}${esbuild ? ' (minified)' : ''}`);

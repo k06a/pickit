@@ -185,11 +185,6 @@ test('word selection: least recently played first', () => {
   assert.deepEqual(old.sort((a, b) => a - b), [0, 1, 2], 'the rest are the oldest');
 });
 
-test('dictionaries: parsing and merging without duplicates', () => {
-  const pool = C.buildPool({ 'a.8': 'кот\tcat\nЁж\thedgehog\n', 'b.8': 'кот\tcat\nдом\thouse' }, ['a.8', 'b.8']);
-  assert.deepEqual(pool.map(w => w.ru), ['кот', 'Ёж', 'дом']);
-});
-
 test('places: tied scores share a place', () => {
   const g = game(3, 4);
   g.history = [{ no: 1, e: 0, g: 1, res: [{ w: 0, ok: true }] }, { no: 2, e: 1, g: 2, res: [{ w: 1, ok: true }] }, { no: 3, e: 2, g: 0, res: [{ w: 2, ok: true }] }];
@@ -644,4 +639,25 @@ test('estimate: odd inputs give a sane number, never an endless loop', () => {
   assert.ok(Number.isFinite(tiny) && tiny > 0 && tiny <= 1200, String(tiny));
   const broken = { v: 1, players: { a: { name: 'A', hist: [{}, { ex: 'x' }] } } };
   assert.ok(Number.isFinite(C.estimateTurns({ words: 20, explainSec: 30, names: ['A', 'B'], stats: broken, pace: 4 })));
+});
+
+test('"ago": the time of a saved game in the words of the language', () => {
+  const now = Date.UTC(2026, 10, 29, 12), min = 60e3, h = 3600e3, d = 86400e3;
+  const en = ms => C.ago(now - ms, now, 'en'), ru = ms => C.ago(now - ms, now, 'ru');
+  assert.equal(en(0), 'now'); assert.equal(en(30e3), 'now');
+  assert.equal(en(2 * min), '2 min. ago'); assert.equal(ru(2 * min), '2 мин. назад');
+  assert.equal(en(59 * min), '59 min. ago');
+  assert.equal(en(60 * min), '1 hr. ago'); assert.equal(en(5 * h), '5 hr. ago');
+  assert.equal(en(24 * h), 'yesterday'); assert.equal(ru(2 * d), 'позавчера'); assert.equal(en(2 * d), '2 days ago');
+  assert.equal(en(29 * d), '29 days ago');
+  assert.equal(en(31 * d), 'last mo.'); assert.equal(en(100 * d), '3 mo. ago');
+  assert.equal(en(400 * d), 'last yr.'); assert.equal(en(800 * d), '2 yr. ago');
+  // a clock that went back a little is "now"; nonsense gives nothing
+  assert.equal(en(-20e3), 'now');
+  assert.equal(en(-10 * min), ''); assert.equal(C.ago(undefined, now, 'en'), ''); assert.equal(C.ago(NaN, now, 'en'), '');
+  assert.equal(C.ago(now - 2 * min, now, 'not a language!'), '');
+  // every UI language gives something for every step
+  for (const lang of ['ar', 'be', 'bn', 'de', 'es', 'fa', 'fil', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'mr', 'pa', 'pt', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh']) {
+    for (const ms of [0, 2 * min, 3 * h, 2 * d, 60 * d, 800 * d]) assert.ok(C.ago(now - ms, now, lang).length > 0, `${lang} ${ms}`);
+  }
 });

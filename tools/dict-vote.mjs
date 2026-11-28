@@ -146,7 +146,8 @@ function ruRows() {
   return out;
 }
 
-// The settled translations go into the dictionaries: the column of the language, in the rows of the Russian word
+// The settled translations go into the dictionaries: the column of the language, in the rows of the Russian word.
+// Only empty cells are filled: what is already in the dictionaries was put there by an editor, or checked by one
 function assemble(only) {
   const cells = readAll(), known = ruWords(cells);
   for (const lang of only && only.length ? only : LANGS) {
@@ -154,7 +155,7 @@ function assemble(only) {
     for (const f of (existsSync(D('final')) ? readdirSync(D('final')) : []).filter(f => f.startsWith(lang + '.')).sort()) {
       for (const [ru, v] of tsvMap(D(`final/${f}`))) if (known.has(ru) && valid(lang, v)) map.set(ru, v);
     }
-    for (const rows of cells.values()) for (const r of rows) if (r.ru && map.has(r.ru)) r.t[lang] = isNone(map.get(r.ru)) ? NONE : map.get(r.ru);
+    for (const rows of cells.values()) for (const r of rows) if (r.ru && !r.t[lang] && map.has(r.ru)) r.t[lang] = isNone(map.get(r.ru)) ? NONE : map.get(r.ru);
   }
   writeAll(cells);
   status();

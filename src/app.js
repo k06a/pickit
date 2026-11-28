@@ -26,19 +26,43 @@ const roundSub = g => (g && g.round > 1 ? `${t('roundSub', { n: g.round })} · $
 // The double signal is drawn as two overlapping bells so it never looks like the single one
 const BELL2 = '<span class="b2"><i>\u{1F514}</i><i>\u{1F514}</i></span>';
 
-// ---------- dictionaries: one compressed column per language, unpacked on first use ----------
+// ---------- dictionaries: one compressed block per theme, unpacked on first use ----------
+// The blocks come after the code, in the order of the decks screen, so the game runs while the page is still
+// loading: a theme can be used as soon as its block has arrived (Dict.ready). A word has a number, its place among
+// all the words in the order of the blocks.
 const Dict = {
-  cells: new Map(), langs: DICT_INDEX.langs, cols: {}, total: 0,
-  col(lang) {
-    if (!(lang in this.cols)) {
-      const el = document.getElementById('dz-' + lang);
-      this.cols[lang] = el ? new TextDecoder().decode(inflateRaw(base64ToBytes(el.textContent.trim()))).split('\n') : null;
-    }
-    return this.cols[lang];
+  cells: new Map(), themes: new Map(), order: [], langs: DICT_INDEX.langs, total: 0, arrived: 0,
+  // the block of a theme is in the page, whole: the parser has moved on to what follows it, or has finished
+  here(th) {
+    if (th.here) return true;
+    const el = document.getElementById('dz-t-' + th.id);
+    if (el && (el.nextElementSibling || document.readyState !== 'loading')) th.here = true;
+    return !!th.here;
   },
-  text(lang, i) { const c = this.col(lang); return (c && c[i]) || ''; },
+  ready(cell) { const c = this.cells.get(cell); return !!c && this.here(c.theme); },
+  // how many themes have arrived, of how many
+  progress() { let n = 0; for (const th of this.order) if (this.here(th)) n++; return { n, of: this.order.length }; },
+  done() { const p = this.progress(); return p.n === p.of; },
+  // the words of a theme language by language, or null while its block is on the way
+  data(th) {
+    if (!th.data && this.here(th)) {
+      const text = new TextDecoder().decode(inflateRaw(base64ToBytes(document.getElementById('dz-t-' + th.id).textContent.trim())));
+      th.data = themeColumns(text, DICT_INDEX.cols, th.n);
+    }
+    return th.data || null;
+  },
+  text(lang, i) {
+    const th = this.order.find(x => i >= x.start && i < x.start + x.n), d = th && this.data(th);
+    return (d && d[lang] && d[lang][i - th.start]) || '';
+  },
 };
-for (const [id, n] of DICT_INDEX.cells) { Dict.cells.set(id, { start: Dict.total, n }); Dict.total += n; }
+for (const [id, n] of DICT_INDEX.cells) {
+  const tid = id.split('.')[0];
+  let th = Dict.themes.get(tid);
+  if (!th) { th = { id: tid, start: Dict.total, n: 0, here: false, data: null }; Dict.themes.set(tid, th); Dict.order.push(th); }
+  Dict.cells.set(id, { theme: th, start: Dict.total, n });
+  th.n += n; Dict.total += n;
+}
 // Custom dictionaries: words taken from a text file the player loads, kept on this phone. Their words are shown in
 // one language only (whatever the file is written in — it is not guessed), so they are an exception to the card
 // languages. A deck id "my:<id>"; in the grid they get a box in the 25+ column only.
@@ -234,26 +258,27 @@ function dupIndexes(names) {
 // (yet, or at all) is simply left out, so a language can be played while its translation is still growing
 const cardLangs = () => (S.setup && S.setup.wordLangs) || [];
 function pool(sel, langs) {
-  const ru = Dict.col('ru'), en = Dict.col('en'), seen = new Set(), out = [];
-  const cols = (langs || cardLangs()).map(l => Dict.col(l)).filter(Boolean); // Russian too: some concepts have no Russian word
+  const seen = new Set(), out = [];
+  const need = (langs || cardLangs()).filter(l => Dict.langs.includes(l)); // Russian too: some concepts have no Russian word
   for (const id of sel) {
     if (String(id).startsWith(MY)) {
       const d = customOf(id);
       for (const w of (d ? d.words : [])) { const k = '~' + w.toLocaleLowerCase(); if (!seen.has(k)) { seen.add(k); out.push({ k, c: id, own: w }); } }
       continue;
     }
-    const c = Dict.cells.get(id);
-    if (!c) continue;
-    for (let i = c.start; i < c.start + c.n; i++) {
-      const k = wordKey(ru[i] || '') || (en[i] ? '=' + en[i].toLowerCase() : ''); // a concept without Russian: keyed by its English
-      if (k && !seen.has(k) && cols.every(col => col[i])) { seen.add(k); out.push({ i, k, c: id }); }
+    const c = Dict.cells.get(id), d = c && Dict.data(c.theme);
+    if (!d) continue; // no such deck, or its theme is still on the way
+    const ru = d.ru, en = d.en, cols = need.map(l => d[l]);
+    for (let i = c.start, j = c.start - c.theme.start; i < c.start + c.n; i++, j++) {
+      const k = wordKey(ru[j] || '') || (en[j] ? '=' + en[j].toLowerCase() : ''); // a concept without Russian: keyed by its English
+      if (k && !seen.has(k) && cols.every(col => col[j])) { seen.add(k); out.push({ i, k, c: id }); }
     }
   }
   return out;
 }
 let poolCache = { key: '', size: 0 };
 function poolSize(sel, langs) {
-  const key = sel.slice().sort().join(',') + '|' + (langs || cardLangs()).join(',');
+  const key = sel.slice().sort().join(',') + '|' + (langs || cardLangs()).join(',') + '|' + Dict.progress().n;
   if (poolCache.key !== key) poolCache = { key, size: pool(sel, langs).length };
   return poolCache.size;
 }
@@ -493,6 +518,7 @@ const SP = '<span class="sp"></span>';
 function top(left, title, sub) {
   return `<div class="top"><div class="tl">${left}</div><div class="tt"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</div><div class="tr2">${langBtn()}${soundBtn()}</div></div>`;
 }
+const TICKS = 3; // three ticks before the bell and before the double bell: the last seconds of both parts of a turn
 // The turn ribbon: explain part, 🔔, answer-only part, double bell; the cursor shows "we are here"
 function ribbon(mainS, extraS, pos, opts) {
   const o = opts || {}, total = mainS + extraS, p = Math.min(1, Math.max(0, pos / total)) * 100;
@@ -515,12 +541,13 @@ function flowCaps(mainS, extraS, face) {
 const flow = (mainS, extraS) => `<div class="flow" id="flow">${ribbon(mainS, extraS, 0, { nocur: true })}${flowCaps(mainS, extraS)}</div>`;
 // The hat upside down with the words of the hat sticking out of it as paper slips; the count is written on it
 function hatOfWords(n) {
-  const k = Math.min(n, 24), rnd = i => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+  const ROOT = 127, k = Math.min(n, 24), rnd = i => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
   let slips = '';
   for (let i = 0; i < k; i++) {
     const f = k === 1 ? 0.5 : i / (k - 1), x = 100 + (f - 0.5) * 66 + (rnd(i) - 0.5) * 6;
-    const a = (f - 0.5) * 78 + (rnd(i + 50) - 0.5) * 12, len = 50 + rnd(i + 99) * 34;
-    slips += `<rect x="${(x - 5).toFixed(1)}" y="${(118 - len).toFixed(1)}" width="10" height="${len.toFixed(1)}" rx="2.5" transform="rotate(${a.toFixed(1)} ${x.toFixed(1)} 118)"/>`;
+    const a = (f - 0.5) * 78 + (rnd(i + 50) - 0.5) * 12, len = 58 + rnd(i + 99) * 34;
+    // the slips stand inside the hat: their roots are below the near edge of the opening, which is drawn over them
+    slips += `<rect x="${(x - 5).toFixed(1)}" y="${(ROOT - len).toFixed(1)}" width="10" height="${len.toFixed(1)}" rx="2.5" transform="rotate(${a.toFixed(1)} ${x.toFixed(1)} ${ROOT})"/>`;
   }
   const fs = String(n).length > 2 ? 30 : 38;
   return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(t('inHat', { n }))}">`
@@ -679,10 +706,11 @@ const SCREENS = {
     const item = (kind, id, cls, act, title, sub) => `<div class="swipe" data-k="${esc(safeKey(`s:${kind}:${id}`))}" data-kind="${kind}" data-id="${esc(id)}"><div class="swipe-bg" aria-hidden="true">${emo(E.TRASH)}${t('delete')}</div>`
       + `<button class="btn sv ${cls}" data-act="${act}" data-id="${esc(id)}"><b>${title}</b><small>${esc(sub)}</small></button>`
       + `<button class="del" data-act="del-save" data-kind="${kind}" data-id="${esc(id)}" aria-label="${esc(t('deleteLabel'))}">✕</button></div>`;
+    const when = x => { const a = x.savedAt ? ago(x.savedAt, Date.now(), S.ui.lang) : ''; return a ? a + ' · ' : ''; }; // "2 days ago · …"
     const items = games.map(g => item('game', g.id, 'go', 'continue', t('continueItem'),
-      t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g), names: g.players.map(p => p.name).join(', ') })))
+      when(g) + t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g), names: g.players.map(p => p.name).join(', ') })))
       .concat(setups.map(s => item('setup', s.id, '', 'repeat', t('repeatItem'),
-        t('setupSub', { d: pl(s.sel.map(migrateCell).filter(hasCell).length, 'dictForms'), w: s.words, names: normalizedNames(s.names).join(', ') }))));
+        when(s) + t('setupSub', { d: pl(s.sel.map(migrateCell).filter(hasCell).length, 'dictForms'), w: s.words, names: normalizedNames(s.names).join(', ') }))));
     const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves ${items.length > 2 ? 'more' : ''}" data-kl="saves">${items.join('')}</div>` : '';
     const toast = S.undo ? `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>` : '';
     return `<div class="scr start">
@@ -723,20 +751,21 @@ const SCREENS = {
       const themes = THEMES.themes.filter(th => th.group === gr.id && cols.some(a => hasCell(th.id + '.' + a)));
       if (!themes.length) return '';
       const rows = themes.map((th, i) => {
+        const wait = themeHere(th.id) ? '' : ' disabled'; // its words are still on the way: the boxes wake up when they arrive
         const cells = cols.map(a => {
           const id = th.id + '.' + a;
           if (!hasCell(id)) return '<span class="bx none"></span>';
-          return `<button class="bx ${sel.has(id) ? 'on' : ''}" data-act="cell" data-id="${id}" aria-label="${esc(themeName(th))} ${a}+"></button>`;
+          return `<button class="bx ${sel.has(id) ? 'on' : ''}" data-act="cell" data-id="${id}" aria-label="${esc(themeName(th))} ${a}+"${wait}></button>`;
         }).join('');
-        return `<div class="gr tree ${i === themes.length - 1 ? 'last' : ''}"><button class="th" data-act="row" data-theme="${th.id}">${emo(th.emoji)}<span class="tn">${esc(themeName(th))}</span></button>${cells}</div>`;
+        return `<div class="gr tree ${i === themes.length - 1 ? 'last' : ''}${wait ? ' wait' : ''}" data-th="${th.id}"><button class="th" data-act="row" data-theme="${th.id}"${wait}>${emo(th.emoji)}<span class="tn">${esc(themeName(th))}</span></button>${cells}</div>`;
       }).join('');
       // a box per age in the group's own row: all the topics of the group in that column at once
       const boxes = cols.map(a => {
         const ids = themes.map(th => th.id + '.' + a).filter(hasCell);
         if (!ids.length) return '<span class="bx none"></span>';
-        return `<button class="bx ${ids.every(id => sel.has(id)) ? 'on' : ''}" data-act="gcol" data-group="${gr.id}" data-age="${a}" aria-label="${esc(groupName(gr))} ${a}+"></button>`;
+        return `<button class="bx ${ids.every(id => sel.has(id)) ? 'on' : ''}" data-act="gcol" data-group="${gr.id}" data-age="${a}" aria-label="${esc(groupName(gr))} ${a}+"${ids.some(id => Dict.ready(id)) ? '' : ' disabled'}></button>`;
       }).join('');
-      return `<div class="grp"><div class="gr gh"><button class="th" data-act="group" data-group="${gr.id}">${emo(gr.emoji)}<span class="tn">${esc(groupName(gr))}</span></button>${boxes}</div>${rows}</div>`;
+      return `<div class="grp"><div class="gr gh"><button class="th" data-act="group" data-group="${gr.id}"${themes.some(th => themeHere(th.id)) ? '' : ' disabled'}>${emo(gr.emoji)}<span class="tn">${esc(groupName(gr))}</span></button>${boxes}</div>${rows}</div>`;
     }).join('');
     const myCol = cols.includes(25) ? 25 : cols[cols.length - 1];
     const mine = customDicts().map((d, i, all) => {
@@ -752,22 +781,15 @@ const SCREENS = {
     const myGroup = `<div class="grp"><div class="gr gh"><span class="th">${emo('📂')}<span class="tn">${t('customGroup')}</span></span></div>${mine}`
       + `<div class="gr up"><button class="link" data-act="upload-dict">＋ ${t('uploadDict')}</button>${S.custErr ? `<span class="err">${t('customEmpty')}</span>` : ''}</div></div>`
       + '<input type="file" id="dictfile" accept=".txt,.csv,.tsv,.md,.json,text/plain" hidden>';
-    // the summary of the choice sits next to the "next" button: topics, ages, words (a custom dictionary counts as 25+)
-    const ids = S.setup.sel.filter(hasCell);
-    const topics = new Set(ids.map(id => id.split('.')[0])).size;
-    const ages = [...new Set(ids.map(id => (String(id).startsWith(MY) ? 25 : +id.split('.')[1])))].sort((a, b) => a - b).map(a => a + '+').join(' ');
-    const summary = ids.length ? t('dictsFoot', { t: pl(topics, 'topicForms'), a: ages, w: pl(poolSize(ids), 'wordForms') }) : t('noneSelected');
     return `<div class="scr" style="--ages:${cols.length}">
       ${top(iconBtn('go', BACK, t('back'), 'players'), t('dictsTitle'), t('step', { a: 2 }))}
       <div class="body dbody">${head}<div class="dgrid">${groups}${myGroup}</div></div>
-      <div class="foot">
-        <div class="sum" id="dsel"><span>${summary}</span>${ids.length ? `<button class="link" data-act="clear">${t('clear')}</button>` : ''}</div>
-        <button class="btn ink" data-act="go" data-v="settings" ${ids.length ? '' : 'disabled'}>${ids.length ? t('nextSettings') : t('needDict')}</button>
-      </div>
+      <div class="foot" id="dfoot">${dictsFoot()}</div>
     </div>`;
   },
 
   settings() {
+    const waiting = decksOnTheWay(S.setup.sel);
     const st = S.setup;
     const size = poolSize(st.sel, st.wordLangs);
     const chips = (key) => {
@@ -795,45 +817,49 @@ const SCREENS = {
         ${chips('explain')}
         <div class="lbl"><span class="dot o"></span>${emo(E.BELL)}${t('extraTime')}</div>
         ${chips('extra')}
-        <button class="chip tgl ${st.skips ? 'on' : ''}" data-act="skips" aria-pressed="${!!st.skips}"><span class="box">${st.skips ? '✓' : ''}</span>⏭ ${t('allowSkip')}</button>
+        <button class="chip tgl ${st.skips ? 'on' : ''}" data-act="skips" aria-pressed="${!!st.skips}"><span class="box">${st.skips ? '✓' : ''}</span><span>⏭ ${t('skipOpt')}: <bdi>−1</bdi> ${emo(E.SPEAK)}</span></button>
         <div class="gap"></div>
         <div class="lbl">${t('flowTitle')}</div>
         ${flow(st.explain, st.extra)}
       </div>
-      <div class="foot"><div class="cons" id="cons">${estimate(st)}</div><button class="btn ink" data-act="start-game" ${size ? '' : 'disabled'}>${t('startGame')}</button></div>
+      <div class="foot">${waiting ? loadBar() : ''}<div class="cons" id="cons">${estimate(st)}</div><button class="btn ink" data-act="start-game" ${size && !waiting ? '' : 'disabled'}>${t('startGame')}</button></div>
     </div>`;
   },
 
+  // The four screens of a turn — handing the phone over, the turn, the pause, the end of the turn — share one frame:
+  // the title, the time band, the two players, the main area, one line of state and the main button, always in the
+  // same places and sizes. What changes is the colour and what the main area holds; lesser actions live inside
+  // the main area, never next to the main button.
   handoff() {
     const g = S.game, P = g.players, { e, g: gu } = pairFor(g, g.t);
-    // who explains and who guesses stand on both sides of the hat; the bar is the turn ahead, with who may speak when
-    const side = (cls, icon, name, motto) => `<div class="side ${cls}">${emo(icon)}<b class="nm">${esc(name)}</b><small>${esc(motto)}</small></div>`;
-    return `<div class="scr dark handoff">
+    const less = S.skipUndo ? `<div class="toast" role="status"><span>${t('skipped', { name: esc(S.skipUndo.name) })}</span><button data-act="unskip">${t('undo')}</button></div>`
+      : `<button class="link mut" data-act="skip-turn">${t('skipTurn')}</button>`;
+    return `<div class="scr turn dark handoff">
       ${top(iconBtn('back-setup', BACK, t('back')), t('turn', { n: turnNo(g) }), roundSub(g))}
-      ${band('grey legend', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), ribbon(g.explainSec, g.extraSec, 0) + flowCaps(g.explainSec, g.extraSec, exE(g)))}
-      <p class="over">${emo(E.PHONE)}${t('phoneTo')} <b>${esc(up(P[e].name))}</b></p>
-      <div class="duo">${side('ex', exE(g), P[e].name, t('pickIt'))}<div class="spot"><div class="circle">${hatOfWords(g.hat.length)}</div></div>${side('gu', E.HAND, P[gu].name, t('getIt'))}</div>
+      ${band('grey legend', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), ribbon(g.explainSec, g.extraSec, 0))}
+      ${roles(role('nx ex', exE(g), P[e].name, t('pickIt')), role('wait gu', E.HAND, P[gu].name, t('getIt')))}
+      <div class="stage">${flowCaps(g.explainSec, g.extraSec, exE(g))}<p class="over">${emo(E.PHONE)}${t('phoneTo')} <b>${esc(up(P[e].name))}</b></p><div class="circle">${hatOfWords(g.hat.length)}</div>${less}</div>
       <p class="ruleline">${emo(g.mode && g.mode !== 'words' ? exE(g) : E.NO)} ${t(modeOf(g).rule)}</p>
-      <button class="btn gold" data-act="start-turn">${esc(t('imStart', { name: up(P[e].name) }))}</button>
-      ${S.skipUndo ? `<div class="toast" role="status"><span>${t('skipped', { name: esc(S.skipUndo.name) })}</span><button data-act="unskip">${t('undo')}</button></div>`
-        : `<button class="link mut" data-act="skip-turn">${t('skipTurn')}</button>`}
+      <div class="actions"><button class="btn gold" data-act="start-turn">${esc(t('imStart', { name: up(P[e].name) }))}</button></div>
     </div>`;
   },
 
   turn() {
     const g = S.game, tr = g.turn, P = g.players, ex = P[tr.e].name, gu = P[tr.g].name, langs = gameLangs(g);
     const now = Date.now(), ph = phaseOf(g, now), pos = elapsed(tr, now) / 1000;
+    const guessed = tr.log.filter(r => r.ok).length;
     if (tr.paused) {
-      const note = S.autoPause ? `<p class="ruleline">${t(S.autoPause === 'back' ? 'autoBack' : 'autoHidden')}</p>` : '';
+      const state = S.autoPause ? `<p class="ruleline">${t(S.autoPause === 'back' ? 'autoBack' : 'autoHidden')}</p>`
+        : `<div class="meta"><span>${t('guessedN', { n: guessed })}</span>${hatMeta(g.hat.length)}</div>`;
       return `<div class="scr turn dark paused">
         ${top(SP, t('turn', { n: tr.no }), roundSub(g))}
         ${band('grey', E.PAUSE, t('paused'), untilNext(g, ph), ribbon(g.explainSec, g.extraSec, pos))}
-        <p class="answer">${t('resumeTo')} ${emo(exE(g))} <b>${esc(up(ex))}</b> → ${emo(E.HAND)} <b>${esc(up(gu))}</b></p>
-        ${note}
-        <div class="wordcard closed">${HAT()}<p>${t('wordHidden')}</p></div>
-        <div class="acts"><button class="btn gold" data-act="resume">${t('resumeTurn')}</button>
-        <div class="pair"><button class="btn sm ghost" data-act="end-turn">${t('endTurn')}</button><button class="btn sm ghost" data-act="end-game">${t('endGame')}</button></div>
-        <button class="link" data-act="go" data-v="start">${t('toMenu')}</button></div>
+        ${roles(role('wait', exE(g), ex, t(modeOf(g).st)), role('wait', E.HAND, gu, t('answers')))}
+        <div class="wordcard closed">${HAT()}<p>${t('wordHidden')}</p>
+          <div class="less"><div class="pair"><button class="btn sm ghost" data-act="end-turn">${t('endTurn')}</button><button class="btn sm ghost" data-act="end-game">${t('endGame')}</button></div>
+          <button class="link" data-act="ask-leave">${t('toMenu')}</button></div></div>
+        ${state}
+        <div class="actions"><button class="btn gold" data-act="resume">${t('resumeTurn')}</button></div>
       </div>`;
     }
     const key = phaseKey(g, ph);
@@ -843,7 +869,6 @@ const SCREENS = {
     S.popWord = tr.word;
     const flash = S.flash ? 'flash' : '';
     S.flash = false;
-    const guessed = tr.log.filter(r => r.ok).length;
     if (ph.phase === 'main') {
       const hurry = key === 'main-h';
       return `<div class="scr turn">
@@ -883,19 +908,17 @@ const SCREENS = {
       : `<button class="row" data-act="toggle" data-i="${i}"><span>${wordLine(g, g.words[r.w])}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.ok ? t('okPill') : t('backPill')}</span></button>`).join('');
     // Who is next is not shown here: this screen may still show the last word, so it must not be handed on.
     // The next screen (the handoff) says who takes the phone.
-    const next = hatN === 0 ? `<p class="next"><b>${t('hatEmpty')}</b></p>` : '';
     const btn = hatN === 0 ? `<button class="btn ink" data-act="confirm">${t('toResults')}</button>`
       : `<button class="btn ink" data-act="confirm">${esc(up(t('endTurn')))}<small>${t('leftInHat', { n: hatN })}</small></button>`;
-    return `<div class="scr">
+    const state = hatN === 0 ? `<p class="next"><b>${t('hatEmpty')}</b></p>` : `<p class="fnote">${rows ? t('fixHint') : ''}</p>`;
+    return `<div class="scr turn done">
       ${top(SP, t('summaryTitle', { n: tr.no }), roundSub(g))}
-      ${band('ink', E.DONE, t('turnOver'))}
+      ${band('ink', E.DONE, t('turnOver'), '', ribbon(g.explainSec, g.extraSec, g.explainSec + g.extraSec, { stop: true, nocur: true }))}
       ${roles(`<div class="role pts">${emo(exE(g))}<div><div class="nm">${esc(P[tr.e].name)}</div><div class="st">${ok - sk < 0 ? '−' + (sk - ok) : '+' + (ok - sk)}</div></div></div>`,
               `<div class="role pts">${emo(E.HAND)}<div><div class="nm">${esc(P[tr.g].name)}</div><div class="st">+${ok}</div></div></div>`)}
-      <div class="body">
-        ${rows ? `<div class="list">${rows}</div><p class="fnote">${t('fixHint')}</p>` : `<p class="fnote">${t('noWords')}</p>`}
-        ${next}
-      </div>
-      <div class="foot">${btn}</div>
+      <div class="stage words">${rows ? `<div class="list">${rows}</div>` : `<p class="fnote">${t('noWords')}</p>`}</div>
+      ${state}
+      <div class="actions">${btn}</div>
     </div>`;
   },
 
@@ -995,6 +1018,57 @@ const SCREENS = {
   },
 };
 
+// ---------- dictionaries that are still loading ----------
+const themeHere = id => { const th = Dict.themes.get(id); return !!th && Dict.here(th); };
+// some of the chosen decks have not arrived yet
+const decksOnTheWay = sel => sel.some(id => !String(id).startsWith(MY) && hasCell(id) && !Dict.ready(id));
+// how much of the dictionaries has arrived: a bar with a count, shown only while they load
+function loadBar() {
+  const p = Dict.progress();
+  if (p.n === p.of) return '';
+  return `<div class="dload" id="dload" role="progressbar" aria-valuemin="0" aria-valuemax="${p.of}" aria-valuenow="${p.n}"><span class="bar"><i style="width:${Math.round(p.n / p.of * 100)}%"></i></span><b>${emo(E.HAT)} ${p.n} / ${p.of}</b></div>`;
+}
+// the foot of the decks screen: the loading bar, the summary of the choice (topics, ages, words; a custom
+// dictionary counts as 25+) and "next"
+function dictsFoot() {
+  const ids = S.setup.sel.filter(hasCell);
+  const topics = new Set(ids.map(id => id.split('.')[0])).size;
+  const ages = [...new Set(ids.map(id => (String(id).startsWith(MY) ? 25 : +id.split('.')[1])))].sort((a, b) => a - b).map(a => a + '+').join(' ');
+  // what is chosen, piece by piece, and the way to drop it all, in one framed row
+  const chosen = ids.length
+    ? `<div class="dsel" id="dsel"><div class="stats"><span class="st">${emo(E.BOOKS)}${pl(topics, 'topicForms')}</span><span class="st ages">${ages}</span><span class="st">${emo(E.HAT)}${pl(poolSize(ids), 'wordForms')}</span></div><button class="clr" data-act="clear">✕ ${t('clear')}</button></div>`
+    : `<div class="dsel none" id="dsel">${t('noneSelected')}</div>`;
+  return `${loadBar()}${chosen}
+        <button class="btn ink" data-act="go" data-v="settings" ${ids.length ? '' : 'disabled'}>${ids.length ? t('nextSettings') : t('needDict')}</button>`;
+}
+// A theme has arrived. The decks screen wakes its boxes up in place (a redraw would stop the scrolling under the
+// finger); the settings screen is redrawn: the number of words and the start button depend on it.
+let arrivedSeen = -1;
+function dictsArrived() {
+  const n = Dict.progress().n;
+  if (n === arrivedSeen) return;
+  arrivedSeen = n;
+  if (S.sheet) return; // an open sheet is redrawn when it closes
+  if (S.screen === 'settings') return render();
+  if (S.screen !== 'dicts' || root.dataset.screen !== 'dicts') return;
+  for (const row of root.querySelectorAll('.gr.tree.wait')) {
+    if (!themeHere(row.dataset.th)) continue;
+    row.classList.remove('wait');
+    row.querySelectorAll('button').forEach(b => { b.disabled = false; });
+  }
+  for (const b of root.querySelectorAll('.gr.gh button[disabled]')) {
+    const themes = THEMES.themes.filter(th => th.group === b.dataset.group);
+    if (themes.some(th => themeHere(th.id))) b.disabled = false;
+  }
+  const foot = root.querySelector('#dfoot');
+  if (foot) foot.innerHTML = dictsFoot();
+}
+if (document.readyState === 'loading') {
+  const seen = new MutationObserver(dictsArrived);
+  seen.observe(document.body, { childList: true });
+  document.addEventListener('DOMContentLoaded', () => { seen.disconnect(); dictsArrived(); });
+}
+
 // One row of the player list; the last empty row shows "+" instead of a number
 function playerRow(n, i, total, bad, key) {
   const trailing = i === total - 1 && !n.trim();
@@ -1033,6 +1107,9 @@ function sheetHtml() {
     <button class="btn ink" data-act="sheet-close">${t('backToGame')}</button>`;
   else if (sh.type === 'end') inner = `<h3>${t('confirmEnd')}</h3>
     <button class="btn ink" data-act="end-yes">${t('endYes')}</button>
+    <button class="btn ghost" data-act="sheet-close">${t('backToGame')}</button>`;
+  else if (sh.type === 'leave') inner = `<h3>${t('leaveQ')}</h3>
+    <button class="btn ink" data-act="leave-yes">${t('toMenu')}</button>
     <button class="btn ghost" data-act="sheet-close">${t('backToGame')}</button>`;
   else if (sh.type === 'delplayer') inner = `<h3>${esc(t('deleteQ', { name: sh.name }))}</h3><p class="fnote">${t('deleteSub')}</p>
     <button class="btn red" data-act="del-player-yes">${t('deleteYes')}</button>
@@ -1270,9 +1347,9 @@ function loop() {
   const cur = document.getElementById('cur'), past = document.getElementById('past');
   if (cur) cur.style.left = p;
   if (past) past.style.width = p;
-  if (ph.phase === 'main' || ph.phase === 'extra') { // the last 5 seconds of both parts tick (the extra ones lower)
+  if (ph.phase === 'main' || ph.phase === 'extra') { // the last seconds of both parts tick (the extra ones lower)
     const s = Math.ceil(ph.left / 1000), k = ph.phase + s;
-    if (s >= 1 && s <= 5 && k !== tickSec) { tickSec = k; Snd.tick(ph.phase === 'extra'); }
+    if (s >= 1 && s <= TICKS && k !== tickSec) { tickSec = k; Snd.tick(ph.phase === 'extra'); }
   }
   timer = setTimeout(loop, 100);
 }
@@ -1410,6 +1487,7 @@ function startGame() {
   const filled = filledNames(st.names);
   const names = normalizedNames(st.names);
   if (dupIndexes(names).size || filled.length < LIMITS.minPlayers) { go('players'); return; } // one player is not a game
+  if (decksOnTheWay(st.sel)) { render(); return; } // the chosen dictionaries are still loading
   const picked = pool(st.sel, st.wordLangs);
   if (!picked.length) { go('dicts'); return; }
   const recent = Store.get('recent', []);
@@ -1545,6 +1623,9 @@ const ACTIONS = {
     render();
   },
   'sheet-close': () => { S.sheet = null; render(); },
+  // leaving a paused turn for the main menu asks first: the link sits right under the buttons of the turn
+  'ask-leave': () => openSheet({ type: 'leave' }),
+  'leave-yes': () => { S.sheet = null; saveGame(); go('start'); },
   go: d => go(d.v),
   new: () => { S.setup = freshSetup(); go('players'); },
   // "Play again": the same setup, prefilled, to adjust and start. From the results screen it is the setup
@@ -1608,7 +1689,7 @@ const ACTIONS = {
     if (!S.demo) Store.set('names', rememberNames(nameMemory(), S.setup.names));
     go('dicts');
   },
-  cell: d => { const s = new Set(S.setup.sel); s.has(d.id) ? s.delete(d.id) : s.add(d.id); S.setup.sel = [...s]; render(); },
+  cell: d => { if (!String(d.id).startsWith(MY) && !Dict.ready(d.id)) return; const s = new Set(S.setup.sel); s.has(d.id) ? s.delete(d.id) : s.add(d.id); S.setup.sel = [...s]; render(); },
   row: d => toggleMany(AGES.map(a => d.theme + '.' + a)),
   col: d => toggleMany(THEMES.themes.map(th => th.id + '.' + d.age)),
   gcol: d => toggleMany(THEMES.themes.filter(th => th.group === d.group).map(th => th.id + '.' + d.age)),
@@ -1725,7 +1806,7 @@ const ACTIONS = {
   },
 };
 function toggleMany(ids) {
-  const avail = ids.filter(hasCell);
+  const avail = ids.filter(id => hasCell(id) && (String(id).startsWith(MY) || Dict.ready(id))); // what has arrived
   const s = new Set(S.setup.sel);
   const allOn = avail.every(id => s.has(id));
   avail.forEach(id => (allOn ? s.delete(id) : s.add(id)));
@@ -1734,7 +1815,7 @@ function toggleMany(ids) {
 }
 
 // ---------- events ----------
-const PRESSABLE = '.btn,.ic,.chip,.mode,.ptag,.bx,.th,.agecol,.row,.x,.link,.ntag .tx,.ntag .xx,.del,.toast button,.lrow';
+const PRESSABLE = '.clr,.btn,.ic,.chip,.mode,.ptag,.bx,.th,.agecol,.row,.x,.link,.ntag .tx,.ntag .xx,.del,.toast button,.lrow';
 let pressed = null;
 root.addEventListener('pointerdown', e => {
   const el = e.target.closest(PRESSABLE);
@@ -1849,7 +1930,10 @@ window.addEventListener('pagehide', saveGame);
   const nojs = document.getElementById('nojs');
   if (nojs) nojs.remove();
   const demo = /[#&]demo=(\w+)/.exec(location.hash);
-  if (demo) return Demo(demo[1]);
+  if (demo) { // the demo screens draw words from every theme: they wait for the whole page
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => Demo(demo[1])); else Demo(demo[1]);
+    return;
+  }
   migrateSaves();
   migrateLog();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
@@ -1883,9 +1967,8 @@ function Demo(which) {
   if (lang && TEXT[lang[1]]) S.ui.lang = lang[1];
   const wl = /[#&]wl=([\w,]+)/.exec(location.hash);
   const all = pool([...Dict.cells.keys()], []);
-  const ru = Dict.col('ru');
   const pick = ['вулкан', 'лабиринт', 'изобретатель', 'секрет', 'компромисс', 'парадокс'];
-  const pickedIdx = pick.map(w => all.find(p => ru[p.i] === w)).filter(Boolean).concat(pickWords(all, 34, [], makeRng(7)));
+  const pickedIdx = pick.map(w => all.find(p => p.k === wordKey(w))).filter(Boolean).concat(pickWords(all, 34, [], makeRng(7)));
   const wordLangs = wl ? wl[1].split(',').filter(l => Dict.langs.includes(l)) : defaultWordLangs();
   const langs = [...new Set(['ru', 'en', ...wordLangs])];
   const words = pickedIdx.map(p => ({ k: p.k, t: Object.fromEntries(langs.map(l => [l, Dict.text(l, p.i)])) }));
@@ -1901,7 +1984,7 @@ function Demo(which) {
   const setupC = normalizeSetup({ names: isRu ? ['Бабушка', 'Лиза', 'Тимур'] : ['Grandma', 'Lisa', 'Tim'], sel: someCells.slice(0, 6), words: 30 });
   S.demo = {
     names: names.concat(isRu ? ['Бабушка', 'Дядя Ваня', 'Лиза', 'Тимур'] : ['Grandma', 'Uncle Bob', 'Lisa', 'Tim']),
-    games: [], setups: [setupA, setupB, setupC].map(s => Object.assign(s, { id: setupSig(s) })), stats: null,
+    games: [], setups: [setupA, setupB, setupC].map((s, i) => Object.assign(s, { id: setupSig(s), savedAt: now - [2 * 3600e3, 2 * 86400e3, 21 * 86400e3][i] })), stats: null,
     custom: [{ id: 'demo', name: isRu ? 'Слова нашей семьи' : 'Our family words', words: (isRu ? 'дача бабушка самовар баня пирожок' : 'cottage grandma kettle sauna pie').split(' ') }],
   };
   g.setup = setupA;
@@ -1923,7 +2006,7 @@ function Demo(which) {
     }
   };
   switch (which) {
-    case 'start': S.demo.games = [Object.assign({}, g, { savedAt: now })]; S.screen = 'start'; break;
+    case 'start': S.demo.games = [Object.assign({}, g, { savedAt: now - 120e3 })]; S.screen = 'start'; break;
     case 'players': case 'dicts': case 'settings': case 'rules': S.screen = which; break;
     case 'uilang': S.screen = 'start'; S.sheet = { type: 'uilang', q: '' }; break;
     case 'wordlang': S.screen = 'settings'; S.sheet = { type: 'wordlang', q: '' }; break;

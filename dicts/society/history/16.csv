@@ -1,99 +1,102 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-abacus,абак,ábaco,abaque,ábaco,abaco,Abakus,?,?,?,?,?,算盘,そろばん,주판,bàn tính,ลูกคิด,?,?,?,?,?,?,?,?,?,?
-abbey,аббатство,abadía,abbaye,abadia,abbazia,Abtei,?,?,?,?,?,修道院,修道院,수도원,tu viện,อาราม,?,?,?,?,?,?,?,?,?,?
-abbot,настоятель,abad,abbé,abade,abate,Abt,?,?,?,?,?,修道院院长,修道院長,수도원장,trụ trì,เจ้าอาวาส,?,?,?,?,?,?,?,?,?,?
-abolition,?,abolición,abolition,abolição,abolizione,Abschaffung,скасування,адмена,fesih,?,?,废除,廃止,철폐,?,?,إلغاء,نسخ,نسخ,?,?,उन्मूलन,?,?,?,?
-abolitionism,аболиционизм,abolicionismo,abolitionnisme,abolicionismo,abolizionismo,Abolitionismus,?,?,?,?,?,废奴主义,奴隷制廃止論,노예제 폐지론,chủ nghĩa bãi nô,ลัทธิเลิกทาส,?,?,?,?,?,?,?,?,?,?
-absolutism,абсолютизм,absolutismo,absolutisme,absolutismo,assolutismo,Absolutismus,?,?,?,?,?,专制主义,絶対主義,절대주의,chủ nghĩa chuyên chế,สมบูรณาญาสิทธิราชย์,?,?,?,?,?,?,?,?,?,?
-anarchism,анархизм,anarquismo,anarchisme,anarquismo,anarchismo,Anarchismus,?,?,?,?,?,无政府主义,無政府主義,무정부주의,chủ nghĩa vô chính phủ,อนาธิปไตย,?,?,?,?,?,?,?,?,?,?
+abacus,абак,ábaco,abaque,ábaco,abaco,Abakus,абак,?,abaküs,sempoa,abako,算盘,そろばん,주판,bàn tính,ลูกคิด,?,چرتکه,?,?,?,गिनतारा,?,?,?,?
+abbey,аббатство,abadía,abbaye,abadia,abbazia,Abtei,?,абацтва,?,biara,?,修道院,修道院,수도원,tu viện,อาราม,?,?,?,?,?,?,?,?,?,?
+abbot,настоятель,abad,abbé,abade,abate,Abt,настоятель,настаяцель,başrahip,?,?,修道院院长,修道院長,수도원장,trụ trì,เจ้าอาวาส,?,?,?,?,?,?,?,?,?,?
+abolitionism,аболиционизм,abolicionismo,abolitionnisme,abolicionismo,abolizionismo,Abolitionismus,аболіціонізм,абаліцыянізм,?,?,?,废奴主义,奴隷制廃止論,노예제 폐지론,chủ nghĩa bãi nô,ลัทธิเลิกทาส,?,?,?,?,?,?,?,?,?,?
+absolutism,абсолютизм,absolutismo,absolutisme,absolutismo,assolutismo,Absolutismus,абсолютизм,абсалютызм,?,?,?,专制主义,絶対主義,절대주의,chủ nghĩa chuyên chế,สมบูรณาญาสิทธิราชย์,?,?,?,?,?,?,?,?,?,?
+alarm bell,набат,campana de alarma,tocsin,sino de alarme,campana a martello,Sturmglocke,?,набат,?,?,?,警钟,早鐘,경종,chuông báo động,ระฆังเตือนภัย,?,?,?,?,?,?,?,?,?,?
+anarchism,анархизм,anarquismo,anarchisme,anarquismo,anarchismo,Anarchismus,анархізм,анархізм,?,anarkisme,?,无政府主义,無政府主義,무정부주의,chủ nghĩa vô chính phủ,อนาธิปไตย,فوضوية,آنارشیسم,?,?,?,?,?,?,?,?
 annals,анналы,anales,annales,anais,annali,Annalen,?,?,?,?,?,编年史,年代記,연대기,biên niên sử,พงศาวดาร,?,?,?,?,?,?,?,?,?,?
-antiquity,старина,antigüedad,antiquité,antiguidade,antichità,Antike,?,?,?,?,?,古时,昔,옛날,thời xưa,สมัยก่อน,?,?,?,?,?,?,?,?,?,?
-apartheid,апартеид,apartheid,apartheid,apartheid,apartheid,Apartheid,?,?,?,?,?,种族隔离,アパルトヘイト,아파르트헤이트,apartheid,การแบ่งแยกสีผิว,?,?,?,?,?,?,?,?,?,?
-armistice,?,armisticio,armistice,armistício,armistizio,Waffenruhe,?,перамір'е,ateşkes,?,?,停战协定,休戦,휴전,?,?,هدنة,?,?,?,অস্ত্রবিরতি,?,युद्धविराम,?,போர்நிறுத்தம்,యుద్ధవిరామం
-audience,аудиенция,audiencia,assistance,audiência,pubblico,Publikum,?,?,?,?,?,接见,謁見,알현,yết kiến,การเข้าเฝ้า,جمهور,?,?,?,?,?,?,?,?,?
-autarky,автаркия,autarquía,autarcie,autarquia,autarchia,Autarkie,?,?,?,?,?,自给自足,自給自足,자급자족,tự cung tự cấp,การพึ่งพาตนเอง,?,?,?,?,?,?,?,?,?,?
-autocracy,самодержавие,autocracia,autocratie,autocracia,autocrazia,Autokratie,?,?,?,?,?,专制,専制,전제정치,chế độ chuyên chế,อัตตาธิปไตย,?,?,?,?,?,?,?,?,?,?
-baroness,?,baronesa,baronne,baronesa,baronessa,Baroness,?,?,?,?,?,?,男爵夫人,?,?,?,?,?,?,?,?,?,?,?,?,?
-basilica,базилика,basílica,basilique,basílica,basilica,Basilika,?,?,?,?,?,巴西利卡,バシリカ,바실리카,vương cung thánh đường,บาซิลิกา,?,?,?,?,?,?,?,?,?,?
-bourgeoisie,буржуазия,burguesía,bourgeoisie,burguesia,borghesia,Bürgertum,?,?,?,?,?,资产阶级,ブルジョワジー,부르주아,giai cấp tư sản,กระฎุมพี,?,?,?,?,?,?,?,?,?,?
+antiquity,старина,antigüedad,antiquité,antiguidade,antichità,Antike,старовина,даўніна,?,?,?,古时,昔,옛날,thời xưa,สมัยก่อน,?,?,?,?,?,?,?,?,?,?
+apartheid,апартеид,apartheid,apartheid,apartheid,apartheid,Apartheid,?,апартэід,apartheid,?,?,种族隔离,アパルトヘイト,아파르트헤이트,apartheid,การแบ่งแยกสีผิว,?,?,?,?,?,?,?,?,?,?
+archduke,эрцгерцог,archiduque,archiduc,arquiduque,arciduca,Erzherzog,?,эрцгерцаг,arşidük,?,?,大公,大公,대공,đại công tước,อาร์ชดยุก,?,?,?,?,?,?,?,?,?,?
+aristocrat,аристократ,aristócrata,aristocrate,aristocrata,aristocratico,Aristokrat,аристократ,арыстакрат,aristokrat,bangsawan,aristokrata,贵族,貴族,귀족,?,?,أرستقراطي,اشراف‌زاده,?,mtukufu,অভিজাত,?,उमराव,ਰਈਸ,பிரபு,కులీనుడు
+audience,аудиенция,audiencia,assistance,audiência,pubblico,Publikum,?,аўдыенцыя,?,?,?,接见,謁見,알현,yết kiến,การเข้าเฝ้า,جمهور,?,?,?,?,?,?,?,?,ప్రేక్షకులు
+autarky,автаркия,autarquía,autarcie,autarquia,autarchia,Autarkie,?,аўтаркія,?,?,?,自给自足,自給自足,자급자족,tự cung tự cấp,การพึ่งพาตนเอง,?,?,?,?,?,?,?,?,?,?
+autocracy,самодержавие,autocracia,autocratie,autocracia,autocrazia,Autokratie,автократія,самадзяржаўе,?,?,?,专制,専制,전제정치,chế độ chuyên chế,อัตตาธิปไตย,أوتوقراطية,?,?,?,?,?,?,?,?,?
+baroness,баронесса,baronesa,baronne,baronesa,baronessa,Baroness,?,?,?,?,?,?,男爵夫人,?,?,?,?,?,?,?,?,?,?,?,?,?
+basilica,базилика,basílica,basilique,basílica,basilica,Basilika,базиліка,базіліка,bazilika,?,?,巴西利卡,バシリカ,바실리카,vương cung thánh đường,บาซิลิกา,?,?,?,?,?,?,?,?,?,?
+bourgeoisie,буржуазия,burguesía,bourgeoisie,burguesia,borghesia,Bürgertum,буржуазія,буржуазія,?,?,?,资产阶级,ブルジョワジー,부르주아,giai cấp tư sản,กระฎุมพี,?,?,?,?,?,?,?,?,?,?
 catacomb,?,catacumba,catacombe,catacumba,catacomba,Katakombe,?,?,?,katakomba,?,陵寝,カタコンベ,?,?,?,?,?,?,?,?,?,?,?,?,?
-cavalier,?,galán,?,?,?,Kavalier,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-centralization,централизация,centralización,centralisation,centralização,centralizzazione,Zentralisierung,?,?,?,?,?,中央集权,中央集権,중앙집권,tập trung hóa,การรวมศูนย์อำนาจ,?,?,?,?,?,?,?,?,?,?
-chieftain,?,cacique,?,?,capotribù,?,вождь,правадыр,?,?,?,?,主長,?,?,?,?,?,?,?,?,?,?,?,?,?
+caveman,троглодит,cavernícola,troglodyte,troglodita,cavernicolo,Höhlenmensch,?,трагладыт,?,?,?,穴居人,穴居人,혈거인,người hang động,มนุษย์ถ้ำ,?,?,?,?,?,?,?,?,?,?
+centralization,централизация,centralización,centralisation,centralização,centralizzazione,Zentralisierung,централізація,цэнтралізацыя,?,sentralisasi,?,中央集权,中央集権,중앙집권,tập trung hóa,การรวมศูนย์อำนาจ,?,?,?,?,?,?,?,?,?,?
+chronicle,хроника,crónica,chronique,crónica,cronaca,Chronik,хроніка,хроніка,kronik,babad,kronika,编年史,年代記,연대기,?,?,?,?,تاریخ,?,?,?,?,?,?,?
 cinematograph,синематограф,cinematógrafo,cinématographe,cinematógrafo,cinematografo,Kinematograf,?,?,?,?,?,活动电影机,シネマトグラフ,시네마토그래프,máy chiếu bóng,ซีเนมาโตกราฟ,?,?,?,?,?,?,?,?,?,?
-collaborator,коллаборационист,colaboracionista,collaborateur,colaboracionista,collaborazionista,Kollaborateur,?,?,?,?,?,通敌者,対敵協力者,부역자,kẻ cộng tác với địch,ผู้ร่วมมือกับศัตรู,?,?,?,?,?,?,?,?,?,?
-concubine,наложница,concubina,concubine,concubina,concubina,Konkubine,?,?,?,?,?,妾,側室,첩,vợ lẽ,นางสนม,?,?,?,?,?,?,?,?,?,?
-countess,?,condesa,comtesse,condessa,contessa,Gräfin,?,?,kontes,?,kondesa,?,伯夫人,?,?,เคาน์เตส,?,?,?,?,?,?,?,?,?,?
+collaborator,коллаборационист,colaboracionista,collaborateur,colaboracionista,collaborazionista,Kollaborateur,?,калабарацыяніст,?,?,?,通敌者,対敵協力者,부역자,kẻ cộng tác với địch,ผู้ร่วมมือกับศัตรู,?,?,?,?,?,?,?,?,?,?
+concubine,наложница,concubina,concubine,concubina,concubina,Konkubine,?,наложніца,?,?,?,妾,側室,첩,vợ lẽ,นางสนม,سرية,?,?,suria,?,?,?,?,?,?
+countess,графиня,condesa,comtesse,condessa,contessa,Gräfin,?,графіня,kontes,?,kondesa,?,伯夫人,?,?,เคาน์เตส,?,?,?,?,?,?,?,?,?,?
 czar,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 decline,упадок,decadencia,déclin,declínio,declino,Niedergang,занепад,заняпад,çöküş,kemunduran,?,衰落,衰退,쇠퇴,?,ความเสื่อมถอย,انحطاط,?,زوال,kudorora,অবক্ষয়,पतन,ऱ्हास,ਪਤਨ,வீழ்ச்சி,పతనం
-demagogue,демагог,demagogo,démagogue,demagogo,demagogo,Demagoge,?,?,?,?,?,煽动家,扇動家,선동가,kẻ mị dân,นักปลุกระดม,?,?,?,?,?,?,?,?,?,?
-despot,деспот,déspota,tyran,déspota,tiranno,Despot,?,?,?,?,?,暴君,暴君,폭군,bạo chúa,ทรราช,?,?,?,?,?,?,?,?,?,?
-detente,разрядка,distensión,détente,distensão,distensione,Entspannung,?,?,?,?,?,缓和,緊張緩和,데탕트,hòa hoãn,การผ่อนคลายความตึงเครียด,?,?,?,?,?,?,?,?,?,?
-disgrace,опала,desgracia,disgrâce,desgraça,disgrazia,Ungnade,?,?,?,?,?,失宠,失脚,실각,thất sủng,การตกอับ,?,?,?,?,?,?,?,?,?,?
-dolmen,дольмен,dolmen,dolmen,dolmen,dolmen,Dolmen,?,?,?,?,?,石棚,ドルメン,고인돌,mộ đá,ดอลเมน,?,?,?,?,?,?,?,?,?,?
-earl,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-empress,?,?,impératrice,imperatriz,imperatrice,Kaiserin,?,царыца,imparatoriçe,?,emperatris,女皇,后,여제,?,จักรพรรดินี,إمبراطورة,?,مہارانی,?,সম্রাজ্ঞী,सम्राज्ञी,शासनकर्ती,ਰਾਜੇਸ਼ਵਰੀ,அரசி,చక్రవర్తిని
-eunuch,евнух,eunuco,eunuque,eunuco,eunuco,Eunuch,?,?,?,?,?,太监,宦官,환관,thái giám,ขันที,?,?,?,?,?,?,?,?,?,?
-expansion,экспансия,expansión,expansion,expansão,espansione,Expansion,експансія,экспансія,yayılma,ekspansi,pagpapalawak,扩张,?,확장,?,?,?,?,?,?,?,विस्तार,विस्तार,?,?,?
-expropriation,экспроприация,expropiación,expropriation,expropriação,espropriazione,Enteignung,?,?,?,?,?,征收,収用,수용,tước đoạt,การเวนคืน,?,?,?,?,?,?,?,?,?,?
-fascism,фашизм,fascismo,fascisme,fascismo,fascismo,Faschismus,?,?,?,?,?,法西斯主义,ファシズム,파시즘,chủ nghĩa phát xít,ฟาสซิสต์,?,?,?,?,?,?,?,?,?,?
+demagogue,демагог,demagogo,démagogue,demagogo,demagogo,Demagoge,демагог,дэмагог,demagog,?,?,煽动家,扇動家,선동가,kẻ mị dân,นักปลุกระดม,الدهماوي,?,?,?,?,?,?,?,?,?
+despot,деспот,déspota,tyran,déspota,tiranno,Despot,?,дэспат,?,?,?,暴君,暴君,폭군,bạo chúa,ทรราช,?,جابر,?,?,?,?,?,?,?,?
+detente,разрядка,distensión,détente,distensão,distensione,Entspannung,?,разрадка,?,?,?,缓和,緊張緩和,데탕트,hòa hoãn,การผ่อนคลายความตึงเครียด,?,?,?,?,?,?,?,?,?,?
+disgrace,опала,desgracia,disgrâce,desgraça,disgrazia,Ungnade,ганьба,апала,?,aib,?,失宠,失脚,실각,thất sủng,การตกอับ,عار,?,?,aibu,?,?,?,?,?,?
+dolmen,дольмен,dolmen,dolmen,dolmen,dolmen,Dolmen,?,дальмен,dolmen,?,?,石棚,ドルメン,고인돌,mộ đá,ดอลเมน,?,?,?,?,?,?,?,?,?,?
+earl,?,conde,comte,conde,conte,Graf,?,?,?,?,?,?,伯爵,?,?,?,?,?,?,?,?,?,?,?,?,?
+empress,императрица,?,impératrice,imperatriz,imperatrice,Kaiserin,?,царыца,imparatoriçe,?,emperatris,女皇,后,여제,?,จักรพรรดินี,إمبراطورة,?,مہارانی,?,সম্রাজ্ঞী,सम्राज्ञी,शासनकर्ती,ਰਾਜੇਸ਼ਵਰੀ,அரசி,చక్రవర్తిని
+eunuch,евнух,eunuco,eunuque,eunuco,eunuco,Eunuch,?,еўнух,hadım,?,?,太监,宦官,환관,thái giám,ขันที,?,?,?,?,?,हिजड़ा,?,?,?,?
+expansion,экспансия,expansión,expansion,expansão,espansione,Expansion,експансія,экспансія,yayılma,ekspansi,pagpapalawak,扩张,拡大,확장,?,?,توسع,?,تفصیل,?,?,विस्तार,विस्तार,?,?,?
+expropriation,экспроприация,expropiación,expropriation,expropriação,espropriazione,Enteignung,?,экспрапрыяцыя,istimlak,?,?,征收,収用,수용,tước đoạt,การเวนคืน,?,?,?,?,?,?,?,?,?,?
+fascism,фашизм,fascismo,fascisme,fascismo,fascismo,Faschismus,фашизм,фашызм,faşizm,fasisme,?,法西斯主义,ファシズム,파시즘,chủ nghĩa phát xít,ฟาสซิสต์,فاشية,فاشیسم,?,?,?,फ़ासीवाद,?,?,?,?
 fragmentation,раздробленность,fragmentación,morcellement,fragmentação,frammentazione,Zersplitterung,?,?,?,?,?,割据,分裂,분열,cát cứ,การแตกแยก,?,?,?,?,?,?,?,?,?,?
-geisha,гейша,geisha,geisha,gueixa,geisha,Geisha,?,?,?,?,?,艺伎,芸者,게이샤,geisha,เกอิชา,?,?,?,?,?,?,?,?,?,?
-geopolitics,геополитика,geopolítica,géopolitique,geopolítica,geopolitica,Geopolitik,?,?,?,?,?,地缘政治,地政学,지정학,địa chính trị,ภูมิรัฐศาสตร์,?,?,?,?,?,?,?,?,?,?
-humanism,гуманизм,humanismo,humanisme,humanismo,umanesimo,Humanismus,гуманізм,гуманізм,hümanizm,humanisme,humanismo,人道主义,?,?,chủ nghĩa nhân văn,มนุษยนิยม,?,?,انسان دوستی,utu,মানবতাবাদ,मानवतावाद,मानवतावाद,?,மனிதநேயவாதம்,మానవతావాదం
-imperialism,империализм,imperialismo,impérialisme,imperialismo,imperialismo,Imperialismus,?,?,?,?,?,帝国主义,帝国主義,제국주의,chủ nghĩa đế quốc,จักรวรรดินิยม,?,?,?,?,?,?,?,?,?,?
+geisha,гейша,geisha,geisha,gueixa,geisha,Geisha,гейша,гейша,geyşa,?,?,艺伎,芸者,게이샤,geisha,เกอิชา,غيشا,?,?,geisha,?,?,?,?,?,?
+geopolitics,геополитика,geopolítica,géopolitique,geopolítica,geopolitica,Geopolitik,геополітика,геапалітыка,jeopolitik,?,?,地缘政治,地政学,지정학,địa chính trị,ภูมิรัฐศาสตร์,?,ژئوپلیتیک,?,?,?,?,?,?,?,?
+imperialism,империализм,imperialismo,impérialisme,imperialismo,imperialismo,Imperialismus,імперіалізм,?,emperyalizm,?,?,帝国主义,帝国主義,제국주의,chủ nghĩa đế quốc,จักรวรรดินิยม,استعمارية,امپریالیسم,?,?,?,?,?,?,?,?
 indulgence,индульгенция,indulgencia,indulgence,indulgência,indulgenza,Ablass,?,?,?,?,?,赎罪券,免罪符,면죄부,giấy xá tội,ใบไถ่บาป,?,?,?,?,?,?,?,?,?,?
 inquisitor,инквизитор,inquisidor,inquisiteur,inquisidor,inquisitore,Inquisitor,?,?,?,?,?,宗教裁判官,異端審問官,종교재판관,quan tòa dị giáo,ผู้ไต่สวนศาสนา,?,?,?,?,?,?,?,?,?,?
-intelligentsia,интеллигенция,intelectualidad,intelligentsia,intelectualidade,intellighenzia,Intelligenz,?,?,?,?,?,知识分子,知識人,지식인,giới trí thức,ปัญญาชน,?,?,?,?,?,?,?,?,?,?
+intelligentsia,интеллигенция,intelectualidad,intelligentsia,intelectualidade,intellighenzia,Intelligenz,інтелігенція,інтэлігенцыя,entelijansiya,?,?,知识分子,知識人,지식인,giới trí thức,ปัญญาชน,أنتليجنسيا,?,?,?,?,?,?,?,?,?
 interregnum,междуцарствие,interregno,interrègne,interregno,interregno,Interregnum,?,?,?,?,?,空位期,空位期間,공위기,thời kỳ không vua,สมัยว่างกษัตริย์,?,?,?,?,?,?,?,?,?,?
-intervention,интервенция,intervención,intervention,intervenção,intervento,Intervention,?,?,?,?,?,干涉,干渉,개입,can thiệp,การแทรกแซง,?,?,?,?,?,?,?,?,?,?
-janissary,янычар,jenízaro,janissaire,janízaro,giannizzero,Janitschar,?,?,?,?,?,耶尼切里,イェニチェリ,예니체리,lính Janissary,ทหารจานิสซารี,?,?,?,?,?,?,?,?,?,?
-leper colony,лепрозорий,leprosería,léproserie,leprosário,lebbrosario,Leprosorium,?,?,?,?,?,麻风病院,ハンセン病療養所,나환자촌,trại phong,นิคมโรคเรื้อน,?,?,?,?,?,?,?,?,?,?
-liberalism,либерализм,liberalismo,libéralisme,liberalismo,liberalismo,Liberalismus,?,?,?,?,?,自由主义,自由主義,자유주의,chủ nghĩa tự do,เสรีนิยม,ليبرالية,?,?,?,?,?,?,?,?,?
+intervention,интервенция,intervención,intervention,intervenção,intervento,Intervention,інтервенція,?,?,?,?,干涉,干渉,개입,can thiệp,การแทรกแซง,تدخل,?,مداخلت,?,?,हस्तक्षेप,?,?,?,?
+janissary,янычар,jenízaro,janissaire,janízaro,giannizzero,Janitschar,?,янычар,?,?,?,耶尼切里,イェニチェリ,예니체리,lính Janissary,ทหารจานิสซารี,إنكشاري,?,?,?,?,?,?,?,?,?
+lady-in-waiting,фрейлина,dama de honor,suivante,dama de companhia,dama di compagnia,Hofdame,фрейліна,фрэйліна,nedime,dayang,?,宫女,?,?,thị nữ,?,وصيفة,ندیمه,?,mjakazi wa malkia,সখী,सेविका,सेविका,?,?,?
+leper colony,лепрозорий,leprosería,léproserie,leprosário,lebbrosario,Leprosorium,?,лепразорый,?,?,?,麻风病院,ハンセン病療養所,나환자촌,trại phong,นิคมโรคเรื้อน,?,?,?,?,?,?,?,?,?,?
+liberalism,либерализм,liberalismo,libéralisme,liberalismo,liberalismo,Liberalismus,лібералізм,лібералізм,?,?,?,自由主义,自由主義,자유주의,chủ nghĩa tự do,เสรีนิยม,ليبرالية,?,?,?,?,उदारवाद,?,?,?,?
 liberation,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 luddite,луддит,ludita,luddite,ludita,luddista,Maschinenstürmer,?,?,?,?,?,卢德分子,ラッダイト,러다이트,người Luddite,ลัดไดต์,?,?,?,?,?,?,?,?,?,?
 megalith,мегалит,megalito,mégalithe,megálito,megalite,Megalith,мегаліт,мегаліт,megalit,megalit,megalith,巨石,巨石,거석,cự thạch,หินใหญ่,?,سنگ‌افراشت,?,?,?,महापाषाण,महापाषाण,ਮਹਾਂਪੱਥਰ,பெருங்கல்,మహాశిల
-menhir,менгир,menhir,menhir,menir,menhir,Menhir,?,?,?,?,?,立石,メンヒル,선돌,cột đá,เมนฮีร์,?,?,?,?,?,?,?,?,?,?
-militarism,милитаризм,militarismo,militarisme,militarismo,militarismo,Militarismus,?,?,?,?,?,军国主义,軍国主義,군국주의,chủ nghĩa quân phiệt,ลัทธิทหารนิยม,?,?,?,?,?,?,?,?,?,?
-mobilization,мобилизация,movilización,mobilisation,mobilização,mobilitazione,Mobilmachung,?,?,?,?,?,动员,動員,동원,động viên,การระดมพล,?,?,?,?,?,?,?,?,?,?
-monasticism,монашество,monacato,monachisme,monacato,monachesimo,Mönchtum,?,?,?,?,?,修道制度,修道制,수도생활,đời tu,ชีวิตนักพรต,?,?,?,?,?,?,?,?,?,?
-mummification,мумификация,momificación,momification,mumificação,mummificazione,Mumifizierung,?,?,?,?,?,木乃伊制作,ミイラ作り,미라 제작,ướp xác,การทำมัมมี่,?,?,?,?,?,?,?,?,?,?
-nationalism,национализм,nacionalismo,nationalisme,nacionalismo,nazionalismo,Nationalismus,?,?,?,?,?,民族主义,民族主義,민족주의,chủ nghĩa dân tộc,ชาตินิยม,?,?,?,?,?,?,?,?,?,?
-neolithic,неолит,neolítico,néolithique,neolítico,neolitico,Neolithikum,?,?,?,?,?,新石器时代,新石器時代,신석기 시대,thời đồ đá mới,ยุคหินใหม่,?,?,?,?,?,?,?,?,?,?
-noblewoman,?,?,?,?,nobildonna,Adelige,?,?,?,?,?,贵妇人,貴婦人,귀녀,?,?,?,?,?,?,?,?,?,?,?,?
-pacifism,пацифизм,pacifismo,pacifisme,pacifismo,pacifismo,Pazifismus,?,?,?,?,?,和平主义,平和主義,평화주의,chủ nghĩa hòa bình,สันตินิยม,?,?,?,?,?,?,?,?,?,?
-paleolithic,палеолит,paleolítico,paléolithique,paleolítico,paleolitico,Paläolithikum,?,?,?,?,?,旧石器时代,旧石器時代,구석기 시대,thời đồ đá cũ,ยุคหินเก่า,?,?,?,?,?,?,?,?,?,?
+menhir,менгир,menhir,menhir,menir,menhir,Menhir,?,менгір,?,?,?,立石,メンヒル,선돌,cột đá,เมนฮีร์,?,?,?,?,?,?,?,?,?,?
+militarism,милитаризм,militarismo,militarisme,militarismo,militarismo,Militarismus,?,мілітарызм,?,?,?,军国主义,軍国主義,군국주의,chủ nghĩa quân phiệt,ลัทธิทหารนิยม,?,?,?,?,?,?,?,?,?,?
+millennium,миллениум,milenio,millénaire,milênio,millennio,Jahrtausend,тисячоліття,тысячагоддзе,milenyum,?,?,?,千年紀,?,?,สหัสวรรษ,?,هزاره,?,?,?,सहस्राब्दी,?,?,?,?
+mobilization,мобилизация,movilización,mobilisation,mobilização,mobilitazione,Mobilmachung,мобілізація,мабілізацыя,?,?,?,动员,動員,동원,động viên,การระดมพล,حشد,?,?,?,?,?,?,?,?,?
+monasticism,монашество,monacato,monachisme,monacato,monachesimo,Mönchtum,?,манаства,?,?,?,修道制度,修道制,수도생활,đời tu,ชีวิตนักพรต,?,?,?,umonaki,?,?,?,?,?,?
+mummification,мумификация,momificación,momification,mumificação,mummificazione,Mumifizierung,?,муміфікацыя,?,?,?,木乃伊制作,ミイラ作り,미라 제작,ướp xác,การทำมัมมี่,?,?,?,?,?,?,?,?,?,?
+nationalism,национализм,nacionalismo,nationalisme,nacionalismo,nazionalismo,Nationalismus,націоналізм,нацыяналізм,?,?,?,民族主义,民族主義,민족주의,chủ nghĩa dân tộc,ชาตินิยม,قومية,?,?,?,?,?,?,?,?,?
+neolithic,неолит,neolítico,néolithique,neolítico,neolitico,Neolithikum,?,неаліт,?,?,?,新石器时代,新石器時代,신석기 시대,thời đồ đá mới,ยุคหินใหม่,?,?,?,?,?,?,?,?,?,?
+noblewoman,дворянка,?,noble,?,nobildonna,Adelige,?,дваранка,?,?,?,贵妇人,貴婦人,귀녀,?,?,?,?,?,?,?,?,?,?,?,?
+oracle,прорицатель,adivino,devin,adivinho,indovino,Orakel,віщун,вяшчун,kâhin,peramal,manghuhula,预言家,予言者,예언자,nhà tiên tri,?,عراف,پیشگو,?,mtabiri,ভবিষ্যদ্বক্তা,भविष्यवक्ता,भविष्यवेत्ता,?,குறிசொல்பவர்,?
+pacifism,пацифизм,pacifismo,pacifisme,pacifismo,pacifismo,Pazifismus,пацифізм,пацыфізм,?,?,?,和平主义,平和主義,평화주의,chủ nghĩa hòa bình,สันตินิยม,?,?,?,?,?,?,?,?,?,?
+paleolithic,палеолит,paleolítico,paléolithique,paleolítico,paleolitico,Paläolithikum,?,палеаліт,?,?,?,旧石器时代,旧石器時代,구석기 시대,thời đồ đá cũ,ยุคหินเก่า,?,?,?,?,?,?,?,?,?,?
 pantaloons,панталоны,calzones,pantalon,calções,brache,Pumphose,?,?,?,?,?,灯笼裤,パンタロン,판탈롱,quần ống túm,กางเกงแพนทาลูน,?,?,?,?,?,?,?,?,?,?
-pariah,пария,paria,paria,pária,paria,Paria,?,?,?,?,?,贱民,不可触民,불가촉천민,tiện dân,จัณฑาล,?,?,?,?,?,?,?,?,?,?
-philistinism,мещанство,pequeña burguesía,philistinisme,filistinismo,filisteismo,Spießbürgertum,?,?,?,?,?,市侩习气,俗物根性,속물근성,thói tiểu thị dân,ความคับแคบ,?,?,?,?,?,?,?,?,?,?
-plutocracy,плутократия,plutocracia,ploutocratie,plutocracia,plutocrazia,Plutokratie,?,?,?,?,?,富豪统治,金権政治,금권정치,chế độ tài phiệt,ธนาธิปไตย,?,?,?,?,?,?,?,?,?,?
-protectorate,протекторат,protectorado,protectorat,protetorado,protettorato,Protektorat,?,?,?,?,?,保护国,保護国,보호국,xứ bảo hộ,รัฐในอารักขา,?,?,?,?,?,?,?,?,?,?
-raid,набег,incursión,raid,incursão,razzia,Überfall,?,?,?,?,?,袭击,襲撃,습격,đột kích,การปล้นสะดม,?,?,?,?,?,?,?,?,?,?
-rampart,вал,muralla,rempart,muralha,baluardo,Bollwerk,?,?,?,?,?,壁垒,土塁,성벽,thành lũy,เชิงเทิน,?,?,?,?,?,?,?,?,?,?
-rationalism,рационализм,racionalismo,rationalisme,racionalismo,razionalismo,Rationalismus,?,?,?,?,?,理性主义,合理主義,합리주의,chủ nghĩa duy lý,เหตุผลนิยม,?,?,?,?,?,?,?,?,?,?
-reformation,реформация,Reforma,Réforme,Reforma,Riforma,Reformation,?,?,?,?,?,宗教改革,宗教改革,종교개혁,cải cách tôn giáo,การปฏิรูปศาสนา,?,?,?,?,?,?,?,?,?,?
-regicide,цареубийство,regicidio,régicide,regicídio,regicidio,Königsmord,?,?,?,?,?,弑君,国王殺し,국왕 시해,giết vua,การปลงพระชนม์,?,?,?,?,?,?,?,?,?,?
+pariah,пария,paria,paria,pária,paria,Paria,?,парыя,?,?,?,贱民,不可触民,불가촉천민,tiện dân,จัณฑาล,?,?,?,?,?,?,?,?,?,?
+philistinism,мещанство,pequeña burguesía,philistinisme,filistinismo,filisteismo,Spießbürgertum,?,мяшчанства,?,?,?,市侩习气,俗物根性,속물근성,thói tiểu thị dân,ความคับแคบ,?,?,?,?,?,?,?,?,?,?
+plutocracy,плутократия,plutocracia,ploutocratie,plutocracia,plutocrazia,Plutokratie,плутократія,плутакратыя,?,?,?,富豪统治,金権政治,금권정치,chế độ tài phiệt,ธนาธิปไตย,?,?,?,?,?,?,?,?,?,?
+protectorate,протекторат,protectorado,protectorat,protetorado,protettorato,Protektorat,протекторат,пратэктарат,?,?,?,保护国,保護国,보호국,xứ bảo hộ,รัฐในอารักขา,?,?,?,?,?,?,?,?,?,?
+raid,набег,incursión,raid,incursão,razzia,Überfall,?,набег,?,?,?,袭击,襲撃,습격,đột kích,การปล้นสะดม,غارة,?,?,?,?,छापा,?,?,?,?
+rampart,вал,muralla,rempart,muralha,baluardo,Bollwerk,вал,?,korunma,?,?,壁垒,土塁,성벽,thành lũy,เชิงเทิน,متراس,بارو,?,?,?,?,?,?,?,?
+rationalism,рационализм,racionalismo,rationalisme,racionalismo,razionalismo,Rationalismus,раціоналізм,рацыяналізм,?,?,?,理性主义,合理主義,합리주의,chủ nghĩa duy lý,เหตุผลนิยม,?,?,?,?,?,?,?,?,?,?
+reformation,реформация,Reforma,Réforme,Reforma,Riforma,Reformation,?,рэфармацыя,?,?,?,宗教改革,宗教改革,종교개혁,cải cách tôn giáo,การปฏิรูปศาสนา,?,?,?,?,?,?,?,?,?,?
+regicide,цареубийство,regicidio,régicide,regicídio,regicidio,Königsmord,?,царазабойства,?,?,?,弑君,国王殺し,국왕 시해,giết vua,การปลงพระชนม์,?,?,?,?,?,?,?,?,?,?
 repression,репрессии,represiones,répression,repressão,repressioni,Repression,?,?,?,?,?,镇压,弾圧,탄압,đàn áp,การปราบปราม,?,?,?,?,?,?,?,?,?,?
-reservation,резервация,reserva,réservation,reserva,prenotazione,Reservierung,?,?,?,?,?,保留地,居留地,보호구역,khu bảo tồn thổ dân,เขตสงวน,?,?,?,?,?,?,?,?,?,?
-revanchism,реваншизм,revanchismo,revanchisme,revanchismo,revanscismo,Revanchismus,?,?,?,?,?,复仇主义,報復主義,보복주의,chủ nghĩa phục thù,ลัทธิแก้แค้น,?,?,?,?,?,?,?,?,?,?
-revisionism,ревизионизм,revisionismo,révisionnisme,revisionismo,revisionismo,Revisionismus,?,?,?,?,?,修正主义,修正主義,수정주의,chủ nghĩa xét lại,ลัทธิแก้,?,?,?,?,?,?,?,?,?,?
-revolt,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-royalist,роялист,realista,royaliste,monarquista,realista,Royalist,?,?,?,?,?,保皇派,王党派,왕당파,người bảo hoàng,ฝ่ายนิยมกษัตริย์,?,?,?,?,?,?,?,?,?,?
-satrap,сатрап,sátrapa,satrape,sátrapa,satrapo,Satrap,?,?,?,?,?,总督,サトラップ,사트라프,tổng trấn,ซาแทรป,?,?,?,?,?,?,?,?,?,?
-scaffold,эшафот,cadalso,échafaud,cadafalso,patibolo,Schafott,?,?,?,?,?,断头台,処刑台,처형대,đoạn đầu đài,ตะแลงแกง,?,?,?,?,?,?,?,?,?,?
-scholasticism,схоластика,escolástica,scolastique,escolástica,scolastica,Scholastik,?,?,?,?,?,经院哲学,スコラ学,스콜라 철학,triết học kinh viện,ปรัชญาสกอลาสติก,?,?,?,?,?,?,?,?,?,?
-sect,секта,secta,secte,seita,setta,Sekte,?,?,?,?,?,教派,宗派,종파,giáo phái,นิกาย,?,?,?,?,?,?,?,?,?,?
+reservation,резервация,reserva,réservation,reserva,prenotazione,Reservierung,резервація,рэзервацыя,?,?,?,保留地,居留地,보호구역,khu bảo tồn thổ dân,เขตสงวน,?,?,?,?,?,?,?,?,ஒதுக்கீடு,?
+revanchism,реваншизм,revanchismo,revanchisme,revanchismo,revanscismo,Revanchismus,реваншизм,рэваншызм,?,?,?,复仇主义,報復主義,보복주의,chủ nghĩa phục thù,ลัทธิแก้แค้น,?,?,?,?,?,?,?,?,?,?
+revisionism,ревизионизм,revisionismo,révisionnisme,revisionismo,revisionismo,Revisionismus,?,рэвізіянізм,?,?,?,修正主义,修正主義,수정주의,chủ nghĩa xét lại,ลัทธิแก้,?,?,?,?,?,?,?,?,?,?
+royalist,роялист,realista,royaliste,monarquista,realista,Royalist,?,раяліст,?,?,?,保皇派,王党派,왕당파,người bảo hoàng,ฝ่ายนิยมกษัตริย์,?,?,?,?,?,?,?,?,?,?
+satrap,сатрап,sátrapa,satrape,sátrapa,satrapo,Satrap,?,сатрап,?,?,?,总督,サトラップ,사트라프,tổng trấn,ซาแทรป,?,?,?,?,?,?,?,?,?,?
+scaffold,эшафот,cadalso,échafaud,cadafalso,patibolo,Schafott,ешафот,эшафот,?,?,?,断头台,処刑台,처형대,đoạn đầu đài,ตะแลงแกง,?,?,?,?,?,?,?,?,?,?
+scholasticism,схоластика,escolástica,scolastique,escolástica,scolastica,Scholastik,?,схаластыка,?,?,?,经院哲学,スコラ学,스콜라 철학,triết học kinh viện,ปรัชญาสกอลาสติก,?,?,?,?,?,?,?,?,?,?
+sect,секта,secta,secte,seita,setta,Sekte,секта,секта,?,?,?,教派,宗派,종파,giáo phái,นิกาย,طائفة,?,?,?,?,मज़हब,?,?,?,?
 secularization,секуляризация,secularización,sécularisation,secularização,secolarizzazione,Säkularisierung,?,?,?,?,?,世俗化,世俗化,세속화,thế tục hóa,การทำให้เป็นฆราวาส,?,?,?,?,?,?,?,?,?,?
-separatism,сепаратизм,separatismo,séparatisme,separatismo,separatismo,Separatismus,?,?,?,?,?,分裂主义,分離主義,분리주의,chủ nghĩa ly khai,ลัทธิแบ่งแยกดินแดน,?,?,?,?,?,?,?,?,?,?
-shorthand,стенография,taquigrafía,sténographie,taquigrafia,stenografia,Stenografie,?,?,?,?,?,速记,速記,속기,tốc ký,ชวเลข,?,?,?,?,?,?,?,?,?,?
+separatism,сепаратизм,separatismo,séparatisme,separatismo,separatismo,Separatismus,сепаратизм,сепаратызм,?,?,?,分裂主义,分離主義,분리주의,chủ nghĩa ly khai,ลัทธิแบ่งแยกดินแดน,?,?,?,?,?,?,?,?,?,?
+shorthand,стенография,taquigrafía,sténographie,taquigrafia,stenografia,Stenografie,?,стэнаграфія,stenografi,?,?,速记,速記,속기,tốc ký,ชวเลข,?,?,?,?,?,?,?,?,?,?
 slave trade,работорговля,trata de esclavos,traite négrière,tráfico de escravos,tratta degli schiavi,Sklavenhandel,?,?,?,?,?,奴隶贸易,奴隷貿易,노예무역,buôn bán nô lệ,การค้าทาส,?,?,?,?,?,?,?,?,?,?
-social estate,сословие,estamento,ordre,estamento,ceto,Stand,?,?,?,?,?,等级,身分,신분,đẳng cấp,ฐานันดร,?,?,?,?,?,?,?,?,?,?
-sophist,софист,sofista,sophiste,sofista,sofista,Sophist,?,?,?,?,?,诡辩家,ソフィスト,소피스트,nhà ngụy biện,โซฟิสต์,?,?,?,?,?,?,?,?,?,?
-stagnation,застой,estancamiento,stagnation,estagnação,stagnazione,Stagnation,?,?,?,?,?,停滞,停滞,정체,trì trệ,ภาวะชะงักงัน,?,?,?,?,?,?,?,?,?,?
-terror,террор,pánico,panique,pânico,panico,Terror,?,?,dehşet,?,?,恐怖,恐怖政治,공포정치,khủng bố,ความหวาดกลัว,رعب,?,?,?,?,?,?,?,?,?
-tiara,тиара,tiara,tiare,tiara,tiara,Tiara,?,?,?,?,?,宝冠,ティアラ,티아라,vương miện,มงกุฎ,?,?,?,?,?,?,?,?,?,?
-toponymy,топонимика,toponimia,toponymie,toponímia,toponomastica,Toponymie,?,?,?,?,?,地名学,地名学,지명학,địa danh học,ภูมินามวิทยา,?,?,?,?,?,?,?,?,?,?
-triumvirate,триумвират,triunvirato,triumvirat,triunvirato,triumvirato,Triumvirat,?,?,?,?,?,三头政治,三頭政治,삼두정치,tam hùng,คณะสามผู้นำ,?,?,?,?,?,?,?,?,?,?
-usurpation,узурпация,usurpación,usurpation,usurpação,usurpazione,Usurpation,?,?,?,?,?,篡位,簒奪,찬탈,cướp ngôi,การแย่งชิงอำนาจ,?,?,?,?,?,?,?,?,?,?
+social estate,сословие,estamento,ordre,estamento,ceto,Stand,стан,саслоўе,?,?,?,等级,身分,신분,đẳng cấp,ฐานันดร,?,?,?,?,?,?,?,?,?,?
+sophist,софист,sofista,sophiste,sofista,sofista,Sophist,?,сафіст,?,?,?,诡辩家,ソフィスト,소피스트,nhà ngụy biện,โซฟิสต์,?,?,?,?,?,?,?,?,?,?
+stagnation,застой,estancamiento,stagnation,estagnação,stagnazione,Stagnation,застій,застой,?,?,?,停滞,停滞,정체,trì trệ,ภาวะชะงักงัน,?,?,?,?,?,?,?,?,?,?
+terror,террор,pánico,panique,pânico,panico,Terror,терор,тэрор,dehşet,kengerian,?,恐怖,恐怖政治,공포정치,khủng bố,ความหวาดกลัว,رعب,?,دہشت,?,?,आतंक,?,?,?,?
+tiara,тиара,tiara,tiare,tiara,tiara,Tiara,?,тыяра,?,?,?,宝冠,ティアラ,티아라,vương miện,มงกุฎ,?,نیم‌تاج,?,?,?,?,?,?,?,?
+toponymy,топонимика,toponimia,toponymie,toponímia,toponomastica,Toponymie,топоніміка,тапаніміка,?,?,?,地名学,地名学,지명학,địa danh học,ภูมินามวิทยา,?,?,?,?,?,?,?,?,?,?
+triumvirate,триумвират,triunvirato,triumvirat,triunvirato,triumvirato,Triumvirat,?,трыумвірат,?,?,?,三头政治,三頭政治,삼두정치,tam hùng,คณะสามผู้นำ,?,?,?,?,?,?,?,?,?,?
+usurpation,узурпация,usurpación,usurpation,usurpação,usurpazione,Usurpation,узурпація,узурпацыя,?,?,?,篡位,簒奪,찬탈,cướp ngôi,การแย่งชิงอำนาจ,?,?,?,?,?,?,?,?,?,?
+warlord,милитарист,señor de la guerra,-,senhor da guerra,signore della guerra,Kriegsherr,?,мілітарыст,?,?,?,军阀,軍国主義者,군국주의자,kẻ quân phiệt,พวกทหารนิยม,?,?,?,?,?,?,?,?,?,?
 westernization,вестернизация,occidentalización,occidentalisation,ocidentalização,occidentalizzazione,Verwestlichung,?,?,?,?,?,西化,西洋化,서구화,Tây hóa,การทำให้เป็นตะวันตก,?,?,?,?,?,?,?,?,?,?
 ziggurat,зиккурат,zigurat,ziggourat,zigurate,ziggurat,Zikkurat,зикурат,зікурат,ziggurat,ziggurat,ziggurat,?,ジッグラト,지구라트,ziggurat,ซิกกูรัต,زقورة,زیگورات,زگورات,?,জিগুরাত,ज़िगुरात,झिगुरात,?,சிகுரத்,జిగ్గురాట్

@@ -1,31 +1,53 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-approach,подход,planteamiento,approche,aproximação,approccio,Ansatz,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-basis,основа,base,base,base,base,Basis,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-belief,?,creencia,croyance,crença,credenza,Ahnung,віра,вера,fikir,kepercayaan,?,信仰,信仰,?,khái niệm,?,عقيدة,?,?,?,ধারণা,धारणा,मत,ਧਾਰਨਾ,எண்ணம்,?
-category,категория,categoría,catégorie,categoria,categoria,Kategorie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-clarity,ясность,claridad,clarté,clareza,chiarezza,Klarheit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+absent-mindedness,рассеянность,despiste,distraction,distração,distrazione,Zerstreutheit,неуважність,рассеянасць,dalgınlık,pelupa,pagkamakakalimutin,心不在焉,?,?,?,?,?,حواس‌پرتی,بے دھیانی,usahaulifu,অন্যমনস্কতা,भुलक्कड़पन,?,ਭੁੱਲਕੜਪਨ,?,మతిమరుపు
+approach,подход,planteamiento,approche,aproximação,approccio,Ansatz,підхід,падыход,?,?,?,?,アプローチ,접근,?,?,?,?,?,?,?,?,?,?,?,?
+attention,внимание,atención,attention,atenção,attenzione,Aufmerksamkeit,увага,увага,dikkat,perhatian,pansin,关注,注目,관심,chú ý,?,?,توجه,توجہ,umakini,মনোযোগ,ध्यान,लक्ष,ਧਿਆਨ,கவனம்,శ్రద్ధ
+basis,основа,base,base,base,base,Basis,основа,аснова,?,?,?,?,?,?,?,?,?,?,?,?,?,आधार,?,?,?,?
+category,категория,categoría,catégorie,categoria,categoria,Kategorie,категорія,катэгорыя,kategori,kategori,?,类别,範疇,범주,?,ประเภท,?,?,درجہ,?,?,श्रेणी,वर्ग,?,?,?
+clarity,ясность,claridad,clarté,clareza,chiarezza,Klarheit,ясність,яснасць,?,?,?,?,?,?,?,?,?,وضوح,?,?,?,?,?,?,?,?
 cleverness,?,ingenio,ingéniosité,engenhosidade,fantasia,Einfallsreichtum,?,знаходлівасць,beceri,?,?,发明才能,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-clue,зацепка,pista,indice,indício,accenno,Hinweis,?,?,?,?,?,?,ヒント,?,?,?,?,?,?,?,?,?,?,?,?,?
-confusion,замешательство,desconcierto,confusion,confusão,confusione,Verwirrung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-correction,исправление,corrección,correction,correção,correzione,Korrektur,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cramming,зубрёжка,memorización,bachotage,decoreba,memorizzazione,Pauken,зубріння,зубрэнне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-daydream,?,ensueño,rêverie,?,fantasticheria,Tagtraum,мрія,мара,?,?,?,白日梦,白日夢,백일몽,?,?,?,?,?,kaputi,দিবাস্বপ্ন,दिवास्वप्न,दिवास्वप्न,?,பகற்கனவு,పగటికల
-definition,определение,definición,définition,definição,definizione,Definition,визначення,азначэнне,?,definisi,depinisyon,定义,定義,?,?,?,تعريف,?,?,?,?,परिभाषा,?,?,?,?
-difference,разница,diferencia,différence,diferença,differenza,Unterschied,різниця,розніца,?,selisih,pagkakaiba,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-distinction,отличие,diferencia,différence,diferença,differenza,Unterschied,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-gist,суть,esencia,essentiel,essência,essenza,Kern,суть,сутнасць,?,inti,diwa,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-improvement,улучшение,mejora,amélioration,melhoria,miglioramento,Verbesserung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-inattention,невнимательность,descuido,inattention,desatenção,distrazione,Unaufmerksamkeit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-learning,учение,aprendizaje,apprentissage,aprendizado,apprendimento,Lernen,?,?,?,?,?,?,学習,?,?,?,تعلم,یادگیری,?,?,?,?,?,?,?,?
-meaning,значение,significado,sens,significado,significato,Bedeutung,значення,значэнне,?,?,kahulugan,?,?,?,?,?,معنى,?,?,?,?,अर्थ,?,?,?,?
-mind,ум,mente,esprit,mente,mente,Verstand,?,?,akıl,?,?,?,心,?,tinh thần,?,عقل,?,?,?,?,मन,?,?,?,?
-muddle,неразбериха,lío,fouillis,bagunça,pasticcio,Durcheinander,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-nonsense,чепуха,tontería,bêtise,bobagem,sciocchezza,Unsinn,?,?,?,omong kosong,kalokohan,废话,無意味,?,?,?,?,?,?,?,?,बकवास,?,?,?,?
-note,заметка,nota,note,nota,nota,Notiz,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-property,свойство,propiedad,propriété,propriedade,proprietà,Eigenschaft,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-reasoning,рассуждение,razonamiento,raisonnement,raciocínio,ragionamento,Überlegung,міркування,разважанне,?,penalaran,pangangatwiran,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-skill,умение,destreza,capacité,habilidade,abilità,Fähigkeit,?,?,?,?,?,技术,スキル,기술,?,?,مهارة,?,?,?,?,?,?,?,?,?
+clue,зацепка,pista,indice,indício,accenno,Hinweis,?,зачэпка,?,?,?,线索,ヒント,?,?,?,?,?,?,?,?,?,?,?,?,?
+conclusion,вывод,conclusión,conclusion,conclusão,conclusione,Schlussfolgerung,висновок,вывад,sonuç,kesimpulan,konklusyon,结论,結論,결론,kết luận,ข้อสรุป,استنتاج,نتیجه‌گیری,نتیجہ,hitimisho,?,निष्कर्ष,निष्कर्ष,ਸਿੱਟਾ,?,?
+confusion,замешательство,desconcierto,confusion,confusão,confusione,Verwirrung,?,замяшанне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+correction,исправление,corrección,correction,correção,correzione,Korrektur,виправлення,выпраўленне,?,ralat,?,?,訂正,?,?,?,?,تصحیح,اصلاح,?,?,संशोधन,?,?,?,?
+curiosity,любопытство,curiosidad,curiosité,curiosidade,curiosità,Neugier,цікавість,цікаўнасць,merak,rasa ingin tahu,pagkamausisa,好奇心,好奇心,호기심,sự tò mò,ความอยากรู้อยากเห็น,فضول,کنجکاوی,تجسس,udadisi,কৌতূহল,जिज्ञासा,कुतूहल,ਉਤਸੁਕਤਾ,ஆர்வம்,?
+decision,урегулирование,decisión,décision,decisão,decisione,Entscheidung,?,урэгуляванне,?,keputusan,?,决定,決定,합의,dàn xếp,การยุติข้อพิพาท,قرار,?,فیصلہ,?,নির্ণয়,निर्णय,?,?,?,?
+definition,определение,definición,définition,definição,definizione,Definition,визначення,азначэнне,?,definisi,depinisyon,定义,定義,?,?,?,تعريف,تعریف,تعریف,?,?,परिभाषा,?,?,?,?
+difference,разница,diferencia,différence,diferença,differenza,Unterschied,різниця,розніца,fark,selisih,pagkakaiba,差别,違い,?,?,?,فرق,فرق,فرق,?,তফাত,अंतर,?,ਫ਼ਰਕ,வித்தியாசம்,?
+distinction,отличие,diferencia,différence,diferença,differenza,Unterschied,?,адрозненне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+doubt,сомнение,duda,doute,dúvida,dubbio,Zweifel,сумнів,сумненне,şüphe,keraguan,duda,怀疑,疑い,의심,sự nghi ngờ,ความสงสัย,شك,شک,شک,shaka,সন্দেহ,शक,शंका,ਸ਼ੱਕ,சந்தேகம்,సందేహం
+explanation,объяснение,explicación,explication,explicação,spiegazione,Erklärung,пояснення,тлумачэнне,açıklama,penjelasan,paliwanag,解释,説明,설명,lời giải thích,คำอธิบาย,تفسير,توضیح,وضاحت,maelezo,ব্যাখ্যা,स्पष्टीकरण,स्पष्टीकरण,ਵਿਆਖਿਆ,விளக்கம்,వివరణ
+fact,факт,hecho,fait,fato,fatto,Tatsache,факт,факт,?,fakta,katunayan,事实,事実,사실,sự thật,ข้อเท็จจริง,واقعة,واقعیت,?,?,তথ্য,तथ्य,तथ्य,ਤੱਥ,?,వాస్తవం
+forgetfulness,забывчивость,despiste,étourderie,esquecimento,smemoratezza,Vergesslichkeit,забудькуватість,забыўлівасць,unutkanlık,sifat pelupa,?,健忘,?,건망증,?,ความขี้ลืม,?,?,?,usahaulifu,?,भुलक्कड़पन,विसराळूपणा,ਭੁਲੱਕੜਪੁਣਾ,மறதி,మతిమరుపు
+gist,суть,esencia,essentiel,essência,essenza,Kern,суть,сутнасць,?,inti,diwa,?,骨子,?,?,?,?,?,?,?,?,?,?,?,?,?
+goal,цель,objetivo,but,objetivo,obiettivo,Ziel,мета,мэта,hedef,tujuan,layunin,目标,目標,목표,mục tiêu,เป้าหมาย,هدف,هدف,مقصد,lengo,লক্ষ্য,लक्ष्य,ध्येय,ਨਿਸ਼ਾਨਾ,இலக்கு,లక్ష్యం
+guess,догадка,conjetura,supposition,palpite,supposizione,Vermutung,?,здагадка,tahmin,tebakan,hula,猜测,推測,추측,phỏng đoán,การเดา,تخمين,حدس,اندازہ,kisio,আন্দাজ,अनुमान,अंदाज,ਅੰਦਾਜ਼ਾ,ஊகம்,?
+hint,подсказка,pista,indice,dica,suggerimento,Tipp,підказка,падказка,ipucu,petunjuk,pahiwatig,提示,ヒント,힌트,gợi ý,คำใบ้,?,راهنمایی,?,?,?,?,इशारा,?,?,?
+idea,идея,idea,idée,ideia,idea,Idee,ідея,ідэя,fikir,ide,ideya,主意,アイデア,아이디어,ý tưởng,ไอเดีย,فكرة,ایده,خیال,wazo,ধারণা,विचार,कल्पना,ਵਿਚਾਰ,யோசனை,ఆలోచన
+imagination,воображение,imaginación,imagination,imaginação,immaginazione,?,уява,уяўленне,hayal gücü,imajinasi,imahinasyon,想象力,想像力,상상력,trí tưởng tượng,จินตนาการ,?,?,تصور,?,কল্পনা,कल्पना,?,?,கற்பனை,?
+improvement,улучшение,mejora,amélioration,melhoria,miglioramento,Verbesserung,покращення,паляпшэнне,?,?,?,?,改善,?,?,?,?,بهبود,?,?,?,?,?,?,?,?
+inattention,невнимательность,descuido,inattention,desatenção,distrazione,Unaufmerksamkeit,?,няўважнасць,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+learning,учение,aprendizaje,apprentissage,aprendizado,apprendimento,Lernen,учення,вучэнне,?,?,?,?,学習,?,?,?,تعلم,یادگیری,?,?,?,?,?,?,?,?
+logic,логика,lógica,logique,lógica,logica,Logik,логіка,логіка,mantık,logika,lohika,逻辑,論理,논리,logic,ตรรกะ,منطق,منطق,منطق,mantiki,যুক্তি,तर्क,तर्क,ਤਰਕ,தர்க்கம்,తర్కం
+meaning,значение,significado,sens,significado,significato,Bedeutung,значення,значэнне,anlam,makna,kahulugan,意义,意味,?,nghĩa,ความหมาย,معنى,معنی,ارتھ,maana,?,अर्थ,?,?,?,?
+memory,память,memoria,mémoire,memória,memoria,Gedächtnis,пам’ять,памяць,hafıza,ingatan,alaala,记忆,記憶,기억,trí nhớ,ความจำ,ذاكرة,حافظه,یادداشت,kumbukumbu,স্মৃতি,याददाश्त,स्मृती,ਯਾਦਦਾਸ਼ਤ,நினைவு,జ్ఞాపకశక్తి
+mind,ум,mente,esprit,mente,mente,Verstand,розум,розум,akıl,akal,?,精神,心,마음,tinh thần,?,عقل,ذهن,ذہن,?,মন,मन,?,ਮਨ,மனம்,?
+muddle,неразбериха,lío,fouillis,bagunça,pasticcio,Durcheinander,?,неразбярыха,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+nonsense,чепуха,tontería,bêtise,bobagem,sciocchezza,Unsinn,нісенітниця,лухта,saçmalık,omong kosong,kalokohan,废话,無意味,?,?,?,?,?,?,?,?,बकवास,?,?,உளறல்,?
+note,заметка,nota,note,nota,nota,Notiz,замітка,заметка,?,catatan,?,?,?,?,?,?,مذكرة,?,?,?,?,?,?,?,?,?
+observation,наблюдение,observación,observation,observação,osservazione,Beobachtung,спостереження,назіранне,gözlem,pengamatan,pagmamasid,观察,観測,관측,quan sát,การสังเกต,رصد,?,مشاہدہ,?,পর্যবেক্ষণ,अवलोकन,निरीक्षण,ਨਿਰੀਖਣ,?,పరిశీలన
+opinion,мнение,opinión,opinion,opinião,opinione,Meinung,думка,думка,fikir,pendapat,opinyon,看法,意見,의견,ý kiến,ความคิดเห็น,رأي,نظر,رائے,maoni,মত,राय,मत,ਰਾਇ,கருத்து,అభిప్రాయం
+proof,доказательство,prueba,preuve,prova,prova,Beweis,доказ,доказ,kanıt,bukti,patunay,证据,証拠,증거,bằng chứng,หลักฐาน,دليل,اثبات,ثبوت,?,প্রমাণ,सबूत,पुरावा,ਸਬੂਤ,ஆதாரம்,రుజువు
+property,свойство,propiedad,propriété,propriedade,proprietà,Eigenschaft,властивість,уласцівасць,nitelik,?,?,?,特性,?,?,?,خاصة,?,?,?,?,?,?,?,?,?
+reasoning,рассуждение,razonamiento,raisonnement,raciocínio,ragionamento,Überlegung,міркування,разважанне,?,penalaran,pangangatwiran,?,?,?,?,?,?,استدلال,?,?,?,?,?,?,?,?
+resourcefulness,находчивость,ingenio,débrouillardise,jogo de cintura,ingegnosità,Einfallsreichtum,?,знаходлівасць,beceriklilik,kecerdikan,pagkamaparaan,机智,機転,?,?,ไหวพริบ,?,?,?,?,?,सूझबूझ,प्रसंगावधान,ਸੂਝ-ਬੂਝ,சமயோசிதம்,సమయస్ఫూర్తి
+sage,мудрец,sabio,sage,sábio,saggio,Weiser,мудрець,мудрэц,bilge,orang bijak,pantas,智者,賢者,현자,nhà thông thái,?,حكيم,حکیم,دانا,mwenye hekima,জ্ঞানী,ऋषि,ऋषी,ਰਿਸ਼ੀ,?,ఋషి
+skill,умение,destreza,capacité,habilidade,abilità,Fähigkeit,уміння,уменне,?,?,?,技术,スキル,기술,?,ทักษะ,مهارة,?,?,uhodari,?,निपुणता,?,?,?,?
 snag,загвоздка,pega,hic,empecilho,intoppo,Knackpunkt,?,загваздка,?,kendala,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-solution,разгадка,solución,solution,solução,soluzione,Lösung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+solution,разгадка,solución,solution,solução,soluzione,Lösung,?,разгадка,çözüm,?,?,?,解決,?,?,?,حل,?,?,?,?,?,?,?,?,పరిష్కారం
 statement,утверждение,afirmación,affirmation,afirmação,affermazione,Behauptung,твердження,цвярджэнне,?,pernyataan,pahayag,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-test,тест,prueba,test,teste,test,Test,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+test,тест,prueba,test,teste,test,Test,тест,тэст,?,?,?,?,?,?,?,?,?,?,?,jaribio,পরীক্ষা,?,?,?,?,పరీక్ష
+theory,теория,teoría,théorie,teoria,teoria,Theorie,теорія,тэорыя,teori,teori,teorya,理论,理論,이론,lý thuyết,ทฤษฎี,نظرية,نظریه,نظریہ,nadharia,তত্ত্ব,सिद्धांत,सिद्धांत,ਸਿਧਾਂਤ,கோட்பாடு,సిద్ధాంతం
+thought,размышление,pensamiento,pensée,pensamento,pensiero,Gedanke,думання,роздум,düşünce,pikir,?,思维,考え,?,tư duy,?,فكر,فکر,?,fikira,?,विचार,विचार,?,யோசனை,ఆలోచన
+trick,уловка,truco,astuce,truque,trucco,Trick,виверт,хітрык,hile,tipu daya,daya,戏法,?,?,?,?,حيلة,ترفند,چال,?,কৌশল,चाल,?,ਚਾਲ,தந்திரம்,?
+understanding,понимание,comprensión,compréhension,compreensão,comprensione,Verständnis,розуміння,разуменне,anlayış,pengertian,pag-unawa,理解,理解,이해,?,ความเข้าใจ,?,درک,سمجھ,?,?,समझ,समज,ਸਮਝ,புரிதல்,అవగాహన

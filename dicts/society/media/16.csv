@@ -1,20 +1,29 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-activism,активизм,activismo,activisme,ativismo,attivismo,Aktivismus,?,?,?,?,?,行动主义,アクティビズム,행동주의,hoạt động xã hội,การเคลื่อนไหวทางสังคม,?,?,?,?,?,?,?,?,?,?
+activism,активизм,activismo,activisme,ativismo,attivismo,Aktivismus,активізм,?,eylemcilik,aktivisme,?,行动主义,アクティビズム,행동주의,hoạt động xã hội,การเคลื่อนไหวทางสังคม,?,کنشگری,?,?,?,?,?,?,?,?
 advertiser,рекламодатель,anunciante,annonceur,anunciante,inserzionista,Werbekunde,?,?,?,?,?,广告商,広告主,광고주,nhà quảng cáo,ผู้ลงโฆษณา,?,?,?,?,?,?,?,?,?,?
-anglicism,англицизм,anglicismo,anglicisme,anglicismo,anglicismo,Anglizismus,?,?,?,?,?,英语借词,英語由来語,영어 차용어,từ mượn tiếng Anh,คำยืมภาษาอังกฤษ,?,?,?,?,?,?,?,?,?,?
+anglicism,англицизм,anglicismo,anglicisme,anglicismo,anglicismo,Anglizismus,?,англіцызм,?,?,?,英语借词,英語由来語,영어 차용어,từ mượn tiếng Anh,คำยืมภาษาอังกฤษ,?,?,?,?,?,?,?,?,?,?
 blogosphere,блогосфера,blogosfera,blogosphère,blogosfera,blogosfera,Blogosphäre,?,?,?,?,?,博客圈,ブログ界,블로고스피어,thế giới blog,บล็อกสเฟียร์,?,?,?,?,?,?,?,?,?,?
 bot farm,ботоферма,granja de bots,ferme à bots,fazenda de bots,fattoria di bot,Bot-Farm,?,?,?,?,?,水军,ボットファーム,봇 농장,trại bot,ฟาร์มบอต,?,?,?,?,?,?,?,?,?,?
-broadcasting,вещание,emisión,diffusion,transmissão,radiodiffusione,Rundfunk,?,?,?,?,?,广播,放送,방송,phát sóng,การกระจายเสียง,?,?,?,?,?,?,?,?,?,?
+broadcasting,вещание,emisión,diffusion,transmissão,radiodiffusione,Rundfunk,мовлення,вяшчанне,yayım,?,?,广播,放送,방송,phát sóng,การกระจายเสียง,?,?,?,?,?,?,?,?,?,?
+columnist,колумнист,columnista,chroniqueur,colunista,editorialista,Kolumnist,колумніст,?,köşe yazarı,kolumnis,kolumnista,专栏作家,コラムニスト,?,?,?,?,?,?,?,?,?,?,?,?,?
+copywriter,копирайтер,redactor publicitario,rédacteur publicitaire,redator publicitário,copywriter,Werbetexter,копірайтер,капірайтар,metin yazarı,?,?,文案,コピーライター,카피라이터,?,?,?,?,?,?,?,?,?,?,?,?
 copywriting,копирайтинг,redacción publicitaria,rédaction publicitaire,redação publicitária,copywriting,Copywriting,?,?,?,?,?,文案,コピーライティング,카피라이팅,viết quảng cáo,การเขียนคำโฆษณา,?,?,?,?,?,?,?,?,?,?
 digest,дайджест,resumen,digest,resumo,digest,Pressespiegel,?,?,?,?,?,文摘,ダイジェスト,다이제스트,bản tóm tắt,สรุปข่าว,?,?,?,?,?,?,?,?,?,?
+documentary,документалистика,documental,documentaire,documentário,documentario,Dokumentarfilm,документалістика,дакументалістыка,belgesel,dokumenter,dokumentaryo,纪录片,ドキュメンタリー,다큐멘터리,?,ภาพยนตร์สารคดี,?,?,?,?,?,?,?,?,?,?
 exclusive,эксклюзив,exclusiva,exclusivité,exclusiva,esclusiva,Exklusivmeldung,?,?,?,?,?,独家,独占記事,단독 보도,tin độc quyền,ข่าวพิเศษ,?,?,?,?,?,?,?,?,?,?
 file sharing,файлообмен,intercambio de archivos,partage de fichiers,compartilhamento de arquivos,condivisione di file,Dateiaustausch,?,?,?,?,?,文件共享,ファイル共有,파일 공유,chia sẻ tệp,การแชร์ไฟล์,?,?,?,?,?,?,?,?,?,?
+hoax,мистификация,engaño,canular,farsa,bufala,Schwindel,містифікація,містыфікацыя,aldatmaca,tipuan,?,骗局,ペテン,?,?,การหลอกลวง,خدعة,حقه,دھوکا,?,?,?,?,ਧੋਖਾ,?,?
 longread,лонгрид,longread,longread,longread,longform,Longread,?,?,?,?,?,长文,長文記事,롱리드,bài viết dài,บทความยาว,?,?,?,?,?,?,?,?,?,?
-negative publicity,антиреклама,publicidad negativa,anti-pub,publicidade negativa,pubblicità negativa,Negativwerbung,?,?,?,?,?,负面宣传,逆宣伝,네거티브 광고,quảng cáo ngược,การโฆษณาเชิงลบ,?,?,?,?,?,?,?,?,?,?
+messenger,вестник,mensajero,messager,mensageiro,messaggero,Bote,вісник,веснік,haberci,?,?,信使,伝令,전령,?,?,رسول,پیام‌آور,قاصد,mjumbe,বার্তাবাহক,संदेशवाहक,संदेशवाहक,ਸੰਦੇਸ਼ਵਾਹਕ,?,వార్తాహరుడు
+negative publicity,антиреклама,publicidad negativa,anti-pub,publicidade negativa,pubblicità negativa,Negativwerbung,антиреклама,?,?,?,?,负面宣传,逆宣伝,네거티브 광고,quảng cáo ngược,การโฆษณาเชิงลบ,?,?,?,?,?,?,?,?,?,?
 newsmaker,ньюсмейкер,newsmaker,newsmaker,newsmaker,newsmaker,Newsmaker,?,?,?,?,?,新闻人物,時の人,화제의 인물,nhân vật thời sự,บุคคลในข่าว,?,?,?,?,?,?,?,?,?,?
+periodical,периодика,?,périodique,periódico,periodico,Periodikum,періодика,перыёдыка,?,?,?,期刊,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+propaganda,пропаганда,propaganda,propagande,propaganda,propaganda,Propaganda,пропаганда,прапаганда,propaganda,propaganda,propaganda,宣传,プロパガンダ,선전,tuyên truyền,?,بروباجندا,?,?,propaganda,?,अधिप्रचार,?,?,?,?
+public relations,пиар,relaciones públicas,relations publiques,?,?,Öffentlichkeitsarbeit,?,?,?,?,?,公共关系,?,홍보,?,การประชาสัมพันธ์,?,?,?,?,?,?,?,?,?,?
 show business,шоубизнес,farándula,showbiz,showbiz,showbiz,Showbusiness,?,?,?,?,?,娱乐圈,芸能界,연예계,showbiz,วงการบันเทิง,?,?,?,?,?,?,?,?,?,?
 tabloid,таблоид,tabloide,tabloïd,tabloide,tabloid,Boulevardblatt,?,?,?,?,?,小报,タブロイド,타블로이드,báo lá cải,แท็บลอยด์,?,?,?,?,?,?,?,?,?,?
-tact,тактичность,tacto,tact,tato,tatto,Takt,?,?,?,?,?,分寸,気配り,배려,tế nhị,ความมีกาลเทศะ,?,?,?,?,?,?,?,?,?,?
+telenovela,теленовелла,telenovela,télénovela,telenovela,telenovela,Telenovela,теленовела,тэленавэла,?,telenovela,?,肥皂剧,?,연속극,?,?,?,?,?,?,?,?,?,?,?,?
 teleprompter,телесуфлёр,teleprompter,téléprompteur,teleprompter,gobbo,Teleprompter,?,?,?,?,?,提词器,プロンプター,프롬프터,máy nhắc chữ,เครื่องบอกบท,?,?,?,?,?,?,?,?,?,?
-telethon,телемарафон,teletón,téléthon,telemaratona,telemaratona,Telethon,?,?,?,?,?,电视募捐,チャリティー番組,모금 방송,truyền hình gây quỹ,รายการระดมทุน,?,?,?,?,?,?,?,?,?,?
+telethon,телемарафон,teletón,téléthon,telemaratona,telemaratona,Telethon,?,тэлемарафон,?,?,?,电视募捐,チャリティー番組,모금 방송,truyền hình gây quỹ,รายการระดมทุน,?,?,?,?,?,?,?,?,?,?
+thesaurus,тезаурус,tesauro,thésaurus,thesaurus,tesoro,Thesaurus,тезаурус,тэзаўрус,sözlük,tesaurus,?,?,シソーラス,?,từ điển đồng nghĩa,อรรถาภิธาน,?,?,?,?,?,?,?,?,?,?
 wiretapping,прослушка,escuchas,écoutes,grampo,intercettazione,Lauschangriff,?,?,?,?,?,窃听,盗聴,도청,nghe lén,การดักฟัง,?,?,?,?,?,?,?,?,?,?

@@ -1,84 +1,62 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 acorn,жёлудь,bellota,gland,bolota,ghianda,Eichel,жолудь,жолуд,palamut,biji ek,acorn,橡子,どんぐり,도토리,quả sồi,ลูกโอ๊ก,بلوطة,میوه بلوط,بلوط کا پھل,?,?,बलूत का फल,ओकचे फळ,ਬਲੂਤ ਦਾ ਫਲ,ஓக் கொட்டை,ఓక్ కాయ
-air,воздух,aire,air,ar,aria,Luft,повітря,паветра,hava,udara,hangin,空气,空気,공기,không khí,อากาศ,هواء,هوا,ہوا,hewa,বায়ু,वायु,हवा,?,?,?
+air,воздух,aire,air,ar,aria,Luft,повітря,паветра,hava,udara,hangin,空气,空気,공기,không khí,อากาศ,هواء,هوا,ہوا,hewa,বায়ু,वायु,हवा,ਹਵਾ,காற்று,గాలి
 algae,водоросли,algas,algues,algas,alghe,Algen,водорості,водарасці,?,ganggang,damong-dagat,海藻,藻,해초,tảo,สาหร่าย,طحالب,جلبک,سمندری گھاس,mwani,শৈবাল,शैवाल,शैवाल,ਸ਼ੈਵਾਲ,நீர்ப்பாசி,నీటినాచు
 alligator,аллигатор,caimán,alligator,jacaré,alligatore,Alligator,алігатор,алігатар,?,aligator,aligator,短吻鳄,アリゲーター,앨리게이터,cá sấu Mỹ,อัลลิเกเตอร์,قاطور,آلیگاتور,ایلیگیٹر,aligeta,অ্যালিগেটর,घड़ियाल,सुसर,ਘੜਿਆਲ,அலிகேட்டர்,ఎలిగేటర్
 aloe,алоэ,aloe,aloès,babosa,aloe,Aloe,алое,алоэ,aloe vera,lidah buaya,sabila,芦荟,アロエ,알로에,nha đam,ว่านหางจระเข้,ألوفيرا,آلوئه‌ورا,ایلو ویرا,mshubiri,ঘৃতকুমারী,एलोवेरा,कोरफड,ਐਲੋਵੇਰਾ,கற்றாழை,కలబంద
-animal,животное,animal,animal,animal,animale,Tier,тварина,жывёла,hayvan,hewan,hayop,动物,動物,동물,động vật,สัตว์,حيوان,حیوان,جانور,mnyama,প্রাণী,जानवर,प्राणी,ਜਾਨਵਰ,விலங்கு,జంతువు
-anthill,муравейник,hormiguero,fourmilière,formigueiro,formicaio,Ameisenhaufen,мурашник,мурашнік,karınca yuvası,sarang semut,punso,蚂蚁窝,?,개미집,tổ kiến,รังมด,?,لانه مورچه,?,kichuguu,পিঁপড়ার ঢিবি,बाँबी,वारूळ,?,எறும்புப்புற்று,చీమలపుట్ట
-apple tree,яблоня,manzano,pommier,macieira,melo,Apfelbaum,яблуня,яблыня,elma ağacı,pohon apel,puno ng mansanas,苹果树,リンゴの木,사과나무,cây táo,ต้นแอปเปิล,شجرة تفاح,درخت سیب,سیب کا درخت,?,আপেল গাছ,सेब का पेड़,सफरचंदाचे झाड,?,ஆப்பிள் மரம்,ఆపిల్ చెట్టు
-ash,пепел,ceniza,cendre,cinza,cenere,Asche,попіл,попел,kül,abu,abo,灰烬,灰,재,tro,?,رماد,خاکستر,راکھ,majivu,ছাই,राख,राख,ਸੁਆਹ,சாம்பல்,బూడిద
+anthill,муравейник,hormiguero,fourmilière,formigueiro,formicaio,Ameisenhaufen,мурашник,мурашнік,karınca yuvası,sarang semut,punso,蚂蚁窝,蟻塚,개미집,tổ kiến,รังมด,?,لانه مورچه,?,kichuguu,পিঁপড়ার ঢিবি,बाँबी,वारूळ,?,எறும்புப்புற்று,చీమలపుట్ట
+apple tree,яблоня,manzano,pommier,macieira,melo,Apfelbaum,яблуня,яблыня,elma ağacı,pohon apel,puno ng mansanas,苹果树,リンゴの木,사과나무,cây táo,ต้นแอปเปิล,شجرة تفاح,درخت سیب,سیب کا درخت,mtufaha,আপেল গাছ,सेब का पेड़,सफरचंदाचे झाड,?,ஆப்பிள் மரம்,ఆపిల్ చెట్టు
+ash,пепел,ceniza,cendre,cinza,cenere,Asche,попіл,попел,kül,abu,abo,灰烬,灰,재,tro,เถ้า,رماد,خاکستر,راکھ,majivu,ছাই,राख,राख,ਸੁਆਹ,சாம்பல்,బూడిద
 aspen,осина,álamo temblón,tremble,álamo,pioppo tremulo,Espe,осика,асіна,titrek kavak,pohon aspen,aspen,山杨,ヤマナラシ,사시나무,cây dương,ต้นแอสเพน,حور رجراج,سپیدار,ایسپن,aspeni,অ্যাস্পেন,ऐस्पन,ॲस्पेन,ਐਸਪਨ,ஆஸ்பென் மரம்,ఆస్పెన్ చెట్టు
 aster,астра,áster,aster,áster,astro,Aster,айстра,астра,aster,aster,aster,翠菊,アスター,과꽃,?,?,أستر,گل مینا,ایسٹر,asta,অ্যাস্টার,एस्टर,ॲस्टर,ਐਸਟਰ,ஆஸ்டர்,ఆస్టర్
 autumn,осень,otoño,automne,outono,autunno,Herbst,осінь,восень,sonbahar,musim gugur,taglagas,秋天,秋,가을,mùa thu,ฤดูใบไม้ร่วง,خريف,پاییز,خزاں,vuli,শরৎ,पतझड़,?,ਪੱਤਝੜ,இலையுதிர்காலம்,?
 bamboo,бамбук,bambú,bambou,bambu,bambù,Bambus,бамбук,бамбук,bambu,bambu,kawayan,竹子,竹,대나무,tre,ไผ่,خيزران,بامبو,بانس,?,বাঁশ,बाँस,बांबू,ਬਾਂਸ,மூங்கில்,వెదురు
 baobab,баобаб,baobab,baobab,baobá,baobab,Affenbrotbaum,баобаб,баабаб,baobab,baobab,baobab,猴面包树,バオバブ,바오바브나무,cây bao báp,ต้นเบาบับ,باوباب,بائوباب,باؤباب,mbuyu,বাওবাব,बाओबाब,गोरखचिंच,ਬਾਓਬਾਬ,?,?
-bark,кора,corteza,écorce,casca,corteccia,Rinde,кора,кара,ağaç kabuğu,kulit kayu,balat ng puno,树皮,樹皮,나무껍질,vỏ cây,เปลือกไม้,لحاء,پوست درخت,چھال,gome,বাকল,छाल,साल,ਛਿੱਲ,மரப்பட்டை,బెరడు
 barnyard,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 bay,залив,bahía,baie,baía,golfo,Golf,затока,заліў,körfez,teluk,look,海湾,湾,만,vịnh,อ่าว,خليج,خلیج,خلیج,ghuba,উপসাগর,खाड़ी,उपसागर,ਖਾੜੀ,விரிகுடா,అఖాతం
 beak,клюв,pico,bec,bico,becco,Schnabel,дзьоб,дзюба,gaga,paruh,tuka,鸟嘴,くちばし,부리,mỏ,จะงอยปาก,منقار,منقار,چونچ,mdomo wa ndege,ঠোঁট,चोंच,चोच,ਚੁੰਝ,அலகு,ముక్కు
-bear cub,медвежонок,osezno,ourson,filhote de urso,orsetto,Bärenjunges,ведмежа,?,ayı yavrusu,anak beruang,?,小熊,子グマ,?,gấu con,ลูกหมี,دبدوب,?,ریچھ کا بچہ,mtoto wa dubu,ভালুকছানা,भालू का बच्चा,अस्वलाचे पिल्लू,ਰਿੱਛ ਦਾ ਬੱਚਾ,கரடிக்குட்டி,ఎలుగుబంటి పిల్ల
 beast,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-beehive,улей,colmena,ruche,colmeia,alveare,Bienenstock,вулик,вулей,arı kovanı,rumah lebah,bahay-pukyutan,蜂箱,巣箱,벌통,thùng ong,รังผึ้ง,خلية نحل,کندو,چھتا,?,?,छत्ता,?,ਛੱਤਾ,தேன்கூடு,తేనెటీగల పెట్టె
-beeswax,воск,cera,cire,cera,cera,Wachs,віск,воск,balmumu,lilin lebah,pagkit,蜂蜡,蜜蝋,밀랍,sáp ong,ขี้ผึ้ง,شمع,موم,موم,nta,মোম,मोम,मेण,ਮੋਮ,?,?
+beeswax,воск,cera,cire,cera,cera,Wachs,віск,воск,balmumu,lilin lebah,pagkit,蜂蜡,蜜蝋,밀랍,sáp ong,ขี้ผึ้ง,شمع,موم,موم,nta,মোম,मोम,मेण,ਮੋਮ,?,మయినము
 birch,берёза,abedul,bouleau,bétula,betulla,Birke,береза,бяроза,huş ağacı,pohon birch,?,白桦,白樺,자작나무,?,ต้นเบิร์ช,بتولا,توس,بھوج پتر,?,?,भोजपत्र,भूर्ज,ਭੋਜਪੱਤਰ,பூர்ச்சமரம்,భూర్జవృక్షం
-bird,птица,pájaro,oiseau,pássaro,uccello,Vogel,птах,птушка,kuş,burung,ibon,鸟,鳥,새,chim,นก,طائر,پرنده,پرندہ,ndege,পাখি,चिड़िया,पक्षी,ਪੰਛੀ,பறவை,పక్షి
-black ice,гололёд,placa de hielo,verglas,gelo negro,ghiaccio nero,Glatteis,ожеледь,галалёд,buzlanma,?,?,?,アイスバーン,빙판길,?,?,جليد أسود,?,?,?,পিচ্ছিল বরফ,?,निसरडा बर्फ,?,?,?
-blizzard,метель,ventisca,blizzard,nevasca,tormenta,Schneegestöber,?,мяцеліца,kar fırtınası,badai salju,bagyo ng niyebe,暴风雪,吹雪,눈보라,bão tuyết,พายุหิมะ,?,?,?,tufani ya theluji,?,बर्फ़ानी तूफ़ान,?,ਬਰਫ਼ਾਨੀ ਤੂਫ਼ਾਨ,?,?
+black ice,гололёд,placa de hielo,verglas,gelo negro,ghiaccio nero,Glatteis,ожеледь,галалёд,buzlanma,?,?,黑冰,アイスバーン,빙판길,?,?,جليد أسود,?,?,?,পিচ্ছিল বরফ,?,निसरडा बर्फ,?,?,?
+blizzard,метель,ventisca,blizzard,nevasca,tormenta,Schneegestöber,кура,мяцеліца,kar fırtınası,badai salju,bagyo ng niyebe,暴风雪,吹雪,눈보라,bão tuyết,พายุหิมะ,?,?,?,tufani ya theluji,?,बर्फ़ानी तूफ़ान,?,ਬਰਫ਼ਾਨੀ ਤੂਫ਼ਾਨ,?,?
 boulder,валун,peñasco,rocher,pedregulho,masso,Felsbrocken,валун,валун,?,batu besar,malaking bato,巨石,?,바위,tảng đá,?,صخرة,تخته‌سنگ,?,?,?,शिलाखंड,शिळा,ਵੱਡਾ ਪੱਥਰ,பாறாங்கல்,బండరాయి
-branch,ветка,rama,branche,galho,ramo,Zweig,гілка,галінка,dal,ranting,sanga,树枝,枝,나뭇가지,cành cây,กิ่งไม้,غصن,شاخه,?,tawi,ডাল,टहनी,फांदी,ਟਾਹਣੀ,கிளை,కొమ్మ
+branch,ветка,rama,branche,galho,ramo,Zweig,гілка,галінка,dal,ranting,sanga,树枝,枝,나뭇가지,cành cây,กิ่งไม้,غصن,شاخه,ٹہنی,tawi,ডাল,टहनी,फांदी,ਟਾਹਣੀ,கிளை,కొమ్మ
 bud,бутон,capullo,bouton,botão,bocciolo,Knospe,бутон,бутон,tomurcuk,kuncup,?,花苞,つぼみ,꽃봉오리,nụ hoa,ดอกตูม,برعم,غنچه,کلی,tumba,কুঁড়ি,कली,कळी,ਕਲੀ,மொட்டு,మొగ్గ
 burdock,лопух,bardana,bardane,bardana,bardana,Klette,лопух,лопух,dulavratotu,?,burdock,牛蒡,ゴボウ,우엉,cây ngưu bàng,โกโบ,أرقطيون,باباآدم,?,bardoki,?,बर्डॉक,बर्डॉक,ਬਰਡੌਕ,பர்டாக்,బర్డాక్
 burrow,нора,madriguera,terrier,toca,tana,Bau,нора,нара,?,liang,lungga,地洞,巣穴,굴,hang,?,جحر,?,بل,shimo,গর্ত,बिल,बीळ,ਖੁੱਡ,வளை,బొరియ
 bush,куст,arbusto,buisson,arbusto,cespuglio,Busch,кущ,куст,çalı,semak,palumpong,灌木,茂み,덤불,bụi cây,พุ่มไม้,شجيرة,بوته,جھاڑی,kichaka,ঝোপ,झाड़ी,झुडूप,ਝਾੜੀ,புதர்,పొద
-cactus,кактус,cactus,cactus,cacto,cactus,Kaktus,кактус,кактус,kaktüs,kaktus,cactus,仙人掌,サボテン,선인장,xương rồng,กระบองเพชร,صبار,کاکتوس,کیکٹس,?,ক্যাকটাস,कैक्टस,निवडुंग,ਥੋਹਰ,?,బ్రహ్మజెముడు
-canary,канарейка,canario,canari,canário,canarino,Kanarienvogel,канарка,канарэйка,kanarya,kenari,kanaryo,金丝雀,カナリア,카나리아,chim hoàng yến,นกคีรีบูน,كناري,قناری,کینری,?,ক্যানারি,कैनरी,कॅनरी,ਕੈਨਰੀ,?,?
+cactus,кактус,cactus,cactus,cacto,cactus,Kaktus,кактус,кактус,kaktüs,kaktus,cactus,仙人掌,サボテン,선인장,xương rồng,กระบองเพชร,صبار,کاکتوس,کیکٹس,?,ক্যাকটাস,कैक्टस,निवडुंग,ਥੋਹਰ,கற்றாழை,బ్రహ్మజెముడు
 carnation,гвоздика,clavel,œillet,cravo,garofano,Nelke,гвоздика,гваздзік,karanfil,anyelir,klabel,康乃馨,カーネーション,카네이션,cẩm chướng,คาร์เนชัน,قرنفل,میخک,کارنیشن,?,কার্নেশন,कार्नेशन,कार्नेशन,ਕਾਰਨੇਸ਼ਨ,கார்னேஷன்,కార్నేషన్
-carp,карп,carpa,carpe,carpa,carpa,Karpfen,короп,карп,sazan,ikan mas,karpa,鲤鱼,?,잉어,cá chép,ปลาไน,شبوط,کپور,کارپ,?,কার্প,कार्प,कार्प,ਕਾਰਪ,கெண்டை,?
 cave,пещера,cueva,grotte,caverna,grotta,Höhle,печера,пячора,mağara,gua,kuweba,山洞,洞窟,동굴,hang động,ถ้ำ,كهف,غار,غار,pango,গুহা,गुफ़ा,गुहा,ਗੁਫ਼ਾ,குகை,గుహ
 cedar,кедр,cedro,cèdre,cedro,cedro,Zeder,кедр,кедр,sedir,?,sedro,雪松,杉,?,cây tuyết tùng,ต้นซีดาร์,أرز,سدر,دیودار,mwerezi,দেবদারু,देवदार,देवदार,ਦਿਆਰ,தேவதாரு,దేవదారు
-chalk,мел,tiza,craie,giz,gesso,Kreide,крейда,мел,tebeşir,kapur,tisa,白垩,チョーク,분필,phấn,ชอล์ก,طباشير,گچ,چاک,chaki,চক,खड़िया,खडू,ਚਾਕ,?,సుద్ద
 chestnut,каштан,castaña,châtaigne,castanha,castagna,Kastanie,каштан,каштан,kestane,kastanye,kastanyas,栗子,栗,밤,hạt dẻ,เกาลัด,كستناء,شاه‌بلوط,شاہ بلوط,?,চেস্টনাট,शाहबलूत,चेस्टनट,?,செஸ்ட்நட்,చెస్ట్నట్
-chick,цыплёнок,pollito,poussin,pintinho,pulcino,Küken,курча,кураня,civciv,anak ayam,sisiw,小鸡,ひよこ,병아리,gà con,ลูกเจี๊ยบ,كتكوت,جوجه,چوزہ,kifaranga,মুরগির ছানা,चूज़ा,कोंबडीचे पिल्लू,ਚੂਚਾ,கோழிக்குஞ்சு,కోడిపిల్ల
-chicken coop,курятник,gallinero,poulailler,galinheiro,pollaio,Hühnerstall,курник,куратнік,kümes,kandang ayam,kulungan ng manok,鸡窝,鶏小屋,닭장,chuồng gà,เล้าไก่,قن الدجاج,مرغدانی,?,banda la kuku,?,दड़बा,खुराडे,ਖੁੱਡਾ,?,?
+chicken coop,курятник,gallinero,poulailler,galinheiro,pollaio,Hühnerstall,курник,куратнік,kümes,kandang ayam,kulungan ng manok,鸡窝,鶏小屋,닭장,chuồng gà,เล้าไก่,قن الدجاج,مرغدانی,?,banda la kuku,?,दड़बा,खुराडे,ਖੁੱਡਾ,?,కోళ్ళఫారం
 chihuahua,чихуахуа,chihuahua,chihuahua,chihuahua,chihuahua,Chihuahua,чихуахуа,чыхуахуа,chihuahua,chihuahua,chihuahua,吉娃娃,チワワ,치와와,chó chihuahua,ชิวาวา,شيواوا,شیواوا,?,chihuahua,?,चिहुआहुआ,चिहुआहुआ,ਚਿਹੁਆਹੁਆ,சிவாவா,?
-claw,коготь,garra,griffe,garra,artiglio,Kralle,кіготь,кіпцюр,pençe,cakar,kuko,利爪,爪,발톱,móng vuốt,กรงเล็บ,مخلب,چنگال,ناخن,kucha,নখ,?,नख,?,நகம்,గోరు
 clay,глина,arcilla,argile,argila,argilla,Ton,глина,гліна,kil,tanah liat,luwad,黏土,粘土,찰흙,đất sét,ดินเหนียว,طين,خاک رس,چکنی مٹی,udongo wa mfinyanzi,এঁটেল মাটি,चिकनी मिट्टी,चिकणमाती,ਚੀਕਣੀ ਮਿੱਟੀ,களிமண்,బంకమట్టి
 clearing,поляна,claro,clairière,clareira,radura,Lichtung,галявина,паляна,açıklık,tanah lapang,kaparangan,林间空地,?,빈터,?,ลานโล่ง,فسحة,علفزار,میدان,uwazi,?,?,मोकळी जागा,?,?,బయలు
 cliff,скала,roca,falaise,penhasco,rupe,Felsen,скеля,скала,kaya,tebing,bangin,悬崖,崖,절벽,vách đá,หน้าผา,جرف,صخره,چٹان,jabali,খাড়া পাহাড়,चट्टान,कडा,?,பாறை,కొండచరియ
 cloud,облако,nube,nuage,nuvem,nuvola,Wolke,хмара,воблака,bulut,awan,ulap,云,雲,구름,mây,เมฆ,سحابة,ابر,بادل,wingu,মেঘ,बादल,ढग,ਬੱਦਲ,மேகம்,మేఘం
 clover,клевер,trébol,trèfle,trevo,trifoglio,Klee,конюшина,канюшына,yonca,semanggi,clover,三叶草,クローバー,클로버,cỏ ba lá,โคลเวอร์,برسيم,شبدر,?,klova,ক্লোভার,तिपतिया,क्लोव्हर,ਬਰਸੀਮ,மூவிலைச்செடி,?
-cocoon,кокон,capullo,cocon,casulo,bozzolo,Kokon,кокон,кокан,koza,kepompong,bahay-uod,茧,繭,고치,kén,?,شرنقة,پیله,کویا,kifukofuko,গুটি,कोकून,?,ਕੋਕੂਨ,கூட்டுப்புழு,పట్టుగూడు
-coral,коралл,coral,corail,coral,corallo,Koralle,корал,карал,mercan,karang,korales,珊瑚,サンゴ,산호,san hô,ปะการัง,مرجان,مرجان,مرجان,?,প্রবাল,मूँगा,प्रवाळ,ਮੂੰਗਾ,பவளம்,పగడం
 cornflower,василёк,aciano,bleuet,centáurea,fiordaliso,Kornblume,волошка,валошка,peygamber çiçeği,bunga jagung,cornflower,矢车菊,ヤグルマギク,수레국화,?,?,قنطريون,گل گندم,کارن فلاور,?,কর্নফ্লাওয়ার,कॉर्नफ्लावर,कॉर्नफ्लॉवर,ਕੌਰਨਫਲਾਵਰ,கார்ன்ஃப்ளவர்,కార్న్ఫ్లవర్
-crayfish,рак,cangrejo de río,écrevisse,lagostim,gambero di fiume,Flusskrebs,рак,рак,kerevit,udang karang,ulang,小龙虾,ザリガニ,가재,tôm hùm đất,?,جراد النهر,?,دریائی جھینگا,?,গলদা চিংড়ি,झींगा,कोळंबी,ਝੀਂਗਾ,?,?
-creek,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cricket,сверчок,grillo,grillon,grilo,grillo,Grille,цвіркун,цвыркун,cırcır böceği,jangkrik,kuliglig,蟋蟀,コオロギ,귀뚜라미,dế,จิ้งหรีด,?,جیرجیرک,جھینگر,chenene,ঝিঁঝিঁ পোকা,झींगुर,रातकिडा,ਬੀਂਡਾ,?,కీచురాయి
+creek,?,arroyo,ruisseau,riacho,ruscello,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 daffodil,нарцисс,narciso,jonquille,narciso,narciso,Narzisse,нарцис,нарцыс,nergis,?,daffodil,?,スイセン,수선화,thủy tiên,แดฟโฟดิล,نرجس,نرگس,نرگس,?,নার্গিস,नरगिस,?,ਨਰਗਿਸ,டாஃபோடில்,డాఫోడిల్
 daisy,ромашка,margarita,marguerite,margarida,margherita,Gänseblümchen,ромашка,рамонак,papatya,bunga aster,mansanilya,雏菊,?,데이지,?,ดอกเดซี่,بابونج,بابونه,?,?,ডেইজি,गुलबहार,डेझी,ਡੇਜ਼ੀ,டெய்சி,డైసీ
 dandelion,одуванчик,diente de león,pissenlit,dente-de-leão,dente di leone,Löwenzahn,кульбаба,дзьмухавец,karahindiba,dandelion,dandelion,蒲公英,タンポポ,민들레,bồ công anh,แดนดิไลออน,هندباء,قاصدک,?,dandelioni,ড্যান্ডেলিয়ন,सिंहपर्णी,डँडेलियन,ਡੈਂਡੇਲੀਅਨ,டேன்டேலியன்,డాండెలియన్
-dawn,рассвет,amanecer,aube,amanhecer,alba,Morgendämmerung,світанок,світанак,şafak,fajar,bukang-liwayway,黎明,夜明け,새벽,bình minh,?,فجر,سپیده‌دم,سحر,alfajiri,ভোর,भोर,पहाट,?,விடியல்,?
-den,берлога,osera,tanière,toca,tana,Bärenhöhle,барліг,бярлога,ayı ini,sarang beruang,lungga ng oso,熊洞,?,곰굴,hang gấu,ถ้ำหมี,عرين,لانه خرس,ماند,pango la dubu,ভালুকের গুহা,माँद,अस्वलाची गुहा,?,கரடிக்குகை,ఎలుగుబంటి గుహ
+dawn,рассвет,amanecer,aube,amanhecer,alba,Morgendämmerung,світанок,світанак,şafak,fajar,bukang-liwayway,黎明,夜明け,새벽,bình minh,ตอนเช้า,فجر,سپیده‌دم,سحر,alfajiri,ভোর,भोर,पहाट,ਸਵੇਰ,விடியல்,తెల్లవారి
 desert,пустыня,desierto,désert,deserto,deserto,Wüste,пустеля,пустыня,çöl,gurun,disyerto,沙漠,砂漠,사막,sa mạc,ทะเลทราย,صحراء,بیابان,صحرا,jangwa,মরুভূমি,रेगिस्तान,वाळवंट,ਮਾਰੂਥਲ,பாலைவனம்,ఎడారి
 dew,роса,rocío,rosée,orvalho,rugiada,Tau,роса,раса,çiy,embun,hamog,露水,露,이슬,sương,น้ำค้าง,ندى,شبنم,اوس,umande,শিশির,ओस,दव,ਤ੍ਰੇਲ,பனித்துளி,?
 diamond,алмаз,diamante,diamant,diamante,diamante,Diamant,алмаз,алмаз,elmas,berlian,diyamante,钻石,ダイヤモンド,다이아몬드,kim cương,เพชร,ألماس,الماس,ہیرا,almasi,হীরা,हीरा,हिरा,ਹੀਰਾ,வைரம்,వజ్రం
 dirt,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-dolphin,дельфин,delfín,dauphin,golfinho,delfino,Delfin,дельфін,дэльфін,yunus,lumba-lumba,lumba-lumba,海豚,イルカ,돌고래,cá heo,โลมา,دلفين,دلفین,ڈولفن,pomboo,ডলফিন,डॉल्फ़िन,डॉल्फिन,ਡਾਲਫਿਨ,டால்பின்,డాల్ఫిన్
-donkey,осёл,burro,âne,burro,asino,Esel,?,асёл,eşek,keledai,asno,驴,ロバ,당나귀,?,ลา,حمار,الاغ,گدھا,punda,গাধা,गधा,गाढव,ਖੋਤਾ,கழுதை,గాడిద
 downpour,ливень,aguacero,averse,aguaceiro,acquazzone,Platzregen,злива,лівень,sağanak,?,buhos ng ulan,暴雨,土砂降り,소나기,mưa rào,ฝนห่าใหญ่,وابل,رگبار,موسلا دھار بارش,mvua kubwa,?,मूसलाधार बारिश,मुसळधार पाऊस,ਮੋਹਲੇਧਾਰ ਮੀਂਹ,?,కుండపోత
-drop,капля,gota,goutte,gota,goccia,Tropfen,крапля,кропля,damla,tetes,patak,水滴,しずく,물방울,?,หยดน้ำ,قطرة,قطره,قطرہ,tone,ফোঁটা,बूँद,थेंब,?,துளி,చుక్క
-duckling,утёнок,patito,caneton,patinho,anatroccolo,Entenküken,каченя,качаня,ördek yavrusu,anak bebek,bibe,小鸭,子ガモ,아기 오리,vịt con,ลูกเป็ด,?,جوجه‌اردک,بطخ کا بچہ,?,হাঁসের ছানা,बत्तख का बच्चा,बदकाचे पिल्लू,?,வாத்துக்குஞ்சு,బాతు పిల్ల
-echo,эхо,eco,écho,eco,eco,Echo,відлуння,рэха,yankı,gema,alingawngaw,回声,こだま,메아리,tiếng vang,เสียงสะท้อน,صدى,پژواک,گونج,mwangwi,প্রতিধ্বনি,गूँज,प्रतिध्वनी,ਗੂੰਜ,எதிரொலி,ప్రతిధ్వని
-eel,угорь,anguila,anguille,enguia,anguilla,Aal,вугор,вугор,yılan balığı,belut,igat,鳗鱼,ウナギ,장어,cá chình,ปลาไหล,أنقليس,مارماهی,بام مچھلی,mkunga,?,बाम मछली,वाम,ਬਾਮ ਮੱਛੀ,?,పాము చేప
+drop,капля,gota,goutte,gota,goccia,Tropfen,крапля,кропля,damla,tetes,patak,水滴,しずく,물방울,giọt,หยดน้ำ,قطرة,قطره,قطرہ,tone,ফোঁটা,बूँद,थेंब,?,துளி,చుక్క
 fang,клык,colmillo,croc,canino,canino,Fangzahn,ікло,ікол,?,taring,pangil,獠牙,牙,송곳니,răng nanh,เขี้ยว,ناب,دندان نیش,کچلی,chonge,শ্বদন্ত,नुकीला दाँत,सुळा,ਕੁਚਲੀ,கோரைப்பல்,కోర
 farmyard,?,?,?,?,aia,?,?,?,?,?,?,农业场地,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-feather,перо,pluma,plume,pena,piuma,Feder,перо,пяро,tüy,bulu,balahibo,羽毛,羽根,깃털,lông vũ,ขนนก,ريشة,پر,پر,unyoya,পালক,पंख,पीस,ਖੰਭ,இறகு,ఈక
 fern,папоротник,helecho,fougère,samambaia,felce,Farn,папороть,папараць,eğrelti otu,pakis,pako,蕨类,シダ,고사리,dương xỉ,เฟิร์น,سرخس,سرخس,فرن,kangaga,ফার্ন,फ़र्न,?,ਫਰਨ,பெரணி,ఫెర్న్
 flock,стая,bandada,volée,bando,stormo,Schwarm,зграя,чарада,kuş sürüsü,kawanan burung,kawan,鸟群,?,떼,bầy,ฝูง,سرب,?,?,kundi la ndege,ঝাঁক,झुंड,थवा,ਡਾਰ,கூட்டம்,గుంపు
 flood,наводнение,inundación,inondation,enchente,alluvione,Überschwemmung,повінь,паводка,sel,banjir,baha,洪水,洪水,홍수,lũ lụt,น้ำท่วม,فيضان,سیل,سیلاب,mafuriko,বন্যা,बाढ़,पूर,ਹੜ੍ਹ,வெள்ளம்,వరద
 flower,цветок,flor,fleur,flor,fiore,Blume,квітка,кветка,çiçek,bunga,bulaklak,花,花,꽃,hoa,ดอกไม้,زهرة,گل,پھول,ua,ফুল,फूल,फूल,ਫੁੱਲ,பூ,పువ్వు
 fluff,пух,plumón,duvet,penugem,lanugine,Flaum,пух,пух,kuş tüyü,bulu halus,himulmol,绒毛,綿毛,솜털,lông tơ,ขนอ่อน,زغب,کرک,?,manyoya laini,?,रोआँ,लव,ਰੂੰ,?,నూగు
-fly,муха,mosca,mouche,mosca,mosca,Fliege,муха,муха,sinek,lalat,langaw,苍蝇,ハエ,파리,ruồi,แมลงวัน,ذبابة,مگس,مکھی,?,মাছি,मक्खी,माशी,ਮੱਖੀ,ஈ,ఈగ
 fly agaric,мухомор,amanita,amanite tue-mouches,amanita,amanita,Fliegenpilz,мухомор,мухамор,sinek mantarı,jamur amanita,fly agaric,毒蝇伞,ベニテングタケ,광대버섯,?,?,?,قارچ مگس‌کش,?,uyoga mwekundu,?,?,विषारी अळंबी,ਜ਼ਹਿਰੀਲੀ ਖੁੰਬ,சிவப்புக்காளான்,ఎర్ర పుట్టగొడుగు
 foam,пена,espuma,écume,espuma,schiuma,Schaum,піна,пена,köpük,busa,bula,泡沫,泡,거품,bọt,ฟอง,رغوة,کف,جھاگ,povu,ফেনা,झाग,फेस,ਝੱਗ,நுரை,నురుగు
 fog,туман,niebla,brouillard,neblina,nebbia,Nebel,туман,туман,sis,kabut,ulop,雾,霧,안개,sương mù,หมอก,ضباب,مه,دھند,ukungu,কুয়াশা,कोहरा,धुके,ਧੁੰਦ,மூடுபனி,పొగమంచు
@@ -88,63 +66,46 @@ fox,лиса,zorro,renard,raposa,volpe,Fuchs,лисиця,ліса,tilki,rubah,s
 frost,иней,escarcha,givre,geada,brina,Raureif,іній,шэрань,kırağı,embun beku,hamog na nagyelo,霜,霜,서리,sương muối,น้ำค้างแข็ง,صقيع,برفک,?,?,তুহিন,तुषार,दहिवर,ਕੋਰਾ,உறைபனி,?
 geranium,герань,geranio,géranium,gerânio,geranio,Geranie,герань,герань,sardunya,geranium,geranium,天竺葵,ゼラニウム,제라늄,phong lữ,เจอเรเนียม,إبرة الراعي,شمعدانی,?,jeranium,জেরানিয়াম,जेरेनियम,जिरेनियम,?,ஜெரேனியம்,జెరేనియం
 grass,трава,hierba,herbe,grama,erba,Gras,трава,трава,çimen,rumput,damo,草,草,풀,cỏ,หญ้า,عشب,علف,گھاس,nyasi,ঘাস,घास,गवत,ਘਾਹ,புல்,గడ్డి
-grass snake,уж,culebra,couleuvre,cobra-d'água,biscia,Ringelnatter,вуж,вуж,su yılanı,ular rumput,ahas-tubig,?,ヤマカガシ,풀뱀,rắn nước,งูน้ำ,ثعبان العشب,مار آبی,?,?,ঢোঁড়া সাপ,पानी का साँप,पाणसाप,ਪਾਣੀ ਦਾ ਸੱਪ,நீர்ப்பாம்பு,?
-ground,?,suelo,sol,chão,suolo,Erdboden,земля,зямля,yer,tanah,lupa,土地,土地,땅,?,ดิน,أرض,?,زمین,?,স্হল,ज़मीन,जमीन,ਥਲ,பூமி,?
-hail,град,granizo,grêle,granizo,grandine,Hagel,град,град,dolu,hujan es,?,冰雹,ひょう,우박,mưa đá,ลูกเห็บ,برد,تگرگ,اولے,mvua ya mawe,শিলাবৃষ্টি,?,?,?,ஆலங்கட்டி மழை,?
+hail,град,granizo,grêle,granizo,grandine,Hagel,град,град,dolu,hujan es,?,冰雹,ひょう,우박,mưa đá,ลูกเห็บ,برد,تگرگ,اولے,mvua ya mawe,শিলাবৃষ্টি,ओला,?,?,ஆலங்கட்டி மழை,?
 hay,сено,heno,foin,feno,fieno,Heu,сіно,сена,kuru ot,rumput kering,tuyong damo,干草,干し草,건초,cỏ khô,หญ้าแห้ง,دريس,علف خشک,سوکھی گھاس,nyasi kavu,শুকনো ঘাস,सूखी घास,वैरण,ਸੁੱਕਾ ਘਾਹ,?,ఎండుగడ్డి
 haystack,стог,almiar,meule de foin,monte de feno,pagliaio,Heuhaufen,стіг,стог,saman yığını,tumpukan jerami,mandala,草垛,干し草の山,건초 더미,?,กองฟาง,كومة قش,کومه علف,?,rundo la nyasi,খড়ের গাদা,घास का ढेर,?,ਕੁੱਪ,?,గడ్డివాము
 heat,жара,calor,chaleur,calor,caldo,Hitze,спека,спёка,sıcak,?,init,?,暑さ,더위,nắng nóng,?,حر,گرما,گرمی,joto,গরম,गर्मी,उकाडा,ਗਰਮੀ,வெப்பம்,వేడి
-herbarium,гербарий,herbario,herbier,herbário,erbario,Herbarium,гербарій,гербарый,herbaryum,herbarium,herbarium,植物标本,押し花,식물 표본,tiêu bản thực vật,พรรณไม้อัดแห้ง,معشبة,هرباریوم,ہربیریم,hebariamu,হার্বেরিয়াম,हर्बेरियम,हर्बेरियम,ਹਰਬੇਰੀਅਮ,ஹெர்பேரியம்,హెర్బేరియం
 herd,стадо,rebaño,troupeau,rebanho,mandria,Herde,стадо,статак,sürü,kawanan,kawan,畜群,群れ,무리,đàn,ฝูงสัตว์,قطيع,گله,ریوڑ,kundi,পাল,रेवड़,कळप,ਵੱਗ,மந்தை,మంద
 hill,холм,colina,colline,colina,collina,Hügel,пагорб,пагорак,tepe,bukit,burol,山丘,丘,언덕,đồi,เนินเขา,تل,تپه,پہاڑی,kilima,টিলা,पहाड़ी,टेकडी,ਪਹਾੜੀ,குன்று,గుట్ట
 horizon,горизонт,horizonte,horizon,horizonte,orizzonte,Horizont,горизонт,гарызонт,ufuk,cakrawala,abot-tanaw,地平线,地平線,지평선,đường chân trời,ขอบฟ้า,أفق,افق,افق,upeo wa macho,দিগন্ত,क्षितिज,क्षितिज,ਦਿਸਹੱਦਾ,அடிவானம்,దిగంతం
 horn,рог,cuerno,corne,chifre,corno,Horn,ріг,рог,boynuz,tanduk,sungay,角,角,뿔,sừng,เขาสัตว์,قرن,شاخ,سینگ,pembe,শিং,सींग,शिंग,ਸਿੰਗ,கொம்பு,కొమ్ము
-horse,лошадь,caballo,cheval,cavalo,cavallo,Pferd,кінь,конь,at,kuda,kabayo,马,馬,말,ngựa,ม้า,حصان,اسب,گھوڑا,farasi,ঘোড়া,घोड़ा,घोडा,ਘੋੜਾ,குதிரை,గుర్రం
 ice floe,льдина,témpano,plaque de glace,bloco de gelo,lastra di ghiaccio,Eisscholle,крижина,крыга,buz kütlesi,bongkahan es,tipak ng yelo,浮冰,流氷,유빙,mảng băng,แพน้ำแข็ง,طوف جليدي,?,برف کا ٹکڑا,kipande cha barafu,বরফখণ্ড,बर्फ़ की सिल्ली,?,ਬਰਫ਼ ਦੀ ਸਿੱਲ,பனிக்கட்டி,మంచుగడ్డ
 iceberg,айсберг,iceberg,iceberg,iceberg,iceberg,Eisberg,айсберг,айсберг,buzdağı,gunung es,iceberg,冰山,氷山,빙산,tảng băng trôi,ภูเขาน้ำแข็ง,جبل جليدي,کوه یخ,آئس برگ,jabali la barafu,হিমশৈল,हिमखंड,हिमनग,ਹਿਮਖੰਡ,பனிப்பாறை,మంచుకొండ
 icicle,сосулька,carámbano,glaçon,pingente de gelo,ghiacciolo,Eiszapfen,бурулька,сасулька,buz sarkıtı,es gantung,nakabiting yelo,冰柱,つらら,고드름,?,น้ำแข็งย้อย,دلاة جليدية,قندیل یخ,?,?,বরফের ঝুরি,हिमलंब,बर्फाचा लोलक,?,?,?
-insect,насекомое,insecto,insecte,inseto,insetto,Insekt,комаха,насякомае,böcek,serangga,insekto,昆虫,昆虫,곤충,côn trùng,แมลง,حشرة,حشره,کیڑا,mdudu,পোকা,कीड़ा,कीटक,ਕੀੜਾ,பூச்சி,కీటకం
 island,остров,isla,île,ilha,isola,Insel,острів,востраў,ada,pulau,isla,岛,島,섬,đảo,เกาะ,جزيرة,جزیره,جزیرہ,kisiwa,দ্বীপ,टापू,बेट,ਟਾਪੂ,தீவு,దీవి
 jasmine,жасмин,jazmín,jasmin,jasmim,gelsomino,Jasmin,жасмин,язмін,yasemin,melati,?,?,ジャスミン,재스민,hoa nhài,มะลิ,ياسمين,یاس,چنبیلی,asumini,জুঁই,चमेली,मोगरा,ਚਮੇਲੀ,மல்லிகை,మల్లె
-jellyfish,медуза,medusa,méduse,água-viva,medusa,Qualle,медуза,медуза,denizanası,ubur-ubur,dikya,水母,クラゲ,해파리,sứa,แมงกะพรุน,قنديل البحر,عروس دریایی,جیلی فش,yavuyavu,জেলিফিশ,जेलीफ़िश,जेलीफिश,ਜੈਲੀਫਿਸ਼,ஜெல்லிமீன்,జెల్లీఫిష్
-jungle,джунгли,selva,jungle,selva,giungla,Dschungel,джунглі,джунглі,cangıl,hutan rimba,gubat,丛林,ジャングル,정글,rừng rậm,ป่าดงดิบ,أدغال,جنگل استوایی,گھنا جنگل,msitu mnene,জঙ্গল,?,?,?,அடர்காடு,కారడవి
-lair,логово,guarida,repaire,covil,covo,Lager,лігво,логава,in,?,?,巢穴,ねぐら,소굴,hang ổ,?,?,کنام,کچھار,maficho,?,?,गुहा,?,?,?
+jungle,джунгли,selva,jungle,selva,giungla,Dschungel,джунглі,джунглі,cangıl,hutan rimba,gubat,丛林,ジャングル,정글,rừng rậm,ป่าดงดิบ,أدغال,جنگل استوایی,گھنا جنگل,msitu mnene,জঙ্গল,?,जंगल,?,அடர்காடு,కారడవి
 lake,озеро,lago,lac,lago,lago,See,озеро,возера,göl,danau,lawa,湖,湖,호수,hồ,ทะเลสาบ,بحيرة,دریاچه,جھیل,ziwa,হ্রদ,झील,तलाव,ਝੀਲ,ஏரி,సరస్సు
-lamb,ягнёнок,cordero,agneau,cordeiro,agnello,Lamm,ягня,ягня,kuzu,anak domba,kordero,羊羔,子羊,어린 양,cừu non,ลูกแกะ,حمل,بره,میمنا,mwanakondoo,?,मेमना,कोकरू,ਲੇਲਾ,ஆட்டுக்குட்டி,గొర్రెపిల్ల
 lava,лава,lava,lave,lava,lava,Lava,лава,лава,lav,lava,lava,熔岩,溶岩,용암,dung nham,ลาวา,حمم,گدازه,لاوا,lava,লাভা,लावा,लाव्हा,ਲਾਵਾ,எரிமலைக்குழம்பு,లావా
 leaf,лист,hoja,feuille,folha,foglia,Blatt,листок,ліст,yaprak,daun,dahon,叶子,葉,잎,lá,ใบไม้,ورقة,برگ,پتا,jani,পাতা,पत्ता,पान,ਪੱਤਾ,இலை,ఆకు
-leopard,леопард,leopardo,léopard,leopardo,leopardo,Leopard,леопард,леапард,leopar,macan tutul,leopardo,花豹,ヒョウ,표범,báo hoa mai,เสือดาว,نمر,پلنگ,تیندوا,chui,চিতাবাঘ,तेंदुआ,बिबट्या,ਤੇਂਦੂਆ,சிறுத்தை,చిరుతపులి
+leaf fall,листопад,caída de hojas,chute des feuilles,queda das folhas,caduta delle foglie,Laubfall,листопад,лістапад,yaprak dökümü,?,paglagas ng dahon,落叶,?,낙엽,lá rụng,ใบไม้ร่วง,تساقط الأوراق,برگ‌ریزان,پت جھڑ,kupukutika kwa majani,পাতাঝরা,?,पानगळ,?,இலையுதிர்வு,?
 licorice,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-lightning,молния,rayo,éclair,raio,fulmine,Blitz,блискавка,маланка,şimşek,?,kidlat,闪电,稲妻,번개,tia chớp,ฟ้าแลบ,برق,صاعقه,?,radi,?,बिजली,वीज,ਬਿਜਲੀ,மின்னல்,మెరుపు
-lilac,сирень,lila,lilas,lilás,lillà,Flieder,бузок,бэз,leylak,lilak,lilac,丁香,ライラック,라일락,tử đinh hương,?,ليلك,یاس بنفش,?,lilaki,লাইলাক,?,लायलॅक,ਲਾਈਲੈਕ,லைலாக்,లైలాక్
+lightning,молния,rayo,éclair,raio,fulmine,Blitz,блискавка,маланка,şimşek,kilat,kidlat,闪电,稲妻,번개,tia chớp,ฟ้าแลบ,برق,صاعقه,بجلی,radi,?,बिजली,वीज,ਬਿਜਲੀ,மின்னல்,మెరుపు
+lilac,сирень,lila,lilas,lilás,lillà,Flieder,бузок,бэз,leylak,lilak,lilac,丁香,ライラック,라일락,tử đinh hương,?,ليلك,یاس بنفش,بکاین,lilaki,লাইলাক,बकायन,लायलॅक,ਲਾਈਲੈਕ,லைலாக்,లైలాక్
 lily,лилия,lirio,lys,lírio,giglio,Lilie,лілія,лілея,zambak,bunga lili,liryo,百合,ユリ,백합,hoa ly,ลิลลี่,زنبق,سوسن,?,lili,লিলি,लिली,लिली,ਲਿਲੀ,லில்லி,లిల్లీ
+lily-of-the-valley,ландыш,lirio de los valles,muguet,lírio-do-vale,mughetto,Maiglöckchen,конвалія,ландыш,inci çiçeği,lili lembah,liryo ng lambak,铃兰,スズラン,은방울꽃,hoa linh lan,?,زنبق الوادي,?,وادی کی للی,?,উপত্যকার লিলি,?,?,?,?,లోయ లిల్లీ
 linden,липа,tilo,tilleul,tília,tiglio,Linde,липа,ліпа,ıhlamur,pohon linden,linden,椴树,?,피나무,cây đoạn,ต้นลินเดน,زيزفون,?,لنڈن,lindeni,লিন্ডেন,?,लिंडेन,ਲਿੰਡਨ,லிண்டன் மரம்,లిండెన్ చెట్టు
-lobster,омар,langosta,homard,lagosta,aragosta,Hummer,омар,амар,ıstakoz,lobster,banagan,龙虾,ロブスター,바닷가재,tôm hùm,?,كركند,خرچنگ دریایی,لابسٹر,kamba mti,?,लॉबस्टर,?,ਲੌਬਸਟਰ,சிங்க இறால்,?
-magnolia,магнолия,magnolia,magnolia,magnólia,magnolia,Magnolie,магнолія,магнолія,manolya,magnolia,magnolia,?,モクレン,목련,hoa mộc lan,แมกโนเลีย,ماغنوليا,ماگنولیا,میگنولیا,magnolia,ম্যাগনোলিয়া,मैगनोलिया,मॅग्नोलिया,ਮੈਗਨੋਲੀਆ,மக்னோலியா,మాగ్నోలియా
+magnolia,магнолия,magnolia,magnolia,magnólia,magnolia,Magnolie,магнолія,магнолія,manolya,magnolia,magnolia,玉兰,モクレン,목련,hoa mộc lan,แมกโนเลีย,ماغنوليا,ماگنولیا,میگنولیا,magnolia,ম্যাগনোলিয়া,मैगनोलिया,मॅग्नोलिया,ਮੈਗਨੋਲੀਆ,மக்னோலியா,మాగ్నోలియా
 maple,клён,arce,érable,bordo,acero,Ahorn,клен,клён,akçaağaç,pohon maple,maple,枫树,カエデ,단풍나무,cây phong,ต้นเมเปิล,قيقب,افرا,میپل,?,ম্যাপল,मेपल,मेपल,ਮੇਪਲ,?,మేపుల్ చెట్టు
 meadow,луг,prado,pré,prado,prato,Wiese,луг,луг,çayır,padang rumput,parang,草地,草原,풀밭,đồng cỏ,ทุ่งหญ้า,مرج,چمنزار,سبزہ زار,mbuga,তৃণভূমি,घास का मैदान,कुरण,ਘਾਹ ਦਾ ਮੈਦਾਨ,புல்வெளி,పచ్చికబయలు
 meteorite,метеорит,meteorito,météorite,meteorito,meteorite,Meteorit,метеорит,метэарыт,göktaşı,meteorit,bulalakaw,陨石,隕石,운석,thiên thạch,อุกกาบาต,نيزك,شهاب‌سنگ,شہابیہ,kimondo,উল্কাপিণ্ড,उल्कापिंड,उल्का,ਉਲਕਾ,விண்கல்,ఉల్క
-mole,крот,topo,taupe,toupeira,talpa,Maulwurf,кріт,крот,köstebek,tikus tanah,?,鼹鼠,モグラ,두더지,chuột chũi,?,خلد,?,چھچھوندر,fuko,ছুঁচো,?,मोल,?,அகழெலி,మోల్
 moss,мох,musgo,mousse,musgo,muschio,Moos,мох,мох,yosun,lumut,lumot,苔藓,コケ,이끼,rêu,มอส,طحلب,خزه,کائی,kuvumwani,শ্যাওলা,काई,शेवाळ,ਕਾਈ,பாசி,నాచు
-mountain,гора,montaña,montagne,montanha,montagna,Berg,гора,гара,dağ,gunung,bundok,山,山,산,núi,ภูเขา,جبل,کوه,پہاڑ,mlima,পাহাড়,पहाड़,डोंगर,ਪਹਾੜ,மலை,?
+mountain,гора,montaña,montagne,montanha,montagna,Berg,гора,гара,dağ,gunung,bundok,山,山,산,núi,ภูเขา,جبل,کوه,پہاڑ,mlima,পাহাড়,पहाड़,डोंगर,ਪਹਾੜ,மலை,పర్వతము
 mud,грязь,barro,boue,lama,fango,Schlamm,бруд,бруд,çamur,lumpur,putik,泥巴,泥,진흙,bùn,โคลน,وحل,گل و لای,کیچڑ,matope,কাদা,कीचड़,चिखल,ਚਿੱਕੜ,சேறு,బురద
-nest,гнездо,nido,nid,ninho,nido,Nest,гніздо,гняздо,yuva,sarang,pugad,鸟窝,巣,둥지,tổ,รัง,عش,آشیانه,گھونسلا,kiota,বাসা,घोंसला,घरटे,ਆਲ੍ਹਣਾ,கூடு,గూడు
 nettle,крапива,ortiga,ortie,urtiga,ortica,Brennnessel,кропива,крапіва,ısırgan otu,jelatang,lipa,荨麻,イラクサ,쐐기풀,cây tầm ma,ตำแย,قراص,گزنه,بچھو بوٹی,upupu,বিছুটি,बिच्छू बूटी,?,ਬਿੱਛੂ ਬੂਟੀ,காஞ்சொறி,దురదగొండి
 oak,дуб,roble,chêne,carvalho,quercia,Eiche,дуб,дуб,meşe,pohon ek,?,橡树,樫,참나무,cây sồi,ต้นโอ๊ก,بلوط,بلوط,بلوط,mwaloni,?,बलूत,ओक,ਬਲੂਤ,ஓக் மரம்,ఓక్ చెట్టు
-oat,?,?,avoine,aveia,avena,Hafer,?,?,yulaf,?,?,燕麦,?,?,yến mạch,?,شوفان,?,?,oti,?,?,?,?,?,?
-octopus,осьминог,pulpo,pieuvre,polvo,polpo,Krake,восьминіг,васьміног,ahtapot,gurita,pugita,章鱼,タコ,문어,bạch tuộc,ปลาหมึกยักษ์,أخطبوط,هشت‌پا,آکٹوپس,pweza,অক্টোপাস,ऑक्टोपस,ऑक्टोपस,ਆਕਟੋਪਸ,ஆக்டோபஸ்,ఆక్టోపస్
 pack leader,вожак,líder,chef de meute,líder da matilha,capobranco,Rudelführer,ватажок,важак,sürü lideri,pemimpin kawanan,pinuno ng kawan,?,ボス,우두머리,?,จ่าฝูง,قائد القطيع,سردسته,سردار,?,দলনেতা,?,म्होरक्या,?,கூட்டத்தலைவன்,గుంపు నాయకుడు
-palm tree,пальма,palmera,palmier,palmeira,palma,Palme,пальма,пальма,palmiye,pohon palem,palma,棕榈树,ヤシの木,?,cây cọ,ต้นปาล์ม,نخلة,نخل,کھجور کا درخت,mnazi,?,ताड़,ताड,ਤਾੜ,பனைமரம்,తాటిచెట్టు
-panda,панда,panda,panda,panda,panda,Panda,панда,панда,panda,panda,panda,熊猫,パンダ,판다,gấu trúc,แพนด้า,باندا,پاندا,پانڈا,panda,পান্ডা,पांडा,पांडा,ਪਾਂਡਾ,பாண்டா,పాండా
-paw,лапа,pata,patte,pata,zampa,Pfote,лапа,лапа,pati,?,paa,爪子,足,발,?,อุ้งเท้า,كف,پنجه,پنجہ,?,থাবা,पंजा,पंजा,ਪੰਜਾ,பாதம்,పంజా
+palm tree,пальма,palmera,palmier,palmeira,palma,Palme,пальма,пальма,palmiye,pohon palem,palma,棕榈树,ヤシの木,야자수,cây cọ,ต้นปาล์ม,نخلة,نخل,کھجور کا درخت,mnazi,?,ताड़,ताड,ਤਾੜ,பனைமரம்,తాటిచెట్టు
 pearl,жемчуг,perla,perle,pérola,perla,Perle,перлина,жэмчуг,inci,mutiara,perlas,珍珠,真珠,진주,ngọc trai,ไข่มุก,لؤلؤ,مروارید,موتی,lulu,মুক্তা,मोती,मोती,ਮੋਤੀ,முத்து,ముత్యం
-pebble,галька,guijarro,galet,seixo,ciottolo,Kiesel,галька,галька,?,kerikil,maliit na bato,鹅卵石,小石,조약돌,sỏi,กรวด,?,سنگریزه,کنکر,kokoto,নুড়ি,कंकड़,?,ਰੋੜਾ,கூழாங்கல்,గులకరాయి
+pebble,галька,guijarro,galet,seixo,ciottolo,Kiesel,галька,галька,çakıl,kerikil,maliit na bato,鹅卵石,小石,조약돌,sỏi,กรวด,?,سنگریزه,کنکر,kokoto,নুড়ি,कंकड़,?,ਰੋੜਾ,கூழாங்கல்,గులకరాయి
 pelt,шкура,piel,peau,pele,pelliccia,Fell,шкура,шкура,post,kulit bulu,balat ng hayop,?,毛皮,털가죽,?,หนังสัตว์,جلد,پوست,کھال,ngozi,চামড়া,खाल,कातडे,ਖੱਲ,தோல்,?
 peppermint,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-perch,окунь,perca,perche,perca,pesce persico,Barsch,окунь,акунь,?,ikan perch,perch,鲈鱼,パーチ,농어,cá rô,ปลาเพิร์ช,سمك الفرخ,سوف,پرچ,sangara,পার্চ,पर्च,पर्च,?,பெர்ச் மீன்,పెర్చ్ చేప
 petal,лепесток,pétalo,pétale,pétala,petalo,Blütenblatt,пелюстка,пялёстак,taç yaprağı,kelopak,talulot,花瓣,花びら,꽃잎,cánh hoa,กลีบดอก,بتلة,گلبرگ,پنکھڑی,petali,পাপড়ি,पंखुड़ी,पाकळी,?,இதழ்,రేకు
-piggy,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-piglet,поросёнок,cerdito,porcelet,leitão,maialino,Ferkel,порося,парася,domuz yavrusu,anak babi,biik,小猪,子豚,?,lợn con,ลูกหมู,خنزير صغير,بچه‌خوک,سؤر کا بچہ,mtoto wa nguruwe,?,सूअर का बच्चा,डुकराचे पिल्लू,ਸੂਰ ਦਾ ਬੱਚਾ,பன்றிக்குட்டி,పందిపిల్ల
 pigsty,свинарник,pocilga,porcherie,chiqueiro,porcile,Schweinestall,свинарник,свінарнік,domuz ahırı,kandang babi,kulungan ng baboy,猪圈,豚小屋,돼지우리,chuồng lợn,คอกหมู,حظيرة خنازير,خوکدانی,?,banda la nguruwe,শূকরের খোঁয়াড়,सूअरबाड़ा,डुकरांचा गोठा,ਸੂਰਾਂ ਦਾ ਵਾੜਾ,?,పందుల దొడ్డి
 pine,сосна,pino,pin,pinheiro,pino,Kiefer,сосна,сасна,çam,pinus,pino,松树,松,소나무,cây thông,ต้นสน,صنوبر,کاج,چیڑ,msonobari,পাইন,चीड़,पाइन,ਚੀੜ,?,పైన్ చెట్టు
 pine cone,шишка,piña,pomme de pin,pinha,pigna,Zapfen,шишка,шышка,kozalak,buah pinus,bunga ng pino,松果,松ぼっくり,솔방울,quả thông,ลูกสน,كوز الصنوبر,میوه کاج,چیڑ کا پھل,?,?,चीड़ का फल,?,?,பைன் கூம்பு,పైన్ కాయ
@@ -153,57 +114,48 @@ plant,растение,planta,plante,planta,pianta,Pflanze,рослина,рас
 poke,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 pond,пруд,estanque,étang,lagoa,stagno,Teich,ставок,сажалка,gölet,kolam,lawa,池塘,池,연못,ao,บ่อน้ำ,بركة,برکه,تالاب,bwawa,পুকুর,तालाब,तळे,ਛੱਪੜ,குளம்,చెరువు
 poplar,тополь,álamo,peuplier,álamo,pioppo,Pappel,тополя,таполя,kavak,poplar,poplar,杨树,ポプラ,포플러,cây dương,ต้นป็อปลาร์,حور,سپیدار,پاپلر,mpopla,পপলার,पॉपलर,पॉपलर,?,?,పోప్లర్ చెట్టు
-predator,хищник,depredador,prédateur,predador,predatore,Raubtier,хижак,драпежнік,yırtıcı,pemangsa,maninila,?,肉食動物,?,thú săn mồi,สัตว์นักล่า,مفترس,درنده,درندہ,?,শিকারি প্রাণী,शिकारी,शिकारी,ਸ਼ਿਕਾਰੀ,?,?
-prey,добыча,presa,proie,presa,preda,Beute,здобич,здабыча,av,mangsa,biktima,猎物,獲物,?,con mồi,เหยื่อ,فريسة,?,شکار,windo,শিকার,शिकार,शिकार,ਸ਼ਿਕਾਰ,இரை,ఎర
+prey,добыча,presa,proie,presa,preda,Beute,здобич,здабыча,av,mangsa,biktima,猎物,獲物,전리품,con mồi,เหยื่อ,فريسة,تاراج,شکار,windo,শিকার,शिकार,शिकार,ਸ਼ਿਕਾਰ,இரை,ఎర
 puddle,лужа,charco,flaque,poça,pozzanghera,Pfütze,калюжа,лужына,su birikintisi,genangan air,?,水坑,水たまり,물웅덩이,vũng nước,แอ่งน้ำ,بركة,چاله آب,پانی کا گڑھا,dimbwi,?,डबरा,डबके,ਛੱਪੜੀ,குட்டை,నీటిగుంట
 rain,дождь,lluvia,pluie,chuva,pioggia,Regen,дощ,дождж,yağmur,hujan,ulan,雨,雨,비,mưa,ฝน,مطر,باران,بارش,mvua,বৃষ্টি,बारिश,पाऊस,ਮੀਂਹ,மழை,వాన
-rainbow,радуга,arcoíris,arc-en-ciel,arco-íris,arcobaleno,Regenbogen,веселка,вясёлка,gökkuşağı,pelangi,bahaghari,彩虹,虹,무지개,cầu vồng,รุ้ง,قوس قزح,رنگین‌کمان,?,upinde wa mvua,রংধনু,इंद्रधनुष,इंद्रधनुष्य,ਸਤਰੰਗੀ ਪੀਂਘ,வானவில்,ఇంద్రధనుస్సు
-rainstorm,?,?,?,?,?,?,?,?,?,?,?,暴风雨,暴風雨,폭풍우,?,พายุฝน,?,?,?,?,?,?,?,?,?,?
-ram,баран,carnero,bélier,carneiro,montone,Widder,баран,баран,koç,domba jantan,lalaking tupa,公羊,雄羊,숫양,cừu đực,แกะตัวผู้,كبش,قوچ,مینڈھا,kondoo dume,মেষ,मेढ़ा,मेंढा,ਛੱਤਰਾ,ஆட்டுக்கடா,పొట్టేలు
+rainbow,радуга,arcoíris,arc-en-ciel,arco-íris,arcobaleno,Regenbogen,веселка,вясёлка,gökkuşağı,pelangi,bahaghari,彩虹,虹,무지개,cầu vồng,รุ้ง,قوس قزح,رنگین‌کمان,دھنک,upinde wa mvua,রংধনু,इंद्रधनुष,इंद्रधनुष्य,ਸਤਰੰਗੀ ਪੀਂਘ,வானவில்,ఇంద్రధనుస్సు
+rainstorm,-,?,?,?,temporale,?,?,?,?,?,?,暴风雨,暴風雨,폭풍우,?,พายุฝน,?,?,?,?,?,?,?,?,?,?
 ravine,овраг,barranco,ravin,ravina,burrone,Schlucht,яр,яр,koyak,jurang,bangin,山沟,谷,골짜기,khe núi,หุบเหว,?,آبکند,کھائی,korongo,খাদ,खड्ड,घळ,ਖੱਡ,பள்ளம்,?
 river,река,río,rivière,rio,fiume,Fluss,річка,рака,nehir,sungai,ilog,河,川,강,sông,แม่น้ำ,نهر,رودخانه,دریا,mto,নদী,नदी,नदी,ਦਰਿਆ,ஆறு,నది
-riverside,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+riverside,?,?,berge,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 root,корень,raíz,racine,raiz,radice,Wurzel,корінь,корань,kök,akar,ugat,根,根,뿌리,rễ,ราก,جذر,ریشه,جڑ,mzizi,শিকড়,जड़,मूळ,ਜੜ੍ਹ,வேர்,వేరు
-rosebush,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 rowan,рябина,serbal,sorbier,sorveira,sorbo,Eberesche,горобина,рабіна,üvez,rowan,rowan,花楸,ナナカマド,마가목,?,ต้นโรวัน,غبيراء,بارانک,روون,rowan,রোয়ান,रोवन,रोवन,ਰੋਵਨ,?,?
+rustle,шорох,crujido,bruissement,farfalhar,sussurro,Rascheln,шурхіт,шоргат,hışırtı,?,kaluskos,沙沙声,物音,바스락 소리,tiếng sột soạt,เสียงกรอบแกรบ,حفيف,خش‌خش,سرسراہٹ,mchakacho,খসখস,सरसराहट,सळसळ,ਸਰਸਰਾਹਟ,சலசலப்பு,?
 safari,сафари,safari,safari,safári,safari,Safari,сафарі,сафары,safari,safari,safari,游猎,サファリ,사파리,safari,ซาฟารี,سفاري,سافاری,سفاری,safari,সাফারি,सफ़ारी,सफारी,ਸਫ਼ਾਰੀ,சஃபாரி,సఫారీ
 sand,песок,arena,sable,areia,sabbia,Sand,пісок,пясок,kum,pasir,buhangin,沙子,砂,모래,cát,ทราย,رمل,شن,ریت,mchanga,বালি,रेत,वाळू,ਰੇਤ,மணல்,ఇసుక
+sand grain,песчинка,grano de arena,grain de sable,grão de areia,granello di sabbia,Sandkorn,піщинка,пясчынка,kum tanesi,?,butil ng buhangin,沙粒,砂粒,모래알,hạt cát,เม็ดทราย,حبة رمل,دانه شن,ریت کا ذرہ,chembe ya mchanga,বালুকণা,रेत का कण,वाळूचा कण,ਰੇਤ ਦਾ ਕਣ,மணல் துகள்,ఇసుక రేణువు
 seahorse,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-seal,тюлень,foca,phoque,foca,foca,Robbe,тюлень,цюлень,fok,anjing laut,poka,海豹,アザラシ,바다표범,hải cẩu,แมวน้ำ,فقمة,?,سیل,sili,সিল,सील,सील,ਸੀਲ,கடல்நாய்,సీల్
 seashell,ракушка,concha,coquillage,concha,conchiglia,Muschel,мушля,ракавіна,deniz kabuğu,kerang,kabibe,贝壳,貝殻,조개껍데기,vỏ sò,เปลือกหอย,صدفة,صدف,سیپی,kombe,ঝিনুক,सीपी,शिंपला,ਸਿੱਪੀ,கிளிஞ்சல்,గవ్వ
-seashore,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-seed,семя,semilla,graine,semente,seme,Samen,насінина,насенне,tohum,biji,binhi,种子,種,씨앗,hạt giống,เมล็ด,بذرة,?,بیج,mbegu,বীজ,बीज,बी,ਬੀਜ,விதை,విత్తనం
+seed,семя,semilla,graine,semente,seme,Samen,насінина,насенне,tohum,biji,binhi,种子,種,씨앗,hạt giống,เมล็ด,بذرة,تخم,بیج,mbegu,বীজ,बीज,बी,ਬੀਜ,விதை,విత్తనం
 shore,берег,orilla,rivage,margem,riva,Ufer,берег,бераг,kıyı,pantai,?,岸边,岸,물가,bờ,ฝั่ง,شاطئ,ساحل,ساحل,ufukwe,তীর,किनारा,किनारा,ਕੰਢਾ,கரை,ఒడ్డు
-shrimp,креветка,camarón,crevette,camarão,gambero,Garnele,креветка,крэветка,karides,udang,hipon,虾,エビ,새우,tôm,กุ้ง,روبيان,میگو,جھینگا,kamba,চিংড়ি,झींगा,कोळंबी,ਝੀਂਗਾ,இறால்,రొయ్య
 silt,ил,limo,vase,lodo,limo,Schlick,мул,іл,balçık,endapan lumpur,?,淤泥,ヘドロ,개흙,phù sa,ตะกอน,طمي,لجن,گاد,mashapo,পলি,गाद,गाळ,ਗਾਰ,வண்டல்,ఒండ్రుమట్టి
-skunk,скунс,mofeta,mouffette,gambá,puzzola,Stinktier,скунс,скунс,kokarca,sigung,skunk,臭鼬,スカンク,스컹크,chồn hôi,สกังก์,ظربان,راسو,اسکنک,kicheche,স্কাঙ্ক,स्कंक,स्कंक,ਸਕੰਕ,ஸ்கங்க்,స్కంక్
 sky,небо,cielo,ciel,céu,cielo,Himmel,небо,неба,gökyüzü,langit,langit,天空,空,하늘,bầu trời,ท้องฟ้า,سماء,آسمان,آسمان,anga,আকাশ,आसमान,आकाश,ਅਸਮਾਨ,வானம்,ఆకాశం
 snow,снег,nieve,neige,neve,neve,Schnee,сніг,снег,kar,salju,niyebe,雪,雪,눈,tuyết,หิมะ,ثلج,برف,برف,theluji,তুষার,बर्फ़,बर्फ,ਬਰਫ਼,பனி,మంచు
 snowdrift,сугроб,montón de nieve,congère,monte de neve,cumulo di neve,Schneewehe,замет,сумёт,kar yığını,tumpukan salju,tambak ng niyebe,雪堆,雪だまり,눈 더미,đống tuyết,กองหิมะ,كومة ثلج,توده برف,?,rundo la theluji,?,बर्फ़ का ढेर,बर्फाचा ढीग,ਬਰਫ਼ ਦਾ ਢੇਰ,பனிக்குவியல்,మంచు దిబ్బ
-snowdrop,подснежник,campanilla de invierno,perce-neige,galanto,bucaneve,Schneeglöckchen,?,?,kardelen,?,snowdrop,雪花莲,スノードロップ,?,hoa giọt tuyết,สโนว์ดรอป,زهرة الثلج,?,سنو ڈراپ,ua la theluji,স্নোড্রপ,स्नोड्रॉप,स्नोड्रॉप,ਸਨੋਡ੍ਰੌਪ,பனித்துளிப்பூ,?
+snowdrop,подснежник,campanilla de invierno,perce-neige,galanto,bucaneve,Schneeglöckchen,?,пралеска,kardelen,?,snowdrop,雪花莲,スノードロップ,?,hoa giọt tuyết,สโนว์ดรอป,زهرة الثلج,?,سنو ڈراپ,ua la theluji,স্নোড্রপ,स्नोड्रॉप,स्नोड्रॉप,ਸਨੋਡ੍ਰੌਪ,பனித்துளிப்பூ,?
 snowfall,снегопад,nevada,chute de neige,nevada,nevicata,Schneefall,снігопад,снегапад,kar yağışı,hujan salju,pag-ulan ng niyebe,降雪,降雪,강설,tuyết rơi,หิมะตก,تساقط الثلوج,بارش برف,برف باری,mvua ya theluji,তুষারপাত,बर्फ़बारी,हिमवर्षाव,ਬਰਫ਼ਬਾਰੀ,பனிப்பொழிவு,హిమపాతం
 snowflake,снежинка,copo de nieve,flocon,floco de neve,fiocco di neve,Schneeflocke,сніжинка,сняжынка,kar tanesi,kepingan salju,butil ng niyebe,雪花,雪の結晶,눈송이,bông tuyết,เกล็ดหิมะ,ندفة ثلج,دانه برف,برف کا گالا,chembe ya theluji,তুষারকণা,हिमकण,हिमकण,ਬਰਫ਼ ਦਾ ਫੰਬਾ,பனித்துகள்,?
-snowstorm,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 spiderweb,паутина,telaraña,toile d'araignée,teia de aranha,ragnatela,Spinnennetz,павутина,павуцінне,örümcek ağı,sarang laba-laba,sapot,蜘蛛网,クモの巣,거미줄,mạng nhện,ใยแมงมุม,بيت العنكبوت,تار عنکبوت,?,utando wa buibui,মাকড়সার জাল,जाला,?,ਜਾਲਾ,சிலந்திவலை,సాలెగూడు
 splash,брызги,salpicadura,éclaboussure,respingo,schizzo,Spritzer,бризки,пырскі,?,?,tilamsik,水花,?,물보라,tia nước,?,?,شتک,چھینٹے,?,?,छींटे,शिंतोडे,ਛਿੱਟੇ,?,?
 spring,весна,primavera,printemps,primavera,primavera,Frühling,весна,вясна,ilkbahar,musim semi,tagsibol,春天,春,봄,mùa xuân,ฤดูใบไม้ผลิ,ربيع,بهار,بہار,majira ya kuchipua,বসন্ত,वसंत,वसंत,ਬਸੰਤ,வசந்தம்,వసంతం
-sprout,росток,brote,pousse,broto,germoglio,Spross,паросток,парастак,filiz,tunas,usbong,嫩芽,芽,새싹,mầm,ต้นอ่อน,برعم,جوانه,کونپل,chipukizi,অঙ্কুর,अंकुर,अंकुर,ਅੰਕੁਰ,முளை,మొలక
 spruce,ель,abeto,épicéa,abeto,abete,Fichte,ялина,елка,ladin,cemara,?,云杉,トウヒ,가문비나무,cây vân sam,?,تنوب,صنوبر,صنوبر,msonobari,?,स्प्रूस,स्प्रूस,ਸਪ੍ਰੂਸ,?,స్ప్రూస్ చెట్టు
 stem,стебель,tallo,tige,caule,stelo,Stängel,стебло,сцябло,sap,tangkai,tangkay,茎,茎,줄기,cuống,ก้าน,ساق,ساقه,?,bua,ডাঁটা,डंठल,देठ,ਡੰਡੀ,தண்டு,?
 stinger,жало,aguijón,dard,ferrão,pungiglione,Stachel,жало,джала,iğne,sengat,tibo,毒刺,?,?,ngòi,เหล็กใน,?,نیش,ڈنک,mwiba,হুল,डंक,?,ਡੰਗ,கொடுக்கு,కొండి
-stone,камень,piedra,pierre,pedra,pietra,Stein,камінь,камень,taş,batu,bato,石头,石,돌,đá,?,حجر,سنگ,پتھر,jiwe,পাথর,पत्थर,दगड,ਪੱਥਰ,கல்,రాయి
+stone,камень,piedra,pierre,pedra,pietra,Stein,камінь,камень,taş,batu,bato,石头,石,돌,đá,หิน,حجر,سنگ,پتھر,jiwe,পাথর,पत्थर,दगड,ਪੱਥਰ,கல்,రాయి
 storm,буря,tempestad,tempête,tempestade,tempesta,Sturm,буря,бура,fırtına,badai,?,风暴,嵐,폭풍,bão,พายุ,عاصفة,طوفان,طوفان,dhoruba,ঝড়,तूफ़ान,वादळ,ਤੂਫ਼ਾਨ,புயல்,తుఫాను
 storm cloud,туча,nubarrón,nuage d'orage,nuvem carregada,nuvolone,Gewitterwolke,хмара,хмара,kara bulut,awan mendung,maitim na ulap,乌云,雨雲,먹구름,mây đen,เมฆฝน,?,ابر سیاه,گھٹا,wingu jeusi,কালো মেঘ,?,काळा ढग,?,கார்மேகம்,కారుమేఘం
 straw,солома,paja,paille,palha,paglia,Stroh,солома,салома,saman,jerami,dayami,稻草,わら,짚,rơm,ฟาง,قش,کاه,بھوسا,?,খড়,पुआल,पेंढा,ਪਰਾਲੀ,வைக்கோல்,వరిగడ్డి
 stream,ручей,arroyo,ruisseau,riacho,ruscello,Bach,струмок,ручай,dere,sungai kecil,sapa,小溪,小川,시냇물,suối,ลำธาร,جدول,?,ندی,kijito,ছোট নদী,?,ओढा,ਨਾਲਾ,ஓடை,వాగు
 stump,пень,tocón,souche,toco,ceppo,Baumstumpf,пень,пень,kütük,tunggul,tuod,树桩,切り株,그루터기,gốc cây,ตอไม้,?,کنده درخت,ٹھنٹھ,kisiki,গাছের গুঁড়ি,ठूँठ,खुंट,ਮੁੱਢ,?,మోడు
-summer,лето,verano,été,verão,estate,Sommer,літо,лета,yaz,musim panas,tag-araw,夏天,夏,여름,mùa hè,ฤดูร้อน,صيف,تابستان,گرمیاں,?,গ্রীষ্ম,गर्मियाँ,उन्हाळा,ਹੁਨਾਲ,கோடை,వేసవి
-summit,вершина,cima,sommet,cume,vetta,Gipfel,вершина,вяршыня,zirve,puncak,tuktok,山顶,山頂,?,đỉnh núi,ยอดเขา,قمة,قله,چوٹی,kilele,চূড়া,चोटी,शिखर,ਚੋਟੀ,சிகரம்,శిఖరం
+summer,лето,verano,été,verão,estate,Sommer,літо,лета,yaz,musim panas,tag-araw,夏天,夏,여름,mùa hè,ฤดูร้อน,صيف,تابستان,گرمیاں,kiangazi,গ্রীষ্ম,गर्मियाँ,उन्हाळा,ਹੁਨਾਲ,கோடை,వేసవి
+summit,вершина,cima,sommet,cume,vetta,Gipfel,вершина,вяршыня,zirve,puncak,tuktok,山顶,山頂,꼭대기,đỉnh núi,ยอดเขา,قمة,قله,چوٹی,kilele,চূড়া,चोटी,शिखर,ਚੋਟੀ,சிகரம்,శిఖరం
 sunflower,подсолнух,girasol,tournesol,girassol,girasole,Sonnenblume,соняшник,сланечнік,ayçiçeği,bunga matahari,mirasol,向日葵,ヒマワリ,해바라기,hoa hướng dương,ทานตะวัน,دوار الشمس,آفتابگردان,سورج مکھی,alizeti,সূর্যমুখী,सूरजमुखी,सूर्यफूल,ਸੂਰਜਮੁਖੀ,சூரியகாந்தி,పొద్దుతిరుగుడు
-sunset,закат,atardecer,coucher de soleil,pôr do sol,tramonto,Sonnenuntergang,захід сонця,?,gün batımı,matahari terbenam,paglubog ng araw,日落,?,노을,hoàng hôn,พระอาทิตย์ตก,غروب,غروب,غروب آفتاب,machweo,সূর্যাস্ত,सूर्यास्त,सूर्यास्त,?,சூரிய அஸ்தமனம்,సూర్యాస్తమయం
-swamp,болото,pantano,marais,pântano,palude,Sumpf,болото,балота,bataklık,rawa,latian,沼泽,沼,늪,đầm lầy,หนองน้ำ,مستنقع,?,دلدل,kinamasi,?,दलदल,दलदल,ਦਲਦਲ,சதுப்புநிலம்,?
-swarm,рой,enjambre,essaim,enxame,sciame,Schwarm,рій,рой,arı sürüsü,kawanan lebah,kuyog,蜂群,蜂の群れ,?,đàn ong,ฝูงผึ้ง,سرب,دسته زنبور,?,kundi la nyuki,মৌমাছির ঝাঁক,झुंड,?,ਝੁੰਡ,திரள்,దండు
-tail,хвост,cola,queue,rabo,coda,Schwanz,хвіст,хвост,kuyruk,ekor,buntot,尾巴,しっぽ,꼬리,đuôi,หาง,ذيل,دم,دم,mkia,লেজ,पूँछ,शेपूट,ਪੂਛ,வால்,తోక
+sunset,закат,atardecer,coucher de soleil,pôr do sol,tramonto,Sonnenuntergang,захід сонця,заход,gün batımı,matahari terbenam,paglubog ng araw,日落,日没,노을,hoàng hôn,พระอาทิตย์ตก,غروب,غروب,غروب آفتاب,machweo,সূর্যাস্ত,सूर्यास्त,सूर्यास्त,ਸ਼ਾਮ,சூரிய அஸ்தமனம்,సూర్యాస్తమయం
+swamp,болото,pantano,marais,pântano,palude,Sumpf,болото,балота,bataklık,rawa,latian,沼泽,沼,늪,đầm lầy,หนองน้ำ,مستنقع,باطلاق,دلدل,kinamasi,পাঁক,दलदल,दलदल,ਦਲਦਲ,சதுப்புநிலம்,ఊబి
 thorn,шип,espina,épine,espinho,spina,Dorn,шип,шып,diken,duri,tinik,刺,とげ,가시,gai,หนาม,شوكة,خار,کانٹا,mwiba,কাঁটা,काँटा,काटा,ਕੰਡਾ,முள்,ముల్లు
 thunder,гром,trueno,tonnerre,trovão,tuono,Donner,грім,гром,gök gürültüsü,guntur,kulog,雷声,雷,천둥,sấm,ฟ้าร้อง,رعد,رعد,گرج,?,?,गरज,गडगडाट,ਗਰਜ,இடி,ఉరుము
 thunderstorm,гроза,tormenta,orage,trovoada,temporale,Gewitter,гроза,навальніца,gök gürültülü fırtına,badai petir,?,雷雨,雷雨,천둥번개,dông,พายุฝนฟ้าคะนอง,عاصفة رعدية,رعد و برق,?,dhoruba ya radi,বজ্রঝড়,आँधी-तूफ़ान,वादळी पाऊस,ਝੱਖੜ,இடிமழை,ఉరుములవాన
@@ -213,27 +165,20 @@ trash,мусор,basura,déchets,lixo,spazzatura,Müll,сміття,смецце
 tree,дерево,árbol,arbre,árvore,albero,Baum,дерево,дрэва,ağaç,pohon,puno,树,木,나무,cây,ต้นไม้,شجرة,درخت,درخت,mti,গাছ,पेड़,झाड,ਰੁੱਖ,மரம்,చెట్టు
 tree hollow,дупло,hueco,creux d'arbre,oco de árvore,cavità,Baumhöhle,дупло,дупло,ağaç kovuğu,lubang pohon,butas ng puno,树洞,木のうろ,나무 구멍,hốc cây,โพรงไม้,?,?,درخت کی کھوہ,shimo la mti,?,कोटर,ढोली,ਖੋੜ,மரப்பொந்து,తొర్ర
 tree trunk,ствол,tronco,tronc,tronco,tronco,Baumstamm,стовбур,ствол,gövde,batang pohon,katawan ng puno,树干,幹,나무줄기,thân cây,ลำต้น,جذع,?,تنا,shina,?,तना,खोड,ਤਣਾ,அடிமரம்,మాను
-twig,?,ramita,brindille,?,stecco,Zweig,гілка,галінка,çöp,?,?,枝,小枝,나뭇가지,?,?,غصين,?,ٹہنی,?,প্রশাখা,टहनी,डहाळी,ਟਾਹਣੀ,சிறுகிளை,రెమ్మ
-typhoon,тайфун,tifón,typhon,tufão,tifone,Taifun,тайфун,тайфун,tayfun,topan,bagyo,台风,台風,태풍,bão,ไต้ฝุ่น,تيفون,?,?,?,টাইফুন,टाइफ़ून,टायफून,?,டைஃபூன்,టైఫూన్
-vine,лиана,liana,liane,cipó,liana,Liane,ліана,ліяна,liana,?,baging,藤蔓,つる,덩굴,dây leo,เถาวัลย์,?,?,بیل,mtambaa,লতা,बेल,वेल,ਵੇਲ,கொடி,తీగ
+typhoon,тайфун,tifón,typhon,tufão,tifone,Taifun,тайфун,тайфун,tayfun,topan,bagyo,台风,台風,태풍,bão,ไต้ฝุ่น,تيفون,?,?,kimbunga,টাইফুন,टाइफ़ून,टायफून,?,டைஃபூன்,టైఫూన్
+vine,лиана,liana,liane,cipó,liana,Liane,ліана,ліяна,liana,?,baging,藤蔓,つる,덩굴,dây leo,เถาวัลย์,كرمة,رز,بیل,mtambaa,লতা,बेल,वेल,ਵੇਲ,கொடி,తీగ
 volcano,вулкан,volcán,volcan,vulcão,vulcano,Vulkan,вулкан,вулкан,yanardağ,gunung berapi,bulkan,火山,火山,화산,núi lửa,ภูเขาไฟ,بركان,آتشفشان,آتش فشاں,volkano,আগ্নেয়গিরি,ज्वालामुखी,ज्वालामुखी,ਜਵਾਲਾਮੁਖੀ,எரிமலை,అగ్నిపర్వతం
-walnut,?,nuez,noix,noz,noce,Walnuss,?,арэх,ceviz,?,?,核桃,クルミ,?,óc chó,?,?,گردو,اخروٹ,?,আখরোট,अखरोट,अक्रोड,?,?,?
-walrus,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 water lily,кувшинка,nenúfar,nénuphar,nenúfar,ninfea,Seerose,латаття,гарлачык,nilüfer,?,water lily,睡莲,スイレン,수련,hoa súng,บัวสาย,زنبق الماء,نیلوفر آبی,نیلوفر,yungiyungi,শাপলা,कुमुदिनी,कुमुदिनी,ਕੁਮੁਦਨੀ,அல்லி,కలువ
 waterfall,водопад,cascada,cascade,cachoeira,cascata,Wasserfall,водоспад,вадаспад,şelale,air terjun,talon,瀑布,滝,폭포,thác nước,น้ำตก,شلال,آبشار,آبشار,maporomoko ya maji,জলপ্রপাত,झरना,धबधबा,ਝਰਨਾ,நீர்வீழ்ச்சி,జలపాతం
 weather,погода,tiempo,météo,tempo,tempo,Wetter,погода,надвор'е,hava durumu,cuaca,panahon,天气,天気,날씨,thời tiết,สภาพอากาศ,طقس,آب و هوا,موسم,hali ya hewa,আবহাওয়া,मौसम,हवामान,ਮੌਸਮ,வானிலை,వాతావరణం
+wellspring,родник,manantial,source,nascente,sorgente,Quelle,джерело,крыніца,pınar,mata air,bukal,泉水,?,샘,suối,น้ำพุ,?,چشمه,?,?,?,झरना,झरा,?,?,?
 whirlpool,водоворот,remolino,remous,redemoinho,vortice,Strudel,вир,вір,girdap,pusaran air,?,漩涡,渦,소용돌이,xoáy nước,น้ำวน,دوامة,گرداب,بھنور,kizingia,জলঘূর্ণি,भँवर,भोवरा,ਘੁੰਮਣਘੇਰੀ,?,సుడిగుండం
-whirlwind,вихрь,torbellino,tourbillon,turbilhão,turbine,Wirbelwind,вихор,віхура,?,?,?,旋风,つむじ風,회오리바람,gió lốc,ลมหมุน,زوبعة,گردباد,بگولا,?,ঘূর্ণিবায়ু,बवंडर,वावटळ,ਵਾਵਰੋਲਾ,?,సుడిగాలి
-whisker,?,?,moustache,?,baffo,?,?,?,?,?,?,感觉毛,感覚毛,?,?,?,?,?,?,?,?,?,?,?,?,?
+whirlwind,вихрь,torbellino,tourbillon,turbilhão,turbine,Wirbelwind,вихор,віхура,?,?,buhawi,旋风,つむじ風,회오리바람,gió lốc,ลมหมุน,زوبعة,گردباد,بگولا,?,ঘূর্ণিবায়ু,बवंडर,वावटळ,ਵਾਵਰੋਲਾ,?,సుడిగాలి
 whiskers,усы,bigotes,moustaches,bigodes,baffi,Schnurrhaare,вуса,вусы,bıyık,kumis,bigote,胡须,ひげ,수염,ria,หนวด,شوارب,سبیل,مونچھیں,sharubu,গোঁফ,मूँछें,मिशा,ਮੁੱਛਾਂ,மீசை,మీసాలు
 wild animal,зверь,fiera,bête,fera,belva,Wildtier,звір,звер,yabani hayvan,binatang buas,mabangis na hayop,野兽,獣,짐승,thú hoang,สัตว์ป่า,وحش,جانور,?,mnyama mwitu,জন্তু,जंगली जानवर,?,ਜੰਗਲੀ ਜਾਨਵਰ,காட்டுவிலங்கு,మృగం
-wild boar,кабан,jabalí,sanglier,javali,cinghiale,Wildschwein,кабан,дзік,yaban domuzu,babi hutan,baboy-ramo,野猪,イノシシ,멧돼지,lợn rừng,หมูป่า,خنزير بري,گراز,جنگلی سؤر,nguruwe mwitu,?,जंगली सूअर,रानडुक्कर,ਜੰਗਲੀ ਸੂਰ,காட்டுப்பன்றி,అడవిపంది
-wildlife,?,?,faune,fauna,fauna,Fauna,?,фаўна,?,?,?,野生动物,野生動物,?,?,?,?,?,?,?,বন্যজীব,?,?,?,வனவிலங்கு,?
-willow,ива,sauce,saule,salgueiro,salice,Weide,верба,вярба,söğüt,dedalu,willow,柳树,柳,버드나무,cây liễu,ต้นหลิว,صفصاف,بید,بید,?,?,विलो,विलो,?,வில்லோ மரம்,విల్లో చెట్టు
-wind,ветер,viento,vent,vento,vento,Wind,вітер,вецер,?,angin,hangin,风,風,바람,gió,ลม,ريح,باد,ہوا,upepo,বাতাস,हवा,वारा,ਹਵਾ,காற்று,గాలి
-wing,крыло,ala,aile,asa,ala,Flügel,крило,крыло,kanat,sayap,pakpak,翅膀,翼,날개,cánh,ปีก,جناح,بال,پنکھ,bawa,ডানা,?,पंख,ਪੰਖ,இறக்கை,రెక్క
-winter,зима,invierno,hiver,inverno,inverno,Winter,зима,зіма,kış,musim dingin,taglamig,冬天,冬,겨울,mùa đông,ฤดูหนาว,شتاء,زمستان,سردیاں,majira ya baridi,শীত,?,हिवाळा,ਸਿਆਲ,குளிர்காலம்,చలికాలం
+willow,ива,sauce,saule,salgueiro,salice,Weide,верба,вярба,söğüt,dedalu,willow,柳树,柳,버드나무,cây liễu,ต้นหลิว,صفصاف,بید,بید,msafsafi,?,विलो,विलो,?,வில்லோ மரம்,విల్లో చెట్టు
+wind,ветер,viento,vent,vento,vento,Wind,вітер,вецер,yel,angin,hangin,风,風,바람,gió,ลม,ريح,باد,ہوا,upepo,বাতাস,हवा,वारा,ਹਵਾ,காற்று,గాలి
+wing,крыло,ala,aile,asa,ala,Flügel,крило,крыло,kanat,sayap,pakpak,翅膀,翼,날개,cánh,ปีก,جناح,بال,پنکھ,bawa,ডানা,पंख,पंख,ਪੰਖ,இறக்கை,రెక్క
+winter,зима,invierno,hiver,inverno,inverno,Winter,зима,зіма,kış,musim dingin,taglamig,冬天,冬,겨울,mùa đông,ฤดูหนาว,شتاء,زمستان,سردیاں,majira ya baridi,শীত,सर्दी,हिवाळा,ਸਿਆਲ,குளிர்காலம்,చలికాలం
 woods,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-worm,червяк,gusano,ver,minhoca,verme,Wurm,черв'як,чарвяк,solucan,cacing,uod,蚯蚓,ミミズ,지렁이,giun,ไส้เดือน,دودة,کرم,کیچوا,mnyoo,কেঁচো,केंचुआ,गांडूळ,ਗੰਡੋਆ,புழு,?
-yak,як,yak,yack,iaque,yak,Yak,як,як,yak,yak,yak,牦牛,ヤク,야크,bò Tây Tạng,จามรี,ياك,یاک,یاک,yaki,চমরী গাই,याक,याक,ਯਾਕ,யாக்,?
-zoo,зоопарк,zoo,zoo,zoológico,zoo,Zoo,зоопарк,заапарк,hayvanat bahçesi,kebun binatang,zoo,动物园,動物園,동물원,sở thú,สวนสัตว์,حديقة حيوانات,?,چڑیا گھر,bustani ya wanyama,চিড়িয়াখানা,चिड़ियाघर,प्राणिसंग्रहालय,ਚਿੜੀਆਘਰ,மிருகக்காட்சிசாலை,జంతుప్రదర్శనశాల
+worm,червяк,gusano,ver,minhoca,verme,Wurm,черв'як,чарвяк,solucan,cacing,uod,蚯蚓,ミミズ,지렁이,giun,ไส้เดือน,دودة,کرم,کیچوا,mnyoo,কেঁচো,केंचुआ,गांडूळ,ਗੰਡੋਆ,புழு,క్రిమి

@@ -7,7 +7,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readAll, parseCsv, formatCsv, cellFile, COLUMNS } from '../tools/dict-store.mjs';
 import { lintFile } from '../tools/lint-dict.mjs';
-import { inflateRaw, packDicts, unpackDicts, base64ToBytes } from '../src/pack.js';
+import { inflateRaw, base64ToBytes } from '../src/pack.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -35,21 +35,6 @@ test('corrupted data throws instead of hanging', () => {
   assert.throws(() => inflateRaw(z.subarray(0, z.length >> 1)));
 });
 
-test('dictionary packing: lossless round trip', () => {
-  const cells = {};
-  for (const [id, rows] of readAll()) { const ru = rows.filter(r => r.ru).map(r => ({ ru: r.ru, en: r.en })); if (ru.length) cells[id] = ru; }
-  const text = packDicts(cells);
-  const z = deflateRawSync(Buffer.from(text, 'utf8'), { level: 9 });
-  const back = unpackDicts(new TextDecoder().decode(inflateRaw(base64ToBytes(Buffer.from(z).toString('base64')))));
-  assert.deepEqual(Object.keys(back).sort(), Object.keys(cells).sort());
-  for (const id in cells) {
-    const want = cells[id].map(r => r.ru + '\t' + r.en).sort();
-    const got = back[id].split('\n').sort();
-    assert.deepEqual(got, want, id);
-  }
-});
-
-
 test('dictionary files: CSV with quotes and commas survives a round trip', () => {
   const rows = [['en', 'ru', 'es'], ['rock, paper', 'камень', '?'], ['say "hi"', '?', '-'], ['line', 'строка', 'línea']];
   assert.deepEqual(parseCsv(formatCsv(rows)), rows);
@@ -69,4 +54,19 @@ test('dictionary files: every cell is <group>/<theme>/<age>.csv with the full he
     for (const r of rows) { assert.ok(r.en, id); assert.ok(!Object.values(r.t).includes('?'), id); concepts++; }
   }
   assert.ok(concepts > 10000);
+});
+
+test('a theme block: language by language, the same number of lines each, empty where there is no word', async () => {
+  const { themeColumns } = await import('../src/pack.js');
+  const langs = ['ru', 'en', 'ja'];
+  const text = ['кот', 'пёс', '', 'cat', 'dog', 'zest', '猫', '', ''].join('\n');
+  const d = themeColumns(text, langs, 3);
+  assert.deepEqual(d, { ru: ['кот', 'пёс', ''], en: ['cat', 'dog', 'zest'], ja: ['猫', '', ''] });
+  // through the game's own unpacker, as in the page
+  const packed = deflateRawSync(Buffer.from(text, 'utf8'), { level: 9 });
+  assert.deepEqual(themeColumns(new TextDecoder().decode(inflateRaw(new Uint8Array(packed))), langs, 3), d);
+  // one word, and a block that does not match the index
+  assert.deepEqual(themeColumns('a\nb', ['x', 'y'], 1), { x: ['a'], y: ['b'] });
+  assert.throws(() => themeColumns(text, langs, 2), /expected 6/);
+  assert.throws(() => themeColumns(text, ['ru', 'en'], 3), /expected 6/);
 });

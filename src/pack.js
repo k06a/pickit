@@ -1,6 +1,4 @@
-// Dictionary packing. In index.html the dictionaries are one DEFLATE-compressed base64 string.
-// Format before compression: for each cell a "#id count" line, then count Russian words, then count English ones
-// (column-wise and alphabetically sorted: the text compresses noticeably better this way).
+// Unpacking of the data blocks of index.html: base64 → raw DEFLATE → text; and the layout of a dictionary block.
 
 // Raw DEFLATE (RFC 1951) decompression. Small and dependency-free, so it works even where
 // DecompressionStream is missing (old iOS).
@@ -120,25 +118,11 @@ export function base64ToBytes(b64) {
 }
 
 // Packed text → { 'theme.age': 'russian\tenglish\n…' }
-export function unpackDicts(text) {
-  const lines = text.split('\n'), dicts = {};
-  let i = 0;
-  while (i < lines.length) {
-    const m = /^#(\S+) (\d+)$/.exec(lines[i++]);
-    if (!m) continue;
-    const n = +m[2], ru = lines.slice(i, i + n), en = lines.slice(i + n, i + 2 * n);
-    i += 2 * n;
-    dicts[m[1]] = ru.map((w, k) => w + '\t' + en[k]).join('\n');
-  }
-  return dicts;
-}
-
-// Inverse operation for the build: { id: [{ ru, en }] } → packed text
-export function packDicts(cells) {
-  const parts = [];
-  for (const id of Object.keys(cells).sort()) {
-    const rows = cells[id].slice().sort((a, b) => a.ru.localeCompare(b.ru, 'ru') || a.en.localeCompare(b.en, 'en'));
-    parts.push('#' + id + ' ' + rows.length, ...rows.map(r => r.ru), ...rows.map(r => r.en));
-  }
-  return parts.join('\n');
+// The words of a theme as they are packed: language by language in the given order, every language n lines.
+// Returns { <lang>: [word, …] }; an empty string where the language has no word.
+export function themeColumns(text, langs, n) {
+  const lines = text.split('\n'), out = {};
+  if (lines.length !== langs.length * n) throw new Error('a dictionary block of ' + lines.length + ' lines, expected ' + langs.length * n);
+  langs.forEach((l, i) => { out[l] = lines.slice(i * n, (i + 1) * n); });
+  return out;
 }

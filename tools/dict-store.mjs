@@ -1,8 +1,10 @@
 // The dictionaries on disk: dicts/<group>/<theme>/<age>.csv, one concept per row and one column per language.
 //   header: en,ru,es,fr,…   (COLUMNS below; a new language is a new column)
 //   a cell holds the word, "-" (the language has no word for the concept: final) or "?" (not translated yet)
-// en is always filled and names the concept; ru is "?" for a concept that has no Russian word (yet).
-// In memory a row is { en, ru, t: { <lang>: word | '-' } }: ru is '' and a language is absent when not translated.
+// en is always filled and names the concept; ru is "?" for a concept that has no Russian word yet, "-" when Russian
+// has no short name for it.
+// In memory a row is { en, ru, t: { <lang>: word | '-' } }: a language is absent when not translated; ru is '' when
+// there is no Russian word, with ruNone: true when that is final ("-").
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -54,6 +56,7 @@ export function readCell(id) {
   return body.map(r => {
     const row = { en: (r[0] || '').trim(), ru: (r[1] || '').trim(), t: {} };
     if (row.ru === TODO) row.ru = '';
+    if (row.ru === NONE || row.ru === OLD_NONE) { row.ru = ''; row.ruNone = true; }
     for (let i = 2; i < head.length; i++) { const v = (r[i] || '').trim(); if (v && v !== TODO) row.t[head[i]] = v === OLD_NONE ? NONE : v; }
     return row;
   }).filter(r => r.en);
@@ -63,7 +66,7 @@ export function writeCell(id, rows) {
   const f = cellFile(id);
   if (!rows.length) { if (existsSync(f)) rmSync(f); return; }
   mkdirSync(dirname(f), { recursive: true });
-  writeFileSync(f, formatCsv([COLUMNS, ...rows.slice().sort(byEn).map(r => [r.en, r.ru || TODO, ...LANGS.map(l => r.t[l] || TODO)])]));
+  writeFileSync(f, formatCsv([COLUMNS, ...rows.slice().sort(byEn).map(r => [r.en, r.ru || (r.ruNone ? NONE : TODO), ...LANGS.map(l => r.t[l] || TODO)])]));
 }
 // all cells that have a file: Map "theme.age" → rows
 export function readAll() {

@@ -1,48 +1,66 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-alternative,альтернатива,alternativa,alternative,alternativa,alternativa,Alternative,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-aspect,аспект,aspecto,aspect,aspecto,aspetto,Aspekt,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-association,ассоциация,asociación,association,associação,associazione,Assoziation,асоціація,асацыяцыя,çağrışım,asosiasi,asosasyon,协会,協会,연상,liên tưởng,?,?,?,?,?,?,?,?,?,?,?
-assumption,предположение,suposición,hypothèse,suposição,assunzione,Annahme,?,?,varsayım,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+alternative,альтернатива,alternativa,alternative,alternativa,alternativa,Alternative,альтернатива,альтэрнатыва,alternatif,?,?,?,?,?,?,ทางเลือก,?,شق,?,?,?,विकल्प,?,?,?,?
+analogy,аналогия,analogía,analogie,analogia,analogia,Analogie,аналогія,аналогія,analoji,analogi,?,类比,類推,유추,phép loại suy,การเปรียบเทียบ,مماثلة,قیاس,مماثلت,mlinganisho,সাদৃশ্য,सादृश्य,साधर्म्य,ਸਮਾਨਤਾ,ஒப்புமை,సారూప్యత
+argument,довод,?,?,?,?,?,?,довад,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+aspect,аспект,aspecto,aspect,aspecto,aspetto,Aspekt,аспект,аспект,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+association,ассоциация,asociación,association,associação,associazione,Assoziation,асоціація,асацыяцыя,çağrışım,asosiasi,asosasyon,协会,協会,연상,liên tưởng,?,جمعية,?,?,?,?,?,?,?,?,?
+assumption,предположение,suposición,hypothèse,suposição,assunzione,Annahme,припущення,здагадка,varsayım,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 awareness,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-basis,основание,fundamento,fondement,base,fondamento,Basis,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-brute force,перебор,fuerza bruta,force brute,força bruta,forza bruta,Brute-Force,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-certainty,?,certeza,certitude,certeza,certezza,Sicherheit,упевненість,упэўненасць,?,ketentuan,?,确信,確信,?,?,?,ثبات,?,?,?,নিঃশঙ্কা,अशंका,?,?,?,?
-circumstance,обстоятельство,circunstancia,circonstance,circunstância,circostanza,Umstand,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+basis,основание,fundamento,fondement,base,fondamento,Basis,основа,фундамент,temel,?,?,?,?,?,?,?,?,?,?,?,?,आधार,?,?,ஆதாரம்,?
+brute force,перебор,fuerza bruta,force brute,força bruta,forza bruta,Brute-Force,?,перабор,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+circumstance,обстоятельство,circunstancia,circonstance,circunstância,circostanza,Umstand,обставина,акалічнасць,?,?,?,?,?,?,?,?,ظرف,?,?,?,?,?,?,?,?,?
 classification,классификация,clasificación,classification,classificação,classificazione,Klassifikation,класифікація,класіфікацыя,sınıflandırma,klasifikasi,klasipikasyon,分类,分類,분류,phân loại,การจำแนกประเภท,تصنيف,طبقه‌بندی,درجہ بندی,uainishaji,?,वर्गीकरण,वर्गीकरण,ਵਰਗੀਕਰਨ,வகைப்பாடு,వర్గీకరణ
 common sense,здравомыслие,sentido común,bon sens,bom senso,buonsenso,gesunder Menschenverstand,здоровий глузд,здаровы сэнс,sağduyu,akal sehat,sentido komun,常识,常識,상식,?,สามัญสำนึก,?,عقل سلیم,?,akili timamu,?,?,?,?,?,?
+comparison,сравнение,comparación,comparaison,comparação,paragone,Vergleich,порівняння,параўнанне,karşılaştırma,perbandingan,paghahambing,比喻,比較,비유,?,?,مقارنة,?,?,?,তুলনা,तुलना,?,?,உவமை,?
 concept,понятие,concepto,concept,conceito,concetto,Begriff,поняття,паняцце,kavram,konsep,konsepto,概念,概念,개념,khái niệm,แนวคิด,مفهوم,مفهوم,تصور,dhana,ধারণা,अवधारणा,संकल्पना,ਸੰਕਲਪ,கருத்து,భావన
-conclusion,заключение,conclusión,conclusion,conclusão,conclusione,Schluss,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-confirmation,подтверждение,confirmación,confirmation,confirmação,conferma,Bestätigung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-conjecture,домысел,conjetura,conjecture,conjectura,congettura,Mutmaßung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-consciousness,осознание,conciencia,conscience,consciência,consapevolezza,Bewusstsein,?,?,bilinç,?,?,意识,意識,?,?,?,?,?,?,?,?,?,?,?,?,?
-consideration,рассмотрение,consideración,considération,consideração,esame,Erwägung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-conversation,беседа,conversación,conversation,conversa,conversazione,Konversation,розмова,?,muhabbet,percakapan,?,会话,会話,?,?,การสนทนา,حديث,?,?,?,?,बातचीत,?,?,?,?
+conclusion,заключение,conclusión,conclusion,conclusão,conclusione,Schluss,?,заключэнне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+confirmation,подтверждение,confirmación,confirmation,confirmação,conferma,Bestätigung,підтвердження,пацвярджэнне,?,?,?,确认,?,?,?,?,تأكيد,?,?,?,?,?,?,?,?,?
+conjecture,домысел,conjetura,conjecture,conjectura,congettura,Mutmaßung,?,домысел,?,?,?,推测,推測,?,?,?,?,?,?,?,?,?,?,?,?,?
+consciousness,осознание,conciencia,conscience,consciência,consapevolezza,Bewusstsein,усвідомлення,усведамленне,bilinç,?,?,意识,意識,의식,?,?,?,?,?,?,?,?,?,?,?,?
+consideration,рассмотрение,consideración,considération,consideração,esame,Erwägung,розгляд,разгляд,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+conversation,беседа,conversación,conversation,conversa,conversazione,Konversation,розмова,размова,muhabbet,percakapan,?,会话,会話,대화,?,การสนทนา,حديث,گفتگو,گفتگو,gumzo,কথাবার্তা,बातचीत,?,?,?,?
 counterargument,контраргумент,contraargumento,contre-argument,contra-argumento,controargomento,Gegenargument,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+criterion,критерий,criterio,critère,critério,criterio,Kriterium,критерій,крытэрый,ölçüt,kriteria,?,标准,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 debate,дебаты,debate,débat,debate,dibattito,Debatte,дебати,дэбаты,münazara,debat,debate,辩论,ディベート,토론,?,?,مناظرة,مناظره,مباحثہ,mdahalo,বিতর্ক,वाद-विवाद,वादविवाद,ਵਾਦ-ਵਿਵਾਦ,விவாதம்,?
-distinction,различие,diferencia,différence,diferença,differenza,Unterschied,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-egocentrism,эгоцентризм,egocentrismo,égocentrisme,egocentrismo,egocentrismo,Egozentrik,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+discussion,дискуссия,discusión,discussion,debate,dibattito,Diskussion,дискусія,дыскусія,tartışma,diskusi,talakayan,讨论,議論,토의,?,?,نقاش,بحث,بباد,mazungumzo,আলোচনা,चर्चा,चर्चा,ਚਰਚਾ,கலந்துரையாடல்,చర్చ
+distinction,различие,diferencia,différence,diferença,differenza,Unterschied,?,адрозненне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+egocentrism,эгоцентризм,egocentrismo,égocentrisme,egocentrismo,egocentrismo,Egozentrik,егоїзм,эгацэнтрызм,?,?,?,?,利己主義,?,?,?,?,?,?,?,?,?,?,?,?,?
 erudition,эрудиция,erudición,érudition,erudição,erudizione,Gelehrsamkeit,ерудиція,эрудыцыя,bilgi birikimi,wawasan,?,博学,博識,박식,sự uyên bác,ความรอบรู้,?,?,?,elimu pana,পাণ্ডিত্য,विद्वत्ता,विद्वत्ता,ਵਿਦਵਤਾ,?,?
 exploration,?,exploración,exploration,exploração,?,?,?,?,?,?,?,?,探究,?,?,?,?,?,?,?,?,?,?,?,?,?
-fake,фейк,bulo,fake,fake,fake,Fake,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 generalization,обобщение,generalización,généralisation,generalização,generalizzazione,Verallgemeinerung,узагальнення,абагульненне,genelleme,generalisasi,paglalahat,概括,一般化,일반화,?,การวางนัยทั่วไป,تعميم,تعمیم,تعمیم,ujumlishaji,সাধারণীকরণ,सामान्यीकरण,सामान्यीकरण,ਸਧਾਰਨੀਕਰਨ,பொதுமைப்படுத்தல்,సాధారణీకరణ
-gullibility,легковерие,credulidad,crédulité,credulidade,credulità,Leichtgläubigkeit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-ignorance,невежество,ignorancia,ignorance,ignorância,ignoranza,Unwissenheit,неуцтво,невуцтва,cehalet,kebodohan,kamangmangan,无知,無知,무지,?,ความไม่รู้,جهل,نادانی,جہالت,ujinga,অজ্ঞতা,?,अज्ञान,ਅਗਿਆਨਤਾ,அறியாமை,అజ్ఞానం
+gullibility,легковерие,credulidad,crédulité,credulidade,credulità,Leichtgläubigkeit,?,легкавернасць,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+hypothesis,гипотеза,hipótesis,hypothèse,hipótese,ipotesi,Hypothese,гіпотеза,гіпотэза,hipotez,hipotesis,?,假说,仮説,가설,giả thuyết,สมมติฐาน,فرضية,فرضیه,مفروضہ,nadharia tete,?,परिकल्पना,गृहीतक,ਪਰਿਕਲਪਨਾ,கருதுகோள்,పరికల్పన
+ignorance,невежество,ignorancia,ignorance,ignorância,ignoranza,Unwissenheit,неуцтво,невуцтва,cehalet,kebodohan,kamangmangan,无知,無知,무지,?,ความไม่รู้,جهل,نادانی,جہالت,ujinga,অজ্ঞতা,अज्ञान,अज्ञान,ਅਗਿਆਨਤਾ,அறியாமை,అజ్ఞానం
 indecision,нерешительность,indecisión,indécision,indecisão,indecisione,Unentschlossenheit,нерішучість,нерашучасць,kararsızlık,keraguan,pag-aalinlangan,犹豫,優柔不断,우유부단,?,ความลังเล,تردد,?,تذبذب,kusitasita,দ্বিধা,?,?,ਦੁਬਿਧਾ,தயக்கம்,?
-method,метод,método,méthode,método,metodo,Methode,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+intelligence,интеллигентность,inteligencia,intelligence,inteligência,intelligenza,Intelligenz,?,?,zekâ,?,?,智力,?,지혜,?,เมธา,ذكاء,هوش,?,?,?,बुद्धि,?,?,?,?
+intuition,интуиция,intuición,intuition,intuição,intuito,Intuition,інтуїція,інтуіцыя,sezgi,intuisi,intuwisyon,直觉,直感,직감,trực giác,สัญชาตญาณ,?,شهود,وجدان,?,অন্তর্দৃষ্টি,अंतर्ज्ञान,अंतःप्रेरणा,ਅੰਤਰ-ਗਿਆਨ,உள்ளுணர்வு,అంతర్బుద్ధి
+method,метод,método,méthode,método,metodo,Methode,метод,метад,?,?,?,?,?,?,?,วิธี,طريقة,شیوه,طریقہ,?,রীতি,तरीक़ा,पद्धत,?,?,?
 misconception,заблуждение,error,erreur,equívoco,equivoco,Irrtum,омана,аблуда,yanılgı,?,maling akala,误解,誤解,오해,ngộ nhận,ความเข้าใจผิด,مفهوم خاطئ,تصور غلط,غلط فہمی,dhana potofu,?,?,गैरसमज,ਗ਼ਲਤਫ਼ਹਿਮੀ,?,అపోహ
-nitpicker,придира,quisquilloso,pinailleur,pedante,pignolo,Haarspalter,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+nitpicker,придира,quisquilloso,pinailleur,pedante,pignolo,Haarspalter,?,прычэпа,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+novelty,новизна,novedad,nouveauté,novidade,novità,Neuheit,новизна,навізна,yenilik,kebaruan,?,?,新しさ,?,tính mới,?,?,?,?,?,?,?,?,?,?,?
 objection,возражение,objeción,objection,objeção,obiezione,Einwand,заперечення,пярэчанне,itiraz,keberatan,pagtutol,?,?,?,?,การคัดค้าน,?,اعتراض,اعتراض,pingamizi,আপত্তি,आपत्ति,आक्षेप,ਇਤਰਾਜ਼,ஆட்சேபனை,అభ్యంతరం
-opponent,оппонент,oponente,opposant,oponente,oppositore,Gegner,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+opponent,оппонент,oponente,opposant,oponente,oppositore,Gegner,опонент,апанент,rakip,lawan,?,对手,敵,?,đối thủ,?,خصم,?,?,mpinzani,?,?,?,?,?,ప్రత్యర్థి
 orator,оратор,orador,orateur,orador,oratore,Redner,оратор,аратар,hatip,orator,orador,演说家,演説家,연설가,?,?,?,?,?,?,?,?,?,?,?,?
+outlook,кругозор,horizonte,horizon,horizonte,orizzonte,Horizont,кругозір,далягляд,ufuk,wawasan,?,眼界,視野,시야,tầm hiểu biết,ความรอบรู้,أفق,افق دید,وسعت نظر,upeo,?,दृष्टिकोण,दृष्टिकोन,ਨਜ਼ਰੀਆ,கண்ணோட்டம்,?
 overconfidence,самоуверенность,arrogancia,arrogance,arrogância,arroganza,Selbstüberschätzung,самовпевненість,самаўпэўненасць,aşırı özgüven,terlalu percaya diri,sobrang kumpiyansa,?,自信過剰,?,?,?,ثقة مفرطة,?,?,kujiamini mno,?,?,अतिआत्मविश्वास,?,அதீத தன்னம்பிக்கை,అతి ఆత్మవిశ్వాసం
-possibility,возможность,posibilidad,possibilité,possibilidade,possibilità,Möglichkeit,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-primary source,первоисточник,fuente primaria,source primaire,fonte primária,fonte primaria,Primärquelle,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-psychology,психология,psicología,psychologie,psicologia,psicologia,Psychologie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-simplification,упрощение,simplificación,simplification,simplificação,semplificazione,Vereinfachung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-smart aleck,умник,sabihondo,je-sais-tout,sabichão,saputello,Klugscheißer,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-studying,учёба,estudio,études,estudo,studio,Studium,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-subjectivity,субъективность,subjetividad,subjectivité,subjetividade,soggettività,Subjektivität,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-suggestion,внушение,sugestión,suggestion,sugestão,suggestione,Suggestion,навіювання,унушэнне,telkin,sugesti,mungkahi,暗示,暗示,암시,?,การสะกดจิต,إيحاء,تلقین,تلقین,pendekezo,?,?,सूचना,ਸੁਝਾਅ,தூண்டுதல்,సూచన
-term,термин,término,terme,termo,termine,Begriff,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-thesis,тезис,tesis,thèse,tese,tesi,These,теза,?,tez,tesis,tesis,论点,テーゼ,?,luận điểm,?,?,?,?,?,?,?,?,?,?,?
-vigilance,бдительность,alerta,vigilance,alerta,vigilanza,Wachsamkeit,пильність,пільнасць,uyanıklık,kewaspadaan,pagbabantay,?,?,경계심,?,?,?,هوشیاری,?,?,?,?,सावधगिरी,?,?,?
+paradox,парадокс,paradoja,paradoxe,paradoxo,paradosso,Paradox,парадокс,парадокс,paradoks,paradoks,kabalintunaan,悖论,パラドックス,역설,nghịch lý,ความย้อนแย้ง,مفارقة,پارادوکس,تضاد,kinzani,?,विरोधाभास,विरोधाभास,ਵਿਰੋਧਾਭਾਸ,முரண்புதிர்,విరోధాభాసం
+philosophy,философия,filosofía,philosophie,filosofia,filosofia,Philosophie,філософія,філасофія,felsefe,filsafat,pilosopiya,哲学,哲学,철학,triết học,ปรัชญา,فلسفة,فلسفه,فلسفہ,falsafa,দর্শন,दर्शन,तत्त्वज्ञान,ਫ਼ਲਸਫ਼ਾ,?,తత్వశాస్త్రం
+possibility,возможность,posibilidad,possibilité,possibilidade,possibilità,Möglichkeit,можливість,магчымасць,?,?,?,?,可能性,?,?,ความเป็นไปได้,?,امکان,?,?,?,?,?,?,?,?
+prejudice,предрассудок,prejuicio,préjugé,preconceito,pregiudizio,Vorurteil,упередження,забабон,önyargı,prasangka,maling akala,成见,偏見,선입견,định kiến,อคติ,تحيز,تعصب,?,?,কুসংস্কার,पूर्वाग्रह,?,?,?,?
+primary source,первоисточник,fuente primaria,source primaire,fonte primária,fonte primaria,Primärquelle,?,першакрыніца,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+psychology,психология,psicología,psychologie,psicologia,psicologia,Psychologie,психологія,псіхалогія,psikoloji,?,?,心理学,心理学,심리학,?,จิตวิทยา,علم النفس,روان‌شناسی,نفسیات,saikolojia,?,मनोविज्ञान,?,?,?,?
+refutation,опровержение,refutación,réfutation,refutação,confutazione,Widerlegung,спростування,абвяржэнне,çürütme,sanggahan,?,反驳,反証,반박,?,การหักล้าง,?,?,تردید,?,খণ্ডন,खंडन,खंडन,ਖੰਡਨ,மறுப்பு,ఖండన
+simplification,упрощение,simplificación,simplification,simplificação,semplificazione,Vereinfachung,спрощення,спрашчэнне,?,?,?,?,単純化,?,?,?,?,?,?,?,?,?,?,?,?,?
+skill,сноровка,destreza,capacité,habilidade,capacità,Fertigkeit,вправність,спрыт,hüner,ketangkasan,galing,技术,スキル,기술,?,ทักษะ,مهارة,مهارت,مہارت,uhodari,?,निपुणता,?,ਹੁਨਰ,?,నేర్పు
+smart aleck,умник,sabihondo,je-sais-tout,sabichão,saputello,Klugscheißer,?,разумнік,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+stereotype,стереотип,estereotipo,stéréotype,estereótipo,stereotipo,Klischee,стереотип,стэрэатып,klişe,stereotip,stereotype,刻板印象,固定観念,고정관념,?,?,?,کلیشه,?,?,?,?,?,?,?,?
+studying,учёба,estudio,études,estudo,studio,Studium,навчання,вучоба,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+subjectivity,субъективность,subjetividad,subjectivité,subjetividade,soggettività,Subjektivität,?,суб'ектыўнасць,?,?,?,主观性,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+suggestion,внушение,sugestión,suggestion,sugestão,suggestione,Suggestion,навіювання,унушэнне,telkin,sugesti,mungkahi,暗示,暗示,암시,?,การสะกดจิต,إيحاء,تلقین,تلقین,pendekezo,?,सुझाव,सूचना,ਸੁਝਾਅ,தூண்டுதல்,సూచన
+term,термин,término,terme,termo,termine,Begriff,термін,тэрмін,terim,?,?,?,?,?,?,?,اصطلاح,?,?,?,?,?,?,?,?,?
+thesis,тезис,tesis,thèse,tese,tesi,These,теза,тэзіс,tez,tesis,tesis,论点,テーゼ,?,luận điểm,?,?,?,?,tasinifu,?,?,?,?,?,?
+thinker,мыслитель,pensador,penseur,pensador,pensatore,Denker,мислитель,мысляр,düşünür,pemikir,palaisip,思想家,思想家,사상가,nhà tư tưởng,นักคิด,مفكر,اندیشمند,مفکر,mwanafikra,চিন্তাবিদ,विचारक,विचारवंत,ਚਿੰਤਕ,சிந்தனையாளர்,ఆలోచనాపరుడు
+thinking,мышление,pensamiento,pensée,pensamento,pensiero,Denken,мислення,мысленне,düşünme,pemikiran,pag-iisip,思维,思考,?,tư duy,?,تفكير,تفکر,سوچ,fikra,চিন্তা,सोच,विचार,ਸੋਚ,சிந்தனை,ఆలోచన
+trial,проба,prueba,essai,prova,prova,Versuch,спроба,проба,deney,?,?,考验,試練,?,?,?,?,آزمایش,آزمائش,jaribio,?,चुनौती,?,?,?,?
+truth,истина,verdad,vérité,verdade,verità,Wahrheit,істина,ісціна,hakikat,kebenaran,katotohanan,真理,真理,진리,chân lý,?,حقيقة,حقیقت,سچائی,ukweli,সত্য,सत्य,सत्य,ਸੱਚ,உண்மை,సత్యం
+vigilance,бдительность,alerta,vigilance,alerta,vigilanza,Wachsamkeit,пильність,пільнасць,uyanıklık,kewaspadaan,pagbabantay,?,?,경계심,?,?,?,هوشیاری,?,?,সতর্কীকরণ,?,सावधगिरी,?,?,?

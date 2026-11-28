@@ -1,99 +1,90 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 accuracy,меткость,puntería,précision,pontaria,precisione,Treffsicherheit,влучність,трапнасць,isabet,ketepatan,asinta,准头,?,?,?,ความแม่นยำ,الدقة,دقت,?,usahihi,নির্ভুলতা,?,अचूकता,?,துல்லியம்,?
-ace,туз,as,as,ás,asso,Ass,туз,туз,as,as,alas,?,エース,에이스,?,?,الآس,آس,ایس,?,?,?,एक्का,?,ஏஸ்,ఏస్
-achievement,достижение,logro,exploit,conquista,conquista,Leistung,досягнення,дасягненне,başarı,prestasi,tagumpay,成就,?,?,thành tích,ความสำเร็จ,?,دستاورد,کامیابی,mafanikio,অর্জন,उपलब्धि,यश,ਪ੍ਰਾਪਤੀ,சாதனை,సాధన
-adrenaline,адреналин,adrenalina,adrénaline,adrenalina,adrenalina,Adrenalin,адреналін,адрэналін,adrenalin,adrenalin,adrenaline,肾上腺素,アドレナリン,아드레날린,adrenaline,อะดรีนาลีน,?,آدرنالین,ایڈرینالین,adrenalini,অ্যাড্রেনালিন,एड्रेनालिन,अ‍ॅड्रेनालिन,ਐਡਰੇਨਾਲਿਨ,அட்ரினலின்,అడ్రినలిన్
-advantage,преимущество,ventaja,avantage,vantagem,vantaggio,Vorteil,перевага,перавага,avantaj,keunggulan,kalamangan,优势,?,?,lợi thế,ความได้เปรียบ,الميزة,?,?,faida,সুবিধা,बढ़त,फायदा,ਫਾਇਦਾ,?,?
+achievement,достижение,logro,exploit,conquista,conquista,Leistung,досягнення,дасягненне,başarı,prestasi,tagumpay,成就,?,달성,thành tích,ความสำเร็จ,إنجاز,دستاورد,کامیابی,mafanikio,অর্জন,उपलब्धि,यश,ਪ੍ਰਾਪਤੀ,சாதனை,సాధన
+adrenaline,адреналин,adrenalina,adrénaline,adrenalina,adrenalina,Adrenalin,адреналін,адрэналін,adrenalin,adrenalin,adrenaline,肾上腺素,アドレナリン,아드레날린,adrenaline,อะดรีนาลีน,أدرينالين,آدرنالین,ایڈرینالین,adrenalini,অ্যাড্রেনালিন,एड्रेनालिन,अ‍ॅड्रेनालिन,ਐਡਰੇਨਾਲਿਨ,அட்ரினலின்,అడ్రినలిన్
+advantage,преимущество,ventaja,avantage,vantagem,vantaggio,Vorteil,перевага,перавага,avantaj,keunggulan,kalamangan,优势,?,?,lợi thế,ความได้เปรียบ,الميزة,فایده,?,faida,সুবিধা,बढ़त,फायदा,ਫਾਇਦਾ,?,?
 aerobics,аэробика,aeróbic,aérobic,aeróbica,aerobica,Aerobic,аеробіка,аэробіка,aerobik,aerobik,aerobics,健美操,エアロビクス,에어로빅,thể dục nhịp điệu,แอโรบิก,?,ایروبیک,ایروبکس,aerobiki,এরোবিক্স,एरोबिक्स,एरोबिक्स,ਐਰੋਬਿਕਸ,ஏரோபிக்ஸ்,ఏరోబిక్స్
 aikido,айкидо,aikido,aïkido,aikido,aikido,Aikido,айкідо,айкіда,aikido,aikido,aikido,合气道,合気道,합기도,aikido,ไอคิโด,?,آیکیدو,?,aikido,আইকিডো,?,आयकिडो,?,ஐகிடோ,ఐకిడో
-amateur,любитель,aficionado,amateur,amador,dilettante,Amateur,аматор,аматар,amatör,amatir,amateur,业余爱好者,アマチュア,아마추어,người nghiệp dư,มือสมัครเล่น,?,آماتور,شوقین,?,অপেশাদার,शौकिया,हौशी,ਸ਼ੌਕੀਆ,அமெச்சூர்,ఔత్సాహికుడు
-anthem,гимн,himno,hymne,hino,inno,Hymne,гімн,гімн,marş,lagu kebangsaan,pambansang awit,国歌,国歌,국가,quốc ca,?,النشيد,سرود,ترانہ,wimbo wa taifa,জাতীয় সংগীত,गान,गीत,ਗੀਤ,கீதம்,గీతం
-archer,лучник,arquero,archer,arqueiro,arciere,Bogenschütze,лучник,лучнік,okçu,pemanah,mamamana,?,?,궁수,cung thủ,?,?,?,?,?,তিরন্দাজ,धनुर्धर,?,ਤੀਰਅੰਦਾਜ਼,வில்லாளி,విలుకాడు
+amateur,любитель,aficionado,amateur,amador,dilettante,Amateur,аматор,аматар,amatör,amatir,amateur,业余爱好者,アマチュア,아마추어,người nghiệp dư,มือสมัครเล่น,هاو,آماتور,شوقین,?,অপেশাদার,शौकिया,हौशी,ਸ਼ੌਕੀਆ,அமெச்சூர்,ఔత్సాహికుడు
+archer,лучник,arquero,archer,arqueiro,arciere,Bogenschütze,лучник,лучнік,okçu,pemanah,mamamana,弓箭手,射手,궁수,cung thủ,นักยิงธนู,?,کماندار,?,?,তিরন্দাজ,धनुर्धर,?,ਤੀਰਅੰਦਾਜ਼,வில்லாளி,విలుకాడు
 arm wrestling,армрестлинг,pulso,bras de fer,queda de braço,braccio di ferro,Armdrücken,армрестлінг,армрэстлінг,bilek güreşi,panco,bunong-braso,掰手腕,?,팔씨름,?,?,مصارعة الذراع,?,بازو کشتی,?,?,आर्म रेसलिंग,आर्म रेसलिंग,ਆਰਮ ਰੈਸਲਿੰਗ,?,ఆర్మ్ రెజ్లింగ్
 armor,броня,armadura,armure,armadura,armatura,Rüstung,броня,браня,zırh,baju zirah,baluti,盔甲,鎧,갑옷,?,เกราะ,درع,زره,زرہ,silaha,বর্ম,कवच,चिलखत,ਬਖ਼ਤਰ,கவசம்,కవచం
-ascent,восхождение,ascensión,ascension,escalada,scalata,Aufstieg,сходження,узыходжанне,tırmanış,pendakian,pag-akyat,攀登,?,?,?,?,?,صعود,چڑھائی,kupanda,আরোহণ,चढ़ाई,चढाई,ਚੜ੍ਹਾਈ,ஏற்றம்,ఎక్కడం
+ascent,восхождение,ascensión,ascension,escalada,scalata,Aufstieg,сходження,узыходжанне,tırmanış,pendakian,pag-akyat,攀登,上昇,?,?,?,?,صعود,چڑھائی,kupanda,আরোহণ,चढ़ाई,चढाई,ਚੜ੍ਹਾਈ,ஏற்றம்,ఎక్కడం
+athlete,атлет,atleta,athlète,atleta,atleta,Sportler,атлет,атлет,atlet,atlet,atleta,运动员,アスリート,운동선수,vận động viên,นักกีฬา,رياضي,ورزشکار,کھلاڑی,mwanariadha,ক্রীড়াবিদ,एथलीट,?,ਅਥਲੀਟ,தடகள வீரர்,?
 athletics,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-attack,атака,ataque,attaque,ataque,attacco,Angriff,атака,атака,hücum,serangan,atake,进攻,?,공격,tấn công,?,?,حمله,حملہ,?,আক্রমণ,?,हल्ला,ਹਮਲਾ,தாக்குதல்,దాడి
-attempt,попытка,intento,tentative,tentativa,tentativo,Versuch,спроба,спроба,deneme,percobaan,tangka,尝试,?,시도,?,?,?,تلاش,کوشش,jaribio,চেষ্টা,प्रयास,प्रयत्न,ਕੋਸ਼ਿਸ਼,முயற்சி,ప్రయత్నం
+attack,атака,ataque,attaque,ataque,attacco,Angriff,атака,атака,hücum,serangan,atake,进攻,攻撃,공격,tấn công,การโจมตี,هجوم,حمله,حملہ,?,আক্রমণ,आक्रमण,हल्ला,ਹਮਲਾ,தாக்குதல்,దాడి
+attempt,попытка,intento,tentative,tentativa,tentativo,Versuch,спроба,спроба,deneme,percobaan,tangka,尝试,試み,시도,?,?,محاولة,تلاش,کوشش,jaribio,চেষ্টা,प्रयास,प्रयत्न,ਕੋਸ਼ਿਸ਼,முயற்சி,ప్రయత్నం
 auto racing,автогонки,carreras de coches,course automobile,corrida de carros,corse automobilistiche,Autorennen,автоперегони,аўтагонкі,araba yarışı,balap mobil,karera ng kotse,?,?,자동차 경주,?,การแข่งรถ,سباقات السيارات,مسابقات اتومبیلرانی,موٹر ریسنگ,mbio za magari,?,?,?,?,?,?
-avatar,аватар,avatar,avatar,avatar,avatar,Avatar,аватар,аватар,avatar,avatar,avatar,头像,?,아바타,?,?,أفاتار,آواتار,اوتار,?,অবতার,अवतार,अवतार,ਅਵਤਾਰ,அவதார்,అవతార్
+avatar,аватар,avatar,avatar,avatar,avatar,Avatar,аватар,аватар,avatar,avatar,avatar,头像,?,아바타,?,อวตาร,أفاتار,آواتار,اوتار,?,অবতার,अवतार,अवतार,ਅਵਤਾਰ,அவதார்,అవతార్
+award ceremony,награждение,premiación,remise de prix,premiação,premiazione,Preisverleihung,нагородження,узнагароджванне,ödül töreni,?,?,颁奖典礼,表彰式,시상식,lễ trao giải,พิธีมอบรางวัล,?,?,?,?,পুরস্কার বিতরণ,पुरस्कार समारोह,पुरस्कार सोहळा,ਇਨਾਮ ਸਮਾਰੋਹ,விருது விழா,పురస్కార ప్రదానం
 ballplayer,?,?,?,?,?,?,?,?,?,?,?,?,球人,?,?,?,?,?,?,?,?,?,?,?,?,?
 basketball player,баскетболист,baloncestista,basketteur,jogador de basquete,cestista,Basketballspieler,баскетболіст,баскетбаліст,basketbolcu,pebasket,basketbolista,篮球运动员,?,농구 선수,cầu thủ bóng rổ,นักบาสเกตบอล,لاعب كرة السلة,بسکتبالیست,باسکٹ بال کھلاڑی,?,বাস্কেটবল খেলোয়াড়,बास्केटबॉल खिलाड़ी,बास्केटबॉलपटू,ਬਾਸਕਟਬਾਲ ਖਿਡਾਰੀ,கூடைப்பந்து வீரர்,బాస్కెట్‌బాల్ ఆటగాడు
-bench,скамья,banquillo,banc,banco,panchina,Bank,лава,лаўка,bank,bangku,bangko,长凳,ベンチ,벤치,?,ม้านั่ง,دكة,نیمکت,بینچ,benchi,বেঞ্চ,बेंच,बाक,ਬੈਂਚ,பெஞ்ச்,బెంచ్
+bench,скамья,banquillo,banc,banco,panchina,Bank,лава,лаўка,bank,bangku,bangko,长凳,ベンチ,벤치,băng ghế,ม้านั่ง,دكة,نیمکت,بینچ,benchi,বেঞ্চ,बेंच,बाक,ਬੈਂਚ,பெஞ்ச்,బెంచ్
 biathlon,биатлон,biatlón,biathlon,biatlo,biathlon,Biathlon,біатлон,біятлон,biatlon,biatlon,biathlon,冬季两项,バイアスロン,바이애슬론,?,ไบแอธลอน,?,بیاتلون,بائیتھلون,?,বায়াথলন,बायथलॉन,?,?,பயத்லான்,బయాథ్లాన్
-billiards,бильярд,billar,billard,sinuca,biliardo,Billard,більярд,більярд,bilardo,biliar,bilyar,台球,ビリヤード,당구,bi-a,บิลเลียด,?,بیلیارد,بلیئرڈ,?,?,बिलियर्ड्स,बिलियर्ड्स,?,பில்லியர்ட்ஸ்,బిలియర్డ్స్
+billiards,бильярд,billar,billard,sinuca,biliardo,Billard,більярд,більярд,bilardo,biliar,bilyar,台球,ビリヤード,당구,bi-a,บิลเลียด,بلياردو,بیلیارد,بلیئرڈ,?,বিলিয়ার্ড,बिलियर्ड्स,बिलियर्ड्स,ਬਿਲੀਅਰਡ,பில்லியர்ட்ஸ்,బిలియర్డ్స్
 block,блок,bloqueo,contre,bloqueio,muro,Block,блок,блок,blok,blok,block,?,ブロック,블로킹,?,การบล็อก,صد,بلاک,بلاک,?,ব্লক,ब्लॉक,ब्लॉक,ਬਲਾਕ,?,బ్లాక్
 bobsled,бобслей,bobsleigh,bobsleigh,bobsled,bob,Bob,бобслей,бабслей,bobsley,bobsled,bobsled,雪车,ボブスレー,봅슬레이,?,บ็อบสเลด,?,?,بوب سلیڈ,?,?,बॉबस्ले,?,?,பாப்ஸ்லெட்,బాబ్స్లెడ్
 bonus,бонус,bonus,bonus,bônus,bonus,Bonus,бонус,бонус,bonus,bonus,bonus,奖励,?,보너스,?,โบนัส,مكافأة,پاداش,بونس,bonasi,বোনাস,बोनस,बोनस,ਬੋਨਸ,போனஸ்,బోనస్
 boss,босс,jefe,boss,chefão,boss,Boss,бос,бос,boss,bos,boss,首领,ボス,보스,trùm,บอส,رئيس,مدیر,مالک,bosi,বস,मालिक,बॉस,ਬੌਸ,பாஸ்,బాస్
 bowstring,тетива,cuerda del arco,corde d'arc,corda do arco,corda dell'arco,Bogensehne,тятива,цеціва,kiriş,tali busur,tali ng pana,弓弦,?,?,dây cung,สายธนู,وتر القوس,زه کمان,?,kamba ya upinde,ধনুকের ছিলা,प्रत्यंचा,प्रत्यंचा,?,?,?
-brain teaser,головоломка,rompecabezas,casse-tête,quebra-cabeça,rompicapo,Rätsel,головоломка,галаваломка,bulmaca,teka-teki,palaisipan,?,?,퍼즐,câu đố,?,لغز,معما,پہیلی,kitendawili,ধাঁধা,पहेली,कोडे,ਬੁਝਾਰਤ,புதிர்,?
 breakthrough,прорыв,avance,percée,avanço,sfondamento,Durchbruch,прорив,прарыў,atılım,terobosan,lusot,突破,?,돌파,đột phá,?,الاختراق,پیشروی,بریک تھرو,mafanikio,সাফল্য,ब्रेकथ्रू,ब्रेकथ्रू,ਬ੍ਰੇਕਥਰੂ,?,?
 breaststroke,брасс,braza,brasse,nado peito,rana,Brustschwimmen,брас,брас,kurbağalama,gaya dada,breaststroke,蛙泳,平泳ぎ,평영,bơi ếch,?,سباحة الصدر,?,بریسٹ اسٹروک,?,?,ब्रेस्टस्ट्रोक,ब्रेस्टस्ट्रोक,?,?,?
-bridle,узда,brida,bride,brida,briglia,Zaumzeug,?,?,?,?,?,辔,?,?,?,?,لجام,?,?,?,?,?,?,?,?,?
-broadcast,трансляция,retransmisión,retransmission,transmissão,trasmissione,Übertragung,трансляція,трансляцыя,yayın,siaran,broadcast,直播,中継,중계,truyền hình trực tiếp,การถ่ายทอดสด,البث,پخش زنده,?,matangazo,সম্প্রচার,प्रसारण,?,ਪ੍ਰਸਾਰਣ,ஒளிபரப்பு,ప్రసారం
+bridle,узда,brida,bride,brida,briglia,Zaumzeug,вуздечка,вуздэчка,?,?,?,辔,?,?,?,บังเหียน,لجام,?,?,?,?,?,?,?,?,?
 buck,?,?,?,?,cavallina,?,?,?,?,?,?,?,跳馬,?,?,?,?,?,?,?,?,?,?,?,?,?
 butterfly stroke,баттерфляй,mariposa,papillon,borboleta,farfalla,Schmetterling,батерфляй,батэрфляй,kelebek,gaya kupu-kupu,butterfly,蝶泳,?,접영,bơi bướm,?,?,پروانه,بٹرفلائی,?,বাটারফ্লাই,?,बटरफ्लाय,ਬਟਰਫਲਾਈ,?,బటర్‌ఫ్లై
-calligraphy,каллиграфия,caligrafía,calligraphie,caligrafia,calligrafia,Kalligrafie,каліграфія,каліграфія,kaligrafi,kaligrafi,kaligrapiya,书法,?,?,thư pháp,อักษรวิจิตร,الخط,خوشنویسی,خطاطی,?,?,सुलेख,सुलेखन,ਸੁਲੇਖ,?,?
+calligraphy,каллиграфия,caligrafía,calligraphie,caligrafia,calligrafia,Kalligrafie,каліграфія,каліграфія,kaligrafi,kaligrafi,kaligrapiya,书法,カリグラフィー,달필,thư pháp,อักษรวิจิตร,الخط,خوشنویسی,خطاطی,?,?,सुलेख,सुलेखन,ਸੁਲੇਖ,?,?
 canoe,каноэ,canoa,canoë,canoa,canoa,Kanu,каное,каноэ,kano,kano,bangka,独木舟,カヌー,카누,xuồng,แคนู,زورق,کانو,کینو,mtumbwi,ডোঙ্গা,डोंगी,कॅनोई,ਕੈਨੋਏ,படகு,కానో
 canoeing,?,piragüismo,?,canoagem,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 cartwheel,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 castling,рокировка,enroque,roque,roque,arrocco,Rochade,рокіровка,ракіроўка,rok,rokade,castling,王车易位,キャスリング,캐슬링,nhập thành,การเข้าป้อม,التبييت,قلعه‌رفتن,کاسلنگ,?,ক্যাসলিং,कैसलिंग,कॅसलिंग,?,கேஸ்லிங்,?
 catcher,?,receptor,receveur,coletor,ricevitore,Catcher,?,?,?,?,?,捕手,捕手,?,?,?,الماسك,?,?,?,?,?,?,?,?,?
-certificate,грамота,diploma,diplôme,diploma,diploma,Urkunde,грамота,грамата,başarı belgesi,piagam,sertipiko,奖状,賞状,상장,?,ประกาศนียบัตร,شهادة,گواهی,سند,cheti,সনদ,प्रमाणपत्र,प्रमाणपत्र,?,சான்றிதழ்,?
-chance,шанс,oportunidad,chance,chance,occasione,Chance,шанс,шанц,şans,peluang,tsansa,机会,チャンス,기회,cơ hội,โอกาส,?,شانس,موقع,nafasi,সুযোগ,मौका,संधी,ਮੌਕਾ,வாய்ப்பு,అవకాశం
+chance,шанс,oportunidad,chance,chance,occasione,Chance,шанс,шанц,şans,peluang,tsansa,机会,チャンス,기회,cơ hội,โอกาส,فرصة,شانس,موقع,nafasi,সুযোগ,मौका,संधी,ਮੌਕਾ,வாய்ப்பு,అవకాశం
 chant,речёвка,cántico,chant,grito de guerra,coro,Sprechchor,кричалка,крычалка,tezahürat,yel-yel,cheer,?,?,응원 구호,khẩu hiệu cổ vũ,?,الهتاف,شعار,نعرہ,?,স্লোগান,नारा,घोषणा,ਨਾਅਰਾ,?,నినాదం
 cheating,жульничество,trampa,triche,trapaça,imbroglio,Schummelei,шахрайство,махлярства,hile,kecurangan,pandaraya,作弊,?,속임수,gian lận,การโกง,الغش,تقلب,?,udanganyifu,প্রতারণা,धोखाधड़ी,?,ਧੋਖਾਧੜੀ,?,మోసం
 check,шах,jaque,échec,xeque,scacco,Schach,шах,шах,şah,skak,check,将军,チェック,체크,chiếu tướng,รุก,كش,کیش,?,shah,?,शह,शह,ਸ਼ਹਿ,செக்,చెక్
 cheerleader,чирлидер,animadora,pom-pom girl,líder de torcida,cheerleader,Cheerleader,чирлідер,чырлідар,ponpon kız,pemandu sorak,cheerleader,啦啦队员,?,치어리더,?,เชียร์ลีดเดอร์,مشجعة,تشویق‌گر,چیئر لیڈر,mshangiliaji,চিয়ারলিডার,चीयरलीडर,?,ਚੀਅਰਲੀਡਰ,சியர்லீடர்,చీర్‌లీడర్
-choreography,хореография,coreografía,chorégraphie,coreografia,coreografia,Choreografie,хореографія,харэаграфія,koreografi,koreografi,koreograpiya,编舞,?,안무,?,การออกแบบท่าเต้น,?,طراحی رقص,کوریوگرافی,?,কোরিওগ্রাফি,?,नृत्यदिग्दर्शन,ਕੋਰੀਓਗ੍ਰਾਫੀ,நடன அமைப்பு,?
-club,клуб,club,club,clube,club,Verein,клуб,клуб,kulüp,klub,club,俱乐部,?,클럽,câu lạc bộ,สโมสร,نادي,باشگاه,کلب,klabu,ক্লাব,क्लब,क्लब,ਕਲੱਬ,கிளப்,క్లబ్
+club,клуб,club,club,clube,club,Verein,клуб,клуб,kulüp,klub,club,俱乐部,倶楽部,클럽,câu lạc bộ,สโมสร,نادي,باشگاه,کلب,klabu,ক্লাব,क्लब,क्लब,ਕਲੱਬ,கிளப்,క్లబ్
 combination,комбинация,combinación,combinaison,combinação,combinazione,Kombination,комбінація,камбінацыя,kombinasyon,kombinasi,kombinasyon,组合,?,조합,?,?,?,ترکیب,امتزاج,mchanganyiko,সমন্বয়,संयोजन,संयोजन,ਸੰਯੋਜਨ,சேர்க்கை,కలయిక
-commentator,комментатор,comentarista,commentateur,comentarista,telecronista,Kommentator,коментатор,каментатар,spiker,komentator,komentarista,解说员,?,해설자,bình luận viên,?,?,گزارشگر,تبصرہ نگار,mtoa maoni,ধারাভাষ্যকার,कमेंटेटर,समालोचक,ਕੁਮੈਂਟੇਟਰ,வர்ணனையாளர்,వ్యాఖ్యాత
 competition,соревнование,competición,compétition,competição,gara,Wettkampf,змагання,спаборніцтва,yarışma,kompetisi,paligsahan,比赛,大会,대회,cuộc thi,การแข่งขัน,منافسة,?,مقابلہ,?,প্রতিযোগিতা,प्रतियोगिता,स्पर्धा,ਮੁਕਾਬਲਾ,போட்டி,పోటీ
-concentration,концентрация,concentración,concentration,concentração,concentrazione,Konzentration,концентрація,канцэнтрацыя,konsantrasyon,konsentrasi,konsentrasyon,专注,?,?,sự tập trung,สมาธิ,التركيز,تمرکز,ارتکاز,umakini,মনোযোগ,एकाग्रता,एकाग्रता,?,கவனக்குவிப்பு,ఏకాగ్రత
-corner kick,угловой,córner,corner,escanteio,calcio d'angolo,Eckball,кутовий,вуглавы,korner,tendangan sudut,corner kick,角球,コーナーキック,코너킥,phạt góc,?,?,ضربه کرنر,کارنر کک,?,কর্নার কিক,कॉर्नर,कॉर्नर,ਕਾਰਨਰ,?,?
-court,корт,pista,court,quadra,campo,Platz,корт,корт,kort,lapangan,court,球场,コート,코트,?,?,?,زمین,کورٹ,?,কোর্ট,कोर्ट,कोर्ट,ਕੋਰਟ,மைதானம்,కోర్టు
+concentration,концентрация,concentración,concentration,concentração,concentrazione,Konzentration,концентрація,канцэнтрацыя,konsantrasyon,konsentrasi,konsentrasyon,专注,濃度,?,sự tập trung,สมาธิ,التركيز,تمرکز,ارتکاز,umakini,মনোযোগ,एकाग्रता,एकाग्रता,?,கவனக்குவிப்பு,ఏకాగ్రత
+corner kick,угловой,córner,corner,escanteio,calcio d'angolo,Eckball,кутовий,вуглавы,korner,tendangan sudut,corner kick,角球,コーナーキック,코너킥,phạt góc,?,?,ضربه کرنر,کارنر کک,kona,কর্নার কিক,कॉर्नर,कॉर्नर,ਕਾਰਨਰ,?,?
+court,корт,pista,court,quadra,campo,Platz,корт,корт,kort,lapangan,court,球场,コート,코트,?,คอร์ต,?,زمین,کورٹ,?,কোর্ট,कोर्ट,कोर्ट,ਕੋਰਟ,மைதானம்,కోర్టు
 cricket,крикет,críquet,cricket,críquete,cricket,Cricket,крикет,крыкет,kriket,kriket,cricket,板球,クリケット,크리켓,cricket,คริกเก็ต,الكريكيت,کریکت,کرکٹ,kriketi,ক্রিকেট,क्रिकेट,क्रिकेट,ਕ੍ਰਿਕਟ,கிரிக்கெட்,క్రికెట్
 croquet,крокет,cróquet,croquet,croqué,croquet,Krocket,крокет,кракет,kroket,kroket,croquet,槌球,クロッケー,크로케,?,?,الكروكيه,?,?,kroketi,?,क्रोके,?,ਕ੍ਰੋਕੇ,குரோக்கெட்,క్రోకెట్
 cross-country,кросс,campo a través,cross,cross-country,corsa campestre,Geländelauf,крос,крос,kros,lari lintas alam,cross-country,越野跑,?,크로스컨트리,chạy việt dã,?,الجري الريفي,?,کراس کنٹری,?,ক্রস-কান্ট্রি,?,?,?,?,క్రాస్ కంట్రీ
 crossbar,перекладина,travesaño,barre transversale,travessão,traversa,Querlatte,перекладина,перакладзіна,üst direk,mistar gawang,crossbar,横梁,?,크로스바,xà ngang,คานประตู,العارضة,?,کراس بار,upau,ক্রসবার,क्रॉसबार,क्रॉसबार,?,குறுக்குக் கம்பி,క్రాస్‌బార్
 curling,кёрлинг,curling,curling,curling,curling,Curling,керлінг,кёрлінг,curling,curling,curling,冰壶,カーリング,컬링,?,เคิร์ลลิง,?,کرلینگ,کرلنگ,?,কার্লিং,कर्लिंग,कर्लिंग,ਕਰਲਿੰਗ,கர்லிங்,కర్లింగ్
 cycling,велоспорт,ciclismo,cyclisme,ciclismo,ciclismo,Radsport,велоспорт,веласпорт,bisiklet sporu,balap sepeda,pagbibisikleta,自行车运动,?,사이클,đua xe đạp,?,ركوب الدراجات,دوچرخه‌سواری,سائیکلنگ,baiskeli,সাইক্লিং,?,सायकलिंग,ਸਾਈਕਲਿੰਗ,?,సైక్లింగ్
-defeat,поражение,derrota,défaite,derrota,sconfitta,Niederlage,поразка,паражэнне,yenilgi,kekalahan,pagkatalo,失败,?,패배,thất bại,ความพ่ายแพ้,هزيمة,شکست,شکست,kushindwa,পরাজয়,हार,पराभव,ਹਾਰ,தோல்வி,ఓటమి
-defender,защитник,defensa,défenseur,zagueiro,difensore,Verteidiger,захисник,абаронца,defans oyuncusu,bek,tagapagtanggol,后卫,ディフェンダー,수비수,hậu vệ,กองหลัง,?,مدافع,?,?,ডিফেন্ডার,डिफ़ेंडर,बचावपटू,ਡਿਫੈਂਡਰ,?,?
-defense,оборона,defensa,défense,defesa,difesa,Abwehr,оборона,абарона,savunma,pertahanan,depensa,防守,?,수비,phòng ngự,?,الدفاع,دفاع,دفاع,ulinzi,প্রতিরক্ষা,?,बचाव,ਬਚਾਅ,தற்காப்பு,రక్షణ
+defeat,поражение,derrota,défaite,derrota,sconfitta,Niederlage,поразка,паражэнне,yenilgi,kekalahan,pagkatalo,失败,敗北,패배,thất bại,ความพ่ายแพ้,هزيمة,شکست,شکست,kushindwa,পরাজয়,हार,पराभव,ਹਾਰ,தோல்வி,ఓటమి
+defender,защитник,defensa,défenseur,zagueiro,difensore,Verteidiger,захисник,абаронца,defans oyuncusu,bek,tagapagtanggol,后卫,ディフェンダー,수비수,hậu vệ,กองหลัง,?,مدافع,ولی,mtetezi,ডিফেন্ডার,डिफ़ेंडर,बचावपटू,ਡਿਫੈਂਡਰ,?,?
+defense,оборона,defensa,défense,defesa,difesa,Abwehr,оборона,абарона,savunma,pertahanan,depensa,防守,防御,수비,phòng ngự,?,الدفاع,دفاع,دفاع,ulinzi,প্রতিরক্ষা,?,बचाव,ਬਚਾਅ,தற்காப்பு,రక్షణ
 disqualification,дисквалификация,descalificación,disqualification,desclassificação,squalifica,Disqualifikation,дискваліфікація,дыскваліфікацыя,diskalifiye,diskualifikasi,diskwalipikasyon,取消资格,?,실격,truất quyền thi đấu,การตัดสิทธิ์,?,محرومیت,نااہلی,?,?,अयोग्य घोषित,?,ਅਯੋਗ ਕਰਾਰ,?,అనర్హత
-distance,дистанция,distancia,distance,distância,distanza,Distanz,дистанція,дыстанцыя,mesafe,jarak,layo,距离,?,거리,cự ly,ระยะทาง,المسافة,مسافت,فاصلہ,umbali,দূরত্ব,दूरी,अंतर,ਦੂਰੀ,தூரம்,దూరం
+distance,дистанция,distancia,distance,distância,distanza,Distanz,дистанція,дыстанцыя,mesafe,jarak,layo,距离,距離,거리,cự ly,ระยะทาง,المسافة,مسافت,فاصلہ,umbali,দূরত্ব,दूरी,अंतर,ਦੂਰੀ,தூரம்,దూరం
 diver,ныряльщик,buceador,plongeur,mergulhador,tuffatore,Taucher,пірнальник,нырэц,dalgıç,penyelam,maninisid,潜水员,ダイバー,잠수부,thợ lặn,นักดำน้ำ,?,شیرجه‌رو,غوطہ خور,mzamiaji,ডুবুরি,गोताखोर,डायव्हर,ਗੋਤਾਖੋਰ,நீச்சல் வீரர்,డైవర్
 draw,жеребьёвка,sorteo,tirage au sort,sorteio,sorteggio,Auslosung,жеребкування,жараб'ёўка,kura,undian,bunutan,抽签,?,추첨,bốc thăm,?,القرعة,قرعه‌کشی,قرعہ اندازی,kura,?,ड्रॉ,ड्रॉ,ਡਰਾਅ,குலுக்கல்,డ్రా
-drawing,рисование,dibujo,dessin,desenho,disegno,Zeichnen,малювання,маляванне,resim,menggambar,pagguhit,绘画,お絵かき,그림 그리기,vẽ tranh,?,الرسم,نقاشی,?,?,?,चित्रकारी,चित्रकला,ਚਿੱਤਰਕਾਰੀ,?,చిత్రలేఖనం
 dribble,?,gambeta,dribble,drible,dribbling,?,?,?,?,?,?,?,ドリブル,?,?,?,?,?,?,?,?,?,?,?,?,?
 dribbling,дриблинг,regate,dribble,drible,dribbling,Dribbling,дриблінг,дрыблінг,dripling,dribel,dribol,运球,?,드리블,rê bóng,?,المراوغة,دریبل,ڈربلنگ,?,ড্রিবলিং,ड्रिब्लिंग,ड्रिब्लिंग,ਡ੍ਰਿਬਲਿੰਗ,டிரிப்ளிங்,డ్రిబ్లింగ్
 effort,усилие,esfuerzo,effort,esforço,sforzo,Anstrengung,зусилля,намаганне,çaba,usaha,pagsisikap,努力,努力,노력,nỗ lực,ความพยายาม,الجهد,تلاش,کوشش,juhudi,প্রচেষ্টা,?,प्रयत्न,?,முயற்சி,ప్రయత్నం
-entertainment,развлечение,diversión,divertissement,diversão,divertimento,Unterhaltung,розвага,забава,eğlence,hiburan,libangan,娱乐,?,오락,giải trí,ความบันเทิง,الترفيه,سرگرمی,تفریح,?,বিনোদন,मनोरंजन,?,ਮਨੋਰੰਜਨ,பொழுதுபோக்கு,వినోదం
+entertainment,развлечение,diversión,divertissement,diversão,divertimento,Unterhaltung,розвага,забава,eğlence,hiburan,libangan,娱乐,娯楽,오락,giải trí,ความบันเทิง,الترفيه,سرگرمی,تفریح,burudani,বিনোদন,मनोरंजन,?,ਮਨੋਰੰਜਨ,பொழுதுபோக்கு,వినోదం
 esports,киберспорт,esports,e-sport,esports,esport,E-Sport,кіберспорт,кіберспорт,e-spor,e-sport,esports,?,?,e스포츠,thể thao điện tử,อีสปอร์ต,?,?,ای اسپورٹس,?,ই-স্পোর্টস,ई-स्पोर्ट्स,ई-स्पोर्ट्स,ਈ-ਸਪੋਰਟਸ,?,ఈ-స్పోర్ట్స్
-exercise,упражнение,ejercicio,exercice,exercício,esercizio,Übung,вправа,практыкаванне,egzersiz,latihan,ehersisyo,练习,?,운동,bài tập,?,تمرين,تمرین,ورزش,?,ব্যায়াম,व्यायाम,व्यायाम,ਕਸਰਤ,?,వ్యాయామం
 false start,фальстарт,salida falsa,faux départ,largada falsa,falsa partenza,Fehlstart,фальстарт,фальстарт,hatalı çıkış,curi start,false start,抢跑,?,부정 출발,xuất phát sớm,?,انطلاقة خاطئة,استارت زودهنگام,?,?,?,?,फॉल्स स्टार्ट,ਫਾਲਸ ਸਟਾਰਟ,ஃபால்ஸ் ஸ்டார்ட்,ఫాల్స్ స్టార్ట్
-favorite,фаворит,favorito,favori,favorito,favorito,Favorit,фаворит,фаварыт,favori,unggulan,paborito,?,?,우승 후보,?,?,?,?,فیورٹ,kipenzi,ফেভারিট,पसंदीदा,आवडता,?,பிடித்தமானவர்,ఫేవరెట్
+favorite,фаворит,favorito,favori,favorito,favorito,Favorit,фаворит,фаварыт,favori,unggulan,paborito,宠儿,お気に入り,우승 후보,?,?,?,?,فیورٹ,kipenzi,ফেভারিট,पसंदीदा,आवडता,?,பிடித்தமானவர்,ఫేవరెట్
 feint,финт,finta,feinte,finta,finta,Finte,фінт,фінт,çalım,gerak tipu,finta,假动作,フェイント,?,động tác giả,?,الخداع,فریب,?,?,?,?,?,?,?,?
 fencing,фехтование,esgrima,escrime,esgrima,scherma,Fechten,фехтування,фехтаванне,eskrim,anggar,eskrima,击剑,フェンシング,펜싱,đấu kiếm,?,المبارزة,شمشیربازی,تلوار بازی,uzio,?,?,?,?,?,కత్తిసాము
-final,финал,final,finale,final,finale,Finale,фінал,фінал,final,final,final,决赛,?,결승,chung kết,รอบชิงชนะเลิศ,النهائي,فینال,فائنل,fainali,ফাইনাল,?,फायनल,ਫਾਈਨਲ,?,ఫైనల్
-finish,?,destino,destination,destino,destinazione,Reiseziel,кінець,канец,bitiş,tamat,?,目的地,目的地,?,?,จุดหมายปลายทาง,?,?,?,?,গন্তব্য,गंतव्य,?,ਮੰਜਿਲ,இருப்பிடம்,గోల్
+final,финал,final,finale,final,finale,Finale,фінал,фінал,final,final,final,决赛,フィナーレ,결승,chung kết,รอบชิงชนะเลิศ,النهائي,فینال,فائنل,fainali,ফাইনাল,?,फायनल,ਫਾਈਨਲ,?,ఫైనల్
 fitness,фитнес,fitness,fitness,fitness,fitness,Fitness,фітнес,фітнес,fitness,kebugaran,fitness,健身,?,피트니스,?,ฟิตเนส,?,?,فٹنس,siha,ফিটনেস,?,फिटनेस,ਫਿਟਨੈੱਸ,ஃபிட்னஸ்,ఫిట్నెస్
 flag bearer,знаменосец,abanderado,porte-drapeau,porta-bandeira,portabandiera,Fahnenträger,прапороносець,сцяганосец,bayraktar,pembawa bendera,tagadala ng watawat,旗手,?,기수,người cầm cờ,ผู้ถือธง,حامل العلم,پرچمدار,جھنڈا بردار,mbeba bendera,পতাকাবাহক,ध्वजवाहक,ध्वजधारक,ਝੰਡਾਬਰਦਾਰ,?,జెండా మోసేవాడు
 forward,нападающий,delantero,attaquant,atacante,attaccante,Stürmer,нападник,?,forvet,penyerang,forward,前锋,フォワード,공격수,tiền đạo,กองหน้า,?,مهاجم,فارورڈ,mshambuliaji,ফরোয়ার্ড,फ़ॉरवर्ड,आक्रमक खेळाडू,ਫਾਰਵਰਡ,?,ఫార్వర్డ్
 foul,фол,falta,faute,falta,fallo,Foul,фол,фол,faul,pelanggaran,foul,犯规,?,?,?,ฟาวล์,مخالفة,خطا,فاؤل,faulo,ফাউল,?,?,ਫਾਊਲ,ஃபவுல்,ఫౌల్
 freestyle,фристайл,estilo libre,freestyle,estilo livre,freestyle,Freestyle,фристайл,фрыстайл,serbest stil,gaya bebas,freestyle,自由式,フリースタイル,프리스타일,?,ฟรีสไตล์,?,فری‌استایل,فری اسٹائل,?,ফ্রিস্টাইল,?,फ्रीस्टाइल,ਫ੍ਰੀਸਟਾਈਲ,ஃப்ரீஸ்டைல்,ఫ్రీస్టైల్
 futsal,футзал,fútbol sala,futsal,futsal,futsal,Futsal,футзал,футзал,futsal,futsal,futsal,五人制足球,フットサル,풋살,futsal,ฟุตซอล,?,فوتسال,فٹسال,futsal,ফুটসাল,?,फुटसल,?,ஃபுட்சால்,ఫుట్‌సాల్
-gallop,галоп,galope,galop,galope,galoppo,Galopp,галоп,галоп,dörtnal,congklang,galop,?,?,?,?,การควบม้า,?,?,?,?,?,?,?,?,?,గాలప్
+gallop,галоп,galope,galop,galope,galoppo,Galopp,галоп,галоп,dörtnal,congklang,galop,?,ギャロップ,?,?,การควบม้า,?,?,?,?,?,?,?,?,?,గాలప్
 gamepad,геймпад,mando,manette,controle,controller,Controller,геймпад,геймпад,oyun kolu,stik,controller,?,?,게임패드,tay cầm chơi game,จอยเกม,?,دسته بازی,گیم پیڈ,?,?,गेमपैड,गेमपॅड,ਗੇਮਪੈਡ,கேம்பேட்,గేమ్‌ప్యాడ్
 gear,экипировка,equipamiento,équipement,equipamento,attrezzatura,Ausrüstung,екіпірування,экіпіроўка,ekipman,perlengkapan,gamit,装备,?,장비,trang bị,อุปกรณ์,المعدات,تجهیزات,?,vifaa,সরঞ্জাম,?,?,?,?,పరికరాలు
 glide,скольжение,deslizamiento,glisse,deslize,scivolamento,Gleiten,ковзання,слізганне,kayma,luncuran,dausdos,滑行,滑走,활주,?,?,الانزلاق,لغزش,پھسلنا,kuteleza,পিছলে যাওয়া,फिसलन,सरकणे,ਫਿਸਲਣ,சறுக்கல்,జారుడు
 grandmaster,гроссмейстер,gran maestro,grand maître,grande mestre,grande maestro,Großmeister,гросмейстер,гросмайстар,büyükusta,grandmaster,grandmaster,特级大师,?,그랜드마스터,đại kiện tướng,แกรนด์มาสเตอร์,?,?,گرینڈ ماسٹر,?,গ্র্যান্ডমাস্টার,ग्रैंडमास्टर,ग्रँडमास्टर,ਗ੍ਰੈਂਡਮਾਸਟਰ,கிராண்ட்மாஸ்டர்,గ్రాండ్‌మాస్టర్
 grandstand,трибуна,tribuna,tribune,arquibancada,tribuna,Tribüne,трибуна,трыбуна,tribün,tribun,bleachers,看台,?,관중석,khán đài,อัฒจันทร์,مدرج,?,اسٹینڈ,jukwaa,গ্যালারি,?,?,?,?,?
-gymnasium,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-half,тайм,tiempo,mi-temps,tempo,tempo,Halbzeit,тайм,тайм,devre,babak,half,半场,ハーフ,하프,?,?,نصف,نیمه,ہاف,kipindi,?,आधा,हाफ,ਹਾਫ,?,హాఫ్
+half,тайм,tiempo,mi-temps,tempo,tempo,Halbzeit,тайм,тайм,devre,babak,half,半场,ハーフ,하프,nửa,ครึ่ง,نصف,نیمه,ہاف,kipindi,?,आधा,हाफ,ਹਾਫ,பாதி,హాఫ్
 halftime,?,?,?,?,intervallo,?,?,?,?,?,?,中场休息,ハーフタイム,?,?,?,?,?,?,?,মধ্যান্তর,मध्यांतर,मध्यंतर,ਮੱਧ,இடைவேளை,విరామం
 handball,гандбол,balonmano,handball,handebol,pallamano,Handball,гандбол,гандбол,hentbol,bola tangan,handball,手球,ハンドボール,핸드볼,bóng ném,แฮนด์บอล,كرة اليد,هندبال,ہینڈ بال,?,হ্যান্ডবল,हैंडबॉल,हँडबॉल,ਹੈਂਡਬਾਲ,ஹேண்ட்பால்,హ్యాండ్బాల్
 handstand,?,?,?,?,verticale,Handstand,?,?,amut,?,?,倒立,逆立ち,?,?,?,?,?,?,?,?,?,?,?,?,?
@@ -102,159 +93,142 @@ head start,фора,ventaja,avance,vantagem,vantaggio,Vorsprung,фора,фор�
 heavyweight,тяжеловес,peso pesado,poids lourd,peso-pesado,peso massimo,Schwergewicht,важковаговик,цяжкавагавік,ağır sıklet,kelas berat,heavyweight,重量级选手,?,?,?,?,الوزن الثقيل,وزن سنگین,ہیوی ویٹ,?,?,?,हेवीवेट,ਹੈਵੀਵੇਟ,ஹெவிவெயிட்,హెవీవెయిట్
 hit,попадание,acierto,coup au but,acerto,colpo a segno,Treffer,влучання,трапленне,isabet,tembakan tepat,tama,命中,?,명중,?,?,?,اصابت,?,?,?,हिट,हिट,ਹਿੱਟ,?,హిట్
 hitter,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-hobby,хобби,afición,passe-temps,hobby,hobby,Hobby,хобі,хобі,hobi,hobi,hobby,爱好,趣味,취미,sở thích,งานอดิเรก,الهواية,سرگرمی,مشغلہ,?,শখ,शौक,छंद,ਸ਼ੌਕ,பொழுதுபோக்கு,హాబీ
-horse racing,скачки,carreras de caballos,courses hippiques,corrida de cavalos,ippica,Pferderennen,скачки,скачкі,at yarışı,pacuan kuda,karera ng kabayo,赛马,競馬,경마,đua ngựa,การแข่งม้า,سباق الخيل,مسابقه اسب‌دوانی,?,mbio za farasi,ঘোড়দৌড়,घुड़दौड़,?,ਘੋੜ ਦੌੜ,குதிரைப்பந்தயம்,గుర్రపు పందెం
+horse racing,скачки,carreras de caballos,courses hippiques,corrida de cavalos,ippica,Pferderennen,скачки,скачкі,at yarışı,pacuan kuda,karera ng kabayo,赛马,競馬,경마,đua ngựa,การแข่งม้า,سباق الخيل,مسابقه اسب‌دوانی,گھڑ دوڑ,mbio za farasi,ঘোড়দৌড়,घुड़दौड़,?,ਘੋੜ ਦੌੜ,குதிரைப்பந்தயம்,గుర్రపు పందెం
 ice axe,ледоруб,piolet,piolet,piolet,piccozza,Eispickel,льодоруб,ледаруб,buz kazması,kapak es,ice axe,冰镐,?,?,?,ขวานน้ำแข็ง,فأس الجليد,تبر یخ,?,?,?,?,?,ਬਰਫ਼ ਦੀ ਕੁਹਾੜੀ,பனிக் கோடரி,మంచు గొడ్డలి
 improvisation,импровизация,improvisación,improvisation,improviso,improvvisazione,Improvisation,імпровізація,імправізацыя,doğaçlama,improvisasi,improbisasyon,?,?,?,?,การด้นสด,الارتجال,بداهه‌پردازی,?,uboreshaji,?,इम्प्रोवाइज़ेशन,इम्प्रोव्हायझेशन,ਇੰਪ੍ਰੋਵਾਈਜ਼ੇਸ਼ਨ,?,?
-instructor,инструктор,instructor,moniteur,instrutor,istruttore,Trainer,інструктор,інструктар,eğitmen,instruktur,tagapagturo,教练,インストラクター,강사,huấn luyện viên,?,?,مربی,?,mkufunzi,প্রশিক্ষক,प्रशिक्षक,प्रशिक्षक,?,பயிற்சியாளர்,శిక్షకుడు
 interception,перехват,intercepción,interception,interceptação,intercetto,Abfangen,перехоплення,перахоп,top kapma,intersep,pag-agaw,抢断,?,?,?,?,الاعتراض,رهگیری,انٹرسیپشن,?,ইন্টারসেপশন,इंटरसेप्शन,इंटरसेप्शन,ਇੰਟਰਸੈਪਸ਼ਨ,இடைமறிப்பு,ఇంటర్‌సెప్షన్
-jack,валет,jota,valet,valete,fante,Bube,валет,валет,vale,jack,jack,杰克,?,잭,?,?,?,سرباز,جیک,jaki,জ্যাক,?,?,?,ஜாக்,జాక్
 jet ski,гидроцикл,moto de agua,jet-ski,jet ski,moto d'acqua,Jetski,гідроцикл,гідрацыкл,jet ski,jet ski,jet ski,?,?,제트스키,mô tô nước,เจ็ตสกี,?,جت‌اسکی,جیٹ اسکی,pikipiki ya maji,জেট স্কি,?,?,?,?,జెట్ స్కీ
 jockey,жокей,jockey,jockey,jóquei,fantino,Jockey,жокей,жакей,jokey,joki,hinete,骑师,騎手,기수,nài ngựa,?,?,جوکی,?,?,জকি,जॉकी,जॉकी,ਜੌਕੀ,ஜாக்கி,జాకీ
-joker,джокер,comodín,joker,curinga,jolly,Joker,джокер,джокер,joker,joker,joker,?,?,조커,?,โจ๊กเกอร์,الجوكر,جوکر,جوکر,jokeri,জোকার,जोकर,जोकर,ਜੋਕਰ,ஜோக்கர்,జోకర్
-judo,дзюдо,judo,judo,judô,judo,Judo,дзюдо,дзюдо,judo,judo,judo,柔道,柔道,유도,judo,ยูโด,?,جودو,جوڈو,judo,জুডো,जूडो,?,ਜੂਡੋ,ஜூடோ,జూడో
+judo,дзюдо,judo,judo,judô,judo,Judo,дзюдо,дзюдо,judo,judo,judo,柔道,柔道,유도,judo,ยูโด,جودو,جودو,جوڈو,judo,জুডো,जूडो,?,ਜੂਡੋ,ஜூடோ,జూడో
 junior,юниор,júnior,junior,júnior,junior,Junior,юніор,юніёр,genç,junior,junior,?,ジュニア,주니어,vận động viên trẻ,?,الناشئ,جوان,جونیئر,?,জুনিয়র,जूनियर,ज्युनियर,ਜੂਨੀਅਰ,ஜூனியர்,జూనియర్
-karate,каратэ,kárate,karaté,caratê,karate,Karate,карате,?,?,?,?,?,空手,?,?,?,كاراتيه,?,?,?,?,?,?,?,?,?
+karate,каратэ,kárate,karaté,caratê,karate,Karate,карате,?,karate,karate,?,空手道,空手,가라데,?,คาราเต้,كاراتيه,کاراته,?,karate,?,?,?,?,?,?
 karting,картинг,karting,karting,kart,kart,Kartfahren,картинг,картынг,?,gokart,go-kart,卡丁车,?,?,?,?,?,کارتینگ,کارٹنگ,kartingi,কার্টিং,?,?,ਗੋ-ਕਾਰਟ,கார்ட்டிங்,?
 kickboxing,кикбоксинг,kickboxing,kickboxing,kickboxing,kickboxing,Kickboxen,кікбоксинг,кікбоксінг,kick boks,kickboxing,kickboxing,?,?,킥복싱,kickboxing,คิกบ็อกซิ่ง,?,کیک‌بوکسینگ,کک باکسنگ,?,কিকবক্সিং,किकबॉक्सिंग,किकबॉक्सिंग,ਕਿੱਕਬਾਕਸਿੰਗ,?,కిక్‌బాక్సింగ్
 kickoff,?,?,?,?,?,?,?,?,?,?,?,?,キックオフ,?,?,?,?,?,?,?,?,?,?,?,?,?
 kitesurfing,кайтсёрфинг,kitesurf,kitesurf,kitesurfe,kitesurf,Kitesurfen,кайтсерфінг,кайтсёрфінг,uçurtma sörfü,kitesurfing,kitesurfing,风筝冲浪,?,카이트서핑,lướt ván diều,ไคท์เซิร์ฟ,?,کایت‌سرفینگ,کائٹ سرفنگ,?,কাইটসার্ফিং,?,?,ਕਾਈਟਸਰਫਿੰਗ,?,కైట్‌సర్ఫింగ్
-landing,приземление,aterrizaje,atterrissage,aterrissagem,atterraggio,Landung,приземлення,прызямленне,iniş,pendaratan,paglapag,落地,?,착지,tiếp đất,?,الهبوط,فرود,لینڈنگ,kutua,অবতরণ,लैंडिंग,लँडिंग,ਲੈਂਡਿੰਗ,தரையிறக்கம்,ల్యాండింగ్
+landing,приземление,aterrizaje,atterrissage,aterrissagem,atterraggio,Landung,приземлення,прызямленне,iniş,pendaratan,paglapag,落地,上陸,착지,tiếp đất,?,الهبوط,فرود,لینڈنگ,kutua,অবতরণ,लैंडिंग,लँडिंग,ਲੈਂਡਿੰਗ,தரையிறக்கம்,ల్యాండింగ్
 laser tag,лазертаг,láser tag,laser game,laser tag,laser tag,Lasertag,лазертаг,лазертаг,lazer tag,laser tag,laser tag,激光枪战,?,레이저 태그,?,เลเซอร์แท็ก,?,لیزرتگ,لیزر ٹیگ,?,লেজার ট্যাগ,लेज़र टैग,लेझर टॅग,ਲੇਜ਼ਰ ਟੈਗ,லேசர் டேக்,లేజర్ ట్యాగ్
 league,лига,liga,ligue,liga,lega,Liga,ліга,ліга,lig,liga,liga,联赛,リーグ,리그,giải đấu,ลีก,?,لیگ,لیگ,ligi,লিগ,लीग,लीग,ਲੀਗ,லீக்,లీగ్
-leotard,трико,maillot,justaucorps,collant,body,Turnanzug,трико,трыко,jimnastik mayosu,leotard,leotard,紧身衣,レオタード,?,đồ bó,ชุดรัดรูป,بدلة رياضية,?,?,vazi la mazoezi,লিওটার্ড,लियोटार्ड,लिओटार्ड,?,லியோடார்ட்,లియోటార్డ్
-level,уровень,nivel,niveau,nível,livello,Level,рівень,узровень,seviye,level,level,等级,レベル,?,cấp độ,ระดับ,المستوى,سطح,سطح,kiwango,স্তর,स्तर,पातळी,ਪੱਧਰ,நிலை,స్థాయి
 lineup,состав,alineación,composition,escalação,formazione,Aufstellung,склад,склад,kadro,susunan pemain,lineup,阵容,?,라인업,đội hình,?,التشكيلة,ترکیب,?,kikosi,?,लाइनअप,?,?,?,లైనప్
-loss,проигрыш,derrota,défaite,derrota,sconfitta,Niederlage,програш,пройгрыш,yenilgi,kekalahan,talo,?,負け,패배,?,การแพ้,الخسارة,باخت,?,?,?,हार,?,?,?,?
+loss,проигрыш,derrota,défaite,derrota,sconfitta,Niederlage,програш,пройгрыш,yenilgi,kekalahan,talo,灭失,負け,패배,?,การแพ้,الخسارة,باخت,?,?,?,हार,?,?,?,?
 lunge,выпад,estocada,fente,afundo,affondo,Ausfallschritt,випад,выпад,hamle,lunge,lunge,弓步,?,런지,?,ท่าลันจ์,?,?,لنج,?,লাঞ্জ,लंज,लंज,ਲੰਜ,லஞ்ச்,లంజ్
-marathon,марафон,maratón,marathon,maratona,maratona,Marathon,марафон,марафон,maraton,maraton,marathon,马拉松,マラソン,마라톤,marathon,มาราธอน,?,ماراتن,میراتھن,marathoni,ম্যারাথন,मैराथन,मॅरेथॉन,ਮੈਰਾਥਨ,மாரத்தான்,మారథాన్
+marathon,марафон,maratón,marathon,maratona,maratona,Marathon,марафон,марафон,maraton,maraton,marathon,马拉松,マラソン,마라톤,marathon,มาราธอน,ماراثون,ماراتن,میراتھن,marathoni,ম্যারাথন,मैराथन,मॅरेथॉन,ਮੈਰਾਥਨ,மாரத்தான்,మారథాన్
 mascot,талисман,mascota,mascotte,mascote,mascotte,Maskottchen,талісман,талісман,maskot,maskot,maskot,吉祥物,?,마스코트,linh vật,มาสคอต,تميمة,?,ماسکٹ,maskoti,মাসকট,शुभंकर,शुभंकर,ਸ਼ੁਭੰਕਰ,?,మస్కట్
 mastery,мастерство,maestría,maîtrise,maestria,maestria,Können,майстерність,майстэрства,ustalık,keahlian,husay,技艺,?,?,?,ฝีมือ,?,?,مہارت,ustadi,দক্ষতা,महारत,?,ਮਹਾਰਤ,?,నైపుణ్యం
-megaphone,рупор,megáfono,mégaphone,megafone,megafono,Megafon,рупор,рупар,megafon,toa,megaphone,扩音器,メガホン,?,loa cầm tay,โทรโข่ง,مكبر الصوت,بلندگو,?,kipaza sauti,মেগাফোন,भोंपू,भोंगा,?,?,మెగాఫోన్
+megaphone,рупор,megáfono,mégaphone,megafone,megafono,Megafon,рупор,рупар,megafon,toa,megaphone,扩音器,メガホン,메가폰,loa cầm tay,โทรโข่ง,مكبر الصوت,بلندگو,میگا فون,kipaza sauti,মেগাফোন,भोंपू,भोंगा,ਮੈਗਾਫੋਨ,மெகாபோன்,మెగాఫోన్
 miss,промах,fallo,raté,erro,errore,Fehlschuss,промах,промах,ıska,meleset,sablay,?,?,?,?,?,الإخفاق,خطا,?,kukosa,মিস,चूक,चूक,ਚੂਕ,தவறு,తప్పిదం
 motocross,мотокросс,motocross,motocross,motocross,motocross,Motocross,мотокрос,матакрос,motokros,motokros,motocross,越野摩托,モトクロス,모토크로스,?,มอเตอร์ครอส,موتوكروس,?,موٹوکراس,motokrosi,মোটোক্রস,मोटोक्रॉस,मोटोक्रॉस,ਮੋਟੋਕ੍ਰਾਸ,மோட்டோகிராஸ்,మోటోక్రాస్
 motorsport,автоспорт,automovilismo,sport automobile,automobilismo,automobilismo,Motorsport,автоспорт,аўтаспорт,motor sporları,olahraga otomotif,motorsport,赛车运动,?,?,?,มอเตอร์สปอร์ต,?,مسابقات اتومبیلرانی,?,?,?,मोटरस्पोर्ट,मोटरस्पोर्ट,ਮੋਟਰਸਪੋਰਟ,மோட்டார் விளையாட்டு,మోటార్‌స్పోర్ట్
-mound,?,montículo,?,?,?,?,?,?,?,?,?,?,マウンド,?,?,?,?,?,?,?,?,?,?,?,?,?
-mountaineering,альпинизм,alpinismo,alpinisme,alpinismo,alpinismo,Bergsteigen,альпінізм,альпінізм,dağcılık,pendakian gunung,pamumundok,?,?,등산,leo núi,การปีนเขา,تسلق الجبال,کوهنوردی,?,kupanda milima,পর্বতারোহণ,पर्वतारोहण,गिर्यारोहण,ਪਹਾੜ ਚੜ੍ਹਾਈ,மலையேற்றம்,పర్వతారోహణ
+mound,?,montículo,monticule,?,?,?,?,?,?,?,?,?,マウンド,?,?,?,?,?,?,?,?,?,?,?,?,?
+mountaineering,альпинизм,alpinismo,alpinisme,alpinismo,alpinismo,Bergsteigen,альпінізм,альпінізм,dağcılık,pendakian gunung,pamumundok,登山,登山,등산,leo núi,การปีนเขา,تسلق الجبال,کوهنوردی,?,kupanda milima,পর্বতারোহণ,पर्वतारोहण,गिर्यारोहण,ਪਹਾੜ ਚੜ੍ਹਾਈ,மலையேற்றம்,పర్వతారోహణ
 move,ход,jugada,coup,lance,mossa,Zug,хід,ход,hamle,langkah,tira,?,?,수,nước đi,ตาเดิน,?,حرکت,چال,hatua,চাল,चाल,चाल,ਚਾਲ,நகர்வு,?
 national team,сборная,selección,équipe nationale,seleção,nazionale,Nationalmannschaft,збірна,зборная,milli takım,tim nasional,pambansang koponan,国家队,代表チーム,국가대표팀,đội tuyển quốc gia,ทีมชาติ,المنتخب,تیم ملی,قومی ٹیم,timu ya taifa,জাতীয় দল,राष्ट्रीय टीम,राष्ट्रीय संघ,?,தேசிய அணி,జాతీయ జట్టు
 offside,офсайд,fuera de juego,hors-jeu,impedimento,fuorigioco,Abseits,офсайд,афсайд,ofsayt,offside,offside,越位,?,오프사이드,việt vị,ล้ำหน้า,التسلل,آفساید,آف سائیڈ,ofsaidi,অফসাইড,?,?,ਆਫਸਾਈਡ,?,ఆఫ్‌సైడ్
 orienteering,ориентирование,orientación,course d'orientation,orientação,orienteering,Orientierungslauf,орієнтування,арыентаванне,oryantiring,orienteering,orienteering,定向越野,?,오리엔티어링,?,?,التوجيه,جهت‌یابی,?,?,?,ओरिएंटियरिंग,ओरिएंटियरिंग,ਓਰੀਐਂਟੀਅਰਿੰਗ,?,?
-outfielder,?,?,voltigeur,?,esterno,?,?,?,?,?,?,外野手,外野手,외야수,?,?,?,?,?,?,?,?,?,?,?,?
+outfielder,?,jardinero,voltigeur,?,esterno,?,?,?,?,?,?,外野手,外野手,외야수,?,?,?,?,?,?,?,?,?,?,?,?
 overtaking,обгон,adelantamiento,dépassement,ultrapassagem,sorpasso,Überholen,обгін,абгон,sollama,penyalipan,overtake,超车,?,추월,?,การแซง,?,سبقت,?,kupita,?,ओवरटेक,ओव्हरटेक,ਓਵਰਟੇਕ,முந்துதல்,ఓవర్‌టేక్
-overtime,овертайм,prórroga,prolongation,prorrogação,supplementari,Verlängerung,овертайм,авертайм,uzatma,perpanjangan waktu,overtime,加时赛,?,연장전,hiệp phụ,ต่อเวลาพิเศษ,الوقت الإضافي,وقت اضافه,?,muda wa ziada,অতিরিক্ত সময়,ओवरटाइम,?,ਓਵਰਟਾਈਮ,கூடுதல் நேரம்,ఓవర్‌టైమ్
+overtime,овертайм,prórroga,prolongation,prorrogação,supplementari,Verlängerung,овертайм,авертайм,uzatma,perpanjangan waktu,overtime,加时赛,オーバータイム,연장전,hiệp phụ,ต่อเวลาพิเศษ,الوقت الإضافي,وقت اضافه,?,muda wa ziada,অতিরিক্ত সময়,ओवरटाइम,?,ਓਵਰਟਾਈਮ,கூடுதல் நேரம்,ఓవర్‌టైమ్
 own goal,автогол,autogol,but contre son camp,gol contra,autogol,Eigentor,автогол,аўтагол,kendi kalesine gol,gol bunuh diri,own goal,乌龙球,オウンゴール,자책골,phản lưới nhà,ประตูตัวเอง,هدف عكسي,?,اپنا گول,?,?,?,?,?,சொந்த கோல்,?
-pace,темп,ritmo,rythme,ritmo,ritmo,Tempo,темп,тэмп,tempo,tempo,bilis,节奏,?,?,nhịp độ,จังหวะ,الوتيرة,?,رفتار,kasi,গতি,गति,वेग,ਰਫ਼ਤਾਰ,வேகம்,వేగం
-paintball,пейнтбол,paintball,paintball,paintball,paintball,Paintball,пейнтбол,пейнтбол,paintball,paintball,paintball,?,?,페인트볼,bắn súng sơn,?,البينتبول,پینت‌بال,پینٹ بال,?,পেইন্টবল,पेंटबॉल,पेंटबॉल,ਪੇਂਟਬਾਲ,?,పెయింట్‌బాల్
+pace,темп,ritmo,rythme,ritmo,ritmo,Tempo,темп,тэмп,tempo,tempo,bilis,节奏,歩調,?,nhịp độ,จังหวะ,الوتيرة,?,رفتار,kasi,গতি,गति,वेग,ਰਫ਼ਤਾਰ,வேகம்,వేగం
+paintball,пейнтбол,paintball,paintball,paintball,paintball,Paintball,пейнтбол,пейнтбол,paintball,paintball,paintball,?,ペイントボール,페인트볼,bắn súng sơn,?,البينتبول,پینت‌بال,پینٹ بال,?,পেইন্টবল,पेंटबॉल,पेंटबॉल,ਪੇਂਟਬਾਲ,?,పెయింట్‌బాల్
 paraglider,параплан,parapente,parapente,parapente,parapendio,Gleitschirm,параплан,параплан,yamaç paraşütü,paralayang,paraglider,滑翔伞,パラグライダー,패러글라이더,dù lượn,?,?,پاراگلایدر,?,?,প্যারাগ্লাইডার,पैराग्लाइडर,पॅराग्लायडर,ਪੈਰਾਗਲਾਈਡਰ,பாராகிளைடர்,పారాగ్లైడర్
 parallel bars,брусья,paralelas,barres parallèles,barras paralelas,parallele,Barren,бруси,брусы,paralel bar,palang sejajar,parallel bars,双杠,平行棒,평행봉,xà kép,บาร์คู่,?,میله‌های موازی,?,baa sambamba,প্যারালাল বার,?,समांतर दांडे,ਸਮਾਂਤਰ ਡੰਡੇ,?,సమాంతర కడ్డీలు
 parkour,паркур,parkour,parkour,parkour,parkour,Parkour,паркур,паркур,parkur,?,parkour,跑酷,パルクール,파쿠르,parkour,ปาร์กัวร์,?,پارکور,پارکور,?,পার্কুর,?,पार्कूर,?,பார்க்கூர்,పార్కర్
 participant,участник,participante,participant,participante,partecipante,Teilnehmer,учасник,удзельнік,katılımcı,peserta,kalahok,?,?,참가자,người tham gia,?,مشارك,شرکت‌کننده,شریک,mshiriki,অংশগ্রহণকারী,प्रतिभागी,सहभागी,ਭਾਗੀਦਾਰ,பங்கேற்பாளர்,పాల్గొనేవారు
 partner,партнёр,compañero,partenaire,parceiro,compagno,Partner,партнер,партнёр,partner,pasangan,kapareha,搭档,?,파트너,đồng đội,คู่หู,?,شریک,ساتھی,?,সঙ্গী,साथी,जोडीदार,ਸਾਥੀ,?,భాగస్వామి
 pass,пас,pase,passe,passe,passaggio,Pass,пас,пас,pas,operan,pasa,传球,パス,패스,đường chuyền,การส่งบอล,تمريرة,پاس,پاس,pasi,পাস,पास,पास,ਪਾਸ,பாஸ்,పాస్
-penalty,штраф,penalización,pénalité,penalidade,penalità,Strafe,штраф,штраф,ceza,penalti,parusa,?,ペナルティ,?,?,?,العقوبة,جریمه,جرمانہ,adhabu,জরিমানা,जुर्माना,दंड,ਜੁਰਮਾਨਾ,அபராதம்,జరిమానా
 penalty kick,пенальти,penalti,penalty,pênalti,rigore,Elfmeter,пенальті,пенальці,penaltı,penalti,penalty,点球,ペナルティキック,페널티킥,phạt đền,จุดโทษ,?,پنالتی,?,?,পেনাল্টি,पेनल्टी,पेनल्टी,ਪੈਨਲਟੀ,பெனால்டி,పెనాల్టీ
 pennant,вымпел,banderín,fanion,flâmula,gagliardetto,Wimpel,вимпел,вымпел,flama,panji,?,?,ペナント,?,?,?,?,?,?,bendera ndogo,?,?,?,ਝੰਡਾ,கொடி,జెండా
 perseverance,упорство,perseverancia,persévérance,persistência,tenacia,Beharrlichkeit,наполегливість,упартасць,azim,ketekunan,tiyaga,毅力,粘り強さ,끈기,?,?,المثابرة,پشتکار,ثابت قدمی,uvumilivu,অধ্যবসায়,दृढ़ता,चिकाटी,ਦ੍ਰਿੜ੍ਹਤਾ,விடாமுயற்சி,పట్టుదల
 photo finish,фотофиниш,foto finish,photo-finish,foto de chegada,fotofinish,Fotofinish,фотофініш,фотафініш,foto finiş,foto finis,photo finish,?,?,?,ảnh về đích,?,?,عکس پایان,فوٹو فنش,?,ফটো ফিনিশ,?,फोटो फिनिश,ਫੋਟੋ ਫਿਨਿਸ਼,?,ఫోటో ఫినిష్
 pirouette,пируэт,pirueta,pirouette,pirueta,piroetta,Pirouette,пірует,піруэт,piruet,piruet,pirouette,?,ピルエット,피루엣,?,การหมุนตัว,?,?,?,?,?,?,पिरुएट,ਪਿਰੂਏਟ,பைரூட்,పైరౌట్
-pocket,луза,tronera,poche,caçapa,buca,Tasche,луза,луза,cep,lubang,butas,球袋,ポケット,포켓,?,?,جيب,جیب,?,?,পকেট,जेब,पॉकेट,ਪਾਕੇਟ,பாக்கெட்,పాకెట్
 point,балл,punto,point,ponto,punto,Punkt,бал,бал,puan,poin,puntos,?,?,?,điểm,คะแนน,نقطة,امتیاز,پوائنٹ,?,পয়েন্ট,अंक,गुण,ਅੰਕ,புள்ளி,?
-pole,шест,pértiga,perche,vara,asta,Stange,жердина,шост,sırık,galah,poste,?,ポール,?,?,?,?,میله,?,nguzo,খুঁটি,पोल,?,?,கம்பம்,?
-position,позиция,posición,position,posição,posizione,Position,позиція,пазіцыя,pozisyon,posisi,posisyon,位置,?,포지션,vị trí,ตำแหน่ง,المركز,موقعیت,پوزیشن,nafasi,অবস্থান,स्थिति,?,ਸਥਿਤੀ,நிலை,స్థానం
+pole,шест,pértiga,perche,vara,asta,Stange,жердина,шост,sırık,galah,poste,杆子,ポール,?,?,เสา,?,میله,?,nguzo,খুঁটি,पोल,?,?,கம்பம்,?
+position,позиция,posición,position,posição,posizione,Position,позиція,пазіцыя,pozisyon,posisi,posisyon,位置,位置,포지션,vị trí,ตำแหน่ง,المركز,موقعیت,پوزیشن,nafasi,অবস্থান,स्थिति,जागा,ਸਥਿਤੀ,நிலை,స్థానం
 possession,владение,posesión,possession,posse de bola,possesso palla,Ballbesitz,володіння,валоданне,topa sahip olma,penguasaan bola,possession,控球,?,?,kiểm soát bóng,การครองบอล,الاستحواذ,?,قبضہ,?,?,कब्ज़ा,ताबा,ਕਬਜ਼ਾ,?,?
-practice,практика,práctica,pratique,prática,pratica,Training,практика,практыка,pratik,latihan,praktis,?,?,연습,?,การฝึกซ้อม,التدريب,تمرین,مشق,mazoezi,অনুশীলন,अभ्यास,सराव,ਅਭਿਆਸ,பயிற்சி,సాధన
+practice,практика,práctica,pratique,prática,pratica,Training,практика,практыка,pratik,latihan,praktis,?,練習,연습,?,การฝึกซ้อม,التدريب,تمرین,مشق,mazoezi,অনুশীলন,अभ्यास,सराव,ਅਭਿਆਸ,பயிற்சி,సాధన
 prize winner,призёр,medallista,médaillé,medalhista,premiato,Medaillengewinner,призер,прызёр,?,juara,medalista,?,入賞者,입상자,người đoạt giải,?,?,?,انعام یافتہ,?,?,?,पदकविजेता,?,பதக்கம் வென்றவர்,?
 pro,?,pro,pro,?,professionista,?,?,?,?,?,?,?,プロ選手,?,?,?,?,?,?,?,?,?,?,?,?,?
 professional,профессионал,profesional,professionnel,profissional,professionista,Profi,професіонал,прафесіянал,profesyonel,profesional,propesyonal,职业选手,?,프로,?,มืออาชีพ,المحترف,حرفه‌ای,پیشہ ور,mtaalamu,পেশাদার,पेशेवर,व्यावसायिक,ਪੇਸ਼ੇਵਰ,?,ప్రొఫెషనల్
-programming,программирование,programación,programmation,programação,programmazione,Programmieren,програмування,праграмаванне,programlama,pemrograman,programming,编程,?,프로그래밍,lập trình,การเขียนโปรแกรม,البرمجة,برنامه‌نویسی,پروگرامنگ,upangaji programu,প্রোগ্রামিং,प्रोग्रामिंग,?,ਪ੍ਰੋਗਰਾਮਿੰਗ,நிரலாக்கம்,ప్రోగ్రామింగ్
+programming,программирование,programación,programmation,programação,programmazione,Programmieren,програмування,праграмаванне,programlama,pemrograman,programming,编程,プログラミング,프로그래밍,lập trình,การเขียนโปรแกรม,البرمجة,برنامه‌نویسی,پروگرامنگ,upangaji programu,প্রোগ্রামিং,प्रोग्रामिंग,?,ਪ੍ਰੋਗਰਾਮਿੰਗ,நிரலாக்கம்,ప్రోగ్రామింగ్
 pushup,?,?,?,?,flessione,?,?,?,?,?,?,?,腕立て伏せ,?,?,?,?,?,?,?,ডন,डंड,दंड,ਡੰਡ,தண்டால்,బస్కీలు
-race,забег,carrera,course,corrida,batteria,Lauf,забіг,забег,seri,babak,heat,?,?,?,lượt chạy,?,سباق,دور,?,?,?,दौड़,शर्यत,ਦੌੜ,ஓட்டம்,?
+race,забег,carrera,course,corrida,batteria,Lauf,забіг,забег,seri,babak,heat,?,?,경주,lượt chạy,?,سباق,دور,?,mbio,?,दौड़,शर्यत,ਦੌੜ,ஓட்டம்,?
 race car,болид,bólido,bolide,carro de corrida,bolide,Rennwagen,болід,болід,yarış arabası,mobil balap,race car,赛车,?,레이싱카,xe đua,รถแข่ง,سيارة سباق,ماشین مسابقه,ریس کار,gari la mbio,?,रेस कार,?,ਰੇਸ ਕਾਰ,?,?
-racetrack,ипподром,hipódromo,hippodrome,hipódromo,ippodromo,Pferderennbahn,іподром,іпадром,hipodrom,pacuan kuda,karerahan ng kabayo,赛马场,?,경마장,trường đua ngựa,?,ميدان السباق,میدان اسب‌دوانی,?,uwanja wa mbio za farasi,ঘোড়দৌড়ের মাঠ,?,?,?,?,?
+racetrack,ипподром,hipódromo,hippodrome,hipódromo,ippodromo,Pferderennbahn,іподром,іпадром,hipodrom,pacuan kuda,karerahan ng kabayo,赛马场,レーストラック,경마장,trường đua ngựa,?,ميدان السباق,میدان اسب‌دوانی,?,uwanja wa mbio za farasi,ঘোড়দৌড়ের মাঠ,?,?,?,?,?
 rafting,рафтинг,rafting,rafting,rafting,rafting,Rafting,рафтинг,рафтынг,rafting,arung jeram,rafting,漂流,ラフティング,래프팅,?,ล่องแก่ง,?,?,?,rafting,র‍্যাফটিং,?,राफ्टिंग,?,ராஃப்டிங்,రాఫ్టింగ్
 rally,ралли,rally,rallye,rali,rally,Rallye,ралі,ралі,ralli,reli,rally,拉力赛,?,랠리,đua rally,แรลลี่,?,رالی,ریلی,?,র‍্যালি,रैली,रॅली,ਰੈਲੀ,ராலி,ర్యాలీ
-rarity,редкость,rareza,rareté,raridade,rarità,Seltenheit,рідкість,рэдкасць,nadir parça,kelangkaan,pambihira,?,?,희귀품,?,ของหายาก,الندرة,کمیابی,?,uadimu,?,दुर्लभता,दुर्मिळता,ਦੁਰਲੱਭਤਾ,?,?
-rating,рейтинг,ranking,classement,ranking,classifica,Rangliste,рейтинг,рэйтынг,sıralama,peringkat,ranggo,排名,ランキング,순위,?,อันดับ,التصنيف,رتبه‌بندی,درجہ بندی,?,র্যাঙ্কিং,रेटिंग,रेटिंग,ਰੇਟਿੰਗ,?,రేటింగ్
-reaction,реакция,reacción,réaction,reação,reazione,Reaktion,реакція,рэакцыя,tepki,reaksi,reaksyon,反应,反応,반응,?,?,?,واکنش,ردعمل,mwitikio,প্রতিক্রিয়া,प्रतिक्रिया,प्रतिक्रिया,ਪ੍ਰਤੀਕਿਰਿਆ,எதிர்வினை,ప్రతిచర్య
+rarity,редкость,rareza,rareté,raridade,rarità,Seltenheit,рідкість,рэдкасць,nadir parça,kelangkaan,pambihira,?,?,희귀품,?,ของหายาก,الندرة,کمیابی,?,uadimu,?,दुर्लभता,दुर्मिळता,ਦੁਰਲੱਭਤਾ,?,వింత
+reaction,реакция,reacción,réaction,reação,reazione,Reaktion,реакція,рэакцыя,tepki,reaksi,reaksyon,反应,反応,반응,phản ứng,ปฏิกิริยา,?,واکنش,ردعمل,mwitikio,প্রতিক্রিয়া,प्रतिक्रिया,प्रतिक्रिया,ਪ੍ਰਤੀਕਿਰਿਆ,எதிர்வினை,ప్రతిచర్య
 rebound,отскок,rebote,rebond,rebote,rimbalzo,Rebound,відскок,адскок,ribaund,rebound,rebound,?,?,리바운드,?,รีบาวด์,الارتداد,ریباند,?,?,রিবাউন্ড,रिबाउंड,रिबाउंड,ਰੀਬਾਊਂਡ,?,రీబౌండ్
 record holder,рекордсмен,plusmarquista,recordman,recordista,primatista,Rekordhalter,рекордсмен,рэкардсмен,rekortmen,pemegang rekor,record holder,纪录保持者,記録保持者,?,người giữ kỷ lục,ผู้ทำสถิติ,?,?,?,?,?,?,विक्रमवीर,?,?,?
-reins,поводья,riendas,rênes,rédeas,redini,Zügel,поводи,павады,dizgin,tali kekang,renda,缰绳,?,고삐,dây cương,สายบังเหียน,اللجام,افسار,لگام,hatamu,লাগাম,लगाम,लगाम,ਲਗਾਮ,கடிவாளம்,?
+reins,поводья,riendas,rênes,rédeas,redini,Zügel,поводи,павады,dizgin,tali kekang,renda,缰绳,手綱,고삐,dây cương,สายบังเหียน,اللجام,افسار,لگام,hatamu,লাগাম,लगाम,लगाम,ਲਗਾਮ,கடிவாளம்,?
 rematch,реванш,revancha,revanche,revanche,rivincita,Revanche,реванш,рэванш,rövanş,revans,rematch,?,?,?,?,การแก้มือ,?,?,?,?,?,रीमैच,रीमॅच,ਰੀਮੈਚ,மறுபோட்டி,రీమ్యాచ్
 replay,повтор,repetición,ralenti,replay,replay,Wiederholung,повтор,паўтор,tekrar,tayangan ulang,replay,回放,?,리플레이,phát lại,รีเพลย์,الإعادة,?,ری پلے,marudio,?,रीप्ले,?,?,?,రీప్లే
 resistance band,эспандер,banda elástica,élastique,elástico,elastico,Expander,еспандер,эспандэр,direnç bandı,resistance band,resistance band,拉力器,?,?,?,ยางยืดออกกำลังกาย,?,?,?,bendi ya mazoezi,?,रेज़िस्टेंस बैंड,रेझिस्टन्स बँड,ਰੈਜ਼ਿਸਟੈਂਸ ਬੈਂਡ,ரெசிஸ்டன்ஸ் பேண்ட்,రెసిస్టెన్స్ బ్యాండ్
-result,результат,resultado,résultat,resultado,risultato,Ergebnis,результат,вынік,sonuç,hasil,resulta,成绩,結果,결과,kết quả,?,النتيجة,نتیجه,نتیجہ,matokeo,ফলাফল,नतीजा,निकाल,ਨਤੀਜਾ,முடிவு,ఫలితం
 ricochet,рикошет,rebote,ricochet,ricochete,rimbalzo,Querschläger,рикошет,рыкашэт,sekme,pantulan,talbog,跳弹,?,?,?,?,الارتداد,?,?,?,?,रिकोशे,रिकोशे,ਰਿਕੋਸ਼ੇ,?,?
-rider,наездник,jinete,cavalier,cavaleiro,cavaliere,Reiter,вершник,вершнік,binici,?,mangangabayo,骑手,?,?,?,?,?,?,?,mpanda farasi,অশ্বারোহী,?,?,?,?,?
+rider,наездник,jinete,cavalier,cavaleiro,cavaliere,Reiter,вершник,вершнік,binici,?,mangangabayo,骑手,?,라이더,?,?,?,?,سوار,mpanda farasi,অশ্বারোহী,सवार,स्वार,ਸਵਾਰ,?,?
 rings,кольца,anillas,anneaux,argolas,anelli,Ringe,кільця,кольцы,?,gelang-gelang,singsing,吊环,吊り輪,링,vòng treo,?,الحلقات,حلقه‌ها,حلقے,pete,?,छल्ले,?,?,வளையங்கள்,?
-risk,риск,riesgo,risque,risco,rischio,Risiko,ризик,рызыка,risk,risiko,panganib,风险,リスク,위험,rủi ro,ความเสี่ยง,المخاطرة,ریسک,خطرہ,hatari,ঝুঁকি,जोखिम,धोका,?,ஆபத்து,రిస్క్
-rival,соперник,rival,rival,rival,avversario,Gegner,суперник,сапернік,rakip,lawan,?,对手,ライバル,라이벌,đối thủ,คู่แข่ง,?,?,حریف,mpinzani,প্রতিদ্বন্দ্বী,प्रतिद्वंद्वी,प्रतिस्पर्धी,ਵਿਰੋਧੀ,?,ప్రత్యర్థి
+rival,соперник,rival,rival,rival,avversario,Gegner,суперник,сапернік,rakip,lawan,?,对手,ライバル,라이벌,đối thủ,คู่แข่ง,منافس,حریف,حریف,mpinzani,প্রতিদ্বন্দ্বী,प्रतिद्वंद्वी,प्रतिस्पर्धी,ਵਿਰੋਧੀ,?,ప్రత్యర్థి
 rock climbing,скалолазание,escalada,escalade,escalada,arrampicata,Klettern,скелелазіння,скалалажанне,kaya tırmanışı,panjat tebing,rock climbing,攀岩,?,?,?,?,تسلق الصخور,صخره‌نوردی,?,kupanda miamba,পাথর আরোহণ,?,?,?,பாறை ஏறுதல்,రాక్ క్లైంబింగ్
-rookie,новичок,novato,débutant,novato,principiante,Neuling,новачок,навічок,çaylak,pemula,baguhan,新手,?,?,?,มือใหม่,?,تازه‌کار,نیا کھلاڑی,?,?,नौसिखिया,?,ਨਵਾਂ ਖਿਡਾਰੀ,புதியவர்,కొత్తవాడు
-round,раунд,ronda,round,rodada,round,Runde,раунд,раўнд,raunt,ronde,round,回合,?,라운드,hiệp,ยก,الجولة,دور,راؤنڈ,raundi,রাউন্ড,राउंड,फेरी,ਰਾਊਂਡ,சுற்று,రౌండ్
+rookie,новичок,novato,débutant,novato,principiante,Neuling,новачок,навічок,çaylak,pemula,baguhan,新手,初心者,초보자,?,มือใหม่,مبتدئ,تازه‌کار,نیا کھلاڑی,?,?,नौसिखिया,?,ਨਵਾਂ ਖਿਡਾਰੀ,புதியவர்,కొత్తవాడు
+round,раунд,ronda,round,rodada,round,Runde,раунд,раўнд,raunt,ronde,round,回合,ラウンド,라운드,hiệp,ยก,الجولة,دور,راؤنڈ,raundi,রাউন্ড,राउंड,फेरी,ਰਾਊਂਡ,சுற்று,రౌండ్
 rowing,гребля,remo,aviron,remo,canottaggio,Rudern,веслування,веславанне,?,?,paggaod,划船,ボート,조정,chèo thuyền,?,التجديف,?,کشتی رانی,kupiga kasia,?,?,?,?,துடுப்புப் போட்டி,?
-rugby,регби,rugby,rugby,rúgbi,rugby,Rugby,регбі,рэгбі,ragbi,rugbi,rugby,橄榄球,ラグビー,럭비,bóng bầu dục,รักบี้,?,?,رگبی,?,রাগবি,रग्बी,रग्बी,ਰਗਬੀ,ரக்பி,రగ్బీ
-rule,правило,regla,règle,regra,regola,Regel,правило,правіла,kural,aturan,tuntunin,规则,?,규칙,luật,กฎ,قاعدة,قانون,اصول,kanuni,নিয়ম,नियम,नियम,ਨਿਯਮ,விதி,నియమం
+rugby,регби,rugby,rugby,rúgbi,rugby,Rugby,регбі,рэгбі,ragbi,rugbi,rugby,橄榄球,ラグビー,럭비,bóng bầu dục,รักบี้,رجبي,?,رگبی,raga,রাগবি,रग्बी,रग्बी,ਰਗਬੀ,ரக்பி,రగ్బీ
 run-up,разбег,carrerilla,élan,embalo,rincorsa,Anlauf,розбіг,разбег,hız alma,awalan,takbo,助跑,?,도움닫기,?,?,?,خیز,رن اپ,?,?,रनअप,रनअप,ਰਨਅੱਪ,?,?
-score,счёт,marcador,score,placar,punteggio,Spielstand,рахунок,лік,skor,skor,iskor,比分,スコア,?,tỉ số,?,إصابة,?,اسکور,alama,স্কোর,स्कोर,?,ਸਕੋਰ,மதிப்பெண்,స్కోరు
 scout,скаут,ojeador,recruteur,olheiro,osservatore,Talentscout,скаут,скаўт,scout,pemandu bakat,scout,球探,スカウト,스카우트,tuyển trạch viên,?,الكشاف,پیشاهنگ,اسکاؤٹ,skauti,স্কাউট,स्काउट,स्काउट,ਸਕਾਊਟ,ஸ்கவுட்,స్కౌట్
 scuba diver,аквалангист,buceador,plongeur,mergulhador,subacqueo,Taucher,аквалангіст,аквалангіст,dalgıç,penyelam,scuba diver,潜水员,?,스쿠버 다이버,thợ lặn,?,?,غواص,غوطہ خور,?,ডুবুরি,?,?,?,ஸ்கூபா டைவர்,స్కూబా డైవర్
 scuba diving,дайвинг,buceo,plongée,mergulho,immersione,Tauchen,дайвінг,дайвінг,dalış,?,?,潜水,ダイビング,?,lặn biển,?,الغوص,غواصی,?,kupiga mbizi,?,?,स्कूबा डायव्हिंग,ਸਕੂਬਾ ਡਾਈਵਿੰਗ,?,?
 season ticket,абонемент,abono,abonnement,passe,abbonamento,Dauerkarte,абонемент,абанемент,abonman,tiket terusan,membership,?,?,?,?,?,?,?,?,?,?,सीज़न टिकट,सीझन तिकीट,ਸੀਜ਼ਨ ਟਿਕਟ,சீசன் டிக்கெட்,సీజన్ టికెట్
 semifinal,полуфинал,semifinal,demi-finale,semifinal,semifinale,Halbfinale,півфінал,паўфінал,yarı final,semifinal,semifinal,半决赛,?,준결승,bán kết,รอบรองชนะเลิศ,نصف النهائي,نیمه‌نهایی,سیمی فائنل,nusu fainali,সেমিফাইনাল,?,सेमीफायनल,ਸੈਮੀਫਾਈਨਲ,அரையிறுதி,సెమీఫైనల్
-sensation,сенсация,sensación,sensation,sensação,sorpresa,Sensation,сенсація,сенсацыя,sansasyon,sensasi,sensasyon,?,?,?,?,?,المفاجأة,شگفتی,سنسنی,mshangao,চমক,सनसनी,खळबळ,ਸਨਸਨੀ,பரபரப்பு,సంచలనం
 serve,подача,saque,service,saque,battuta,Aufschlag,подача,падача,servis,servis,serve,发球,サーブ,서브,giao bóng,การเสิร์ฟ,?,سرویس,سرو,?,সার্ভ,सर्व,?,ਸਰਵ,சர்வ்,సర్వ్
-set,сет,set,set,set,set,Satz,сет,сэт,set,set,set,盘,セット,세트,?,เซต,?,مجموعه,سیٹ,seti,সেট,सेट,सेट,ਸੈੱਟ,செட்,సెట్
+set,сет,set,set,set,set,Satz,сет,сэт,set,set,set,盘,セット,세트,?,เซต,مجموعة,مجموعه,سیٹ,seti,সেট,सेट,सेट,ਸੈੱਟ,செட்,సెట్
 shooting,стрельба,tiro,tir,tiro,tiro,Schießen,стрільба,стральба,atıcılık,menembak,pamamaril,射击,射撃,사격,bắn súng,การยิงปืน,الرماية,تیراندازی,?,?,?,निशानेबाज़ी,नेमबाजी,?,?,?
-shooting range,тир,galería de tiro,stand de tir,estande de tiro,poligono,Schießstand,тир,цір,atış poligonu,lapangan tembak,shooting range,射击场,射撃場,사격장,trường bắn,สนามยิงปืน,ميدان الرماية,میدان تیراندازی,شوٹنگ رینج,uwanja wa upigaji risasi,শুটিং রেঞ্জ,शूटिंग रेंज,शूटिंग रेंज,ਸ਼ੂਟਿੰਗ ਰੇਂਜ,?,షూటింగ్ రేంజ్
 sinker,грузило,plomo,plomb,chumbada,piombo,Senkblei,грузило,грузіла,kurşun,pemberat,pabigat,铅坠,?,?,chì câu,?,?,?,سنکر,?,?,सिंकर,सिंकर,ਸਿੰਕਰ,?,సింకర్
+skatepark,скейтпарк,skatepark,skatepark,?,skatepark,Skatepark,скейтпарк,скейтпарк,kaykay parkı,?,skate park,?,スケートパーク,?,?,?,ملعب تزلج,?,?,?,?,?,?,?,?,?
 skater,?,patinador,patineur,patinador,pattinatore,Schlittschuhläufer,?,канькабежац,?,?,?,?,スケーター,?,?,นักสเกต,?,?,?,?,?,?,?,?,?,?
 ski lift,подъёмник,telesilla,télésiège,teleférico,seggiovia,Skilift,підйомник,пад'ёмнік,?,?,ski lift,缆车,リフト,리프트,cáp treo,?,?,تله‌کابین,اسکی لفٹ,?,?,स्की लिफ़्ट,स्की लिफ्ट,?,?,స్కీ లిఫ్ట్
-skiing,?,?,?,?,?,Skifahren,?,?,?,?,?,滑雪,?,?,?,?,تزحلق,?,اسکیئنگ,?,স্কিইং,स्कीइंग,स्कीइंग,ਸਕੀਇੰਗ,?,?
-skittles,кегли,bolos,quilles,boliche,birilli,Kegel,кеглі,кеглі,lobut,boling,bowling pin,?,?,?,?,พินโบว์ลิ่ง,?,میله‌های بولینگ,?,?,?,स्किटल्स,स्किटल्स,ਸਕਿਟਲਜ਼,ஸ்கிட்டில்ஸ்,స్కిటిల్స్
+skiing,?,?,ski,?,sci,Skifahren,?,?,?,?,?,滑雪,スキー,?,?,?,تزحلق,?,اسکیئنگ,?,স্কিইং,स्कीइंग,स्कीइंग,ਸਕੀਇੰਗ,?,?
 slalom,слалом,eslalon,slalom,slalom,slalom,Slalom,слалом,слалам,slalom,slalom,slalom,障碍滑雪,スラローム,슬라롬,slalom,สลาลอม,?,اسلالوم,سلالم,slalomu,?,स्लैलम,स्लालोम,ਸਲੈਲਮ,ஸ்லாலம்,?
 slugger,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-snowboarder,сноубордист,snowboarder,snowboardeur,snowboarder,snowboarder,Snowboarder,сноубордист,сноўбардыст,snowboardcu,pemain snowboard,snowboarder,?,スノーボーダー,스노보더,?,?,?,اسنوبوردسوار,اسنو بورڈر,?,স্নোবোর্ডার,स्नोबोर्डर,स्नोबोर्डर,ਸਨੋਬੋਰਡਰ,ஸ்னோபோர்டர்,స్నోబోర్డర్
+snowboarder,сноубордист,snowboarder,snowboardeur,snowboarder,snowboarder,Snowboarder,сноубордист,сноўбардыст,snowboardcu,pemain snowboard,snowboarder,滑雪板,スノーボーダー,스노보더,?,นักสโนว์บอร์ด,متزلج,اسنوبوردسوار,اسنو بورڈر,-,স্নোবোর্ডার,स्नोबोर्डर,स्नोबोर्डर,ਸਨੋਬੋਰਡਰ,ஸ்னோபோர்டர்,స్నోబోర్డర్
 softball,софтбол,sóftbol,softball,softbol,softball,Softball,софтбол,софтбол,softbol,sofbol,softball,垒球,ソフトボール,소프트볼,bóng mềm,ซอฟต์บอล,السوفتبول,سافت‌بال,سافٹ بال,?,সফটবল,?,सॉफ्टबॉल,ਸਾਫਟਬਾਲ,சாஃப்ட்பால்,సాఫ్ట్‌బాల్
 sparring,спарринг,sparring,sparring,sparring,sparring,Sparring,спаринг,спарынг,sparring,sparing,sparring,对练,スパーリング,스파링,đấu tập,?,?,?,اسپیرنگ,mazoezi ya mapambano,স্প্যারিং,स्पैरिंग,स्पॅरिंग,?,?,స్పారింగ్
-spectacle,зрелище,espectáculo,spectacle,espetáculo,spettacolo,Spektakel,видовище,відовішча,gösteri,tontonan,panoorin,?,?,볼거리,cảnh tượng,?,عرض,نمایش,تماشا,?,?,तमाशा,तमाशा,ਤਮਾਸ਼ਾ,காட்சி,?
+spectacle,зрелище,espectáculo,spectacle,espetáculo,spettacolo,Spektakel,видовище,відовішча,gösteri,tontonan,panoorin,?,壮観,볼거리,cảnh tượng,?,عرض,نمایش,تماشا,?,?,तमाशा,तमाशा,ਤਮਾਸ਼ਾ,காட்சி,?
 speed skater,конькобежец,patinador de velocidad,patineur de vitesse,patinador de velocidade,pattinatore di velocità,Eisschnellläufer,ковзаняр,канькабежац,sürat patencisi,peseluncur cepat,speed skater,速滑运动员,?,?,vận động viên trượt băng tốc độ,นักสเก็ตความเร็ว,?,اسکیت‌باز سرعت,?,?,স্পিড স্কেটার,स्पीड स्केटर,स्पीड स्केटर,ਸਪੀਡ ਸਕੇਟਰ,ஸ்பீடு ஸ்கேட்டர்,స్పీడ్ స్కేటర్
 spinning rod,спиннинг,caña de spinning,canne spinning,vara de spinning,canna da spinning,Spinnrute,спінінг,спінінг,olta kamışı,joran,pamingwit,?,?,?,?,?,?,چرخ ماهیگیری,اسپننگ راڈ,?,স্পিনিং রড,स्पिनिंग रॉड,स्पिनिंग रॉड,ਸਪਿਨਿੰਗ ਰਾਡ,?,స్పిన్నింగ్ రాడ్
 sponsor,спонсор,patrocinador,sponsor,patrocinador,sponsor,Sponsor,спонсор,спонсар,sponsor,sponsor,sponsor,赞助商,スポンサー,스폰서,nhà tài trợ,?,الراعي,?,اسپانسر,?,স্পনসর,प्रायोजक,प्रायोजक,ਸਪਾਂਸਰ,?,స్పాన్సర్
 sports club,секция,club deportivo,club,escolinha,società,Sportverein,секція,секцыя,spor kulübü,klub olahraga,sports club,?,?,?,?,ชมรมกีฬา,?,باشگاه,کلب,?,ক্লাব,?,?,?,?,?
-sprint,спринт,sprint,sprint,sprint,sprint,Sprint,спринт,спрынт,sürat koşusu,sprint,sprint,短跑,?,?,chạy nước rút,การวิ่งระยะสั้น,سباق السرعة,?,اسپرنٹ,mbio fupi,স্প্রিন্ট,स्प्रिंट,स्प्रिंट,ਸਪ੍ਰਿੰਟ,ஸ்பிரிண்ட்,స్ప్రింట్
-sprinter,спринтер,velocista,sprinteur,velocista,velocista,Sprinter,спринтер,спрынтар,sürat koşucusu,pelari cepat,sprinter,短跑运动员,?,단거리 선수,vận động viên chạy nước rút,นักวิ่งระยะสั้น,عداء سرعة,دونده سرعت,سپرنٹر,?,স্প্রিন্টার,?,?,?,ஸ்பிரிண்டர்,స్ప్రింటర్
-spurt,рывок,arrancada,accélération,arrancada,scatto,Spurt,ривок,рывок,depar,lonjakan,arangkada,?,ダッシュ,?,?,?,?,?,?,?,?,?,?,?,?,?
-squash,сквош,squash,squash,squash,squash,Squash,сквош,сквош,squash,squash,squash,壁球,スカッシュ,스쿼시,?,สควอช,?,اسکواش,اسکواش,?,স্কোয়াশ,स्क्वैश,?,ਸਕੁਐਸ਼,ஸ்குவாஷ்,స్క్వాష్
+sprint,спринт,sprint,sprint,sprint,sprint,Sprint,спринт,спрынт,sürat koşusu,sprint,sprint,短跑,疾走,?,chạy nước rút,การวิ่งระยะสั้น,سباق السرعة,?,اسپرنٹ,mbio fupi,স্প্রিন্ট,स्प्रिंट,स्प्रिंट,ਸਪ੍ਰਿੰਟ,ஸ்பிரிண்ட்,స్ప్రింట్
+sprinter,спринтер,velocista,sprinteur,velocista,velocista,Sprinter,спринтер,спрынтар,sürat koşucusu,pelari cepat,sprinter,短跑运动员,スプリンター,단거리 선수,vận động viên chạy nước rút,นักวิ่งระยะสั้น,عداء سرعة,دونده سرعت,سپرنٹر,?,স্প্রিন্টার,?,?,?,ஸ்பிரிண்டர்,స్ప్రింటర్
+spurt,рывок,arrancada,accélération,arrancada,scatto,Spurt,ривок,рывок,depar,lonjakan,arangkada,喷射,ダッシュ,?,?,?,?,?,?,?,?,?,?,?,?,?
+squash,сквош,squash,squash,squash,squash,Squash,сквош,сквош,squash,squash,squash,壁球,スカッシュ,스쿼시,?,สควอช,?,اسکواش,اسکواش,?,স্কোয়াশ,स्क्वैश,स्क्वॉश,ਸਕੁਐਸ਼,ஸ்குவாஷ்,స్క్వాష్
 squat,приседание,sentadilla,squat,agachamento,squat,Kniebeuge,присідання,прысяданне,çömelme,jongkok,squat,深蹲,スクワット,스쿼트,squat,?,?,اسکات,اسکوات,kuchuchumaa,স্কোয়াট,उठक-बैठक,?,?,குந்துதல்,గుంజీళ్లు
-stage,этап,etapa,étape,etapa,tappa,Etappe,етап,этап,etap,tahap,yugto,?,ステージ,?,chặng,?,المرحلة,مرحله,مرحلہ,hatua,পর্যায়,चरण,टप्पा,ਪੜਾਅ,கட்டம்,దశ
 streetball,стритбол,baloncesto callejero,streetball,basquete de rua,streetball,Streetball,стритбол,стрытбол,sokak basketbolu,streetball,streetball,街头篮球,ストリートバスケ,?,bóng rổ đường phố,?,?,?,اسٹریٹ بال,?,স্ট্রিটবল,स्ट्रीटबॉल,स्ट्रीटबॉल,ਸਟ੍ਰੀਟਬਾਲ,ஸ்ட்ரீட்பால்,స్ట్రీట్‌బాల్
-strike,страйк,pleno,strike,strike,strike,Strike,страйк,страйк,strike,strike,strike,全中,?,스트라이크,?,สไตรค์,سترايك,استرایک,اسٹرائیک,strike,স্ট্রাইক,हड़ताल,स्ट्राइक,ਸਟ੍ਰਾਈਕ,ஸ்ட்ரைக்,స్ట్రైక్
+strike,страйк,pleno,strike,strike,strike,Strike,страйк,страйк,strike,strike,strike,全中,ストライキ,스트라이크,đình công,สไตรค์,سترايك,استرایک,اسٹرائیک,strike,স্ট্রাইক,हड़ताल,स्ट्राइक,ਸਟ੍ਰਾਈਕ,ஸ்ட்ரைக்,స్ట్రైక్
 substitution,замена,cambio,remplacement,substituição,sostituzione,Auswechslung,заміна,замена,oyuncu değişikliği,pergantian pemain,substitusyon,换人,?,교체,thay người,การเปลี่ยนตัว,?,تعویض,تبدیلی,kubadilisha,?,?,बदली,ਬਦਲੀ,மாற்று,ప్రత్యామ్నాయం
 sumo,сумо,sumo,sumo,sumô,sumo,Sumo,сумо,сумо,sumo,sumo,sumo,相扑,相撲,스모,sumo,ซูโม่,سومو,سومو,سومو,sumo,সুমো,सुमो,सुमो,ਸੂਮੋ,சுமோ,సుమో
+surfer,серфер,surfista,surfeur,surfista,surfista,Surfer,серфер,?,sörfçü,peselancar,surfer,冲浪者,サーファー,서퍼,người lướt sóng,?,راكب الأمواج,موج‌سوار,?,?,সার্ফার,सर्फ़र,सर्फर,ਸਰਫ਼ਰ,அலைச்சறுக்கு வீரர்,సర్ఫర్
 surfing,серфинг,surf,surf,surfe,surf,Surfen,серфінг,?,sörf,selancar,surfing,冲浪,サーフィン,서핑,lướt sóng,?,ركوب الأمواج,موج‌سواری,سرفنگ,?,সার্ফিং,सर्फ़िंग,सर्फिंग,ਸਰਫ਼ਿੰਗ,அலைச்சறுக்கு,సర్ఫింగ్
+swim,заплыв,serie,natation,nado,nuotata,Schwimmrennen,плавання,заплыў,yüzme,?,heat,游泳赛,?,?,?,?,سباحة,?,?,?,?,?,?,?,?,?
 tackle,подкат,entrada,tacle,carrinho,scivolata,Grätsche,підкат,падкат,kayarak müdahale,tekel,tackle,铲球,?,?,?,?,الانزلاق,سُرخوردن,?,?,?,टैकल,टॅकल,ਟੈਕਲ,?,టాకిల్
-tactics,тактика,táctica,tactique,tática,tattica,Taktik,тактика,тактыка,taktik,taktik,taktika,战术,戦術,전술,chiến thuật,?,التكتيك,تاکتیک,حکمت عملی,mbinu,কৌশল,रणनीति,डावपेच,ਰਣਨੀਤੀ,உத்தி,వ్యూహం
-taekwondo,таэквондо,taekwondo,taekwondo,taekwondo,taekwondo,Taekwondo,тхеквондо,тхэквандо,tekvando,taekwondo,taekwondo,跆拳道,テコンドー,태권도,taekwondo,เทควันโด,?,تکواندو,تائیکوانڈو,taekwondo,?,?,तायक्वांदो,?,டேக்வாண்டோ,?
-tango,танго,tango,tango,tango,tango,Tango,танго,танга,tango,tango,tango,探戈,タンゴ,탱고,?,แทงโก้,التانغو,تانگو,ٹینگو,tango,ট্যাঙ্গো,टैंगो,टँगो,ਟੈਂਗੋ,டேங்கோ,టాంగో
+taekwondo,таэквондо,taekwondo,taekwondo,taekwondo,taekwondo,Taekwondo,тхеквондо,тхэквандо,tekvando,taekwondo,taekwondo,跆拳道,テコンドー,태권도,taekwondo,เทควันโด,تايكوندو,تکواندو,تائیکوانڈو,taekwondo,?,?,तायक्वांदो,?,டேக்வாண்டோ,?
 tatami,татами,tatami,tatami,tatame,tatami,Tatami,татамі,татамі,tatami,tatami,tatami,榻榻米,?,다다미,chiếu tatami,เสื่อทาทามิ,تاتامي,تاتامی,تاتامی,tatami,তাতামি,तातामी,?,ਤਾਤਾਮੀ,டாடாமி,?
 throw,бросок,lanzamiento,lancer,arremesso,lancio,Wurf,кидок,кідок,atış,lemparan,hagis,投掷,投げ,던지기,cú ném,การขว้าง,رمية,پرتاب,تھرو,urushaji,নিক্ষেপ,?,फेक,ਸੁੱਟ,எறிதல்,విసరడం
-tie,ничья,empate,match nul,empate,pareggio,Unentschieden,нічия,нічыя,beraberlik,seri,tabla,平局,?,무승부,hòa,เสมอ,?,کراوات,نیکٹائی,sare,ড্র,नेकटाई,टाय,ਟਾਈ,சமநிலை,డ్రా
+tie,ничья,empate,match nul,empate,pareggio,Unentschieden,нічия,нічыя,beraberlik,seri,tabla,平局,?,무승부,hòa,เสมอ,تعادل,کراوات,نیکٹائی,sare,ড্র,नेकटाई,टाय,ਟਾਈ,சமநிலை,డ్రా
 top scorer,бомбардир,goleador,buteur,artilheiro,cannoniere,Torjäger,бомбардир,бамбардзір,gol kralı,top skor,top scorer,射手,?,득점왕,vua phá lưới,ดาวซัลโว,هداف,گلزن,?,mfungaji bora,?,टॉप स्कोरर,टॉप स्कोरर,?,அதிக கோல் அடித்தவர்,టాప్ స్కోరర్
-torch,факел,antorcha,flambeau,tocha,fiaccola,Fackel,смолоскип,паходня,meşale,obor,sulo,火炬,?,횃불,?,คบเพลิง,?,مشعل,مشعل,tochi,মশাল,मशाल,मशाल,ਮਸ਼ਾਲ,தீப்பந்தம்,మశాల
+torch,факел,antorcha,flambeau,tocha,fiaccola,Fackel,смолоскип,паходня,meşale,obor,sulo,火炬,トーチ,횃불,đuốc,คบเพลิง,مشعل,مشعل,مشعل,tochi,মশাল,मशाल,मशाल,ਮਸ਼ਾਲ,தீப்பந்தம்,మశాల
 tourism,туризм,turismo,tourisme,turismo,turismo,Tourismus,туризм,турызм,turizm,pariwisata,turismo,旅游,観光,관광,du lịch,การท่องเที่ยว,سياحة,گردشگری,سیاحت,utalii,পর্যটন,पर्यटन,पर्यटन,ਸੈਰ-ਸਪਾਟਾ,சுற்றுலா,పర్యాటకం
 track athlete,легкоатлет,atleta,athlète,atleta,atleta,Leichtathlet,легкоатлет,лёгкаатлет,atlet,atlet,atleta,田径运动员,?,육상 선수,vận động viên điền kinh,นักกรีฑา,لاعب ألعاب القوى,?,ایتھلیٹ,?,?,एथलीट,?,ਐਥਲੀਟ,தடகள வீரர்,అథ్లెట్
 track spikes,шиповки,zapatillas de clavos,pointes,sapatilha de atletismo,chiodate,Spikes,шиповки,шыпоўкі,çivili ayakkabı,sepatu spike,spikes,钉鞋,スパイク,?,giày đinh,?,?,کفش میخ‌دار,?,?,স্পাইক জুতা,स्पाइक्स,स्पाइक्स,ਸਪਾਈਕਸ,ஸ்பைக்ஸ்,స్పైక్స్
 triathlon,триатлон,triatlón,triathlon,triatlo,triathlon,Triathlon,тріатлон,трыятлон,triatlon,triatlon,triathlon,铁人三项,トライアスロン,철인 3종 경기,ba môn phối hợp,ไตรกีฬา,?,تریاتلون,?,triathlon,ট্রায়াথলন,ट्रायथलॉन,ट्रायथलॉन,?,டிரையத்லான்,?
-triumph,триумф,triunfo,triomphe,triunfo,trionfo,Triumph,тріумф,трыумф,zafer,kejayaan,tagumpay,凯旋,大勝利,?,?,?,?,پیروزی,فتح,ushindi,বিজয়,विजय,विजय,ਜਿੱਤ,வெற்றி,విజయం
-trump card,козырь,triunfo,atout,trunfo,briscola,Trumpf,козир,козыр,koz,kartu truf,trump card,王牌,?,으뜸패,?,?,الورقة الرابحة,برگ برنده,ترپ کا پتا,?,?,तुरुप का पत्ता,तुरुप,ਤੁਰਪ ਦਾ ਪੱਤਾ,துருப்புச் சீட்டு,ట్రంప్ కార్డు
+triumph,триумф,triunfo,triomphe,triunfo,trionfo,Triumph,тріумф,трыумф,zafer,kejayaan,tagumpay,凯旋,大勝利,?,?,?,نصر,پیروزی,فتح,ushindi,বিজয়,विजय,विजय,ਜਿੱਤ,வெற்றி,విజయం
 umpire,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 velodrome,велотрек,velódromo,vélodrome,velódromo,velodromo,Radrennbahn,велотрек,велатрэк,velodrom,velodrom,velodrome,?,?,벨로드롬,đường đua xe đạp,?,حلبة الدراجات,پیست دوچرخه‌سواری,سائیکلنگ ٹریک,uwanja wa baiskeli,সাইকেল ট্র্যাক,?,?,?,?,?
 veteran,ветеран,veterano,vétéran,veterano,veterano,Veteran,ветеран,ветэран,veteran,veteran,beterano,老将,ベテラン,베테랑,?,นักกีฬาอาวุโส,?,?,تجربہ کار,mkongwe,?,अनुभवी,अनुभवी,ਤਜਰਬੇਕਾਰ,அனுபவசாலி,అనుభవజ్ఞుడు
-violation,нарушение,infracción,infraction,infração,infrazione,Regelverstoß,порушення,парушэнне,ihlal,pelanggaran,paglabag,?,?,?,vi phạm,?,المخالفة,تخلف,خلاف ورزی,ukiukaji,লঙ্ঘন,उल्लंघन,उल्लंघन,ਉਲੰਘਣਾ,மீறல்,ఉల్లంఘన
+violation,нарушение,infracción,infraction,infração,infrazione,Regelverstoß,порушення,парушэнне,ihlal,pelanggaran,paglabag,轻罪,軽科,위반,vi phạm,?,المخالفة,تخلف,خلاف ورزی,ukiukaji,লঙ্ঘন,उल्लंघन,उल्लंघन,ਉਲੰਘਣਾ,மீறல்,ఉల్లంఘన
 volleyball player,волейболист,voleibolista,volleyeur,jogador de vôlei,pallavolista,Volleyballspieler,волейболіст,валейбаліст,voleybolcu,pevoli,manlalaro ng volleyball,排球运动员,?,배구 선수,cầu thủ bóng chuyền,นักวอลเลย์บอล,لاعب الكرة الطائرة,والیبالیست,?,mchezaji wa voliboli,ভলিবল খেলোয়াড়,वॉलीबॉल खिलाड़ी,व्हॉलीबॉलपटू,ਵਾਲੀਬਾਲ ਖਿਡਾਰੀ,வாலிபால் வீரர்,వాలీబాల్ ఆటగాడు
 vuvuzela,вувузела,vuvuzela,vuvuzela,vuvuzela,vuvuzela,Vuvuzela,вувузела,вувузэла,vuvuzela,vuvuzela,vuvuzela,呜呜祖拉,?,부부젤라,kèn vuvuzela,?,?,?,ووزیلا,vuvuzela,ভুভুজেলা,वुवुज़ेला,वुवुझेला,?,வுவுசெலா,వువుజెలా
-warning,предупреждение,advertencia,avertissement,advertência,ammonizione,Verwarnung,попередження,папярэджанне,uyarı,peringatan,babala,警告,?,경고,cảnh cáo,คำเตือน,الإنذار,اخطار,?,onyo,?,चेतावनी,इशारा,ਚੇਤਾਵਨੀ,எச்சரிக்கை,హెచ్చరిక
+warning,предупреждение,advertencia,avertissement,advertência,ammonizione,Verwarnung,попередження,папярэджанне,uyarı,peringatan,babala,警告,警告,경고,cảnh cáo,คำเตือน,الإنذار,اخطار,انتباہ,onyo,সতর্কতা,चेतावनी,इशारा,ਚੇਤਾਵਨੀ,எச்சரிக்கை,హెచ్చరిక
 water aerobics,аквааэробика,aquagym,aquagym,hidroginástica,acquagym,Wassergymnastik,аквааеробіка,аквааэробіка,su aerobiği,senam air,water aerobics,?,?,아쿠아로빅,?,แอโรบิกในน้ำ,?,ایروبیک آبی,?,aerobiki ya majini,?,वॉटर एरोबिक्स,वॉटर एरोबिक्स,ਵਾਟਰ ਏਰੋਬਿਕਸ,?,వాటర్ ఏరోబిక్స్
 water polo,ватерполо,waterpolo,water-polo,polo aquático,pallanuoto,Wasserball,водне поло,ватэрпола,sutopu,polo air,water polo,水球,?,수구,bóng nước,โปโลน้ำ,كرة الماء,واترپلو,واٹر پولو,?,ওয়াটার পোলো,वॉटर पोलो,वॉटर पोलो,ਵਾਟਰ ਪੋਲੋ,வாட்டர் போலோ,వాటర్ పోలో
 water wings,нарукавники,manguitos,brassards,boias de braço,braccioli,Schwimmflügel,нарукавники,нарукаўнікі,kolluk,pelampung lengan,floaties,?,?,?,phao tay,?,?,?,?,?,?,आर्मबैंड,आर्मबँड,ਆਰਮਬੈਂਡ,?,ఆర్మ్‌బ్యాండ్

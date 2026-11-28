@@ -1,114 +1,97 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 acrobatics,акробатика,acrobacia,acrobatie,acrobacia,acrobatica,Akrobatik,акробатика,акрабатыка,akrobasi,akrobat,akrobatika,杂技,?,곡예,?,กายกรรม,?,آکروباتیک,?,sarakasi,কসরত,कलाबाज़ी,कसरत,ਕਲਾਬਾਜ਼ੀ,கரணம்,విన్యాసం
-athlete,спортсмен,deportista,sportif,atleta,atleta,Sportler,спортсмен,спартсмен,sporcu,atlet,atleta,运动员,?,운동선수,vận động viên,นักกีฬา,رياضي,ورزشکار,کھلاڑی,?,?,खिलाड़ी,खेळाडू,ਖਿਡਾਰੀ,விளையாட்டு வீரர்,క్రీడాకారుడు
-backgammon,нарды,backgammon,backgammon,gamão,backgammon,Backgammon,нарди,нарды,tavla,backgammon,backgammon,双陆棋,バックギャモン,백개먼,?,แบ็กแกมมอน,طاولة,تخته‌نرد,بیک گیمن,?,ব্যাকগ্যামন,?,सारीपाट,?,?,?
-badge,значок,insignia,badge,distintivo,spilla,Anstecker,значок,значок,rozet,lencana,tsapa,徽章,バッジ,배지,huy hiệu,เข็มกลัด,شارة,نشان,بیج,beji,ব্যাজ,बिल्ला,बिल्ला,ਬੈਜ,பேட்ஜ்,బ్యాడ్జ్
-badminton,бадминтон,bádminton,badminton,badminton,badminton,Badminton,бадмінтон,бадмінтон,badminton,bulu tangkis,badminton,羽毛球,バドミントン,배드민턴,cầu lông,แบดมินตัน,?,بدمینتون,بیڈمنٹن,badminton,ব্যাডমিন্টন,बैडमिंटन,बॅडमिंटन,ਬੈਡਮਿੰਟਨ,பேட்மிண்டன்,బ్యాడ్మింటన్
-bait,наживка,cebo,appât,isca,esca,Köder,наживка,?,yem,umpan,pain,鱼饵,餌,미끼,?,เหยื่อ,?,طعمه,چارہ,chambo,টোপ,चारा,आमिष,ਚਾਰਾ,தூண்டில் இரை,ఎర
-ball,мяч,pelota,ballon,bola,palla,Ball,м'яч,мяч,top,bola,bola,球,ボール,공,?,ลูกบอล,?,توپ,گیند,mpira,বল,गेंद,चेंडू,ਗੇਂਦ,பந்து,బంతి
+athlete,спортсмен,deportista,sportif,atleta,atleta,Sportler,спортсмен,спартсмен,sporcu,atlet,atleta,运动员,スポーツウーマン,운동선수,vận động viên,นักกีฬา,رياضي,ورزشکار,کھلاڑی,?,খেলোয়াড়,खिलाड़ी,खेळाडू,ਖਿਡਾਰੀ,விளையாட்டு வீரர்,క్రీడాకారుడు
+badminton,бадминтон,bádminton,badminton,badminton,badminton,Badminton,бадмінтон,бадмінтон,badminton,bulu tangkis,badminton,羽毛球,バドミントン,배드민턴,cầu lông,แบดมินตัน,بدمينتون,بدمینتون,بیڈمنٹن,badminton,ব্যাডমিন্টন,बैडमिंटन,बॅडमिंटन,ਬੈਡਮਿੰਟਨ,பேட்மிண்டன்,బ్యాడ్మింటన్
+bait,наживка,cebo,appât,isca,esca,Köder,наживка,прынада,yem,umpan,pain,鱼饵,餌,미끼,?,เหยื่อ,?,طعمه,چارہ,chambo,টোপ,चारा,आमिष,ਚਾਰਾ,தூண்டில் இரை,ఎర
 ballet slippers,чешки,zapatillas de ballet,chaussons de danse,sapatilhas de balé,scarpette da danza,Gymnastikschuhe,чешки,чэшкі,bale ayakkabısı,sepatu balet,ballet shoes,?,?,발레 슈즈,?,รองเท้าบัลเลต์,حذاء الباليه,کفش باله,?,?,ব্যালে জুতা,बैले जूते,?,?,?,?
 ballpark,?,?,?,?,?,?,?,?,?,?,?,?,球場,?,?,?,?,?,?,?,বলপার্ক,बालपार्क,बॉलपार्क,ਬਾਲਪਾਰਕ,?,?
 baseball,бейсбол,béisbol,baseball,beisebol,baseball,Baseball,бейсбол,бейсбол,beyzbol,bisbol,beysbol,棒球,野球,야구,bóng chày,เบสบอล,بيسبول,بیسبال,بیس بال,besiboli,বেসবল,बेसबॉल,बेसबॉल,ਬੇਸਬਾਲ,பேஸ்பால்,బేస్‌బాల్
 basketball,баскетбол,baloncesto,basket,basquete,basket,Basketball,баскетбол,баскетбол,basketbol,?,basketbol,篮球,バスケットボール,농구,bóng rổ,บาสเกตบอล,كرة السلة,بسکتبال,باسکٹ بال,mpira wa kikapu,বাস্কেটবল,बास्केटबॉल,बास्केटबॉल,ਬਾਸਕਟਬਾਲ,கூடைப்பந்து,బాస్కెట్‌బాల్
 bat,бита,bate,batte,bastão,mazza,Baseballschläger,бита,біта,sopa,pemukul,?,球棒,バット,방망이,?,ค้างคาว,خفاش,خفاش,چمگادڑ,popo,ব্যাট,बल्ला,वटवाघूळ,ਚਮਗਿੱਦੜ,வௌவால்,గబ్బిలం
-belt,пояс,cinturón,ceinture,faixa,cintura,Gürtel,пояс,пояс,kuşak,sabuk,sinturon,腰带,帯,띠,?,เข็มขัด,حزام,کمربند,?,mkanda,বেল্ট,बेल्ट,पट्टा,?,பெல்ட்,?
+belt,пояс,cinturón,ceinture,faixa,cintura,Gürtel,пояс,пояс,kuşak,sabuk,sinturon,腰带,帯,띠,dây lưng,เข็มขัด,حزام,کمربند,?,mkanda,বেল্ট,बेल्ट,पट्टा,?,பெல்ட்,బెల్టు
 bowling,боулинг,bolos,bowling,boliche,bowling,Bowling,боулінг,боўлінг,?,boling,bowling,保龄球,ボウリング,볼링,bowling,โบว์ลิ่ง,?,بولینگ,?,bowling,বোলিং,बॉलिंग,बॉलिंग,ਬੌਲਿੰਗ,பௌலிங்,బౌలింగ్
 bowling pin,кегля,bolo,quille,pino,birillo,Kegel,кегля,кегля,lobut,pin boling,bowling pin,?,ピン,볼링핀,?,?,?,?,?,?,?,बॉलिंग पिन,?,?,?,బౌలింగ్ పిన్
-boxer,боксёр,boxeador,boxeur,boxeador,pugile,Boxer,боксер,?,boksör,?,?,?,ボクサー,?,?,?,ملاكم,?,?,?,?,?,?,?,?,?
-boxing,бокс,boxeo,boxe,boxe,boxe,Boxen,бокс,бокс,boks,tinju,boksing,拳击,ボクシング,권투,quyền anh,มวย,ملاكمة,بوکس,باکسنگ,ndondi,?,मुक्केबाज़ी,बॉक्सिंग,ਮੁੱਕੇਬਾਜ਼ੀ,குத்துச்சண்டை,బాక్సింగ్
-boxing ring,ринг,ring,ring,ringue,ring,Boxring,ринг,рынг,ring,?,ring,拳击台,リング,링,võ đài,?,?,?,باکسنگ رنگ,?,?,?,रिंग,ਰਿੰਗ,?,?
+boxer,боксёр,boxeador,boxeur,boxeador,pugile,Boxer,боксер,?,boksör,?,?,?,ボクサー,?,?,นักมวย,ملاكم,?,?,bondia,?,मुक्केबाज़,?,?,?,?
+boxing,бокс,boxeo,boxe,boxe,boxe,Boxen,бокс,бокс,boks,tinju,boksing,拳击,ボクシング,권투,quyền anh,มวย,ملاكمة,بوکس,باکسنگ,ndondi,মুষ্টিযুদ্ধ,मुक्केबाज़ी,बॉक्सिंग,ਮੁੱਕੇਬਾਜ਼ੀ,குத்துச்சண்டை,బాక్సింగ్
+boxing ring,ринг,ring,ring,ringue,ring,Boxring,ринг,рынг,ring,ring,ring,拳击台,リング,링,võ đài,?,?,?,باکسنگ رنگ,?,?,?,रिंग,ਰਿੰਗ,?,?
 captain,капитан,capitán,capitaine,capitão,capitano,Kapitän,капітан,капітан,kaptan,kapten,kapitan,队长,キャプテン,주장,đội trưởng,กัปตัน,قبطان,کاپیتان,کپتان,nahodha,অধিনায়ক,कप्तान,कर्णधार,ਕਪਤਾਨ,கேப்டன்,కెప్టెన్
 catch,улов,captura,prise,pesca,pescato,Fang,улов,улоў,av,tangkapan,huli,渔获,?,어획물,mẻ cá,ปลาที่จับได้,?,صید,شکار,mavuno,মাছ ধরা,पकड़,पकड,ਫੜ,பிடிப்பு,పట్టు
-cello,виолончель,violonchelo,violoncelle,violoncelo,violoncello,Cello,віолончель,віяланчэль,çello,selo,cello,大提琴,チェロ,첼로,đàn cello,เชลโล,?,ویولنسل,سیلو,?,?,?,सेलो,ਸੈਲੋ,?,సెల్లో
 champion,чемпион,campeón,champion,campeão,campione,Meister,чемпіон,чэмпіён,şampiyon,juara,kampeon,冠军,チャンピオン,챔피언,nhà vô địch,แชมป์,?,قهرمان,چیمپئن,bingwa,চ্যাম্পিয়ন,चैंपियन,चॅम्पियन,ਚੈਂਪੀਅਨ,சாம்பியன்,ఛాంపియన్
 championship,чемпионат,campeonato,championnat,campeonato,campionato,Meisterschaft,чемпіонат,чэмпіянат,şampiyona,kejuaraan,kampeonato,锦标赛,?,?,giải vô địch,การแข่งขันชิงแชมป์,?,مسابقات قهرمانی,چیمپئن شپ,ubingwa,চ্যাম্পিয়নশিপ,चैंपियनशिप,चॅम्पियनशिप,ਚੈਂਪੀਅਨਸ਼ਿਪ,சாம்பியன்ஷிப்,ఛాంపియన్‌షిప్
-cleats,бутсы,botas de fútbol,crampons,chuteira,scarpini,Fußballschuhe,бутси,?,krampon,sepatu bola,spikes,足球鞋,スパイク,축구화,?,?,حذاء الكرة,کفش فوتبال,فٹبال کے جوتے,?,?,?,?,?,?,?
 climbing wall,скалодром,rocódromo,mur d'escalade,parede de escalada,parete da arrampicata,Kletterwand,скеледром,скаладром,tırmanma duvarı,dinding panjat,wall climbing,攀岩墙,クライミングウォール,?,tường leo núi,?,جدار التسلق,?,چڑھائی کی دیوار,ukuta wa kupanda,ক্লাইম্বিং দেয়াল,?,?,?,ஏறும் சுவர்,ఎక్కే గోడ
-contest,конкурс,concurso,concours,concurso,concorso,Wettbewerb,конкурс,конкурс,yarışma,lomba,paligsahan,竞赛,コンテスト,대회,cuộc thi,การประกวด,?,مسابقه,مقابلہ,shindano,প্রতিযোগিতা,प्रतियोगिता,स्पर्धा,ਮੁਕਾਬਲਾ,போட்டி,పోటీ
-crossword,кроссворд,crucigrama,mots croisés,palavras cruzadas,cruciverba,Kreuzworträtsel,кросворд,красворд,bulmaca,teka-teki silang,crossword,填字游戏,クロスワード,?,ô chữ,?,الكلمات المتقاطعة,?,کراس ورڈ,?,ক্রসওয়ার্ড,?,शब्दकोडे,?,குறுக்கெழுத்துப் புதிர்,?
 cue,кий,taco,queue,taco,stecca,Queue,кий,кій,isteka,stik biliar,tako,球杆,キュー,큐,?,ไม้คิว,?,چوب بیلیارد,کیو,?,?,क्यू,क्यू,ਕਿਊ,?,క్యూ
 dart,дротик,dardo,fléchette,dardo,freccetta,Dartpfeil,дротик,дроцік,dart oku,?,dart,飞镖,?,다트 화살,?,ลูกดอก,سهم,پیکان,ڈارٹ,?,ডার্ট,डार्ट,डार्ट,ਡਾਰਟ,டார்ட்,డార్ట్
-darts,дартс,dardos,fléchettes,dardos,freccette,Darts,дартс,дартс,dart,dart,darts,?,ダーツ,다트,phi tiêu,?,?,دارت,ڈارٹس,?,ডার্টস,डार्ट्स,डार्ट्स,ਡਾਰਟਸ,டார்ட்ஸ்,డార్ట్స్
 diving tower,вышка,trampolín,plongeoir,trampolim,trampolino,Sprungturm,вишка,вышка,atlama kulesi,menara loncat,?,跳台,飛び込み台,다이빙대,?,หอกระโดดน้ำ,منصة القفز,سکوی شیرجه,?,?,ডাইভিং টাওয়ার,डाइविंग टावर,डायव्हिंग टॉवर,ਡਾਈਵਿੰਗ ਟਾਵਰ,டைவிங் கோபுரம்,డైవింగ్ టవర్
 drone,дрон,dron,drone,drone,drone,Drohne,дрон,дрон,drone,drone,drone,无人机,ドローン,드론,?,โดรน,?,پهپاد,ڈرون,?,ড্রোন,ड्रोन,ड्रोन,ਡਰੋਨ,ட்ரோன்,డ్రోన్
 exercise ball,фитбол,fitball,ballon de gym,bola de pilates,fitball,Gymnastikball,фітбол,фітбол,pilates topu,bola yoga,exercise ball,健身球,?,짐볼,?,?,?,?,ورزشی گیند,mpira wa mazoezi,ব্যায়ামের বল,?,?,?,உடற்பயிற்சிப் பந்து,?
-exercise machine,тренажёр,máquina de gimnasio,appareil de musculation,aparelho de ginástica,attrezzo da palestra,Fitnessgerät,тренажер,трэнажор,spor aleti,alat fitnes,exercise machine,?,?,운동 기구,máy tập,เครื่องออกกำลังกาย,?,دستگاه ورزشی,ورزشی مشین,?,ব্যায়ামের যন্ত্র,व्यायाम मशीन,व्यायाम यंत्र,ਕਸਰਤ ਮਸ਼ੀਨ,?,వ్యాయామ యంత్రం
-fan,болельщик,hincha,supporter,torcedor,tifoso,Fan,уболівальник,заўзятар,taraftar,suporter,tagahanga,球迷,ファン,?,cổ động viên,แฟนกีฬา,مشجع,هوادار,?,?,সমর্থক,प्रशंसक,चाहता,ਪ੍ਰਸ਼ੰਸਕ,ரசிகர்,అభిమాని
+exercise machine,тренажёр,máquina de gimnasio,appareil de musculation,aparelho de ginástica,attrezzo da palestra,Fitnessgerät,тренажер,трэнажор,spor aleti,alat fitnes,exercise machine,运动机,?,운동 기구,máy tập,เครื่องออกกำลังกาย,?,دستگاه ورزشی,ورزشی مشین,?,ব্যায়ামের যন্ত্র,व्यायाम मशीन,व्यायाम यंत्र,ਕਸਰਤ ਮਸ਼ੀਨ,?,వ్యాయామ యంత్రం
+fan,болельщик,hincha,supporter,torcedor,tifoso,Fan,уболівальник,заўзятар,taraftar,suporter,tagahanga,球迷,ファン,팬,cổ động viên,แฟนกีฬา,مشجع,هوادار,?,shabiki,সমর্থক,प्रशंसक,चाहता,ਪ੍ਰਸ਼ੰਸਕ,ரசிகர்,అభిమాని
 figure skater,фигурист,patinador artístico,patineur artistique,patinador artístico,pattinatore artistico,Eiskunstläufer,фігурист,фігурыст,artistik patinajcı,peseluncur indah,figure skater,?,?,?,vận động viên trượt băng nghệ thuật,นักสเก็ตลีลา,متزلج فني,?,فگر اسکیٹر,?,ফিগার স্কেটার,फिगर स्केटर,फिगर स्केटर,ਫਿਗਰ ਸਕੇਟਰ,ஃபிகர் ஸ்கேட்டர்,ఫిగర్ స్కేటర్
-finish line,финиш,meta,arrivée,chegada,traguardo,Ziel,фініш,фініш,bitiş çizgisi,garis finis,finish line,?,?,결승선,vạch đích,เส้นชัย,خط النهاية,خط پایان,فنش لائن,mstari wa mwisho,ফিনিশ লাইন,?,?,ਫਿਨਿਸ਼ ਲਾਈਨ,?,ఫినిష్ లైన్
+finish line,финиш,meta,arrivée,chegada,traguardo,Ziel,фініш,фініш,bitiş çizgisi,garis finis,finish line,终点线,?,결승선,vạch đích,เส้นชัย,خط النهاية,خط پایان,فنش لائن,mstari wa mwisho,ফিনিশ লাইন,?,?,ਫਿਨਿਸ਼ ਲਾਈਨ,?,ఫినిష్ లైన్
 flippers,ласты,aletas,palmes,nadadeiras,pinne,Flossen,ласти,ласты,palet,kaki katak,?,脚蹼,?,오리발,chân vịt,ตีนกบ,?,?,فلپرز,mapezi,ফ্লিপার,फ़्लिपर्स,फ्लिपर्स,?,?,?
 football,?,fútbol,?,?,football,?,?,?,?,?,putbol,?,フットボール,축구공,?,?,?,?,?,?,?,?,?,?,?,?
-game piece,фишка,ficha,pion,peça,pedina,Spielfigur,фішка,фішка,pul,bidak,piyesa,棋子,?,?,quân cờ,?,?,مهره,?,?,?,गोटी,गोटी,ਗੋਟੀ,காய்,పావు
-goal,гол,gol,but,gol,gol,Tor,гол,гол,gol,gol,goal,进球,ゴール,골,bàn thắng,ประตู,هدف,گل,گول,?,গোল,गोल,गोल,ਗੋਲ,கோல்,గోల్
-goalkeeper,вратарь,portero,gardien de but,goleiro,portiere,Torwart,воротар,варатар,kaleci,kiper,?,守门员,ゴールキーパー,골키퍼,thủ môn,ผู้รักษาประตู,حارس المرمى,دروازه‌بان,گول کیپر,golikipa,গোলরক্ষক,गोलकीपर,गोलरक्षक,ਗੋਲਕੀਪਰ,கோல்கீப்பர்,?
-golf,гольф,golf,golf,golfe,golf,Golf,гольф,гольф,golf,golf,golf,高尔夫,ゴルフ,골프,?,กอล์ฟ,جولف,گلف,?,gofu,গল্ফ,गोल्फ़,गोल्फ,ਗੋਲਫ,கோல்ஃப்,గోల్ఫ్
-gong,гонг,gong,gong,gongo,gong,Gong,гонг,гонг,gong,gong,gong,锣,ゴング,징,?,ฆ้อง,?,?,?,gongo,গং,?,गाँग,ਗੌਂਗ,கோங்,గాంగ్
-hockey,хоккей,hockey,hockey,hóquei,hockey,Eishockey,хокей,хакей,hokey,hoki,hockey,冰球,?,아이스하키,?,ฮอกกี้,الهوكي,هاکی,ہاکی,hoki,হকি,हॉकी,हॉकी,ਹਾਕੀ,ஹாக்கி,హాకీ
+goal,гол,gol,but,gol,gol,Tor,гол,гол,gol,gol,goal,进球,ゴール,골,bàn thắng,ประตู,هدف,گل,گول,bao,গোল,गोल,गोल,ਗੋਲ,கோல்,గోల్
+goalkeeper,вратарь,portero,gardien de but,goleiro,portiere,Torwart,воротар,варатар,kaleci,kiper,?,守门员,ゴールキーパー,골키퍼,thủ môn,ผู้รักษาประตู,حارس المرمى,دروازه‌بان,گول کیپر,golikipa,গোলরক্ষক,गोलकीपर,गोलरक्षक,ਗੋਲਕੀਪਰ,கோல்கீப்பர்,గోల్‌కీపర్
+golf,гольф,golf,golf,golfe,golf,Golf,гольф,гольф,golf,golf,golf,高尔夫,ゴルフ,골프,golf,กอล์ฟ,جولف,گلف,گولف,gofu,গল্ফ,गोल्फ़,गोल्फ,ਗੋਲਫ,கோல்ஃப்,గోల్ఫ్
+gymnast,гимнаст,gimnasta,gymnaste,ginasta,ginnasta,Turner,гімнаст,гімнаст,jimnastikçi,pesenam,?,体操运动员,体操選手,체조 선수,vận động viên thể dục,?,?,?,?,?,?,?,?,?,?,?
+hockey,хоккей,hockey,hockey,hóquei,hockey,Eishockey,хокей,хакей,hokey,hoki,hockey,冰球,ホッケー,아이스하키,khúc côn cầu,ฮอกกี้,الهوكي,هاکی,ہاکی,hoki,হকি,हॉकी,हॉकी,ਹਾਕੀ,ஹாக்கி,హాకీ
+hockey player,хоккеист,jugador de hockey,hockeyeur,jogador de hóquei,hockeista,Eishockeyspieler,хокеїст,хакеіст,hokeyci,pemain hoki,?,?,?,아이스하키 선수,cầu thủ khúc côn cầu,?,?,?,?,?,?,?,?,?,?,?
 hockey stick,клюшка,palo de hockey,crosse,taco de hóquei,bastone da hockey,Hockeyschläger,ключка,клюшка,hokey sopası,stik hoki,hockey stick,冰球杆,スティック,?,gậy khúc côn cầu,ไม้ฮอกกี้,عصا الهوكي,چوب هاکی,ہاکی اسٹک,fimbo ya hoki,হকি স্টিক,हॉकी स्टिक,हॉकी स्टिक,?,ஹாக்கி மட்டை,?
-hopscotch,классики,rayuela,marelle,amarelinha,campana,Himmel und Hölle,класики,класікі,seksek,engklek,piko,跳房子,けんけんぱ,사방치기,nhảy lò cò,ตั้งเต,الحجلة,لی‌لی,?,?,?,स्टापू,?,ਲੰਗੜੀ,?,?
-hurdle,барьер,valla,haie,barreira,ostacolo,Hürde,бар'єр,бар'ер,engel,?,?,?,ハードル,허들,?,?,حاجز,مانع,رکاوٹ,kizuizi,বাধা,बाधा,अडथळा,ਰੁਕਾਵਟ,தடை,అడ్డంకి
+hurdle,барьер,valla,haie,barreira,ostacolo,Hürde,бар'єр,бар'ер,engel,gawang,?,?,ハードル,허들,?,?,حاجز,مانع,رکاوٹ,kizuizi,বাধা,बाधा,अडथळा,ਰੁਕਾਵਟ,தடை,అడ్డంకి
 ice rink,каток,pista de hielo,patinoire,pista de gelo,pista di pattinaggio,Eisbahn,ковзанка,каток,buz pisti,?,skating rink,溜冰场,スケートリンク,스케이트장,?,ลานสเก็ต,?,زمین یخ,?,uwanja wa barafu,?,आइस रिंक,?,?,பனிக்களம்,?
 karate,карате,kárate,karaté,caratê,karate,Karate,карате,каратэ,karate,karate,karate,空手道,空手,가라테,karate,คาราเต้,كاراتيه,کاراته,کراٹے,karate,?,कराटे,कराटे,ਕਰਾਟੇ,கராத்தே,కరాటే
 kettlebell,гиря,pesa rusa,kettlebell,kettlebell,kettlebell,Kettlebell,гиря,гіра,kettlebell,kettlebell,kettlebell,壶铃,ケトルベル,케틀벨,?,?,?,کتل‌بل,کیٹل بیل,?,কেটলবেল,केटलबेल,केटलबेल,?,கெட்டில்பெல்,కెటిల్బెల్
-knee pad,наколенник,rodillera,genouillère,joelheira,ginocchiera,Knieschoner,наколінник,?,dizlik,pelindung lutut,knee pad,护膝,?,무릎 보호대,?,สนับเข่า,واقي الركبة,زانوبند,گھٹنے کا پیڈ,kinga ya goti,হাঁটুর প্যাড,?,?,?,?,మోకాలి ప్యాడ్
 locker room,раздевалка,vestuario,vestiaire,vestiário,spogliatoio,Umkleide,роздягальня,распранальня,soyunma odası,ruang ganti,locker room,更衣室,更衣室,탈의실,phòng thay đồ,ห้องเปลี่ยนชุด,غرفة الملابس,رختکن,?,chumba cha kubadilishia nguo,?,?,?,?,உடை மாற்றும் அறை,డ్రెస్సింగ్ రూమ్
-match,матч,partido,match,partida,partita,Match,матч,матч,maç,pertandingan,laban,比赛,試合,경기,trận đấu,?,مباراة,?,میچ,mechi,ম্যাচ,मैच,सामना,ਮੈਚ,ஆட்டம்,మ్యాచ్
+match,матч,partido,match,partida,partita,Match,матч,матч,maç,pertandingan,laban,比赛,試合,경기,trận đấu,?,مباراة,مسابقه,میچ,mechi,ম্যাচ,मैच,सामना,ਮੈਚ,ஆட்டம்,మ్యాచ్
 monkey bars,рукоход,pasamanos,échelle horizontale,escada horizontal,scala orizzontale,Hangelleiter,рукохід,рукаход,?,monkey bar,monkey bars,?,うんてい,?,?,?,?,?,?,fremu ya kupanda,?,मंकी बार्स,मंकी बार,ਮੰਕੀ ਬਾਰ,மங்கி பார்,మంకీ బార్స్
-net,сетка,red,filet,rede,rete,Netz,сітка,сетка,file,jaring,?,球网,ネット,네트,lưới,ตาข่าย,?,تور,جال,wavu,জাল,?,?,?,வலை,వల
-oar,весло,remo,rame,remo,remo,Ruder,весло,вясло,kürek,dayung,sagwan,桨,オール,노,mái chèo,?,مجداف,پارو,چپو,kasia,দাঁড়,चप्पू,वल्हे,ਚੱਪੂ,துடுப்பு,తెడ్డు
+net,сетка,red,filet,rede,rete,Netz,сітка,сетка,file,jaring,?,球网,ネット,네트,lưới,ตาข่าย,?,تور,جال,wavu,জাল,जाल,?,?,வலை,వల
+oar,весло,remo,rame,remo,remo,Ruder,весло,вясло,kürek,dayung,sagwan,桨,オール,노,mái chèo,พาย,مجداف,پارو,چپو,kasia,দাঁড়,चप्पू,वल्हे,ਚੱਪੂ,துடுப்பு,తెడ్డు
 parachute,парашют,paracaídas,parachute,paraquedas,paracadute,Fallschirm,парашут,парашут,paraşüt,parasut,parasyut,降落伞,パラシュート,낙하산,dù,ร่มชูชีพ,براشوت,چتر نجات,پیراشوٹ,parachuti,প্যারাশুট,पैराशूट,पॅराशूट,ਪੈਰਾਸ਼ੂਟ,பாராசூட்,పారాచ్యూట్
 pat-a-cake,ладушки,palmitas,jeu de mains,adoleta,battimani,Klatschspiel,ладки,?,el çırpma oyunu,?,palakpakan,拍手游戏,手遊び,짝짜꿍,?,?,?,?,?,?,?,?,?,?,?,?
-pawn,пешка,peón,pion,peão,pedone,Bauer,пішак,пешка,piyon,pion,?,兵,ポーン,폰,?,เบี้ย,?,سرباز,پیادہ,askari,বোড়ে,प्यादा,?,?,சிப்பாய்,బంటు
 piano key,клавиша,tecla,touche,tecla,tasto,Taste,клавіша,клавіша,tuş,tuts,tiklado,琴键,鍵盤,건반,phím đàn,?,?,کلید پیانو,پیانو کی کلید,?,?,कुंजी,?,ਕੁੰਜੀ,விசை,కీ
-player,игрок,jugador,joueur,jogador,giocatore,Spieler,гравець,гулец,oyuncu,pemain,manlalaro,选手,選手,선수,?,ผู้เล่น,لاعب,بازیکن,کھلاڑی,mchezaji,খেলোয়াড়,खिलाड़ी,खेळाडू,ਖਿਡਾਰੀ,விளையாட்டு வீரர்,ఆటగాడు
 playground,площадка,parque infantil,aire de jeux,parquinho,parco giochi,Spielplatz,майданчик,пляцоўка,oyun parkı,taman bermain,palaruan,游乐场,遊び場,놀이터,sân chơi,สนามเด็กเล่น,?,زمین بازی,کھیل کا میدان,uwanja wa michezo,খেলার মাঠ,खेल का मैदान,?,?,?,?
 podium,пьедестал,podio,podium,pódio,podio,Podest,п'єдестал,п'едэстал,?,podium,podyum,领奖台,表彰台,시상대,?,?,?,?,پوڈیم,jukwaa la ushindi,?,?,पोडियम,ਪੋਡੀਅਮ,?,?
-postage stamp,марка,sello,timbre,selo,francobollo,Briefmarke,марка,марка,pul,perangko,selyo,邮票,切手,우표,tem,แสตมป์,?,تمبر,ڈاک ٹکٹ,stempu,ডাকটিকিট,डाक टिकट,टपाल तिकीट,ਡਾਕ ਟਿਕਟ,?,?
+postage stamp,марка,sello,timbre,selo,francobollo,Briefmarke,марка,марка,pul,perangko,selyo,邮票,切手,우표,tem,แสตมป์,طابع,تمبر,ڈاک ٹکٹ,stempu,ডাকটিকিট,डाक टिकट,टपाल तिकीट,ਡਾਕ ਟਿਕਟ,?,?
 puck,шайба,disco,palet,disco,disco,Puck,шайба,шайба,pak,keping hoki,puck,?,パック,퍽,?,?,?,پاک,پک,puki,পাক,पक,पक,ਪੱਕ,பக்,పక్
 race,гонка,carrera,course,corrida,gara,Rennen,перегони,гонка,yarış,balapan,karera,?,レース,경주,cuộc đua,การแข่ง,سباق,مسابقه,دوڑ,mbio,দৌড়,दौड़,शर्यत,ਦੌੜ,பந்தயம்,పందెం
 racer,гонщик,piloto,pilote,piloto,pilota,Rennfahrer,гонщик,гоншчык,yarışçı,pembalap,karerista,赛车手,レーサー,레이서,tay đua,นักแข่งรถ,?,?,ریسر,?,রেসার,रेसर,?,ਰੇਸਰ,பந்தய வீரர்,రేసర్
 racket,ракетка,raqueta,raquette,raquete,racchetta,Schläger,ракетка,ракетка,raket,raket,raketa,球拍,ラケット,라켓,vợt,ไม้แร็กเก็ต,مضرب,راکت,ریکٹ,raketi,র‍্যাকেট,रैकेट,रॅकेट,ਰੈਕੇਟ,மட்டை,రాకెట్
-reading,чтение,lectura,lecture,leitura,lettura,Lesen,читання,чытанне,okuma,membaca,pagbabasa,阅读,?,독서,đọc sách,การอ่าน,?,خواندن,?,kusoma,পড়া,पढ़ना,वाचन,ਪੜ੍ਹਨਾ,வாசிப்பு,చదవడం
 relay,эстафета,relevo,relais,revezamento,staffetta,Staffel,естафета,эстафета,bayrak yarışı,estafet,relay,接力赛,リレー,계주,?,?,?,امدادی,ریلے,mbio za kupokezana,রিলে,रिले,रिले,ਰਿਲੇ,?,రిలే
 rest stop,привал,descanso,halte,parada,sosta,Rast,привал,прывал,mola,?,pahinga,歇脚,休憩,휴식,nghỉ chân,?,استراحة,استراحت,?,?,বিশ্রাম,पड़ाव,?,?,?,?
-roller skate,ролик,patín de ruedas,roller,patins,pattino a rotelle,Rollschuh,ролики,?,paten,?,?,四轮滑冰鞋,ローラースケート,롤러스케이트,?,รองเท้าสเก็ต,?,?,?,rolasketi,?,?,?,?,?,?
-roller skates,ролики,patines,rollers,patins,pattini,Rollschuhe,ролики,ролікі,paten,sepatu roda,roller skates,旱冰鞋,ローラースケート,롤러스케이트,giày patin,?,زلاجات,اسکیت,رولر اسکیٹس,?,রোলার স্কেট,रोलर स्केट्स,रोलर स्केट्स,ਰੋਲਰ ਸਕੇਟ,ரோலர் ஸ்கேட்ஸ்,రోలర్ స్కేట్లు
-rope,канат,cuerda,corde,corda,fune,Seil,канат,канат,halat,tali tambang,lubid,绳子,?,밧줄,dây thừng,เชือก,حبل,طناب,رسی,kamba,দড়ি,?,?,?,கயிறு,తాడు
+roller skate,ролик,patín de ruedas,roller,patins,pattino a rotelle,Rollschuh,ролики,ролік,paten,sepatu roda,roller skate,四轮滑冰鞋,ローラースケート,롤러스케이트,giày trượt patin,รองเท้าสเก็ต,-,کفش اسکیت,رولر سکیٹ,rolasketi,?,?,?,?,?,?
+roller skates,ролики,patines,rollers,patins,pattini,Rollschuhe,ролики,ролікі,paten,sepatu roda,roller skates,旱冰鞋,ローラースケート,롤러스케이트,giày patin,รองเท้าสเก็ต,زلاجات,اسکیت,رولر اسکیٹس,rolasketi,রোলার স্কেট,रोलर स्केट्स,रोलर स्केट्स,ਰੋਲਰ ਸਕੇਟ,ரோலர் ஸ்கேட்ஸ்,రోలర్ స్కేట్లు
+rope,канат,cuerda,corde,corda,fune,Seil,канат,канат,halat,tali tambang,lubid,绳子,ロープ,밧줄,dây thừng,เชือก,حبل,طناب,رسی,kamba,দড়ি,डोरी,?,?,கயிறு,తాడు
 rope swing,тарзанка,columpio de cuerda,saut élastique,balanço de corda,altalena a corda,Tarzanschaukel,тарзанка,тарзанка,ip salıncak,ayunan tali,duyan na lubid,绳索秋千,?,?,dây đu,?,?,تاب طنابی,رسی کا جھولا,?,দড়ির দোলনা,?,दोरीचा झोका,?,கயிற்று ஊஞ்சல்,తాడు ఊయల
 runner,бегун,corredor,coureur,corredor,corridore,Läufer,бігун,бягун,koşucu,pelari,mananakbo,跑者,ランナー,주자,?,นักวิ่ง,عداء,دونده,دوڑنے والا,mkimbiaji,দৌড়বিদ,धावक,धावपटू,ਦੌੜਾਕ,ஓட்டக்காரர்,పరుగువీరుడు
-sail,парус,vela,voile,vela,vela,Segel,вітрило,ветразь,yelken,layar,layag,帆,帆,돛,?,ใบเรือ,?,بادبان,بادبان,tanga,পাল,पाल,?,ਪਾਲ,?,తెరచాప
-saxophone,саксофон,saxofón,saxophone,saxofone,sassofono,Saxofon,саксофон,саксафон,saksafon,saksofon,saksopon,萨克斯,サックス,색소폰,?,แซ็กโซโฟน,ساكسفون,ساکسیفون,سیکسوفون,saksafoni,স্যাক্সোফোন,सैक्सोफ़ोन,सेक्सोफोन,ਸੈਕਸੋਫੋਨ,சாக்ஸபோன்,శాక్సోఫోన్
 scoreboard,табло,marcador,tableau d'affichage,placar,tabellone,Anzeigetafel,табло,табло,skorbord,papan skor,scoreboard,记分牌,スコアボード,전광판,bảng tỉ số,?,لوحة النتائج,?,اسکور بورڈ,ubao wa matokeo,স্কোরবোর্ড,स्कोरबोर्ड,?,ਸਕੋਰਬੋਰਡ,மதிப்பெண் பலகை,?
 shin guards,щитки,espinilleras,protège-tibias,caneleiras,parastinchi,Schienbeinschoner,щитки,шчыткі,tekmelik,deker,shin guard,?,?,정강이 보호대,?,สนับแข้ง,واقيات الساق,محافظ ساق,?,?,?,?,?,ਸ਼ਿਨ ਗਾਰਡ,?,?
-shuttlecock,волан,volante,volant,peteca,volano,Federball,волан,?,badminton topu,kok,shuttlecock,羽毛球,シャトル,셔틀콕,?,ลูกขนไก่,?,پر,شٹل کاک,?,শাটলকক,शटलकॉक,शटलकॉक,ਸ਼ਟਲਕਾਕ,?,?
-singing,пение,canto,chant,canto,canto,Gesang,спів,спевы,şarkı söyleme,menyanyi,pag-awit,唱歌,歌,노래,ca hát,การร้องเพลง,?,آواز,گانا,kuimba,গান,?,?,ਗਾਉਣਾ,?,?
-skate,конёк,patín,patin,patim,pattino,Schlittschuh,ковзан,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+shuttlecock,волан,volante,volant,peteca,volano,Federball,волан,валан,badminton topu,kok,shuttlecock,羽毛球,シャトル,셔틀콕,?,ลูกขนไก่,ريشة,پر,شٹل کاک,?,শাটলকক,शटलकॉक,शटलकॉक,ਸ਼ਟਲਕਾਕ,?,?
+skate,конёк,patín,patin,patim,pattino,Schlittschuh,ковзан,?,?,?,?,?,?,스케이트,?,?,?,?,?,?,?,?,?,?,?,?
 skateboard,скейтборд,monopatín,skateboard,skate,skateboard,Skateboard,скейтборд,скейтборд,kaykay,skateboard,skateboard,滑板,スケートボード,스케이트보드,ván trượt,สเก็ตบอร์ด,لوح التزلج,اسکیت‌برد,اسکیٹ بورڈ,ubao wa kuteleza,স্কেটবোর্ড,स्केटबोर्ड,स्केटबोर्ड,ਸਕੇਟਬੋਰਡ,ஸ்கேட்போர்டு,స్కేట్‌బోర్డ్
-ski,лыжа,esquí,ski,esqui,sci,Ski,лижа,?,kayak,?,?,雪板,スキー,스키,?,?,?,?,?,?,?,?,?,?,?,?
+ski,лыжа,esquí,ski,esqui,sci,Ski,лижа,?,kayak,?,?,雪板,スキー,스키,?,สกี,?,اسکی,?,?,?,?,?,?,?,?
 ski track,лыжня,pista de esquí,piste de ski,pista de esqui,pista da sci,Loipe,лижня,лыжня,kayak izi,jalur ski,ski trail,滑雪道,?,?,đường trượt tuyết,?,مسار التزلج,مسیر اسکی,اسکی ٹریک,njia ya kuteleza,স্কি ট্র্যাক,स्की ट्रैक,स्की ट्रॅक,?,?,?
 sled,санки,trineo,luge,trenó,slitta,Schlitten,санчата,санкі,kızak,kereta luncur,paragos,雪橇,そり,썰매,xe trượt tuyết,เลื่อนหิมะ,مزلجة,سورتمه,سلیج,sleji,স্লেজ,स्लेज,स्लेज,ਸਲੇਜ,?,స్లెడ్
 sneakers,кроссовки,zapatillas,baskets,tênis,scarpe da ginnastica,Turnschuhe,кросівки,красоўкі,spor ayakkabı,sepatu kets,rubber shoes,运动鞋,スニーカー,운동화,giày thể thao,รองเท้าผ้าใบ,حذاء رياضي,کفش ورزشی,?,viatu vya michezo,?,?,स्नीकर्स,ਸਨੀਕਰ,ஸ்னீக்கர்ஸ்,స్నీకర్లు
 snorkel,трубка,esnórquel,tuba,snorkel,boccaglio,Schnorchel,трубка,трубка,şnorkel,snorkel,snorkel,呼吸管,?,스노클,ống thở,ท่อหายใจ,أنبوب التنفس,لوله تنفس,?,bomba la kupumulia,স্নরকেল,?,स्नॉर्कल,ਸਨੌਰਕਲ,ஸ்நோர்கெல்,స్నార్కెల్
 snow saucer,ледянка,trineo,luge,disco de neve,slittino,Rutschteller,льодянка,ледзянка,plastik kızak,piring luncur,?,?,?,?,?,?,?,?,برف کی طشتری,?,?,?,?,?,?,?
+snow tubing,тюбинг,tubing,snowtubing,boia de neve,snowtubing,Snowtubing,тюбінг,цюбінг,kar simidi,ban luncur,snow tubing,雪圈,?,튜브 썰매,phao trượt tuyết,?,?,?,?,tyubu,টিউবিং,?,?,?,?,?
 snowboard,сноуборд,snowboard,snowboard,snowboard,snowboard,Snowboard,сноуборд,сноўборд,snowboard,snowboard,snowboard,单板滑雪,スノーボード,스노보드,?,สโนว์บอร์ด,?,اسنوبرد,اسنوبورڈ,ubao wa theluji,স্নোবোর্ড,स्नोबोर्ड,स्नोबोर्ड,ਸਨੋਬੋਰਡ,ஸ்னோபோர்டு,స్నోబోర్డ్
 soccer,футбол,fútbol,football,futebol,calcio,Fußball,футбол,футбол,futbol,sepak bola,football,足球,サッカー,축구,bóng đá,ฟุตบอล,كرة القدم,فوتبال,?,soka,ফুটবল,फुटबॉल,फुटबॉल,ਫੁੱਟਬਾਲ,கால்பந்து,ఫుట్‌బాల్
-somersault,сальто,salto mortal,salto,salto mortal,salto mortale,Salto,сальто,сальта,takla,salto,sirko,空翻,宙返り,공중제비,lộn nhào,ตีลังกา,?,?,قلابازی,?,ডিগবাজি,गुलाटी,कोलांटउडी,?,பல்டி,పల్టీ
+soccer player,футболист,futbolista,footballeur,jogador de futebol,calciatore,Fußballer,футболіст,футбаліст,futbolcu,pemain sepak bola,?,足球员,フットボール選手,축구 선수,cầu thủ bóng đá,นักเตะ,?,?,?,?,ফুটবলার,फुटबालर,फुटबॉलपटू,ਫੁਟਬਾਲਰ,?,?
+somersault,сальто,salto mortal,salto,salto mortal,salto mortale,Salto,сальто,сальта,takla,salto,sirko,空翻,宙返り,공중제비,lộn nhào,ตีลังกา,?,پشتک,قلابازی,?,ডিগবাজি,गुलाटी,कोलांटउडी,?,பல்டி,పల్టీ
 sport,спорт,deporte,sport,esporte,sport,Sport,спорт,спорт,spor,olahraga,isport,体育,スポーツ,스포츠,thể thao,กีฬา,رياضة,ورزش,کھیل,michezo,খেলাধুলা,खेल,खेळ,ਖੇਡ,விளையாட்டு,క్రీడ
 springboard,трамплин,trampolín,tremplin,trampolim,trampolino,Sprungbrett,трамплін,трамплін,tramplen,papan loncat,talunan,跳板,?,도약대,?,?,?,سکوی پرش,چھلانگ کا تختہ,?,স্প্রিংবোর্ড,स्प्रिंगबोर्ड,स्प्रिंगबोर्ड,ਸਪ੍ਰਿੰਗਬੋਰਡ,ஸ்பிரிங்போர்டு,స్ప్రింగ్‌బోర్డ్
-start,старт,salida,départ,largada,partenza,Start,старт,старт,start,start,simula,起跑,?,출발,xuất phát,?,انطلاقة,استارت,اسٹارٹ,mwanzo,শুরু,स्टार्ट,स्टार्ट,ਸਟਾਰਟ,?,స్టార్ట్
-sticker,наклейка,pegatina,autocollant,adesivo,adesivo,Aufkleber,наліпка,?,çıkartma,stiker,sticker,贴纸,シール,스티커,hình dán,?,ملصق,برچسب,?,stika,স্টিকার,स्टिकर,स्टिकर,ਸਟਿੱਕਰ,ஸ்டிக்கர்,?
-surfboard,?,tabla,?,prancha,windsurf,Surfbrett,?,?,?,?,?,冲浪板,サーフボード,?,?,กระดานโต้คลื่น,?,?,?,?,?,?,?,?,?,?
+start,старт,salida,départ,largada,partenza,Start,старт,старт,start,start,simula,起跑,開始,출발,xuất phát,?,انطلاقة,استارت,اسٹارٹ,mwanzo,শুরু,स्टार्ट,स्टार्ट,ਸਟਾਰਟ,ஆரம்பம்,స్టార్ట్
+sticker,наклейка,pegatina,autocollant,adesivo,adesivo,Aufkleber,наліпка,наклейка,çıkartma,stiker,sticker,贴纸,シール,스티커,hình dán,?,ملصق,برچسب,?,stika,স্টিকার,स्टिकर,स्टिकर,ਸਟਿੱਕਰ,ஸ்டிக்கர்,?
+surfboard,-,tabla,?,prancha,windsurf,Surfbrett,?,?,?,?,?,冲浪板,サーフボード,?,?,กระดานโต้คลื่น,?,?,?,?,?,?,?,?,?,?
+swimmer,пловец,nadador,nageur,nadador,nuotatore,Schwimmer,плавець,плывец,yüzücü,perenang,manlalangoy,?,?,수영 선수,vận động viên bơi lội,นักว่ายน้ำ,?,?,تیراک,?,?,तैराक,?,?,?,?
 target,мишень,diana,cible,alvo,bersaglio,Zielscheibe,мішень,мішэнь,hedef,sasaran,target,靶子,的,과녁,bia,เป้าหมาย,هدف,هدف,نشانہ,?,?,निशाना,लक्ष्य,ਨਿਸ਼ਾਨਾ,இலக்கு,లక్ష్యం
-teammate,?,?,coéquipier,?,?,Teamkollege,?,?,?,?,?,队友,チームメート,?,?,?,?,?,?,?,?,?,?,?,?,?
-teddy bear,мишка,osito de peluche,nounours,ursinho de pelúcia,orsacchiotto,Teddybär,ведмедик,мядзведзік,oyuncak ayı,boneka beruang,teddy bear,?,テディベア,?,gấu bông,?,دبدوب,خرس عروسکی,ٹیڈی بیئر,dubu wa kuchezea,টেডি বিয়ার,?,टेडी बेअर,ਟੈਡੀ ਬੀਅਰ,?,టెడ్డీ బేర్
+teammate,?,?,coéquipier,?,-,Teamkollege,?,?,?,?,?,队友,チームメート,?,?,?,?,?,?,?,?,?,?,?,?,?
 tennis,теннис,tenis,tennis,tênis,tennis,Tennis,теніс,тэніс,tenis,tenis,tenis,网球,テニス,테니스,quần vợt,เทนนิส,تنس,تنیس,ٹینس,tenisi,টেনিস,टेनिस,टेनिस,ਟੈਨਿਸ,டென்னிஸ்,టెన్నిస్
-tent,палатка,tienda de campaña,tente,barraca,tenda,Zelt,намет,палатка,çadır,tenda,tolda,帐篷,テント,텐트,lều,กระโจม,خيمة,چادر,خیمہ,hema,তাবু,तंबू,तंबू,ਟੈਂਟ,கூடாரம்,?
-token,жетон,ficha,jeton,ficha,gettone,Spielmarke,жетон,жэтон,jeton,?,token,代币,?,토큰,?,?,قطعة,?,سکہ,?,টোকেন,टोकन,टोकन,ਟੋਕਨ,டோக்கன்,టోకెన్
-toy car,машинка,cochecito,petite voiture,carrinho,macchinina,Spielzeugauto,машинка,машынка,oyuncak araba,mobil-mobilan,laruang kotse,玩具车,ミニカー,?,xe đồ chơi,รถของเล่น,?,ماشین اسباب‌بازی,?,gari la kuchezea,খেলনা গাড়ি,खिलौना गाड़ी,?,?,?,బొమ్మ కారు
+tent,палатка,tienda de campaña,tente,barraca,tenda,Zelt,намет,палатка,çadır,tenda,tolda,帐篷,テント,텐트,lều,กระโจม,خيمة,چادر,خیمہ,hema,তাবু,तंबू,तंबू,ਟੈਂਟ,கூடாரம்,గుడారం
 trampoline,батут,cama elástica,trampoline,cama elástica,tappeto elastico,Trampolin,батут,батут,trambolin,trampolin,trampolin,蹦床,トランポリン,트램펄린,bạt nhún,?,?,ترامپولین,ٹرامپولین,?,?,ट्रैम्पोलिन,ट्रॅम्पोलिन,ਟਰੈਂਪੋਲੀਨ,ட்ராம்போலின்,?
-uniform,форма,uniforme,tenue,uniforme,divisa,Trikot,форма,форма,forma,seragam,uniporme,队服,?,유니폼,đồng phục,?,زي,یونیفرم,یونیفارم,sare,ইউনিফর্ম,यूनिफ़ॉर्म,गणवेश,ਵਰਦੀ,சீருடை,?
-volleyball,волейбол,voleibol,volley,vôlei,pallavolo,Volleyball,волейбол,валейбол,voleybol,?,balibol,排球,バレーボール,배구,bóng chuyền,วอลเลย์บอล,?,والیبال,والی بال,?,ভলিবল,वॉलीबॉल,व्हॉलीबॉल,ਵਾਲੀਬਾਲ,வாலிபால்,వాలీబాల్
+volleyball,волейбол,voleibol,volley,vôlei,pallavolo,Volleyball,волейбол,валейбол,voleybol,?,balibol,排球,バレーボール,배구,bóng chuyền,วอลเลย์บอล,كرة طائرة,والیبال,والی بال,voliboli,ভলিবল,वॉलीबॉल,व्हॉलीबॉल,ਵਾਲੀਬਾਲ,வாலிபால்,వాలీబాల్
 weightlifter,штангист,halterófilo,haltérophile,halterofilista,pesista,Gewichtheber,штангіст,штангіст,halterci,lifter,weightlifter,举重运动员,重量挙げ選手,역도 선수,vận động viên cử tạ,นักยกน้ำหนัก,?,وزنه‌بردار,?,?,ভারোত্তোলক,भारोत्तोलक,वेटलिफ्टर,ਭਾਰ ਚੁੱਕਣ ਵਾਲਾ,?,భారోత్తోలకుడు
-winner,победитель,ganador,vainqueur,vencedor,vincitore,Sieger,переможець,пераможца,kazanan,pemenang,nagwagi,?,勝者,?,người chiến thắng,ผู้ชนะ,?,برنده,فاتح,mshindi,বিজয়ী,विजेता,विजेता,ਜੇਤੂ,வெற்றியாளர்,విజేత
-wrestler,борец,luchador,lutteur,lutador,lottatore,Ringer,борець,барэц,güreşçi,pegulat,mambubuno,摔跤手,レスラー,레슬러,đô vật,นักมวยปล้ำ,مصارع,کشتی‌گیر,پہلوان,?,?,पहलवान,मल्ल,ਪਹਿਲਵਾਨ,மல்யுத்த வீரர்,మల్లుడు
-wrestling,борьба,lucha,lutte,luta,lotta,Ringen,боротьба,барацьба,güreş,gulat,buno,摔跤,レスリング,레슬링,đấu vật,มวยปล้ำ,?,کشتی,کشتی,mieleka,কুস্তি,कुश्ती,कुस्ती,ਕੁਸ਼ਤੀ,மல்யுத்தம்,కుస్తీ
+winner,победитель,ganador,vainqueur,vencedor,vincitore,Sieger,переможець,пераможца,kazanan,pemenang,nagwagi,胜利者,勝者,수상자,người chiến thắng,ผู้ชนะ,?,برنده,فاتح,mshindi,বিজয়ী,विजेता,विजेता,ਜੇਤੂ,வெற்றியாளர்,విజేత
+wrestler,борец,luchador,lutteur,lutador,lottatore,Ringer,борець,барэц,güreşçi,pegulat,mambubuno,摔跤手,レスラー,레슬러,đô vật,นักมวยปล้ำ,مصارع,کشتی‌گیر,پہلوان,?,পালোয়ান,पहलवान,मल्ल,ਪਹਿਲਵਾਨ,மல்யுத்த வீரர்,మల్లుడు
+wrestling,борьба,lucha,lutte,luta,lotta,Ringen,боротьба,барацьба,güreş,gulat,buno,摔跤,レスリング,레슬링,đấu vật,มวยปล้ำ,مصارعة,کشتی,کشتی,mieleka,কুস্তি,कुश्ती,कुस्ती,ਕੁਸ਼ਤੀ,மல்யுத்தம்,కుస్తీ

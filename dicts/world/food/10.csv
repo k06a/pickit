@@ -8,7 +8,7 @@ asparagus,спаржа,espárrago,asperge,aspargo,asparago,Spargel,спаржа,
 aspic,холодец,gelatina de carne,aspic,gelatina de carne,gelatina di carne,Sülze,холодець,халадзец,et jölesi,?,aspic,肉冻,煮こごり,족편,thịt đông,วุ้นเนื้อ,?,ژله گوشت,گوشت کی جیلی,?,মাংসের জেলি,मांस की जेली,मांसाची जेली,?,இறைச்சி ஜெல்லி,మాంసం జెల్లీ
 assortment,ассорти,surtido,assortiment,sortido,assortimento,Sortiment,асорті,асарці,?,aneka,sari-sari,拼盘,盛り合わせ,모둠,thập cẩm,รวมมิตร,تشكيلة,?,مکس,?,?,?,?,?,?,?
 baguette,багет,baguette,baguette,baguete,baguette,Baguette,багет,багет,baget,baguette,baguette,法棍,バゲット,바게트,bánh mì Pháp,ขนมปังฝรั่งเศส,باغيت,باگت,بیگیٹ,?,ব্যাগেট,बैगेट,बॅगेट,ਬੈਗੇਟ,?,?
-baker,булочник,panadero,boulanger,padeiro,panettiere,Bäcker,пекар,пекар,fırıncı,tukang roti,panadero,面包师,パン職人,제빵사,thợ làm bánh,คนทำขนมปัง,خباز,نانوا,?,mwokaji,রুটিওয়ালা,?,बेकरीवाला,?,பேக்கர்,బేకర్
+baker,булочник,panadero,boulanger,padeiro,panettiere,Bäcker,пекар,пекар,fırıncı,tukang roti,panadero,面包师,パン職人,제빵사,thợ làm bánh,คนทำขนมปัง,خباز,نانوا,?,mwokaji,রুটিওয়ালা,नानबाई,बेकरीवाला,?,பேக்கர்,బేకర్
 bakery,булочная,panadería,boulangerie,padaria,panetteria,Bäckerei,пекарня,пякарня,fırın,toko roti,panaderya,面包店,パン屋,빵집,tiệm bánh mì,ร้านขนมปัง,مخبز,نانوایی,بیکری,duka la mikate,বেকারি,बेकरी,बेकरी,ਬੇਕਰੀ,பேக்கரி,బేకరీ
 baking soda,сода,bicarbonato,bicarbonate,bicarbonato,bicarbonato,Natron,сода,сода,karbonat,soda kue,baking soda,小苏打,重曹,베이킹소다,muối nở,เบกกิ้งโซดา,?,جوش شیرین,میٹھا سوڈا,?,খাবার সোডা,खाने का सोडा,खाण्याचा सोडा,ਮਿੱਠਾ ਸੋਡਾ,சமையல் சோடா,వంట సోడా
 baklava,пахлава,baklava,baklava,baklava,baklava,Baklava,пахлава,пахлава,baklava,baklava,baklava,果仁蜜饼,バクラヴァ,바클라바,bánh baklava,บัคลาวา,بقلاوة,باقلوا,بقلاوہ,baklava,বাকলাভা,बकलावा,बकलावा,ਬਕਲਾਵਾ,பக்லாவா,బక్లావా
@@ -16,9 +16,8 @@ barbecue,барбекю,barbacoa,barbecue,churrasco,barbecue,Barbecue,барбе
 barley,ячмень,cebada,orge,cevada,orzo,Gerste,ячмінь,ячмень,arpa,jelai,sebada,大麦,大麦,보리,lúa mạch,ข้าวบาร์เลย์,شعير,جو,جو,shayiri,যব,जौ,जव,ਜੌਂ,பார்லி,బార్లీ
 basil,базилик,albahaca,basilic,manjericão,basilico,Basilikum,базилік,базілік,fesleğen,kemangi,balanoy,罗勒,バジル,바질,húng quế,โหระพา,ريحان,ریحان,?,?,তুলসী,तुलसी,तुळस,ਤੁਲਸੀ,துளசி,తులసి
 beef,говядина,ternera,bœuf,carne bovina,manzo,Rindfleisch,яловичина,ялавічына,dana eti,daging sapi,karne ng baka,牛肉,牛肉,소고기,thịt bò,เนื้อวัว,لحم بقر,گوشت گاو,گائے کا گوشت,nyama ya ng'ombe,গরুর মাংস,गोमांस,गोमांस,?,மாட்டிறைச்சி,గొడ్డు మాంసం
-beverage,?,bebida,boisson,bebida,bevanda,Getränk,напій,напітак,içecek,minuman,inumin,饮料,飲料,음료,?,เครื่องดื่ม,مشروب,نوشیدنی,?,kinywaji,?,?,पेय,?,திரவப்பொருள்,పానీయం
 birdseed,?,?,?,?,mangime,?,?,?,?,?,?,?,鳥餌,?,?,?,?,?,چگا,?,দানা,चुग्गा,?,ਚੋਗਾ,?,?
-bitterness,горечь,amargor,amertume,amargor,amarezza,Bitterkeit,гіркота,?,acılık,rasa pahit,pait,苦味,苦味,쓴맛,vị đắng,รสขม,مرارة,تلخی,کڑواہٹ,uchungu,তিক্ততা,कड़वाहट,कडूपणा,ਕੁੜੱਤਣ,கசப்பு,చేదు
+bitterness,горечь,amargor,amertume,amargor,amarezza,Bitterkeit,гіркота,гаркота,acılık,rasa pahit,pait,苦味,苦味,쓴맛,vị đắng,รสขม,مرارة,تلخی,کڑواہٹ,uchungu,তিক্ততা,कड़वाहट,कडूपणा,ਕੁੜੱਤਣ,கசப்பு,చేదు
 black olive,маслина,aceituna negra,olive noire,azeitona preta,oliva nera,Olive,маслина,масліна,?,zaitun hitam,?,黑橄榄,ブラックオリーブ,블랙 올리브,ô liu đen,มะกอกดำ,زيتونة,زیتون سیاه,کالا زیتون,zeituni nyeusi,কালো জলপাই,काला जैतून,?,ਕਾਲਾ ਜ਼ੈਤੂਨ,கருப்பு ஆலிவ்,?
 blueberry,голубика,arándano,myrtille,mirtilo,mirtillo,Blaubeere,лохина,буякі,yaban mersini,?,blueberry,蓝莓,ブルーベリー,블루베리,việt quất,บลูเบอร์รี่,?,بلوبری,?,bluberi,ব্লুবেরি,ब्लूबेरी,ब्लूबेरी,?,புளூபெர்ரி,బ్లూబెర్రీ
 boiling water,кипяток,agua hirviendo,eau bouillante,água fervente,acqua bollente,kochendes Wasser,окріп,кіпень,kaynar su,air mendidih,kumukulong tubig,开水,熱湯,끓는 물,nước sôi,น้ำเดือด,ماء مغلي,آب جوش,کھولتا پانی,?,ফুটন্ত পানি,?,उकळते पाणी,ਉਬਲਦਾ ਪਾਣੀ,கொதிநீர்,?
@@ -26,10 +25,11 @@ broth,бульон,caldo,bouillon,caldo,brodo,Brühe,бульйон,булён,e
 brownie,брауни,brownie,brownie,brownie,brownie,Brownie,брауні,браўні,browni,brownies,brownies,布朗尼,ブラウニー,브라우니,bánh brownie,บราวนี่,براوني,براونی,براؤنی,brauni,ব্রাউনি,ब्राउनी,ब्राउनी,ਬ੍ਰਾਊਨੀ,பிரவுனி,బ్రౌనీ
 burger,бургер,hamburguesa,burger,hambúrguer,hamburger,Burger,бургер,бургер,?,burger,burger,汉堡,ハンバーガー,?,hamburger,เบอร์เกอร์,برغر,برگر,برگر,baga,বার্গার,बर्गर,बर्गर,ਬਰਗਰ,பர்கர்,బర్గర్
 burrito,буррито,burrito,burrito,burrito,burrito,Burrito,буріто,бурыта,burrito,burrito,burrito,墨西哥卷饼,ブリトー,부리토,bánh burrito,เบอร์ริโต,بوريتو,بوریتو,بریٹو,burito,বুরিটো,बरिटो,बरिटो,ਬਰੀਟੋ,புரிட்டோ,బురిటో
-butcher,мясник,carnicero,boucher,açougueiro,macellaio,Metzger,м'ясник,мяснік,kasap,tukang daging,magkakarne,屠夫,肉屋,정육점 주인,người bán thịt,คนขายเนื้อ,جزار,قصاب,قصائی,mchinjaji,কসাই,कसाई,खाटीक,ਕਸਾਈ,கசாப்புக்காரர்,?
+butcher,мясник,carnicero,boucher,açougueiro,macellaio,Metzger,м'ясник,мяснік,kasap,tukang daging,magkakarne,屠夫,肉屋,정육점 주인,người bán thịt,คนขายเนื้อ,جزار,قصاب,قصائی,mchinjaji,কসাই,कसाई,खाटीक,ਕਸਾਈ,கசாப்புக்காரர்,కసాయి
 button mushroom,шампиньон,champiñón,champignon de Paris,champignon,champignon,Champignon,печериця,шампіньён,kültür mantarı,jamur kancing,kabute,口蘑,マッシュルーム,양송이버섯,nấm mỡ,เห็ดแชมปิญอง,فطر,قارچ,کھمبی,uyoga,মাশরুম,मशरूम,मशरूम,?,காளான்,పుట్టగొడుగు
 cabbage roll,голубец,rollito de col,chou farci,charuto de repolho,involtino di cavolo,Kohlroulade,голубець,галубец,lahana sarması,kol gulung,cabbage roll,菜卷,ロールキャベツ,양배추롤,bắp cải cuộn thịt,กะหล่ำปลีม้วน,محشي ملفوف,دلمه کلم,گوبھی رول,kabichi iliyojazwa,বাঁধাকপির রোল,पत्तागोभी रोल,कोबी रोल,?,முட்டைக்கோஸ் ரோல்,క్యాబేజీ రోల్
 cabbage rolls,голубцы,rollitos de col,chou farci,charuto de repolho,involtini di cavolo,Kohlrouladen,голубці,галубцы,lahana sarması,kubis gulung,cabbage roll,菜卷,ロールキャベツ,양배추롤,bắp cải cuộn,กะหล่ำปลีม้วน,ملفوف محشي,دلمه کلم,?,?,বাঁধাকপির রোল,?,?,?,?,క్యాబేజీ రోల్స్
+cake layer,корж,capa de bizcocho,fond de gâteau,camada de bolo,pan di spagna,Tortenboden,корж,корж,kek katı,lapisan kue,patong ng keyk,蛋糕胚,?,케이크 시트,cốt bánh,?,طبقة كعك,لایه کیک,?,tabaka la keki,কেকের স্তর,केक की परत,केकचा थर,ਕੇਕ ਦੀ ਪਰਤ,கேக் அடுக்கு,కేక్ పొర
 calorie,калория,caloría,calorie,caloria,caloria,Kalorie,калорія,калорыя,kalori,kalori,calorie,卡路里,カロリー,칼로리,calo,แคลอรี่,سعرة حرارية,کالری,کیلوری,kalori,ক্যালরি,कैलोरी,कॅलरी,ਕੈਲੋਰੀ,கலோரி,?
 canned meat,тушёнка,carne enlatada,viande en conserve,carne enlatada,carne in scatola,Dosenfleisch,тушонка,тушонка,konserve et,?,de-latang karne,肉罐头,肉の缶詰,고기 통조림,thịt hộp,เนื้อกระป๋อง,لحم معلب,کنسرو گوشت,ڈبے کا گوشت,nyama ya kopo,টিনের মাংস,डिब्बाबंद मांस,डबाबंद मांस,?,டின் இறைச்சி,డబ్బా మాంసం
 cashew,кешью,anacardo,noix de cajou,castanha de caju,anacardo,Cashewnuss,кеш'ю,кешью,kaju,kacang mete,kasoy,腰果,カシューナッツ,캐슈너트,hạt điều,?,كاجو,بادام هندی,کاجو,korosho,কাজুবাদাম,काजू,काजू,ਕਾਜੂ,முந்திரி,జీడిపప్పు
@@ -38,33 +38,32 @@ cheddar,?,?,?,?,?,Cheddar,?,?,çedar,?,?,?,?,?,?,?,شيدر,?,?,?,?,?,?,?,?,?
 cheese pancake,сырник,tortita de requesón,galette au fromage blanc,bolinho de ricota,frittella di ricotta,Quarkpuffer,сирник,сырнік,lorlu pankek,?,cheese pancake,奶酪饼,チーズパンケーキ,치즈 팬케이크,bánh kếp phô mai,แพนเค้กชีส,فطيرة جبن,پنکیک پنیری,?,?,?,पनीर पैनकेक,पनीर पॅनकेक,ਪਨੀਰ ਪੈਨਕੇਕ,பனீர் பான்கேக்,?
 cheesecake,чизкейк,tarta de queso,cheesecake,cheesecake,cheesecake,Käsekuchen,чизкейк,чызкейк,cheesecake,?,cheesecake,芝士蛋糕,チーズケーキ,치즈케이크,bánh phô mai,ชีสเค้ก,تشيز كيك,چیزکیک,چیز کیک,keki ya jibini,চিজকেক,चीज़केक,चीजकेक,ਚੀਜ਼ਕੇਕ,சீஸ்கேக்,?
 cheesemaker,сыровар,quesero,fromager,queijeiro,casaro,Käser,сировар,сыравар,peynirci,pembuat keju,?,奶酪师,チーズ職人,치즈 장인,thợ làm phô mai,คนทำชีส,?,پنیرساز,پنیر ساز,mtengenezaji jibini,পনির কারিগর,चीज़ बनाने वाला,चीज बनवणारा,ਚੀਜ਼ ਬਣਾਉਣ ਵਾਲਾ,சீஸ் தயாரிப்பாளர்,చీజ్ తయారీదారు
-chicken,курятина,pollo,poulet,frango,pollo,Hähnchen,курятина,?,tavuk eti,daging ayam,karne ng manok,鸡肉,鶏肉,닭고기,thịt gà,เนื้อไก่,لحم دجاج,گوشت مرغ,چکن,nyama ya kuku,মুরগির মাংস,चिकन,चिकन,ਚਿਕਨ,கோழிக்கறி,?
+chicken,курятина,pollo,poulet,frango,pollo,Hähnchen,курятина,курыца,tavuk eti,daging ayam,karne ng manok,鸡肉,鶏肉,닭고기,thịt gà,เนื้อไก่,لحم دجاج,گوشت مرغ,چکن,nyama ya kuku,মুরগির মাংস,चिकन,चिकन,ਚਿਕਨ,கோழிக்கறி,కోడిపెట్ట
 chop,отбивная,chuleta,côtelette,costeleta,cotoletta,Kotelett,відбивна,адбіўная,pirzola,bistik,?,肉排,?,커틀릿,cốt lết,?,شريحة لحم,شنیسل,چانپ,chopsi,চাপ,चॉप,चॉप,?,?,?
 chow,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 cinnamon,корица,canela,cannelle,canela,cannella,Zimt,кориця,карыца,tarçın,kayu manis,kanela,肉桂,シナモン,계피,quế,อบเชย,قرفة,دارچین,دارچینی,mdalasini,?,दालचीनी,दालचिनी,ਦਾਲਚੀਨੀ,இலவங்கப்பட்டை,దాల్చిన చెక్క
 citrus,цитрус,cítrico,agrume,cítrico,agrume,Zitrusfrucht,цитрус,цытрус,narenciye,jeruk,sitrus,柑橘,柑橘,감귤,cam quýt,ผลไม้ตระกูลส้ม,حمضيات,مرکبات,ترش پھل,?,লেবুজাতীয় ফল,खट्टे फल,लिंबूवर्गीय फळ,ਖੱਟੇ ਫਲ,சிட்ரஸ் பழம்,నిమ్మజాతి పండు
-cleaver,тесак,cuchilla,couperet,cutelo,mannaia,Hackbeil,тесак,?,satır,pisau daging,cleaver,砍刀,肉切り包丁,중식도,dao chặt,มีดสับ,ساطور,ساطور,?,?,চাপাতি,?,सुरा,ਟੋਕਾ,வெட்டுக்கத்தி,?
+cleaver,тесак,cuchilla,couperet,cutelo,mannaia,Hackbeil,тесак,цясак,satır,pisau daging,cleaver,砍刀,肉切り包丁,중식도,dao chặt,มีดสับ,ساطور,ساطور,?,?,চাপাতি,?,सुरा,ਟੋਕਾ,வெட்டுக்கத்தி,?
 cloudberry,морошка,mora ártica,plaquebière,amora-ártica,camemoro,Moltebeere,морошка,марошка,bataklık böğürtleni,cloudberry,cloudberry,云莓,クラウドベリー,클라우드베리,?,คลาวด์เบอร์รี่,توت السحاب,تمشک قطبی,کلاؤڈ بیری,klaudiberi,ক্লাউডবেরি,क्लाउडबेरी,क्लाउडबेरी,?,கிளவுட்பெர்ரி,క్లౌడ్‌బెర్రీ
 cocktail,коктейль,cóctel,cocktail,coquetel,cocktail,Cocktail,коктейль,кактэйль,kokteyl,koktail,cocktail,鸡尾酒,カクテル,칵테일,cocktail,ค็อกเทล,كوكتيل,کوکتل,کاک ٹیل,kokteli,ককটেল,कॉकटेल,कॉकटेल,ਕਾਕਟੇਲ,காக்டெயில்,కాక్‌టెయిల్
 cod,треска,bacalao,cabillaud,bacalhau,merluzzo,Kabeljau,тріска,траска,morina,ikan kod,bakalaw,鳕鱼,タラ,대구,cá tuyết,ปลาค็อด,سمك القد,ماهی کاد,کوڈ مچھلی,samaki kodi,কড মাছ,?,?,?,காட் மீன்,కాడ్ చేప
 coffee shop,кофейня,cafetería,coffee shop,cafeteria,caffetteria,Café,кав'ярня,кавярня,?,kedai kopi,kapihan,咖啡店,喫茶店,커피숍,tiệm cà phê,ร้านกาแฟ,مقهى,کافی‌شاپ,کافی شاپ,duka la kahawa,?,कॉफ़ी हाउस,?,ਕੌਫ਼ੀ ਹਾਊਸ,?,కాఫీ షాప్
 cola,кола,cola,cola,cola,cola,Cola,кола,кола,kola,cola,cola,可乐,コーラ,콜라,coca,โคล่า,كولا,کولا,کولا,kola,কোলা,कोला,कोला,ਕੋਲਾ,கோலா,కోలా
-coleslaw,?,?,coleslaw,?,?,Krautsalat,?,?,?,?,?,?,コールスロー,?,?,?,?,?,?,?,?,?,?,?,?,?
-cooking,кулинария,culinaria,art culinaire,culinária,arte culinaria,Kochkunst,кулінарія,кулінарыя,aşçılık,?,?,烹饪,料理,요리,nấu ăn,การทำอาหาร,فن الطبخ,آشپزی,کھانا پکانا,upishi,রন্ধনশিল্প,पाक कला,पाककला,?,?,వంటకళ
+coleslaw,-,?,coleslaw,?,?,Krautsalat,?,?,?,?,?,?,コールスロー,?,?,?,?,?,?,?,?,?,?,?,?,?
+cooking,кулинария,culinaria,art culinaire,culinária,arte culinaria,Kochkunst,кулінарія,кулінарыя,aşçılık,memasak,nagluluto,烹饪,料理,요리,nấu ăn,การทำอาหาร,فن الطبخ,آشپزی,کھانا پکانا,upishi,রন্ধনশিল্প,पाक कला,पाककला,?,சமையல்,వంటకళ
 cooler bag,термосумка,bolsa térmica,sac isotherme,bolsa térmica,borsa frigo,Kühltasche,термосумка,тэрмасумка,soğutucu çanta,tas pendingin,cooler bag,保温袋,保冷バッグ,보냉백,túi giữ nhiệt,กระเป๋าเก็บความเย็น,حقيبة تبريد,?,کولر بیگ,mfuko wa baridi,কুলার ব্যাগ,?,?,?,கூலர் பை,?
 cornmeal,?,?,?,?,?,?,?,?,?,?,?,?,コーンミール,?,?,?,?,?,?,?,?,?,?,?,?,?
 crispbread,хлебцы,pan crujiente,pain suédois,torradas,gallette,Knäckebrot,хлібці,хлебцы,galeta,?,crackers,脆饼,クリスプブレッド,크래커,bánh mì giòn,แครกเกอร์,خبز مقرمش,?,?,?,?,खाखरा,खाकरा,ਖਾਖਰਾ,?,?
 crouton,гренка,picatoste,croûton,torrada,crostino,Crouton,грінка,грэнка,kruton,crouton,crouton,面包丁,クルトン,?,?,ขนมปังกรอบ,?,?,کروٹان,?,ক্রুটন,क्रूटॉन,क्रूटॉन,ਕਰੂਟਾਨ,குரூட்டான்,క్రూటాన్
 crunch,хруст,crujido,craquement,crocância,scricchiolio,Knirschen,хрускіт,хруст,çıtırtı,kriuk,lutong,嘎吱声,カリカリ,바삭함,tiếng giòn,ความกรอบ,قرمشة,قرچ‌قرچ,کرکراہٹ,mchakacho,?,कुरकुराहट,कुरकुरीतपणा,?,மொறுமொறுப்பு,కరకర
 crust,корка,corteza,croûte,crosta,crosta,Kruste,скоринка,скарынка,ekmek kabuğu,kerak,?,面包皮,パンの耳,빵 껍질,?,ขอบขนมปัง,?,پوسته نان,پپڑی,?,?,पपड़ी,कड,ਪੇਪੜੀ,மேலோடு,పెచ్చు
-cupcake,капкейк,cupcake,cupcake,cupcake,cupcake,Cupcake,капкейк,капкейк,cupcake,cupcake,cupcake,纸杯蛋糕,カップケーキ,컵케이크,bánh cupcake,คัพเค้ก,كب كيك,کاپ‌کیک,کپ کیک,?,কাপকেক,कपकेक,कपकेक,ਕੱਪਕੇਕ,கப்கேக்,కప్‌కేక్
+cupcake,капкейк,cupcake,cupcake,cupcake,cupcake,Cupcake,капкейк,капкейк,cupcake,cupcake,cupcake,纸杯蛋糕,カップケーキ,컵케이크,bánh cupcake,คัพเค้ก,كب كيك,کاپ‌کیک,کپ کیک,keki ndogo,কাপকেক,कपकेक,कपकेक,ਕੱਪਕੇਕ,கப்கேக்,కప్‌కేక్
 dairy plant,молокозавод,central lechera,laiterie,laticínio,centrale del latte,Molkerei,молокозавод,малаказавод,?,pabrik susu,pagawaan ng gatas,乳品厂,乳業工場,유제품 공장,nhà máy sữa,โรงงานนม,مصنع ألبان,?,ڈیری,kiwanda cha maziwa,?,डेयरी,डेअरी,ਡੇਅਰੀ,பால் பண்ணை,డెయిరీ
 date,финик,dátil,datte,tâmara,dattero,Dattel,фінік,фінік,hurma,kurma,?,椰枣,デーツ,대추야자,chà là,อินทผลัม,تمر,خرما,کھجور,tende,খেজুর,खजूर,खजूर,ਖਜੂਰ,பேரீச்சம்பழம்,ఖర్జూరం
 defrosting,разморозка,descongelación,décongélation,descongelamento,scongelamento,Auftauen,розморожування,размарозка,çözdürme,pencairan,?,解冻,解凍,해동,rã đông,การละลายน้ำแข็ง,?,یخ‌زدایی,?,kuyeyusha barafu,?,डीफ़्रॉस्ट,डीफ्रॉस्ट,?,டீஃப்ராஸ்ட்,?
 delicacy,деликатес,manjar,délice,iguaria,prelibatezza,Delikatesse,делікатес,дэлікатэс,?,?,delicacy,美味佳肴,珍味,별미,món ngon,อาหารเลิศรส,?,?,لذیذ پکوان,chakula adimu,উপাদেয় খাবার,पकवान,पक्वान्न,ਪਕਵਾਨ,?,ప్రత్యేక వంటకం
 digestion,пищеварение,digestión,digestion,digestão,digestione,Verdauung,травлення,страваванне,sindirim,pencernaan,?,消化,消化,소화,tiêu hóa,การย่อยอาหาร,هضم,گوارش,ہاضمہ,mmeng'enyo,হজম,पाचन,पचन,ਪਾਚਨ,செரிமானம்,జీర్ణక్రియ
 diner,закусочная,bar,snack,lanchonete,tavola calda,Imbiss,закусочна,закусачная,büfe,?,karinderya,小吃店,?,분식집,?,?,?,اغذیه‌فروشی,ڈھابا,kibanda cha chakula,ধাবা,ढाबा,उपाहारगृह,ਢਾਬਾ,சிற்றுண்டிச்சாலை,?
-dozen,дюжина,docena,douzaine,dúzia,dozzina,Dutzend,дюжина,тузін,düzine,lusin,dosena,一打,ダース,다스,tá,โหล,دزينة,دوجین,درجن,dazeni,ডজন,दर्जन,डझन,ਦਰਜਨ,டஜன்,డజను
 dried apricot,курага,orejón,abricot sec,damasco seco,albicocca secca,Trockenaprikose,курага,курага,kuru kayısı,aprikot kering,pinatuyong aprikot,杏干,干しアンズ,말린 살구,mơ khô,แอปริคอตแห้ง,مشمش مجفف,برگه زردآلو,خشک خوبانی,aprikoti kavu,?,सूखी खुबानी,?,ਸੁੱਕੀ ਖੁਰਮਾਨੀ,உலர் ஆப்ரிகாட்,?
 dried fruit,сухофрукты,fruta seca,fruits secs,frutas secas,frutta secca,Trockenobst,сухофрукти,сухафрукты,kuru meyve,buah kering,pinatuyong prutas,果干,ドライフルーツ,말린 과일,trái cây sấy,ผลไม้อบแห้ง,فواكه مجففة,?,خشک میوہ,matunda makavu,শুকনো ফল,?,सुकामेवा,ਸੁੱਕੇ ਮੇਵੇ,உலர் பழங்கள்,డ్రై ఫ్రూట్స్
 drink,напиток,bebida,boisson,bebida,bevanda,Getränk,напій,напой,içecek,minuman,inumin,饮料,飲み物,음료,đồ uống,เครื่องดื่ม,مشروب,نوشیدنی,مشروب,kinywaji,পানীয়,पेय,पेय,ਪੇਅ,பானம்,పానీయం
@@ -76,47 +75,49 @@ fig,инжир,higo,figue,figo,fico,Feige,інжир,інжыр,incir,buah ara,i
 fillet,филе,filete,filet,filé,filetto,Filet,філе,філе,fileto,?,fillet,鱼片,切り身,필레,phi lê,ฟิเล่,فيليه,فیله,فلے,minofu,ফিলে,फ़िले,फिले,?,?,ఫిల్లెట్
 filling,начинка,relleno,garniture,recheio,ripieno,Füllung,начинка,начынка,iç,?,palaman,馅,具,?,nhân,ไส้,حشوة,مایه,?,kijazo,পুর,भरावन,सारण,ਭਰਾਈ,பூரணம்,?
 fish soup,уха,sopa de pescado,soupe de poisson,sopa de peixe,zuppa di pesce,Fischsuppe,юшка,юшка,balık çorbası,sup ikan,sabaw ng isda,鱼汤,魚のスープ,생선국,canh cá,ซุปปลา,?,سوپ ماهی,مچھلی کا سوپ,supu ya samaki,মাছের স্যুপ,मछली का सूप,माशांचे सूप,ਮੱਛੀ ਦਾ ਸੂਪ,மீன் சூப்,చేపల సూప్
-flapjack,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-flatbread,лепёшка,torta,galette,pão chato,piadina,Fladenbrot,коржик,?,bazlama,roti pipih,flatbread,烙饼,?,납작빵,bánh mì dẹt,ขนมปังแผ่น,خبز مسطح,نان,روٹی,chapati,রুটি,रोटी,भाकरी,ਰੋਟੀ,ரொட்டி,రొట్టె
+flatbread,лепёшка,torta,galette,pão chato,piadina,Fladenbrot,коржик,праснак,bazlama,roti pipih,flatbread,烙饼,フラットブレッド,납작빵,bánh mì dẹt,ขนมปังแผ่น,خبز مسطح,نان,روٹی,chapati,রুটি,रोटी,भाकरी,ਰੋਟੀ,ரொட்டி,రొట్టె
+flour,мука,harina,farine,farinha,farina,Mehl,борошно,мука,un,tepung,harina,面粉,小麦粉,밀가루,bột,แป้ง,دقيق,آرد,آٹا,unga,ময়দা,आटा,पीठ,ਆਟਾ,மாவு,పిండి
 food truck,фудтрак,food truck,food truck,food truck,food truck,Foodtruck,фудтрак,фудтрак,?,?,food truck,餐车,キッチンカー,푸드트럭,xe bán đồ ăn,ฟู้ดทรัค,?,فودتراک,فوڈ ٹرک,gari la chakula,ফুড ট্রাক,फ़ूड ट्रक,फूड ट्रक,?,ஃபுட் டிரக்,ఫుడ్ ట్రక్
-frankfurter,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+frankfurter,сосиска,salchicha,saucisse,salsicha,würstel,Würstchen,сосиска,сасіска,sosis,sosis,hotdog,香肠,ソーセージ,소시지,xúc xích,ไส้กรอก,نقانق,سوسیس,ساسیج,soseji,সসেজ,सॉसेज,सॉसेज,ਸੌਸੇਜ,சாசேஜ்,సాసేజ్
 freshness,свежесть,frescura,fraîcheur,frescor,freschezza,Frische,свіжість,свежасць,tazelik,kesegaran,kasariwaan,新鲜,新鮮さ,신선함,độ tươi,ความสด,طزاجة,تازگی,تازگی,ubichi,সতেজতা,ताज़गी,ताजेपणा,ਤਾਜ਼ਗੀ,புத்துணர்ச்சி,తాజాదనం
 fried egg,глазунья,huevo frito,œuf au plat,ovo frito,uovo al tegamino,Spiegelei,глазунья,глазунья,sahanda yumurta,telur mata sapi,sunny side up,荷包蛋,目玉焼き,달걀프라이,trứng ốp la,ไข่ดาว,بيض عيون,?,?,yai la kukaanga,ডিম পোচ,?,हाफ फ्राय,?,ஆஃப் பாயில்,?
 fruit drink,морс,zumo de bayas,jus de baies,suco de frutas,succo di frutta,Beerensaft,морс,морс,şerbet,sari buah,inuming prutas,?,ベリージュース,베리 주스,?,น้ำเบอร์รี่,عصير توت,شربت,شربت,sharubati,?,?,?,?,?,?
+frying,жарка,fritura,friture,fritura,frittura,Braten,смаження,смажанне,kızartma,?,pagprito,煎炸,炒め物,볶음,chiên,การทอด,قلي,?,تلنا,?,ভাজা,तलना,तळणे,ਤਲਣਾ,பொரித்தல்,వేయించడం
+fudge,помадка,caramelo de leche,fondant,fondant,fondant,Fudge,помадка,памадка,fondan,fudge,fudge,乳脂软糖,ファッジ,퍼지,kẹo mềm,ฟัดจ์,فادج,فاج,فج,?,ফাজ,?,?,?,?,?
 fullness,сытость,saciedad,satiété,saciedade,sazietà,Sättigung,ситість,сытасць,tokluk,rasa kenyang,kabusugan,饱腹感,満腹感,포만감,cảm giác no,ความอิ่ม,شبع,سیری,سیری,shibe,তৃপ্তি,तृप्ति,तृप्ती,ਰੱਜ,வயிறு நிறைவு,?
 garlic press,чеснокодавилка,prensaajos,presse-ail,espremedor de alho,spremiaglio,Knoblauchpresse,часникодавка,часнакадаўка,sarımsak ezici,?,garlic press,压蒜器,ガーリックプレス,마늘 다지기,cái ép tỏi,ที่บีบกระเทียม,?,سیرله‌کن,گارلک پریس,kiponda kitunguu saumu,গার্লিক প্রেস,?,?,?,பூண்டு நசுக்கி,గార్లిక్ ప్రెస్
-ginger,имбирь,jengibre,gingembre,gengibre,zenzero,Ingwer,імбир,імбір,zencefil,jahe,luya,姜,?,생강,gừng,ขิง,زنجبيل,زنجبیل,ادرک,tangawizi,আদা,अदरक,आले,ਅਦਰਕ,இஞ்சி,అల్లం
-goody,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-grain,зерно,grano,grain,grão,chicco,Korn,зерно,зерне,tahıl,biji-bijian,butil,?,穀物,곡물,?,เมล็ดธัญพืช,حبة,دانه,دانہ,nafaka,দানা,दाना,दाणा,ਦਾਣਾ,தானியம்,ధాన్యం
-granary,зернохранилище,granero,silo,celeiro,granaio,Kornspeicher,зерносховище,?,tahıl ambarı,lumbung,kamalig,粮仓,穀物倉庫,곡물 창고,kho thóc,ยุ้งฉาง,صومعة,انبار غله,غلہ گودام,ghala,?,?,?,?,களஞ்சியம்,ధాన్యాగారం
+ginger,имбирь,jengibre,gingembre,gengibre,zenzero,Ingwer,імбир,імбір,zencefil,jahe,luya,姜,生姜,생강,gừng,ขิง,زنجبيل,زنجبیل,ادرک,tangawizi,আদা,अदरक,आले,ਅਦਰਕ,இஞ்சி,అల్లం
+grain,зерно,grano,grain,grão,chicco,Korn,зерно,зерне,tahıl,biji-bijian,butil,颗粒,穀物,곡물,?,เมล็ดธัญพืช,حبة,دانه,دانہ,nafaka,দানা,दाना,दाणा,ਦਾਣਾ,தானியம்,ధాన్యం
+granary,зернохранилище,granero,silo,celeiro,granaio,Kornspeicher,зерносховище,збожжасховішча,tahıl ambarı,lumbung,kamalig,粮仓,穀物倉庫,곡물 창고,kho thóc,ยุ้งฉาง,صومعة,انبار غله,غلہ گودام,ghala,?,?,?,?,களஞ்சியம்,ధాన్యాగారం
 gravy,подлива,salsa,sauce,molho,sugo,Soße,підлива,падліўка,sos,kuah,?,肉汁,?,그레이비,?,น้ำเกรวี่,صلصة,سس,شوربہ,?,ঝোল,ग्रेवी,ग्रेव्ही,?,குழம்பு,గ్రేవీ
 greens,зелень,hierbas,fines herbes,cheiro-verde,erbe aromatiche,Kräuter,зелень,зеляніна,yeşillik,sayuran hijau,?,青菜,?,허브,rau thơm,?,?,?,?,mboga za majani,শাক,साग,पालेभाजी,ਸਾਗ,கீரை,ఆకుకూరలు
 grill,гриль,parrilla,gril,grelha,griglia,Grill,гриль,грыль,ızgara,panggangan,ihawan,烤架,グリル,그릴,vỉ nướng,เตาย่าง,شواية,?,گرل,?,গ্রিল,ग्रिल,ग्रिल,ਗਰਿੱਲ,கிரில்,గ్రిల్
 ground meat,фарш,carne picada,viande hachée,carne moída,carne macinata,Hackfleisch,фарш,фарш,kıyma,daging giling,giniling,肉馅,ひき肉,다진 고기,thịt băm,เนื้อสับ,لحم مفروم,گوشت چرخ‌کرده,قیمہ,nyama ya kusaga,কিমা,कीमा,खिमा,ਕੀਮਾ,கொத்துக்கறி,కీమా
 halva,халва,halva,halva,halva,halva,Halva,халва,халва,helva,?,halva,哈尔瓦,ハルヴァ,할바,kẹo halva,ฮัลวา,حلاوة طحينية,?,حلوہ,halua,হালুয়া,हलवा,हलवा,ਹਲਵਾ,அல்வா,హల్వా
-handful,горсть,puñado,poignée,punhado,manciata,Handvoll,жменя,жменя,avuç,?,dakot,一把,一握り,한 줌,?,กำมือ,حفنة,مشت,مٹھی,konzi,মুঠো,मुट्ठी,मूठ,ਮੁੱਠੀ,கைப்பிடி,గుప్పెడు
+ham,окорок,jamón,jambon,pernil,prosciutto,Schinken,окіст,кумпяк,jambon,ham,hamon,火腿,ハム,햄,giăm bông,แฮม,?,ژامبون,?,?,হ্যাম,हैम,हॅम,ਹੈਮ,ஹாம்,హామ్
+handful,горсть,puñado,poignée,punhado,manciata,Handvoll,жменя,жменя,avuç,segenggam,dakot,一把,一握り,한 줌,?,กำมือ,حفنة,مشت,مٹھی,konzi,মুঠো,मुट्ठी,मूठ,ਮੁੱਠੀ,கைப்பிடி,గుప్పెడు
 hazelnut,фундук,avellana,noisette,avelã,nocciola,Haselnuss,фундук,фундук,fındık,?,hazelnut,榛子,ヘーゼルナッツ,헤이즐넛,hạt phỉ,เฮเซลนัท,بندق,فندق,فندق,?,হেজেলনাট,हेज़लनट,हेझलनट,ਹੇਜ਼ਲਨਟ,ஹேசல்நட்,?
-honey cake,медовик,tarta de miel,gâteau au miel,bolo de mel,torta al miele,Honigkuchen,медівник,?,ballı pasta,kue madu,honey cake,蜂蜜蛋糕,ハニーケーキ,꿀 케이크,bánh mật ong,เค้กน้ำผึ้ง,كعكة العسل,کیک عسلی,شہد کیک,keki ya asali,মধু কেক,शहद केक,मध केक,ਸ਼ਹਿਦ ਕੇਕ,தேன் கேக்,తేనె కేక్
-hotcake,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-hunger,голод,hambre,faim,fome,fame,Hunger,голод,голад,açlık,kelaparan,gutom,饥饿,空腹,배고픔,cơn đói,ความหิว,جوع,گرسنگی,بھوک,njaa,?,भूख,भूक,ਭੁੱਖ,?,ఆకలి
+honey cake,медовик,tarta de miel,gâteau au miel,bolo de mel,torta al miele,Honigkuchen,медівник,мядовік,ballı pasta,kue madu,honey cake,蜂蜜蛋糕,ハニーケーキ,꿀 케이크,bánh mật ong,เค้กน้ำผึ้ง,كعكة العسل,کیک عسلی,شہد کیک,keki ya asali,মধু কেক,शहद केक,मध केक,ਸ਼ਹਿਦ ਕੇਕ,தேன் கேக்,తేనె కేక్
+hunger,голод,hambre,faim,fome,fame,Hunger,голод,голад,açlık,kelaparan,gutom,饥饿,空腹,배고픔,cơn đói,ความหิว,جوع,گرسنگی,بھوک,njaa,?,भूख,भूक,ਭੁੱਖ,பசி,ఆకలి
+hunk,ломоть,pedazo,tranche,fatia,pezzo,Scheibe,скибка,скрыль,dilim,?,?,一片,厚切り,슬라이스,lát,?,شريحة,برش,?,kipande kinene,ফালি,स्लाइस,काप,ਸਲਾਈਸ,?,?
 husk,шелуха,cáscara,pelure,casca,buccia,Schale,лушпиння,шалупінне,kabuk,kulit,?,壳,殻,껍질,vỏ,เปลือก,?,پوسته,چھلکا,?,খোসা,भूसी,टरफल,?,உமி,పొట్టు
 icing,глазурь,glaseado,glaçage,cobertura,glassa,Glasur,глазур,глазура,glazür,glasir,icing,糖霜,アイシング,아이싱,lớp phủ đường,ไอซิ่ง,?,?,آئسنگ,aisingi,আইসিং,आइसिंग,आयसिंग,ਆਈਸਿੰਗ,ஐசிங்,ఐసింగ్
 ingredient,ингредиент,ingrediente,ingrédient,ingrediente,ingrediente,Zutat,інгредієнт,інгрэдыент,malzeme,bahan,sangkap,食材,材料,재료,nguyên liệu,วัตถุดิบ,مكون,ماده اولیه,جزو,kiambato,উপকরণ,सामग्री,साहित्य,ਸਮੱਗਰੀ,?,?
 kvass,квас,kvas,kvas,kvass,kvas,Kwass,квас,квас,kvas,kvass,kvass,格瓦斯,クワス,크바스,kvass,ควาส,كفاس,کواس,کواس,kvass,কভাস,क्वास,क्वास,ਕਵਾਸ,க்வாஸ்,క్వాస్
 label,этикетка,etiqueta,étiquette,etiqueta,etichetta,Etikett,етикетка,этыкетка,etiket,label,etiketa,标签,ラベル,라벨,nhãn,ฉลาก,ملصق,برچسب,لیبل,lebo,লেবেল,लेबल,लेबल,ਲੇਬਲ,லேபிள்,లేబుల్
-lamb,баранина,cordero,agneau,cordeiro,agnello,Lammfleisch,баранина,бараніна,kuzu eti,daging domba,karne ng tupa,羊肉,?,양고기,thịt cừu,เนื้อแกะ,لحم ضأن,گوشت گوسفند,بھیڑ کا گوشت,nyama ya kondoo,ভেড়ার মাংস,भेड़ का मांस,मेंढीचे मांस,?,ஆட்டிறைச்சி,గొర్రె మాంసం
-lard,сало,tocino,lard,toucinho,lardo,Speck,сало,сала,domuz yağı,lemak babi,taba ng baboy,猪油,ラード,?,mỡ lợn,มันหมู,شحم,پیه,سور کی چربی,mafuta ya nguruwe,শূকরের চর্বি,सूअर की चर्बी,डुकराची चरबी,ਸੂਰ ਦੀ ਚਰਬੀ,பன்றிக் கொழுப்பு,పంది కొవ్వు
+lamb,баранина,cordero,agneau,cordeiro,agnello,Lammfleisch,баранина,бараніна,kuzu eti,daging domba,karne ng tupa,羊肉,羊肉,양고기,thịt cừu,เนื้อแกะ,لحم ضأن,گوشت گوسفند,بھیڑ کا گوشت,nyama ya kondoo,ভেড়ার মাংস,भेड़ का मांस,मेंढीचे मांस,ਮਟਨ,ஆட்டிறைச்சி,గొర్రె మాంసం
+lard,сало,tocino,lard,toucinho,lardo,Speck,сало,сала,domuz yağı,lemak babi,taba ng baboy,猪油,ラード,라드,mỡ lợn,มันหมู,شحم,پیه,سور کی چربی,mafuta ya nguruwe,শূকরের চর্বি,सूअर की चर्बी,डुकराची चरबी,ਸੂਰ ਦੀ ਚਰਬੀ,பன்றிக் கொழுப்பு,పంది కొవ్వు
 lasagna,лазанья,lasaña,lasagnes,lasanha,lasagna,Lasagne,лазанья,лазанья,lazanya,lasagna,lasagna,千层面,ラザニア,라자냐,?,ลาซานญ่า,لازانيا,لازانیا,لزانیا,lazanya,লাজানিয়া,लज़ानिया,लझान्या,ਲਜ਼ਾਨੀਆ,லசானியா,లసాన్యా
 leftovers,остатки,sobras,restes,sobras,avanzi,Reste,залишки,рэшткі,?,sisa makanan,?,剩菜,残り物,남은 음식,đồ ăn thừa,อาหารเหลือ,?,?,?,?,অবশিষ্ট খাবার,?,उरलेले अन्न,ਬਚਿਆ ਖਾਣਾ,மீதி உணவு,మిగిలిన ఆహారం
 lemon balm,мелисса,melisa,mélisse,erva-cidreira,melissa,Zitronenmelisse,меліса,меліса,melisa,?,lemon balm,香蜂草,レモンバーム,레몬밤,tía tô đất,เลมอนบาล์ม,مليسة,بادرنجبویه,بادرنجبویہ,?,লেমন বাম,लेमन बाम,लेमन बाम,ਲੈਮਨ ਬਾਮ,லெமன் பாம்,లెమన్ బామ్
 lime,лайм,lima,citron vert,limão,lime,Limette,лайм,лайм,misket limonu,jeruk nipis,dayap,青柠,ライム,라임,chanh,มะนาว,ليمون أخضر,?,?,ndimu,কাগজি লেবু,?,?,?,பச்சை எலுமிச்சை,?
-loaf,буханка,hogaza,miche,pão de forma,pagnotta,Brotlaib,?,бохан,somun,roti tawar,?,大面包,食パン,식빵,ổ bánh mì,ขนมปังแถว,رغيف,قرص نان,ڈبل روٹی,?,পাউরুটি,?,?,?,முழு ரொட்டி,బ్రెడ్ లోఫ్
+loaf,буханка,hogaza,miche,pão de forma,pagnotta,Brotlaib,батон,бохан,somun,roti tawar,?,大面包,食パン,식빵,ổ bánh mì,ขนมปังแถว,رغيف,قرص نان,ڈبل روٹی,?,পাউরুটি,?,?,?,முழு ரொட்டி,బ్రెడ్ లోఫ్
 lump,комок,grumo,grumeau,caroço,grumo,Klumpen,грудка,камяк,topak,gumpalan,buo,疙瘩,ダマ,덩어리,cục,ก้อน,كتلة,گلوله,گٹھلی,?,দলা,?,गुठळी,?,கட்டி,ముద్ద
 lunch box,ланчбокс,fiambrera,lunch box,lancheira,portapranzo,Brotdose,ланчбокс,ланчбокс,?,kotak bekal,baunan,饭盒,弁当箱,?,hộp cơm,กล่องข้าว,علبة غداء,ظرف غذا,?,?,টিফিন বক্স,टिफ़िन,डबा,ਟਿਫ਼ਨ,டிபன் பாக்ஸ்,?
 mackerel,скумбрия,caballa,maquereau,cavala,sgombro,Makrele,скумбрія,скумбрыя,uskumru,?,alumahan,鲭鱼,サバ,고등어,cá thu,?,إسقمري,?,بنگڑا,kibua,ম্যাকেরেল,बांगड़ा,बांगडा,ਮੈਕਰਲ,கானாங்கெளுத்தி,మాకెరెల్ చేప
 marshmallow,маршмеллоу,nube,guimauve,marshmallow,marshmallow,Marshmallow,маршмелоу,маршмэлоу,marshmallow,marshmallow,marshmallow,棉花糖,マシュマロ,마시멜로,kẹo marshmallow,มาร์ชเมลโลว์,مارشميلو,مارشمالو,مارش میلو,?,মার্শমেলো,मार्शमैलो,मार्शमॅलो,ਮਾਰਸ਼ਮੈਲੋ,மார்ஷ்மெல்லோ,?
 meatball,фрикаделька,albóndiga,boulette,almôndega,polpetta,Fleischklößchen,фрикаделька,фрыкадэлька,köfte,bakso,bola-bola,小肉丸,肉団子,완자,thịt viên,ลูกชิ้น,كرة لحم,?,?,?,?,कोफ़्ता,कोफ्ता,ਕੋਫ਼ਤਾ,கோலா உருண்டை,?
-meatloaf,?,?,?,?,polpettone,Hackbraten,?,?,?,?,?,?,ミートローフ,미트로프,?,?,?,?,?,?,?,?,?,?,?,?
+meatloaf,мясной рулет,?,-,?,polpettone,Hackbraten,?,?,?,?,?,?,ミートローフ,미트로프,?,?,?,?,?,?,?,?,?,?,?,?
 microwave,микроволновка,microondas,micro-ondes,micro-ondas,microonde,Mikrowelle,мікрохвильовка,мікрахвалёўка,mikrodalga,microwave,microwave,微波炉,電子レンジ,전자레인지,lò vi sóng,ไมโครเวฟ,ميكروويف,مایکروویو,مائیکروویو,maikrowevu,মাইক্রোওয়েভ,माइक्रोवेव,मायक्रोवेव्ह,ਮਾਈਕ੍ਰੋਵੇਵ,மைக்ரோவேவ்,మైక్రోవేవ్
 milkshake,милкшейк,batido,milk-shake,milk-shake,frappè,Milchshake,мілкшейк,мілкшэйк,milkshake,milkshake,milkshake,奶昔,ミルクシェイク,밀크셰이크,sữa lắc,มิลค์เชค,ميلك شيك,میلک‌شیک,ملک شیک,milkshake,মিল্কশেক,मिल्कशेक,मिल्कशेक,ਮਿਲਕਸ਼ੇਕ,மில்க்ஷேக்,మిల్క్‌షేక్
 mill,мельница,molino,moulin,moinho,mulino,Mühle,млин,млын,değirmen,penggilingan,gilingan,磨坊,製粉所,방앗간,cối xay,โรงสี,طاحونة,آسیاب,چکی,kinu,?,चक्की,गिरणी,ਚੱਕੀ,?,పిండిమర
@@ -124,41 +125,40 @@ millet,пшено,mijo,millet,painço,miglio,Hirse,пшоно,пшано,darı,j
 mixture,смесь,mezcla,mélange,mistura,miscela,Mischung,суміш,сумесь,karışım,campuran,halo,混合物,混合物,혼합물,hỗn hợp,ส่วนผสม,خليط,?,آمیزہ,mchanganyiko,মিশ্রণ,मिश्रण,मिश्रण,ਮਿਸ਼ਰਣ,கலவை,మిశ్రమం
 muesli,мюсли,muesli,muesli,muesli,muesli,Müsli,мюслі,мюслі,müsli,muesli,muesli,什锦麦片,ミューズリー,뮤즐리,ngũ cốc trộn,มูสลี่,موسلي,موسلی,میوسلی,muesli,মুসলি,म्यूज़ली,म्युसली,?,மியூஸ்லி,మ్యూస్లీ
 muffin,маффин,magdalena,muffin,muffin,muffin,Muffin,мафін,мафін,muffin,muffin,muffin,玛芬,マフィン,머핀,bánh muffin,มัฟฟิน,مافن,مافین,مفن,mafini,মাফিন,मफ़िन,मफिन,ਮਫ਼ਿਨ,மஃபின்,మఫిన్
-mulberry,шелковица,mora,mûre,amora,gelso,Maulbeere,шовковиця,шаўкоўніца,dut,murbei,mulberry,桑葚,桑の実,오디,dâu tằm,ลูกหม่อน,?,شاه‌توت,شہتوت,?,তুঁত,शहतूत,तुती,ਤੂਤ,மல்பெரி,మల్బరీ
+mulberry,шелковица,mora,mûre,amora,gelso,Maulbeere,шовковиця,шаўкоўніца,dut,murbei,mulberry,桑葚,桑の実,오디,dâu tằm,ลูกหม่อน,توت,شاه‌توت,شہتوت,?,তুঁত,शहतूत,तुती,ਤੂਤ,மல்பெரி,మల్బరీ
 multicooker,мультиварка,olla multifunción,multicuiseur,panela multifuncional,pentola multifunzione,Multikocher,мультиварка,мультыварка,multicooker,multicooker,multicooker,多功能锅,マルチクッカー,멀티쿠커,nồi đa năng,หม้ออเนกประสงค์,طباخة كهربائية,?,ملٹی کوکر,jiko la kazi nyingi,মাল্টিকুকার,मल्टीकुकर,मल्टीकुकर,ਮਲਟੀਕੁੱਕਰ,மல்டிகுக்கர்,మల్టీకుక్కర్
 nachos,начос,nachos,nachos,nachos,nachos,Nachos,начос,начас,nachos,nachos,nachos,玉米片,ナチョス,나초,bánh nachos,นาโช่,ناتشوز,ناچو,ناچوز,nachos,নাচোস,?,नाचोज,?,நாச்சோஸ்,నాచోస్
 nectarine,нектарин,nectarina,nectarine,nectarina,nettarina,Nektarine,нектарин,нектарын,nektarin,nektarin,nectarine,油桃,ネクタリン,천도복숭아,xuân đào,?,نكتارين,شلیل,نیکٹرین,nektarini,নেক্টারিন,नेक्टराइन,नेक्टरिन,ਨੈਕਟਰੀਨ,நெக்டரின்,?
 nugget,наггетс,nugget,nugget,nugget,nugget,Nugget,нагетс,нагетс,nugget,nugget,?,鸡块,ナゲット,너겟,gà viên,นักเก็ต,?,ناگت,نگٹس,nageti,নাগেট,नगेट्स,नगेट्स,ਨਗੈੱਟਸ,?,నగెట్స్
-oats,овёс,avena,avoine,aveia,avena,Hafer,овес,авёс,yulaf,oat,oats,燕麦,オーツ麦,귀리,yến mạch,ข้าวโอ๊ต,شوفان,جو دوسر,جئی,?,?,जई,ओट्स,ਜਵੀ,ஓட்ஸ்,ఓట్స్
+oats,овёс,avena,avoine,aveia,avena,Hafer,овес,авёс,yulaf,oat,oats,燕麦,オーツ麦,귀리,yến mạch,ข้าวโอ๊ต,شوفان,جو دوسر,جئی,oti,?,जई,ओट्स,ਜਵੀ,ஓட்ஸ்,ఓట్స్
 oil,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-order,заказ,pedido,commande,pedido,ordinazione,Bestellung,замовлення,заказ,sipariş,pesanan,order,订单,注文,주문,đơn hàng,ออเดอร์,طلب,سفارش,آرڈر,oda,অর্ডার,ऑर्डर,ऑर्डर,ਆਰਡਰ,ஆர்டர்,ఆర్డర్
 overeating,переедание,atracón,suralimentation,comilança,abbuffata,Völlerei,переїдання,пераяданне,?,makan berlebihan,sobrang pagkain,暴食,食べ過ぎ,과식,bội thực,การกินมากเกินไป,إفراط في الأكل,پرخوری,بسیار خوری,ulafi,অতিভোজন,ज़्यादा खाना,अति खाणे,?,அதிகமாக உண்ணுதல்,అతిగా తినడం
 packaging,упаковка,envase,emballage,embalagem,confezione,Verpackung,упаковка,упакоўка,ambalaj,kemasan,pakete,包装,包装,포장,bao bì,บรรจุภัณฑ์,?,بسته‌بندی,پیکنگ,kifungashio,?,पैकिंग,पॅकिंग,ਪੈਕਿੰਗ,பேக்கிங்,ప్యాకింగ్
 papaya,папайя,papaya,papaye,mamão,papaya,Papaya,папая,папая,papaya,pepaya,papaya,木瓜,パパイヤ,파파야,đu đủ,มะละกอ,بابايا,پاپایا,پپیتا,papai,পেঁপে,पपीता,पपई,ਪਪੀਤਾ,பப்பாளி,బొప్పాయి
 paprika,паприка,pimentón,paprika,páprica,paprika,Paprika,паприка,папрыка,?,paprika,paprika,红椒粉,パプリカ,파프리카,ớt bột,?,بابريكا,پاپریکا,پیپریکا,paprika,পাপরিকা,?,पॅप्रिका,ਪੈਪਰਿਕਾ,பாப்ரிகா,పాప్రికా
 parmesan,пармезан,parmesano,parmesan,parmesão,parmigiano,Parmesan,пармезан,пармезан,parmesan,parmesan,parmesan,?,?,?,phô mai parmesan,พาร์เมซาน,بارميزان,پارمزان,پارمیزان,?,পারমেজান,पार्मेज़ान,?,ਪਾਰਮੇਜ਼ਾਨ,பார்மேசன்,?
 pasta,паста,pasta,pâtes,macarrão,pasta,Pasta,паста,паста,makarna,pasta,pasta,意面,パスタ,파스타,mì Ý,พาสต้า,معكرونة,پاستا,پاستا,?,পাস্তা,पास्ता,पास्ता,ਪਾਸਤਾ,பாஸ்தா,పాస్తా
-pastry,выпечка,bollería,viennoiserie,assados,prodotti da forno,Gebäck,випічка,выпечка,hamur işi,?,lutong-hurno,?,焼き菓子,?,bánh nướng,ขนมอบ,معجنات,نان و شیرینی,بیکری کا سامان,vyakula vya kuoka,?,?,बेकरी पदार्थ,ਬੇਕਰੀ ਦਾ ਸਮਾਨ,?,బేకరీ పదార్థాలు
+pastry,выпечка,bollería,viennoiserie,assados,prodotti da forno,Gebäck,випічка,выпечка,hamur işi,kue,lutong-hurno,糕点,焼き菓子,?,bánh nướng,ขนมอบ,معجنات,نان و شیرینی,بیکری کا سامان,vyakula vya kuoka,?,?,बेकरी पदार्थ,ਬੇਕਰੀ ਦਾ ਸਮਾਨ,?,బేకరీ పదార్థాలు
 pastry chef,кондитер,pastelero,pâtissier,confeiteiro,pasticciere,Konditor,кондитер,кандытар,pastacı,pembuat kue,pastry chef,糕点师,パティシエ,파티시에,thợ làm bánh ngọt,?,حلواني,شیرینی‌پز,حلوائی,mpishi wa keki,ময়রা,हलवाई,हलवाई,ਹਲਵਾਈ,மிட்டாய்க்காரர்,మిఠాయి తయారీదారు
 pastry shop,кондитерская,pastelería,pâtisserie,confeitaria,pasticceria,Konditorei,кондитерська,кандытарская,pastane,toko kue,bakeshop,糕点店,ケーキ屋,제과점,tiệm bánh ngọt,ร้านเบเกอรี่,محل حلويات,?,مٹھائی کی دکان,duka la keki,মিষ্টির দোকান,मिठाई की दुकान,मिठाईचे दुकान,ਮਿਠਾਈ ਦੀ ਦੁਕਾਨ,இனிப்பகம்,?
 pate,паштет,paté,pâté,patê,paté,Pastete,паштет,паштэт,pate,pate,?,?,パテ,파테,pa tê,?,باتيه,پاته,پاتے,pate,?,पाटे,?,?,?,?
 pearl barley,перловка,cebada perlada,orge perlé,cevadinha,orzo perlato,Perlgraupen,перловка,пярлоўка,arpa,?,barley,?,押し麦,?,lúa mạch,ข้าวบาร์เลย์,?,جو پوست‌کنده,جو,?,যব,जौ,जव,ਜੌਂ,பார்லி,బార్లీ
 peel,кожура,cáscara,pelure,casca,buccia,Schale,шкірка,лупіна,kabuk,?,balat,果皮,皮,껍질,vỏ,เปลือก,قشر,پوست,چھلکا,ganda,খোসা,छिलका,साल,ਛਿਲਕਾ,தோல்,తొక్క
 persimmon,хурма,caqui,kaki,caqui,cachi,Kaki,хурма,хурма,Trabzon hurması,kesemek,persimmon,柿子,柿,감,quả hồng,ลูกพลับ,كاكا,خرمالو,جاپانی پھل,persimoni,পার্সিমন,जापानी फल,पर्सिमन,ਜਾਪਾਨੀ ਫਲ,சீமைப் பனிச்சை,పెర్సిమన్
-pickles,соленья,encurtidos,légumes marinés,picles,sottaceti,Eingelegtes,соління,саленні,turşu,acar,atsara,腌菜,漬物,장아찌,dưa muối,ผักดอง,مخللات,ترشی,اچار,achari,আচার,अचार,लोणचे,ਅਚਾਰ,ஊறுகாய்,?
+pickles,соленья,encurtidos,légumes marinés,picles,sottaceti,Eingelegtes,соління,саленні,turşu,acar,atsara,腌菜,漬物,장아찌,dưa muối,ผักดอง,مخللات,ترشی,اچار,achari,আচার,अचार,लोणचे,ਅਚਾਰ,ஊறுகாய்,ఊరగాయ
 picky eater,привереда,quisquilloso,chipoteur,enjoado,schizzinoso,Suppenkasper,вередун,пераборлівец,?,pemilih,mapili,挑食鬼,偏食家,편식쟁이,người kén ăn,คนเลือกกิน,صعب الإرضاء,بدغذا,?,mchaguzi wa chakula,খুঁতখুঁতে,नखरेबाज़,चोखंदळ,ਨਖਰੇਬਾਜ਼,?,?
 pinch,щепотка,pizca,pincée,pitada,pizzico,Prise,дрібка,шчопаць,tutam,sejumput,kurot,一撮,ひとつまみ,한 꼬집,nhúm,หยิบมือ,رشة,?,چٹکی,chembe,চিমটি,चुटकी,चिमूट,ਚੁਟਕੀ,சிட்டிகை,చిటికెడు
 pink salmon,горбуша,salmón rosado,saumon rose,salmão-rosa,salmone rosa,Buckellachs,горбуша,гарбуша,pembe somon,salmon merah muda,pink salmon,?,カラフトマス,곱사연어,cá hồi hồng,ปลาแซลมอนสีชมพู,سلمون وردي,ماهی آزاد صورتی,گلابی سالمن,samoni,?,गुलाबी सैल्मन,गुलाबी सॅल्मन,ਗੁਲਾਬੀ ਸੈਲਮਨ,இளஞ்சிவப்பு சால்மன்,?
 pistachio,фисташка,pistacho,pistache,pistache,pistacchio,Pistazie,фісташка,фісташка,Antep fıstığı,?,pistachio,开心果,ピスタチオ,피스타치오,hạt dẻ cười,พิสตาชิโอ,فستق,پسته,پستہ,?,পেস্তা,पिस्ता,पिस्ता,ਪਿਸਤਾ,பிஸ்தா,పిస్తా
 pita,пита,pan de pita,pita,pão sírio,pita,Pita,піта,піта,pide,roti pita,pita,皮塔饼,ピタパン,피타빵,bánh pita,ขนมปังพิตา,خبز عربي,نان پیتا,?,mkate wa pita,পিটা রুটি,?,पिटा ब्रेड,ਪੀਟਾ ਬ੍ਰੈੱਡ,பிட்டா ரொட்டி,?
-plantation,плантация,plantación,plantation,plantação,piantagione,Plantage,плантація,плантацыя,plantasyon,perkebunan,plantasyon,种植园,農園,대농장,đồn điền,ไร่,مزرعة كبيرة,کشتزار,?,shamba kubwa,বাগান,बागान,मळा,ਬਾਗ਼ਾਨ,?,తోట
+plantation,плантация,plantación,plantation,plantação,piantagione,Plantage,плантація,плантацыя,plantasyon,perkebunan,plantasyon,种植园,農園,대농장,đồn điền,ไร่,مزرعة كبيرة,کشتزار,?,shamba kubwa,বাগান,बागान,मळा,ਬਾਗ਼ਾਨ,தோட்டம்,తోట
 pod,стручок,vaina,cosse,vagem,baccello,Schote,стручок,струк,kabuk,polong,?,豆荚,さや,꼬투리,quả đậu,ฝัก,قرن,غلاف,پھلی,ganda,শুঁটি,फली,शेंग,ਫਲੀ,நெற்று,కాయ
 pomelo,помело,pampelmusa,pomélo,pomelo,pomelo,Pomelo,помело,памела,pomelo,jeruk bali,suha,柚子,ザボン,포멜로,bưởi,ส้มโอ,بوملي,پوملو,چکوترا,pomelo,বাতাবি লেবু,चकोतरा,पपनस,ਚਕੋਤਰਾ,பம்பளிமாஸ்,పంపర పనస
-poppy seed,мак,semilla de amapola,graine de pavot,papoula,semi di papavero,Mohn,мак,мак,?,?,?,罂粟籽,ケシの実,양귀비씨,hạt anh túc,เมล็ดฝิ่น,بذور الخشخاش,خشخاش,خشخاش,?,পোস্ত,खसखस,खसखस,ਖਸਖਸ,கசகசா,గసగసాలు
+poppy seed,мак,semilla de amapola,graine de pavot,papoula,semi di papavero,Mohn,мак,мак,gelincik,?,amapola,罂粟籽,ケシの実,양귀비씨,hạt anh túc,เมล็ดฝิ่น,بذور الخشخاش,خشخاش,خشخاش,?,পোস্ত,खसखस,खसखस,ਖਸਖਸ,கசகசா,గసగసాలు
 portion,порция,ración,portion,porção,porzione,Portion,порція,порцыя,porsiyon,porsi,?,?,一人前,?,phần ăn,?,حصة,پرس,حصہ,?,ভাগ,हिस्सा,?,ਹਿੱਸਾ,பங்கு,?
 potato masher,толкушка,machacapatatas,presse-purée,amassador de batata,schiacciapatate,Kartoffelstampfer,товкачка,таўкач,patates ezici,penumbuk kentang,pandurog ng patatas,压泥器,マッシャー,매셔,cái nghiền khoai,ที่บดมันฝรั่ง,هراسة,گوشت‌کوب,?,?,?,मैशर,मॅशर,ਮੈਸ਼ਰ,?,?
 poultry farm,птицефабрика,granja avícola,élevage de volailles,granja,allevamento avicolo,Geflügelfarm,птахофабрика,птушкафабрыка,tavuk çiftliği,peternakan ayam,manukan,养鸡场,養鶏場,양계장,trại gà,ฟาร์มไก่,مزرعة دواجن,مرغداری,پولٹری فارم,shamba la kuku,?,पोल्ट्री फ़ार्म,पोल्ट्री फार्म,?,கோழிப் பண்ணை,?
-pretzel,крендель,pretzel,bretzel,pretzel,pretzel,Brezel,крендель,крэндзель,pretzel,pretzel,pretzel,椒盐卷饼,プレッツェル,프레첼,bánh quy xoắn,เพรตเซล,بريتزل,پرتزل,پریٹزل,?,প্রেটজেল,प्रेट्ज़ेल,प्रेट्झेल,ਪ੍ਰੇਟਜ਼ਲ,ப்ரெட்ஸல்,ప్రెట్జెల్
+pretzel,крендель,pretzel,bretzel,pretzel,pretzel,Brezel,крендель,крэндзель,pretzel,pretzel,pretzel,椒盐卷饼,プレッツェル,프레첼,bánh quy xoắn,เพรตเซล,بريتزل,پرتزل,پریٹزل,pretzel,প্রেটজেল,प्रेट्ज़ेल,प्रेट्झेल,ਪ੍ਰੇਟਜ਼ਲ,ப்ரெட்ஸல்,ప్రెట్జెల్
 prune,чернослив,ciruela pasa,pruneau,ameixa seca,prugna secca,Trockenpflaume,чорнослив,чарнасліў,kuru erik,?,?,西梅干,プルーン,건자두,mận khô,ลูกพรุน,برقوق مجفف,?,آلو بخارا,plamu kavu,আলুবোখারা,?,आलुबुखार,?,?,?
 puff pastry,слойка,hojaldre,feuilleté,folhado,sfoglia,Blätterteig,листкова булочка,слаёная булачка,milföy,pastri,puff pastry,千层酥,パイ,페이스트리,bánh ngàn lớp,ขนมพัฟ,?,شیرینی پفکی,پف پیسٹری,?,পাফ পেস্ট্রি,पफ़,पफ,ਪਫ਼,?,పఫ్
 pulp,мякоть,pulpa,pulpe,polpa,polpa,Fruchtfleisch,м'якоть,мякаць,meyve eti,daging buah,laman,果肉,果肉,과육,thịt quả,เนื้อผลไม้,لب,گوشت میوه,گودا,nyama ya tunda,শাঁস,गूदा,गर,ਗੁੱਦਾ,?,గుజ్జు
@@ -170,24 +170,26 @@ recipe,рецепт,receta,recette,receita,ricetta,Rezept,рецепт,рэцэ�
 refreshment,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 rhubarb,ревень,ruibarbo,rhubarbe,ruibarbo,rabarbaro,Rhabarber,ревінь,рэвень,ravent,?,rhubarb,大黄,ルバーブ,대황,đại hoàng,รูบาร์บ,راوند,ریواس,ریوند,rubabu,রেউচিনি,रेवंदचीनी,?,?,ருபார்ப்,?
 rice cooker,рисоварка,arrocera,cuiseur à riz,panela de arroz,cuociriso,Reiskocher,рисоварка,рысаварка,?,rice cooker,rice cooker,电饭煲,炊飯器,밥솥,nồi cơm điện,หม้อหุงข้าว,طباخة أرز,پلوپز,رائس کوکر,jiko la wali,রাইস কুকার,राइस कुकर,राइस कुकर,ਰਾਈਸ ਕੁੱਕਰ,ரைஸ் குக்கர்,రైస్ కుక్కర్
+ripeness,спелость,madurez,maturité,madureza,maturità,Reife,стиглість,спеласць,olgunluk,kematangan,pagkahinog,成熟度,熟度,익은 정도,độ chín,ความสุก,نضج,رسیدگی,پختگی,ukomavu,?,पकापन,पिकलेपणा,ਪੱਕਾਪਣ,பழுத்த நிலை,పక్వత
 ripening,созревание,maduración,maturation,amadurecimento,maturazione,Reifung,?,паспяванне,olgunlaşma,pematangan,paghinog,成熟,成熟,숙성,sự chín,การสุก,نضوج,رسیدن,پکنا,kuiva,?,पकना,पिकणे,ਪੱਕਣਾ,பழுத்தல்,పండటం
 roll cake,рулет,brazo de gitano,roulade,rocambole,rotolo,Biskuitrolle,рулет,рулет,rulo,bolu gulung,?,蛋糕卷,ロールケーキ,롤케이크,bánh cuộn,โรลเค้ก,?,رولت,سوئس رول,?,সুইস রোল,स्विस रोल,स्विस रोल,ਸਵਿਸ ਰੋਲ,ஸ்விஸ் ரோல்,స్విస్ రోల్
-root vegetable,корнеплод,tubérculo,légume-racine,tubérculo,ortaggio a radice,Wurzelgemüse,коренеплід,караняплод,kök sebze,umbi,lamang-ugat,根菜,根菜,뿌리채소,củ,พืชหัว,?,?,جڑ والی سبزی,?,?,?,?,?,கிழங்கு,దుంప
+root vegetable,корнеплод,tubérculo,légume-racine,tubérculo,ortaggio a radice,Wurzelgemüse,коренеплід,караняплод,kök sebze,umbi,lamang-ugat,根菜,根菜,뿌리채소,củ,พืชหัว,خضراوات جذرية,?,جڑ والی سبزی,mzizi mboga,?,?,कंदभाजी,ਚੁਕੰਦਰ,கிழங்கு,దుంప
 round loaf,каравай,hogaza,miche,pão redondo,pagnotta,Brotlaib,коровай,каравай,somun,roti bundar,?,大圆面包,丸パン,둥근 빵,?,ขนมปังก้อนกลม,رغيف مستدير,نان گرد,گول ڈبل روٹی,mkate wa duara,গোল পাউরুটি,गोल डबलरोटी,गोल पाव,ਗੋਲ ਡਬਲਰੋਟੀ,?,?
 rusk,сухарь,biscote,biscotte,torrada,fetta biscottata,Zwieback,сухар,сухар,peksimet,roti kering,biskotso,面包干,ラスク,러스크,bánh mì khô,ขนมปังกรอบ,بقسماط,نان سوخاری,رس,mkate mkavu,টোস্ট বিস্কুট,रस्क,रस्क,ਰਸਕ,ரஸ்க்,రస్క్
 rye,рожь,centeno,seigle,centeio,segale,Roggen,жито,жыта,çavdar,gandum hitam,rye,黑麦,ライ麦,호밀,lúa mạch đen,ข้าวไรย์,جاودار,چاودار,رائی,rai,রাই,राई,राय,ਰਾਈ,ரை,రై
+salad bowl,салатник,ensaladera,saladier,saladeira,insalatiera,Salatschüssel,салатниця,салатнік,salata kasesi,mangkuk salad,?,沙拉碗,サラダボウル,샐러드 볼,?,ชามสลัด,وعاء سلطة,کاسه سالاد,سلاد کا پیالہ,bakuli la saladi,সালাদের বাটি,?,सॅलड बाऊल,?,சாலட் கிண்ணம்,సలాడ్ గిన్నె
 salami,салями,salami,salami,salame,salame,Salami,салямі,салямі,salam,salami,salami,萨拉米,サラミ,살라미,xúc xích salami,ซาลามี่,سلامي,سالامی,سلامی,salami,সালামি,सलामी,सलामी,ਸਲਾਮੀ,சலாமி,సలామీ
 sandwich,сэндвич,sándwich,sandwich,sanduíche,panino,Sandwich,сендвіч,сэндвіч,sandviç,roti lapis,sandwich,三明治,サンドイッチ,샌드위치,bánh mì kẹp,แซนด์วิช,شطيرة,ساندویچ,سینڈوچ,sandwichi,স্যান্ডউইচ,सैंडविच,सँडविच,ਸੈਂਡਵਿਚ,சாண்ட்விச்,శాండ్విచ్
 sardine,сардина,sardina,sardine,sardinha,sardina,Sardine,сардина,сардзіна,sardalya,sarden,sardinas,沙丁鱼,イワシ,정어리,cá mòi,ปลาซาร์ดีน,سردين,ساردین,سارڈین,?,সার্ডিন,सार्डिन,तारली,ਸਾਰਡੀਨ,மத்தி,?
 schnitzel,шницель,escalope,escalope,bife à milanesa,cotoletta,Schnitzel,шніцель,шніцаль,şinitzel,schnitzel,schnitzel,炸肉排,シュニッツェル,슈니첼,thịt chiên xù,ชนิตเซล,شنيتزل,شنیسل,شنٹزل,?,?,श्नित्ज़ेल,श्नित्झेल,ਸ਼ਨਿਟਜ਼ਲ,?,ష్నిట్జెల్
-sea buckthorn,облепиха,espino amarillo,argousier,espinheiro-marítimo,olivello spinoso,Sanddorn,обліпиха,абляпіха,?,sea buckthorn,sea buckthorn,沙棘,?,비타민나무,hắc mai biển,ซีบัคธอร์น,نبق البحر,?,سی بک تھورن,beri ya bahari,সি বাকথর্ন,सी बकथॉर्न,सी बकथॉर्न,?,சீ பக்தார்ன்,సీ బక్‌థార్న్
+sea buckthorn,облепиха,espino amarillo,argousier,espinheiro-marítimo,olivello spinoso,Sanddorn,обліпиха,абляпіха,çıçırgan,sea buckthorn,sea buckthorn,沙棘,?,비타민나무,hắc mai biển,ซีบัคธอร์น,نبق البحر,?,سی بک تھورن,beri ya bahari,সি বাকথর্ন,सी बकथॉर्न,सी बकथॉर्न,?,சீ பக்தார்ன்,సీ బక్‌థార్న్
 seafood,морепродукты,mariscos,fruits de mer,frutos do mar,frutti di mare,Meeresfrüchte,морепродукти,морапрадукты,deniz ürünleri,makanan laut,?,海鲜,シーフード,해산물,hải sản,อาหารทะเล,مأكولات بحرية,غذای دریایی,سی فوڈ,vyakula vya baharini,সামুদ্রিক খাবার,?,सी फूड,?,கடல் உணவு,?
-seasoning,приправа,condimento,assaisonnement,tempero,condimento,Gewürz,приправа,прыправа,baharat,bumbu,pampalasa,调料,調味料,?,gia vị,เครื่องปรุง,توابل,ادویه,?,kiungo,মশলা,मसाला,मसाला,ਮਸਾਲਾ,மசாலா,మసాలా
+seasoning,приправа,condimento,assaisonnement,tempero,condimento,Gewürz,приправа,прыправа,baharat,bumbu,pampalasa,调料,調味料,양념,gia vị,เครื่องปรุง,توابل,ادویه,مسالہ,kiungo,মশলা,मसाला,मसाला,ਮਸਾਲਾ,மசாலா,మసాలా
 self-service,самообслуживание,autoservicio,libre-service,autoatendimento,self-service,Selbstbedienung,самообслуговування,самаабслугоўванне,self servis,swalayan,self-service,自助,セルフサービス,셀프서비스,tự phục vụ,บริการตนเอง,خدمة ذاتية,?,سیلف سروس,kujihudumia,সেলফ সার্ভিস,सेल्फ़ सर्विस,सेल्फ सर्व्हिस,ਸੈਲਫ਼ ਸਰਵਿਸ,சுய சேவை,సెల్ఫ్ సర్వీస్
 semolina,манка,sémola,semoule,semolina,semolino,Grieß,манка,манка,irmik,semolina,semolina,粗麦粉,セモリナ,세몰리나,bột báng,เซโมลินา,سميد,سمولینا,سوجی,semolina,সুজি,सूजी,रवा,ਸੂਜੀ,ரவை,?
 sesame,кунжут,sésamo,sésame,gergelim,sesamo,Sesam,кунжут,кунжут,susam,wijen,linga,芝麻,ゴマ,참깨,vừng,งา,سمسم,کنجد,تل,ufuta,তিল,तिल,तीळ,ਤਿਲ,எள்,నువ్వులు
 shawarma,шаурма,shawarma,chawarma,shawarma,shawarma,Schawarma,шаурма,?,döner,?,shawarma,沙威玛,シャワルマ,샤와르마,bánh mì Thổ Nhĩ Kỳ,ชาวาร์มา,شاورما,شاورما,شوارما,shawarma,শর্মা,शवर्मा,शावरमा,ਸ਼ਵਰਮਾ,ஷவர்மா,షవర్మా
-side dish,гарнир,guarnición,accompagnement,acompanhamento,contorno,Beilage,гарнір,гарнір,garnitür,lauk,side dish,配菜,付け合わせ,?,món ăn kèm,เครื่องเคียง,طبق جانبي,دورچین,سائیڈ ڈش,?,সাইড ডিশ,साइड डिश,तोंडीलावणे,ਸਾਈਡ ਡਿਸ਼,தொடுகறி,సైడ్ డిష్
+side dish,гарнир,guarnición,accompagnement,acompanhamento,contorno,Beilage,гарнір,гарнір,garnitür,lauk,side dish,配菜,付け合わせ,?,món ăn kèm,เครื่องเคียง,طبق جانبي,دورچین,سائیڈ ڈش,kitoweo,সাইড ডিশ,साइड डिश,तोंडीलावणे,ਸਾਈਡ ਡਿਸ਼,தொடுகறி,సైడ్ డిష్
 sip,глоток,sorbo,gorgée,gole,sorso,Schluck,ковток,глыток,yudum,tegukan,lagok,一口,一口,한 모금,ngụm,จิบ,رشفة,جرعه,گھونٹ,funda,চুমুক,?,घोट,ਘੁੱਟ,மிடறு,గుటక
 skewer,шампур,brocheta,brochette,espeto,spiedo,Spieß,шампур,шампур,şiş,tusuk sate,tuhugan,烤签,串,꼬치,xiên,ไม้เสียบ,سيخ,سیخ,سیخ,?,শিক,सीख,सळी,ਸੀਖ,கம்பி,?
 skimmer,шумовка,espumadera,écumoire,escumadeira,schiumarola,Schaumlöffel,шумівка,шумоўка,kevgir,serok,salaan,漏勺,穴あきお玉,뜰채,muôi thủng,กระชอน,?,کفگیر,?,kijiko cha kuchujia,ঝাঁঝরি,झारा,झारा,ਪੌਣੀ,?,చిల్లుల గరిటె
@@ -206,11 +208,12 @@ supermarket,супермаркет,supermercado,supermarché,supermercado,superm
 sushi roll,ролл,maki,maki,sushi,maki,Sushirolle,рол,рол,suşi rulosu,?,sushi roll,寿司卷,巻き寿司,?,sushi cuộn,ซูชิโรล,لفافة سوشي,رول سوشی,سوشی رول,?,সুশি রোল,सुशी रोल,सुशी रोल,ਸੁਸ਼ੀ ਰੋਲ,சுஷி ரோல்,సుషీ రోల్
 sushi rolls,роллы,makis,makis,maki,uramaki,Maki,роли,ролы,suşi rulosu,?,sushi roll,寿司卷,巻き寿司,롤,sushi cuộn,ซูชิโรล,?,رول سوشی,سوشی رول,roli za sushi,সুশি রোল,सुशी रोल,सुशी रोल,ਸੁਸ਼ੀ ਰੋਲ,சுஷி ரோல்,సుషీ రోల్స్
 sweetening,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-sweetness,сладость,dulzura,douceur,doçura,dolcezza,Süße,солодкість,?,tatlılık,rasa manis,tamis,甜味,甘さ,단맛,vị ngọt,ความหวาน,حلاوة,شیرینی,مٹھاس,utamu,মিষ্টতা,मिठास,गोडवा,ਮਿਠਾਸ,இனிப்பு,తీపి
+sweetness,сладость,dulzura,douceur,doçura,dolcezza,Süße,солодкість,саладосць,tatlılık,rasa manis,tamis,甜味,甘さ,단맛,vị ngọt,ความหวาน,حلاوة,شیرینی,مٹھاس,utamu,মিষ্টতা,मिठास,गोडवा,ਮਿਠਾਸ,இனிப்பு,తీపి
 taffy,?,chicloso,?,?,?,?,?,?,?,?,?,?,タフィー,?,?,?,?,?,?,?,?,?,?,?,?,?
 takeout,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+tea leaves,заварка,hojas de té,feuilles de thé,folhas de chá,foglie di tè,Teeblätter,заварка,заварка,çay demi,daun teh,dahon ng tsaa,茶叶,茶葉,찻잎,lá trà,ใบชา,أوراق الشاي,?,چائے کی پتی,majani ya chai,?,चायपत्ती,चहापत्ती,?,தேயிலைத்தூள்,టీ పొడి
 teatime,?,?,?,merenda,?,?,?,?,?,?,?,?,アフタヌーンティー,?,?,?,?,?,?,?,?,?,?,?,?,?
-thirst,жажда,sed,soif,sede,sete,Durst,спрага,смага,susuzluk,?,uhaw,口渴,?,갈증,cơn khát,ความกระหาย,عطش,تشنگی,پیاس,kiu,তৃষ্ণা,प्यास,तहान,ਪਿਆਸ,தாகம்,దాహం
+thirst,жажда,sed,soif,sede,sete,Durst,спрага,смага,susuzluk,haus,uhaw,口渴,?,갈증,cơn khát,ความกระหาย,عطش,تشنگی,پیاس,kiu,তৃষ্ণা,प्यास,तहान,ਪਿਆਸ,தாகம்,దాహం
 tip,чаевые,propina,pourboire,gorjeta,mancia,Trinkgeld,чайові,чаявыя,bahşiş,tip,tip,小费,チップ,팁,tiền boa,ทิป,بقشيش,انعام,ٹپ,bakshishi,বকশিশ,टिप,टिप,ਟਿੱਪ,டிப்ஸ்,టిప్
 topping,топпинг,cobertura,nappage,cobertura,topping,Topping,топінг,топінг,topping,topping,topping,淋酱,トッピング,토핑,topping,ท็อปปิ้ง,?,تاپینگ,ٹاپنگ,kipambo,টপিং,टॉपिंग,टॉपिंग,ਟੌਪਿੰਗ,டாப்பிங்,టాపింగ్
 tortilla,тортилья,tortilla,tortilla,tortilha,tortilla,Tortilla,тортилья,тартылья,tortilla,tortilla,tortilla,玉米饼,トルティーヤ,토르티야,bánh tortilla,แป้งตอร์ติญ่า,تورتيلا,تورتیا,?,tortilla,টর্টিয়া,?,टॉर्टिया,ਟੌਰਟੀਆ,டார்ட்டில்லா,టోర్టిల్లా
@@ -221,10 +224,10 @@ vanilla,ваниль,vainilla,vanille,baunilha,vaniglia,Vanille,ваніль,в�
 veal,телятина,ternera,veau,vitela,vitello,Kalbfleisch,телятина,цяляціна,dana eti,?,karne ng guya,小牛肉,子牛肉,송아지고기,thịt bê,เนื้อลูกวัว,لحم عجل,گوشت گوساله,بچھڑے کا گوشت,nyama ya ndama,বাছুরের মাংস,बछड़े का मांस,वासराचे मांस,?,கன்றுக்குட்டி இறைச்சி,దూడ మాంసం
 vegetable peeler,овощечистка,pelador,économe,descascador,pelapatate,Sparschäler,овочечистка,?,soyacak,pengupas sayur,peeler,削皮刀,ピーラー,감자칼,dao bào,ที่ปอกเปลือก,مقشرة,پوست‌کن,پیلر,?,পিলার,पीलर,पीलर,ਪੀਲਰ,?,పీలర్
 vegetarian,вегетарианец,vegetariano,végétarien,vegetariano,vegetariano,Vegetarier,вегетаріанець,вегетарыянец,vejetaryen,vegetarian,vegetarian,素食者,ベジタリアン,채식주의자,người ăn chay,คนกินมังสวิรัติ,نباتي,گیاه‌خوار,سبزی خور,mla mboga,নিরামিষাশী,शाकाहारी,शाकाहारी,ਸ਼ਾਕਾਹਾਰੀ,?,శాకాహారి
-veggie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 vinegar,уксус,vinagre,vinaigre,vinagre,aceto,Essig,оцет,воцат,sirke,cuka,suka,醋,酢,식초,giấm,น้ำส้มสายชู,خل,سرکه,سرکہ,siki,সিরকা,सिरका,व्हिनेगर,ਸਿਰਕਾ,வினிகர்,వెనిగర్
 vineyard,виноградник,viñedo,vignoble,vinhedo,vigneto,Weinberg,виноградник,вінаграднік,bağ,kebun anggur,ubasan,葡萄园,ぶどう畑,포도밭,vườn nho,ไร่องุ่น,كرم,تاکستان,انگور کا باغ,shamba la mizabibu,?,अंगूर का बाग़,द्राक्षबाग,ਅੰਗੂਰਾਂ ਦਾ ਬਾਗ਼,திராட்சைத் தோட்டம்,ద్రాక్ష తోట
 vitamin,витамин,vitamina,vitamine,vitamina,vitamina,Vitamin,вітамін,вітамін,vitamin,vitamin,bitamina,维生素,ビタミン,비타민,vitamin,วิตามิน,فيتامين,ویتامین,وٹامن,vitamini,ভিটামিন,विटामिन,जीवनसत्त्व,ਵਿਟਾਮਿਨ,வைட்டமின்,విటమిన్
 whey,сыворотка,suero,petit-lait,soro de leite,siero di latte,Molke,сироватка,сыроватка,peynir altı suyu,?,whey,乳清,乳清,유청,whey,เวย์,مصل اللبن,آب پنیر,پنیر کا پانی,?,ছানার জল,मट्ठा,?,ਪਨੀਰ ਦਾ ਪਾਣੀ,?,పాల విరుగుడు నీరు
+winter radish,редька,rábano negro,radis noir,rabanete preto,ramolaccio,Rettich,редька,рэдзька,?,lobak hitam,?,萝卜,黒大根,검은 무,củ cải đen,หัวไชเท้าดำ,فجل أسود,ترب سیاه,کالی مولی,figili nyeusi,কালো মুলা,काली मूली,काळा मुळा,ਕਾਲੀ ਮੂਲੀ,கருப்பு முள்ளங்கி,నల్ల ముల్లంగి
 zest,цедра,ralladura,zeste,raspa,scorza,Zeste,цедра,цэдра,kabuk rendesi,kulit jeruk,zest,果皮,果皮,제스트,vỏ chanh,ผิวมะนาว,?,پوست مرکبات,لیموں کا چھلکا,ganda la limau,লেবুর খোসা,छिलका,साल,ਛਿਲਕਾ,?,?
-zucchini,цукини,calabacín,courgette,abobrinha,zucchina,Zucchini,цукіні,цукіні,kabak,zukini,zucchini,西葫芦,ズッキーニ,주키니,bí ngòi,ซูกินี,?,کدو سبز,زکینی,zukini,জুকিনি,ज़ुकीनी,झुकिनी,ਜ਼ੁਕੀਨੀ,?,?
+zucchini,цукини,calabacín,courgette,abobrinha,zucchina,Zucchini,цукіні,цукіні,kabak,zukini,zucchini,西葫芦,ズッキーニ,주키니,bí ngòi,ซูกินี,كوسا,کدو سبز,زکینی,zukini,জুকিনি,ज़ुकीनी,झुकिनी,ਜ਼ੁਕੀਨੀ,?,?

@@ -1,6 +1,7 @@
 {
   "name": "pickit",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -8,6 +9,7 @@
     "build": "node tools/build.mjs"
   },
   "devDependencies": {
+    "@gfx/zopfli": "1.0.15",
     "esbuild": "0.28.2"
   }
 }

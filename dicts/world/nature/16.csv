@@ -1,7 +1,7 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 afforestation,лесонасаждение,reforestación,reboisement,reflorestamento,rimboschimento,Aufforstung,лісонасадження,лесанасаджэнне,ağaçlandırma,penghijauan,?,植树造林,植林,조림,trồng rừng,การปลูกป่า,تشجير,جنگل‌کاری,شجرکاری,upandaji miti,বনায়ন,वनरोपण,वनीकरण,ਰੁੱਖ ਲਗਾਉਣਾ,காடு வளர்ப்பு,అడవుల పెంపకం
-aftershock,афтершок,réplica,réplique,réplica,scossa di assestamento,Nachbeben,афтершок,афтэршок,?,gempa susulan,aftershock,余震,余震,여진,dư chấn,อาฟเตอร์ช็อก,هزة ارتدادية,پس‌لرزه,آفٹر شاک,mtetemeko fuatizi,আফটারশক,आफ्टरशॉक,?,ਆਫ਼ਟਰਸ਼ੌਕ,பின்னதிர்வு,?
-agronomy,агрономия,agronomía,agronomie,agronomia,agronomia,Agronomie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+aftershock,афтершок,réplica,réplique,réplica,scossa di assestamento,Nachbeben,афтершок,афтэршок,artçı deprem,gempa susulan,aftershock,余震,余震,여진,dư chấn,อาฟเตอร์ช็อก,هزة ارتدادية,پس‌لرزه,آفٹر شاک,mtetemeko fuatizi,আফটারশক,आफ्टरशॉक,?,ਆਫ਼ਟਰਸ਼ੌਕ,பின்னதிர்வு,?
+agronomy,агрономия,agronomía,agronomie,agronomia,agronomia,Agronomie,агрономія,аграномія,tarımbilim,agronomi,?,农学,?,농학,nông học,?,?,?,?,?,?,?,?,?,?,?
 airstream,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 albedo,альбедо,albedo,albédo,albedo,albedo,Albedo,альбедо,альбеда,albedo,albedo,albedo,反照率,アルベド,알베도,suất phản chiếu,อัลบีโด,ألبيدو,?,البیڈو,albedo,অ্যালবেডো,?,अल्बेडो,ਐਲਬੀਡੋ,?,ఆల్బెడో
 albinism,альбинизм,albinismo,albinisme,albinismo,albinismo,Albinismus,альбінізм,альбінізм,albinizm,albinisme,albinismo,白化病,アルビノ,?,?,ภาวะผิวเผือก,مهق,زالی,البینزم,ualbino,অ্যালবিনিজম,?,?,ਰੰਗਹੀਣਤਾ,?,?
@@ -10,40 +10,42 @@ anthropocene,антропоцен,Antropoceno,Anthropocène,Antropoceno,Antropoc
 arboretum,дендрарий,arboreto,arboretum,arboreto,arboreto,Arboretum,дендрарій,дэндрарый,arboretum,arboretum,arboretum,树木园,樹木園,수목원,vườn cây gỗ,สวนรุกขชาติ,حديقة أشجار,درختستان,?,bustani ya miti,বৃক্ষোদ্যান,वृक्षोद्यान,?,ਰੁੱਖ ਬਾਗ਼,மரப்பூங்கா,వృక్షవాటిక
 atavism,атавизм,atavismo,atavisme,atavismo,atavismo,Atavismus,атавізм,атавізм,atavizm,atavisme,atabismo,返祖现象,先祖返り,격세유전,?,การย้อนลักษณะบรรพบุรุษ,ارتداد وراثي,نیاگرایی,رجعت,?,?,पूर्वजता,?,?,?,?
 autotroph,автотроф,autótrofo,autotrophe,autótrofo,autotrofo,Autotroph,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-banyan,баньян,baniano,banian,figueira-de-bengala,baniano,Banyanbaum,баньян,баньян,banyan,?,balete,榕树,?,반얀나무,cây đa,ต้นไทร,بانيان,بانیان,برگد,?,?,बरगद,वड,ਬੋਹੜ,ஆலமரம்,మర్రిచెట్టు
+banyan,баньян,baniano,banian,figueira-de-bengala,baniano,Banyanbaum,баньян,баньян,banyan,?,balete,榕树,?,반얀나무,cây đa,ต้นไทร,بانيان,بانیان,برگد,baniani,?,बरगद,वड,ਬੋਹੜ,ஆலமரம்,మర్రిచెట్టు
 bedrock,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+beech,бук,haya,hêtre,faia,faggio,Buche,бук,бук,kayın,pohon beech,beech,山毛榉,ブナ,너도밤나무,?,ต้นบีช,زان,زان,بیچ کا درخت,?,বিচ গাছ,बीच का पेड़,बीच वृक्ष,ਬੀਚ ਦਾ ਰੁੱਖ,பீச் மரம்,బీచ్ చెట్టు
 bioaccumulation,биоаккумуляция,bioacumulación,bioaccumulation,bioacumulação,bioaccumulo,Bioakkumulation,біоакумуляція,біяакумуляцыя,biyobirikim,bioakumulasi,bioaccumulation,生物累积,生物濃縮,?,?,การสะสมทางชีวภาพ,تراكم حيوي,?,?,mlimbikizo wa kibiolojia,জৈব সঞ্চয়ন,जैव संचयन,जैवसंचय,?,?,?
 biodegradability,биоразлагаемость,biodegradabilidad,biodégradabilité,biodegradabilidade,biodegradabilità,Bioabbaubarkeit,біорозкладність,біяраскладальнасць,biyobozunurluk,biodegradabilitas,biodegradability,?,生分解性,생분해성,khả năng phân hủy sinh học,?,قابلية التحلل,زیست‌تخریب‌پذیری,حیاتیاتی تحلیل پذیری,uozekaji,জৈব পচনশীলতা,?,?,ਜੈਵਿਕ ਵਿਘਟਨਸ਼ੀਲਤਾ,மக்கும் தன்மை,జీవ విచ్ఛిన్నత
 biogas,биогаз,biogás,biogaz,biogás,biogas,Biogas,біогаз,біягаз,biyogaz,biogas,biogas,沼气,バイオガス,바이오가스,khí sinh học,ก๊าซชีวภาพ,غاز حيوي,بیوگاز,?,biogesi,বায়োগ্যাস,बायोगैस,बायोगॅस,ਬਾਇਓਗੈਸ,?,బయోగ్యాస్
-bioluminescence,биолюминесценция,bioluminiscencia,bioluminescence,bioluminescência,bioluminescenza,Biolumineszenz,біолюмінесценція,біялюмінесцэнцыя,biyolüminesans,bioluminesensi,bioluminescence,生物发光,生物発光,?,phát quang sinh học,การเรืองแสงทางชีวภาพ,?,زیست‌تابی,حیاتیاتی روشنی,?,?,जैवदीप्ति,जैवदीप्ती,?,உயிரொளிர்வு,?
+bioluminescence,биолюминесценция,bioluminiscencia,bioluminescence,bioluminescência,bioluminescenza,Biolumineszenz,біолюмінесценція,біялюмінесцэнцыя,biyolüminesans,bioluminesensi,bioluminescence,生物发光,生物発光,?,phát quang sinh học,การเรืองแสงทางชีวภาพ,?,زیست‌تابی,حیاتیاتی روشنی,?,?,जैवदीप्ति,जैवदीप्ती,?,உயிரொளிர்வு,జీవసందీప్తి
 biomass,биомасса,biomasa,biomasse,biomassa,biomassa,Biomasse,біомаса,біямаса,biyokütle,biomassa,biomass,生物量,バイオマス,바이오매스,sinh khối,ชีวมวล,كتلة حيوية,زیست‌توده,بایوماس,biomasi,জৈববস্তু,जैवभार,?,ਬਾਇਓਮਾਸ,உயிர்த்திரள்,?
 biome,биом,bioma,biome,bioma,bioma,Biom,біом,біём,biyom,bioma,biome,生物群系,バイオーム,생물군계,khu sinh học,ชีวนิเวศ,?,زیست‌بوم,بایوم,biomu,বায়োম,बायोम,बायोम,ਬਾਇਓਮ,உயிர்மண்டலம்,?
 biomimicry,биомимикрия,biomimética,biomimétisme,biomimética,biomimetica,Biomimetik,біомімікрія,біямімікрыя,biyomimikri,biomimikri,biomimicry,仿生,生物模倣,?,mô phỏng sinh học,การเลียนแบบธรรมชาติ,محاكاة حيوية,?,حیاتیاتی نقالی,?,জৈব অনুকরণ,जैव अनुकरण,जैवअनुकरण,?,?,జీవ అనుకరణ
 bionics,бионика,biónica,bionique,biônica,bionica,Bionik,біоніка,біёніка,biyonik,bionika,bionics,仿生学,バイオニクス,생체공학,phỏng sinh học,ไบโอนิกส์,?,بیونیک,بایونکس,bioniki,বায়োনিক্স,बायोनिक्स,बायोनिक्स,ਬਾਇਓਨਿਕਸ,பயோனிக்ஸ்,బయోనిక్స్
 bipedalism,прямохождение,bipedismo,bipédie,bipedalismo,bipedismo,aufrechter Gang,прямоходіння,прамахаджэнне,?,bipedalisme,bipedalismo,直立行走,二足歩行,?,đi bằng hai chân,การเดินสองขา,مشي على قدمين,دوپاروی,?,kutembea wima,দ্বিপদী চলন,द्विपादता,?,ਦੋਪੈਰੀ ਚਾਲ,இருகால் நடை,?
 bittersweet,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+bracket fungus,трутовик,yesquero,polypore,orelha-de-pau,poliporo,Baumpilz,трутовик,трутавік,kav mantarı,jamur rak,?,多孔菌,サルノコシカケ,말굽버섯,?,เห็ดหิ้ง,فطر رفي,?,درختی کھمبی,?,তাক ছত্রাক,ब्रैकेट कवक,?,?,?,చెట్టు పుట్టగొడుగు
 buckeye,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 bycatch,прилов,captura accidental,prise accessoire,captura acidental,cattura accidentale,Beifang,прилов,прылоў,?,tangkapan sampingan,bycatch,?,混獲,혼획,?,สัตว์น้ำพลอยได้,صيد عرضي,صید ضمنی,ضمنی شکار,?,?,अनचाही पकड़,?,?,?,?
-caldera,кальдера,caldera,caldeira,caldeira,caldera,Caldera,кальдера,кальдэра,kaldera,kaldera,?,破火山口,カルデラ,칼데라,hõm chảo,แอ่งภูเขาไฟ,كالديرا,کالدرا,?,?,ক্যালডেরা,काल्डेरा,काल्डेरा,?,?,కాల్డెరా
 caper,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-carbon dioxide,углекислота,dióxido de carbono,gaz carbonique,gás carbônico,anidride carbonica,Kohlendioxid,вуглекислота,вуглякіслата,karbondioksit,karbon dioksida,carbon dioxide,二氧化碳,二酸化炭素,이산화탄소,khí cacbonic,คาร์บอนไดออกไซด์,ثاني أكسيد الكربون,دی‌اکسید کربن,کاربن ڈائی آکسائیڈ,kaboni dioksidi,কার্বন ডাই অক্সাইড,कार्बन डाइऑक्साइड,कार्बन डायऑक्साइड,ਕਾਰਬਨ ਡਾਈਆਕਸਾਈਡ,கார்பன் டை ஆக்சைடு,?
 cascade,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cavern,?,?,?,?,caverna,?,?,?,?,?,?,?,空洞,?,?,?,?,?,?,?,?,?,?,?,?,?
 celandine,чистотел,celidonia,chélidoine,celidônia,celidonia,Schöllkraut,чистотіл,чыстацел,kırlangıçotu,celandine,celandine,白屈菜,クサノオウ,애기똥풀,bạch khuất thái,?,بقلة الخطاطيف,مامیران,?,selandini,সেল্যান্ডিন,सेलैंडिन,?,ਸੈਲੰਡਾਈਨ,?,సెలాండైన్
 chemosynthesis,хемосинтез,quimiosíntesis,chimiosynthèse,quimiossíntese,chemiosintesi,Chemosynthese,хемосинтез,хемасінтэз,kemosentez,kemosintesis,kemosintesis,化能合成,化学合成,?,hóa tổng hợp,การสังเคราะห์ทางเคมี,تخليق كيميائي,شیمیوسنتز,کیمیائی تالیف,?,?,रसायनसंश्लेषण,रसायनसंश्लेषण,ਰਸਾਇਣ ਸੰਸ਼ਲੇਸ਼ਣ,?,రసాయన సంశ్లేషణ
 chive,?,cebollino,ciboulette,cebolinha,cipolletta,Schnittlauch,?,?,?,kucai,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 chloroplast,хлоропласт,cloroplasto,chloroplaste,cloroplasto,cloroplasto,Chloroplast,хлоропласт,хларапласт,kloroplast,kloroplas,?,叶绿体,葉緑体,엽록체,lục lạp,คลอโรพลาสต์,بلاستيدة خضراء,?,کلوروپلاسٹ,kloroplasti,ক্লোরোপ্লাস্ট,हरितलवक,हरितलवक,ਕਲੋਰੋਪਲਾਸਟ,பசுங்கணிகம்,హరితరేణువు
-climatology,климатология,climatología,climatologie,climatologia,climatologia,Klimatologie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 clove,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 coevolution,коэволюция,coevolución,coévolution,coevolução,coevoluzione,Koevolution,коеволюція,каэвалюцыя,?,koevolusi,coevolution,协同进化,共進化,공진화,đồng tiến hóa,วิวัฒนาการร่วม,تطور مشترك,?,مشترکہ ارتقا,mageuko ya pamoja,সহবিবর্তন,सह-विकास,सहउत्क्रांती,ਸਹਿ-ਵਿਕਾਸ,?,సహపరిణామం
 cold snap,похолодание,ola de frío,refroidissement,onda de frio,raffreddamento,Kälteeinbruch,похолодання,пахаладанне,soğuma,pendinginan,paglamig,降温,冷え込み,한파,đợt rét,?,موجة برد,موج سرما,سردی کی لہر,?,শৈত্যপ্রবাহ,शीतलहर,थंडीची लाट,ਸੀਤ ਲਹਿਰ,குளிர் அலை,?
 conservation,природоохрана,conservación,protection de la nature,conservação,?,Naturschutz,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 consumer,консумент,consumidor,consommateur,consumidor,consumatore,Konsument,консумент,кансумент,tüketici,konsumen,konsyumer,消费者,消費者,소비자,sinh vật tiêu thụ,ผู้บริโภค,مستهلك,مصرف‌کننده,صارف,mlaji,খাদক,उपभोक्ता,भक्षक,ਖਪਤਕਾਰ,?,వినియోగదారు
 cordyceps,кордицепс,cordyceps,cordyceps,cordyceps,cordyceps,Raupenpilz,кордицепс,кардыцэпс,kordiseps,cordyceps,cordyceps,虫草,冬虫夏草,동충하초,đông trùng hạ thảo,ถั่งเช่า,كورديسيبس,کوردیسپس,کیڑا جڑی,kordiseps,কর্ডিসেপস,कीड़ा जड़ी,?,ਕੀੜਾ ਜੜੀ,கார்டிசெப்ஸ்,కార్డిసెప్స్
+cornel,кизил,cornejo,cornouiller,corniso,corniolo,Kornelkirsche,дерен,кізіл,kızılcık,?,dogwood,山茱萸,サンシュユ,산수유,sơn thù du,?,قرانيا,زغال‌اخته,ڈاگ ووڈ,mti wa dogwood,ডগউড,डॉगवुड,डॉगवुड,ਡੌਗਵੁੱਡ,டாக்வுட்,డాగ్‌వుడ్
+crocus,крокус,crocus,crocus,croco,croco,Krokus,крокус,крокус,çiğdem,krokus,crocus,番红花,クロッカス,크로커스,?,ดอกโครคัส,زعفران,?,?,krokasi,ক্রোকাস,?,?,?,குரோக்கஸ்,క్రోకస్
 crop failure,неурожай,mala cosecha,mauvaise récolte,quebra de safra,cattivo raccolto,Missernte,неврожай,неўраджай,kötü hasat,gagal panen,?,歉收,?,흉작,mất mùa,พืชผลเสียหาย,فشل المحصول,کم‌محصولی,?,mavuno duni,ফসলহানি,?,नापिकी,?,?,పంట నష్టం
 culling,отстрел,caza selectiva,abattage,abate,abbattimento,Abschuss,відстріл,адстрэл,itlaf,pemusnahan,?,?,駆除,도태,?,?,?,شکار کنترل‌شده,?,upunguzaji wanyama,?,शिकार,शिकार,ਸ਼ਿਕਾਰ,?,ఏరివేత
 cultivar,сорт,variedad,variété,variedade,varietà,Sorte,сорт,гатунак,çeşit,varietas,barayti,品种,品種,품종,?,พันธุ์,صنف,رقم,قسم,aina,জাত,किस्म,वाण,ਕਿਸਮ,ரகம்,రకం
 cumin,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+cypress,кипарис,ciprés,cyprès,cipreste,cipresso,Zypresse,кипарис,кіпарыс,servi,sipres,sipres,柏树,糸杉,사이프러스,cây bách,ต้นไซเปรส,سرو,سرو,سرو,?,?,सरू,?,ਸਰੂ,?,సైప్రస్ చెట్టు
+dahlia,георгин,dalia,dahlia,dália,dalia,Dahlie,жоржина,вяргіня,?,dahlia,dahlia,大丽花,ダリア,달리아,thược dược,รักเร่,داليا,کوکب,ڈالیا,dalia,ডালিয়া,?,डेलिया,?,டேலியா,డాలియా
 deforestation,обезлесение,deforestación,déforestation,desmatamento,deforestazione,Abholzung,знеліснення,абязлесенне,ormansızlaşma,deforestasi,pagkakalbo ng gubat,森林砍伐,?,?,?,การตัดไม้ทำลายป่า,إزالة الغابات,جنگل‌زدایی,جنگلات کی کٹائی,ukataji miti,বন উজাড়,वनों की कटाई,जंगलतोड,ਜੰਗਲਾਂ ਦੀ ਕਟਾਈ,காடழிப்பு,అటవీ నిర్మూలన
 dendrochronology,дендрохронология,dendrocronología,dendrochronologie,dendrocronologia,dendrocronologia,Dendrochronologie,дендрохронологія,дэндрахраналогія,dendrokronoloji,dendrokronologi,dendrochronology,树木年代学,年輪年代学,?,niên đại học vòng cây,การหาอายุจากวงปีไม้,تأريخ شجري,گاه‌شناسی درختی,?,?,?,?,?,?,?,?
 eco-anxiety,экотревожность,ecoansiedad,écoanxiété,ecoansiedade,ecoansia,Klimaangst,екотривожність,экатрывожнасць,eko-kaygı,kecemasan iklim,eco-anxiety,生态焦虑,エコ不安,기후 불안,lo âu sinh thái,?,قلق بيئي,?,ماحولیاتی پریشانی,wasiwasi wa mazingira,পরিবেশ উদ্বেগ,पर्यावरण चिंता,पर्यावरण चिंता,ਵਾਤਾਵਰਣ ਚਿੰਤਾ,?,పర్యావరణ ఆందోళన
@@ -52,109 +54,98 @@ ecological succession,сукцессия,sucesión ecológica,succession écolog
 environmental activism,экоактивизм,activismo ambiental,militantisme écologique,ativismo ambiental,attivismo ambientale,Umweltaktivismus,екоактивізм,экаактывізм,çevre aktivizmi,aktivisme lingkungan,?,环保运动,?,환경 운동,?,?,نشاط بيئي,کنشگری محیط‌زیستی,ماحولیاتی سرگرمی,uanaharakati wa mazingira,পরিবেশ আন্দোলন,पर्यावरण सक्रियता,?,ਵਾਤਾਵਰਣ ਸਰਗਰਮੀ,?,పర్యావరణ ఉద్యమం
 environmental activist,экоактивист,?,?,ecoativista,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 epiphyte,эпифит,epífita,épiphyte,epífita,epifita,Epiphyt,епіфіт,эпіфіт,epifit,epifit,epipita,附生植物,着生植物,?,thực vật biểu sinh,พืชอิงอาศัย,نبات هوائي,?,?,epifiti,পরাশ্রয়ী উদ্ভিদ,अधिपादप,?,ਐਪੀਫਾਈਟ,தொற்றுத்தாவரம்,?
-estuary,эстуарий,estuario,estuaire,estuário,estuario,Ästuar,естуарій,эстуарый,haliç,estuari,?,河口湾,?,?,vùng cửa sông,ชะวากทะเล,خور,خور,کھاڑی,hori,খাঁড়ি,ज्वारनदमुख,खाडी,?,கழிமுகம்,?
 eutrophication,эвтрофикация,eutrofización,eutrophisation,eutrofização,eutrofizzazione,Eutrophierung,евтрофікація,эўтрафікацыя,ötrofikasyon,eutrofikasi,?,富营养化,富栄養化,부영양화,phú dưỡng,ยูโทรฟิเคชัน,?,پرغذایی,یوٹروفیکیشن,eutrofikesheni,ইউট্রোফিকেশন,सुपोषण,सुपोषण,?,மிகையூட்டம்,?
 extremophile,экстремофил,extremófilo,extrêmophile,extremófilo,estremofilo,Extremophil,екстремофіл,экстрэмафіл,ekstremofil,ekstremofil,extremophile,嗜极生物,?,?,sinh vật ưa cực,?,محب الظروف القاسية,اکستریموفیل,ایکسٹریموفائل,?,এক্সট্রিমোফাইল,एक्सट्रीमोफाइल,एक्स्ट्रीमोफाइल,ਐਕਸਟ੍ਰੀਮੋਫਾਈਲ,?,ఎక్స్‌ట్రీమోఫైల్
 fertilization,оплодотворение,fecundación,fécondation,fecundação,fecondazione,Befruchtung,запліднення,апладненне,döllenme,pembuahan,pertilisasyon,受精,受精,수정,thụ tinh,การปฏิสนธิ,إخصاب,لقاح,بارآوری,urutubishaji,নিষেক,निषेचन,फलन,ਨਿਸ਼ੇਚਨ,கருவுறுதல்,ఫలదీకరణం
-fodder,?,forraje,fourrage,forragem,foraggio,Futter,?,?,?,?,?,?,?,?,?,?,علف,?,?,?,?,?,?,?,?,?
-foliage,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-forestry,лесоводство,silvicultura,sylviculture,silvicultura,silvicoltura,Forstwirtschaft,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-fuchsia,фуксия,fucsia,fuchsia,fúcsia,fucsia,Fuchsie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+fodder,?,forraje,fourrage,forragem,foraggio,Futter,?,?,yem,?,?,?,?,?,?,?,علف,?,?,?,?,?,?,?,?,?
+foliage,листва,follaje,feuillage,folhagem,fogliame,Laub,листя,лістота,yapraklar,dedaunan,?,叶子,木の葉,잎,tán lá,ใบ,أوراق الشجر,شاخ و برگ,پتی,majani,পাতা,पत्ता,दल,ਪੱਤੇ,இலை,ఆకు
+fuchsia,фуксия,fucsia,fuchsia,fúcsia,fucsia,Fuchsie,?,фуксія,?,?,?,倒挂金钟,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 gale,?,ventolera,?,ventania,bufera,?,?,?,?,?,?,强风,強風,강풍,?,?,?,?,?,?,?,?,?,?,?,?
-gallstone,?,?,?,?,?,Gallenstein,?,?,?,?,?,胆石,胆石,?,sỏi mật,?,?,?,?,?,?,?,?,?,?,?
+gallstone,желчный камень,?,calcul biliaire,?,?,Gallenstein,?,?,?,?,?,胆石,胆石,?,sỏi mật,?,?,?,?,?,?,?,?,?,?,?
 gene pool,генофонд,acervo genético,patrimoine génétique,patrimônio genético,pool genico,Genpool,генофонд,генафонд,gen havuzu,kumpulan gen,gene pool,基因库,遺伝子プール,?,vốn gen,?,مستودع جيني,خزانه ژنی,جینیاتی ذخیرہ,?,জিন ভাণ্ডার,जीन पूल,जनुकसंच,ਜੀਨ ਪੂਲ,மரபணுத் தொகுப்பு,జన్యు నిధి
 geoengineering,геоинженерия,geoingeniería,géo-ingénierie,geoengenharia,geoingegneria,Geoengineering,геоінженерія,геаінжынерыя,jeomühendislik,rekayasa iklim,geoengineering,地球工程,ジオエンジニアリング,?,kỹ thuật địa cầu,วิศวกรรมภูมิอากาศ,?,زمین‌مهندسی,?,?,ভূপ্রকৌশল,भू-अभियांत्रिकी,भू-अभियांत्रिकी,ਭੂ-ਇੰਜੀਨੀਅਰਿੰਗ,புவிப்பொறியியல்,భూ ఇంజనీరింగ్
 glaciation,оледенение,glaciación,glaciation,glaciação,glaciazione,Vereisung,зледеніння,зледзяненне,buzullaşma,glasiasi,?,冰川作用,氷河作用,빙하 작용,băng hà hóa,การเกิดธารน้ำแข็ง,تجلد,یخبندان,برفانی دور,enzi ya barafu,?,हिमनदन,?,?,?,?
-graphite,графит,grafito,graphite,grafite,grafite,Graphit,графіт,графіт,grafit,grafit,grapito,石墨,黒鉛,흑연,than chì,แกรไฟต์,غرافيت,گرافیت,گریفائٹ,grafiti,গ্রাফাইট,ग्रेफाइट,ग्रॅफाइट,ਗ੍ਰੇਫਾਈਟ,காரீயம்,గ్రాఫైట్
 greenwashing,гринвошинг,greenwashing,greenwashing,greenwashing,greenwashing,Greenwashing,грінвошинг,грынвошынг,yeşil aklama,greenwashing,greenwashing,漂绿,グリーンウォッシュ,그린워싱,tẩy xanh,?,غسيل أخضر,سبزشویی,گرین واشنگ,uongo wa kijani,গ্রিনওয়াশিং,ग्रीनवॉशिंग,ग्रीनवॉशिंग,ਗ੍ਰੀਨਵਾਸ਼ਿੰਗ,?,?
-gully,?,barranco,?,?,canale,?,?,?,?,?,?,?,ガリ,?,?,?,?,?,?,wadi,?,?,?,?,?,?
-heather,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+hawthorn,боярышник,espino,aubépine,espinheiro,biancospino,Weißdorn,глід,глог,alıç,hawthorn,hawthorn,山楂,サンザシ,산사나무,sơn tra,?,زعرور,زالزالک,ہاتھورن,hawthorn,হথর্ন,हॉथॉर्न,हॉथॉर्न,ਹਾਥੌਰਨ,ஹாதார்ன்,హాథార్న్
+heather,вереск,brezo,bruyère,urze,erica,Heidekraut,верес,верас,funda,heather,heather,?,ヒース,헤더,?,?,خلنج,خلنگ,ہیدر,?,হিদার,हीदर,हीदर,ਹੀਦਰ,ஹீதர்,?
 heliotropism,гелиотропизм,heliotropismo,héliotropisme,heliotropismo,eliotropismo,Heliotropismus,геліотропізм,геліятрапізм,heliotropizm,heliotropisme,heliotropism,?,向日性,향일성,?,การหันตามดวงอาทิตย์,انتحاء شمسي,آفتاب‌گرایی,?,kufuata jua,?,सूर्यानुवर्तन,सूर्यानुवर्तन,?,சூரியநாட்டம்,సూర్యానువర్తనం
 hemlock,болиголов,cicuta,ciguë,cicuta,cicuta,Schierling,болиголов,балігалоў,baldıran,?,hemlock,毒芹,ドクニンジン,?,?,เฮมล็อก,شوكران,شوکران,شوکران,hemloki,হেমলক,हेमलॉक,हेमलॉक,ਹੈਮਲੌਕ,ஹெம்லாக்,హెమ్లాక్
 heterotroph,гетеротроф,heterótrofo,hétérotrophe,heterótrofo,eterotrofo,Heterotroph,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+hogweed,борщевик,perejil gigante,berce,branca-ursina,panace,Bärenklau,борщівник,баршчэўнік,?,hogweed,hogweed,?,ハナウド,어수리,?,?,هرقلية,گلپر,ہاگ ویڈ,?,?,हॉगवीड,हॉगवीड,ਹੌਗਵੀਡ,ஹாக்வீட்,హాగ్వీడ్
+hornbeam,граб,carpe,charme,carpino,carpino,Hainbuche,граб,граб,gürgen,?,hornbeam,鹅耳枥,シデ,서어나무,?,ต้นฮอร์นบีม,?,ممرز,ہارن بیم,?,হর্নবিম,हॉर्नबीम,हॉर्नबीम,?,ஹார்ன்பீம் மரம்,హార్న్‌బీమ్ చెట్టు
 hothouse,?,?,?,?,?,?,?,аранжарэя,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 humus,гумус,humus,humus,húmus,humus,Humus,гумус,гумус,humus,humus,humus,腐殖质,腐植,부식토,mùn,ฮิวมัส,دبال,گیاخاک,ہیومس,mboji,হিউমাস,ह्यूमस,ह्युमस,ਹਿਊਮਸ,மட்கு,హ్యూమస్
-icefall,ледопад,cascada de hielo,cascade de glace,cascata de gelo,seraccata,Eisbruch,льодоспад,?,buz şelalesi,air terjun es,icefall,冰瀑,アイスフォール,?,thác băng,น้ำตกน้ำแข็ง,شلال جليدي,آبشار یخی,برفانی آبشار,maporomoko ya barafu,বরফপ্রপাত,हिमप्रपात,हिमप्रपात,ਬਰਫ਼ ਝਰਨਾ,?,మంచు జలపాతం
+icefall,ледопад,cascada de hielo,cascade de glace,cascata de gelo,seraccata,Eisbruch,льодоспад,ледаспад,buz şelalesi,air terjun es,icefall,冰瀑,アイスフォール,?,thác băng,น้ำตกน้ำแข็ง,شلال جليدي,آبشار یخی,برفانی آبشار,maporomoko ya barafu,বরফপ্রপাত,हिमप्रपात,हिमप्रपात,ਬਰਫ਼ ਝਰਨਾ,?,మంచు జలపాతం
 imprinting,импринтинг,impronta,empreinte,imprinting,imprinting,Prägung,імпринтинг,імпрынтынг,damgalanma,imprinting,imprinting,印随,刷り込み,각인,?,การฝังใจ,بصم,نقش‌پذیری,نقش پذیری,?,?,?,?,ਇੰਪ੍ਰਿੰਟਿੰਗ,?,?
 incline,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 interglacial,межледниковье,interglaciar,interglaciaire,interglacial,interglaciale,Warmzeit,?,міжледавікоўе,?,?,interglacial,间冰期,間氷期,간빙기,thời kỳ gian băng,ยุคระหว่างธารน้ำแข็ง,فترة بين جليدية,?,بین برفانی دور,kipindi kati ya barafu,আন্তঃহিমযুগ,अंतर्हिमनद काल,आंतरहिमयुग,ਅੰਤਰ-ਹਿਮਯੁੱਗ,?,?
 karst,карст,karst,karst,carste,carsismo,Karst,карст,карст,karst,karst,karst,喀斯特,カルスト,카르스트,karst,?,كارست,کارست,کارسٹ,?,কার্স্ট,कार्स्ट,कार्स्ट,ਕਾਰਸਟ,கார்ஸ்ட்,కార్స్ట్
 land reclamation,рекультивация,recuperación ambiental,réhabilitation,recuperação ambiental,bonifica,Rekultivierung,рекультивація,рэкультывацыя,arazi ıslahı,reklamasi,reklamasyon,土地复垦,土地再生,토지 복원,cải tạo đất,การฟื้นฟูที่ดิน,استصلاح الأراضي,احیای زمین,زمین کی بحالی,urejeshaji ardhi,ভূমি পুনরুদ্ধার,भूमि सुधार,भूसुधार,ਭੂਮੀ ਸੁਧਾਰ,நில மீட்பு,?
-layer,пласт,estrato,couche,camada,strato,Schicht,пласт,пласт,katman,lapisan,patong,?,地層,지층,địa tầng,ชั้นหิน,طبقة,لایه,?,tabaka,স্তর,परत,थर,ਪਰਤ,அடுக்கு,పొర
-leek,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+layer,пласт,estrato,couche,camada,strato,Schicht,пласт,пласт,katman,lapisan,patong,?,地層,지층,địa tầng,ชั้นหิน,طبقة,لایه,پرت,tabaka,স্তর,परत,थर,ਪਰਤ,அடுக்கு,పొర
+loam,суглинок,tierra franca,terreau,solo franco,terreno franco,Lehm,суглинок,суглінак,?,?,loam,壤土,ローム,양토,đất thịt,ดินร่วน,?,خاک لومی,میرا مٹی,?,দোআঁশ মাটি,?,पोयटा,ਮੈਰਾ,கலப்பு மண்,?
 mandarin,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-marlin,марлин,marlín,marlin,marlim,marlin,Marlin,марлін,марлін,marlin,?,malasugi,枪鱼,カジキ,청새치,cá cờ,ปลากระโทงแทง,مرلين,نیزه‌ماهی,مارلن,nduaro,মার্লিন,मार्लिन,मार्लिन,ਮਾਰਲਿਨ,?,మార్లిన్ చేప
 meander,меандр,meandro,méandre,meandro,meandro,Mäander,меандр,меандр,menderes,meander,meander,河曲,蛇行,곡류,khúc uốn sông,ทางน้ำโค้งตวัด,تعرج,پیچان‌رود,?,mzingo wa mto,সর্পিল বাঁক,विसर्प,नागमोडी वळण,?,ஆற்று நெளிவு,?
 megafauna,мегафауна,megafauna,mégafaune,megafauna,megafauna,Megafauna,мегафауна,?,megafauna,megafauna,megafauna,巨型动物,?,?,?,?,حيوانات ضخمة,کلان‌جانوران,دیو قامت جانور,wanyama wakubwa,বৃহৎ প্রাণীকুল,मेगाफ़ौना,महाप्राणी,?,?,?
-meteorology,метеорология,meteorología,météorologie,meteorologia,meteorologia,Meteorologie,метеорологія,метэаралогія,meteoroloji,meteorologi,meteorolohiya,气象学,気象学,기상학,khí tượng học,อุตุนิยมวิทยา,أرصاد جوية,هواشناسی,موسمیات,elimu ya hali ya hewa,?,मौसम विज्ञान,हवामानशास्त्र,ਮੌਸਮ ਵਿਗਿਆਨ,வானிலையியல்,వాతావరణ శాస్త్రం
 microbiome,микробиом,microbioma,microbiome,microbioma,microbioma,Mikrobiom,мікробіом,мікрабіём,mikrobiyom,mikrobioma,microbiome,微生物组,マイクロバイオーム,마이크로바이옴,hệ vi sinh vật,ไมโครไบโอม,ميكروبيوم,میکروبیوم,?,mikrobiomu,মাইক্রোবায়োম,माइक्रोबायोम,मायक्रोबायोम,ਮਾਈਕ੍ਰੋਬਾਇਓਮ,?,?
-molehill,?,?,taupinière,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+milfoil,тысячелистник,milenrama,achillée,mil-folhas,millefoglie,Schafgarbe,деревій,крываўнік,civanperçemi,?,yarrow,蓍草,ノコギリソウ,톱풀,cỏ thi,ยาร์โรว์,?,بومادران,?,?,ইয়ারো,यारो,यारो,ਯਾਰੋ,யாரோ செடி,యారో మొక్క
 monoculture,монокультура,monocultivo,monoculture,monocultura,monocoltura,Monokultur,монокультура,монакультура,monokültür,monokultur,?,?,モノカルチャー,?,độc canh,?,زراعة أحادية,تک‌کشتی,?,kilimo cha zao moja,একফসলি চাষ,एकल कृषि,एकपीक पद्धती,?,ஒற்றைப்பயிர்,ఏకపంట
-moor,мавр,páramo,lande,charneca,landa,Moor,?,?,?,?,?,?,?,?,?,?,سبخة,?,?,?,?,?,?,?,?,?
+moor,мавр,páramo,lande,charneca,landa,Moor,?,маўр,kır,?,?,摩尔人,?,?,?,?,سبخة,?,?,?,?,?,?,?,?,?
 moraine,морена,morrena,moraine,moraina,morena,Moräne,морена,марэна,moren,?,moraine,冰碛,モレーン,빙퇴석,băng tích,?,ركام جليدي,یخرفت,برفانی ملبہ,?,গ্রাবরেখা,हिमोढ़,हिमोढ,ਮੋਰੇਨ,?,?
-mowing,покос,siega,?,ceifa,sfalcio,Mahd,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+mowing,покос,siega,fauchage,ceifa,sfalcio,Mahd,?,пакос,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 mutualism,мутуализм,mutualismo,mutualisme,mutualismo,mutualismo,Mutualismus,мутуалізм,мутуалізм,mutualizm,mutualisme,mutualism,互利共生,相利共生,?,hỗ sinh,ภาวะพึ่งพากัน,?,همیاری,امداد باہمی,kunufaishana,?,सहोपकारिता,?,?,?,పరస్పర సహజీవనం
-mycelium,мицелий,micelio,mycélium,micélio,micelio,Myzel,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+mycelium,мицелий,micelio,mycélium,micélio,micelio,Myzel,?,міцэлій,?,?,?,菌丝,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 myrtle,?,?,myrte,mirto,mirto,?,?,?,?,?,?,?,?,?,?,?,?,?,منہدی,?,মেহেদি,मेंहदी,मेंदी,ਮਹਿੰਦੀ,மருதாணி,గోరింట
-natural science,естествознание,ciencias naturales,sciences naturelles,ciências naturais,scienze naturali,Naturkunde,природознавство,прыродазнаўства,doğa bilimi,ilmu pengetahuan alam,agham pangkalikasan,自然科学,自然科学,?,khoa học tự nhiên,วิทยาศาสตร์ธรรมชาติ,علوم طبيعية,علوم طبیعی,?,sayansi asilia,প্রকৃতিবিজ্ঞান,प्रकृति विज्ञान,निसर्गविज्ञान,ਕੁਦਰਤੀ ਵਿਗਿਆਨ,இயற்கை அறிவியல்,ప్రకృతి శాస్త్రం
 Neanderthal,неандерталец,neandertal,Néandertalien,neandertal,neandertaliano,Neandertaler,неандерталець,неандэрталец,Neandertal,?,Neanderthal,尼安德特人,ネアンデルタール人,네안데르탈인,người Neanderthal,มนุษย์นีแอนเดอร์ทัล,إنسان نياندرتال,نئاندرتال,?,?,নিয়ান্ডারথাল,निएंडरथल,निअँडरथल,?,?,?
 nitrogen fixation,азотфиксация,fijación de nitrógeno,fixation de l'azote,fixação de nitrogênio,azotofissazione,Stickstofffixierung,азотфіксація,азотфіксацыя,azot bağlama,fiksasi nitrogen,nitrogen fixation,固氮,窒素固定,?,cố định đạm,การตรึงไนโตรเจน,تثبيت النيتروجين,تثبیت نیتروژن,?,ufungaji wa naitrojeni,নাইট্রোজেন সংবন্ধন,नाइट्रोजन स्थिरीकरण,नायट्रोजन स्थिरीकरण,ਨਾਈਟ੍ਰੋਜਨ ਸਥਿਰੀਕਰਨ,?,నత్రజని స్థాపన
 noosphere,ноосфера,noosfera,noosphère,noosfera,noosfera,Noosphäre,ноосфера,наасфера,noosfer,noosfer,noosphere,智慧圈,?,정신권,trí quyển,นูสเฟียร์,نوسفير,نوسفر,نوسفیئر,noosfia,নুস্ফিয়ার,?,?,ਨੂਸਫ਼ੀਅਰ,அறிவுக்கோளம்,జ్ఞానావరణం
-oceanography,океанология,oceanografía,océanographie,oceanografia,oceanografia,Ozeanografie,океанологія,акіяналогія,oşinografi,oseanografi,oseanograpiya,海洋学,海洋学,해양학,hải dương học,สมุทรศาสตร์,علم المحيطات,اقیانوس‌شناسی,بحریات,elimu ya bahari,সমুদ্রবিজ্ঞান,समुद्र विज्ञान,समुद्रशास्त्र,ਸਮੁੰਦਰ ਵਿਗਿਆਨ,கடலியல்,సముద్ర శాస్త్రం
-osmosis,осмос,ósmosis,osmose,osmose,osmosi,Osmose,осмос,осмас,osmoz,osmosis,osmosis,渗透,浸透,삼투,thẩm thấu,ออสโมซิส,تناضح,اسمز,اوسموسس,osmosisi,অভিস্রবণ,परासरण,परासरण,ਪਰਾਸਰਣ,?,ద్రవాభిసరణ
 overfishing,перелов,sobrepesca,surpêche,sobrepesca,sovrapesca,Überfischung,перелов,пералоў,aşırı avlanma,penangkapan ikan berlebih,overfishing,过度捕捞,乱獲,남획,đánh bắt quá mức,การจับปลามากเกินไป,?,صید بی‌رویه,حد سے زیادہ ماہی گیری,uvuvi kupita kiasi,অতিরিক্ত মাছ ধরা,?,अतिमासेमारी,ਵੱਧ ਮੱਛੀ ਫੜਨਾ,?,?
 overgrazing,перевыпас,sobrepastoreo,surpâturage,sobrepastoreio,sovrapascolo,Überweidung,перевипас,перавыпас,aşırı otlatma,penggembalaan berlebih,overgrazing,过度放牧,過放牧,과방목,chăn thả quá mức,การเลี้ยงสัตว์มากเกินไป,رعي جائر,چرای بی‌رویه,حد سے زیادہ چرائی,malisho kupita kiasi,অতিচারণ,अतिचारण,अतिचराई,ਵੱਧ ਚਰਾਈ,?,?
-ozone layer,озоносфера,capa de ozono,couche d'ozone,camada de ozônio,strato di ozono,Ozonschicht,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+ozone layer,озоносфера,capa de ozono,couche d'ozone,camada de ozônio,strato di ozono,Ozonschicht,?,?,?,?,?,臭氧层,オゾン層,?,?,?,طبقة الأوزون,?,?,?,?,?,?,?,?,?
 paddock,?,dehesa,paddock,?,?,Koppel,?,?,?,?,?,?,パドック,?,?,?,?,?,?,?,?,?,?,?,?,?
 paleoclimate,палеоклимат,paleoclima,paléoclimat,paleoclima,paleoclima,Paläoklima,палеоклімат,палеаклімат,paleoiklim,?,paleoklima,古气候,古気候,고기후,cổ khí hậu,?,مناخ قديم,?,قدیم آب و ہوا,tabianchi ya kale,প্রাচীন জলবায়ু,पुराजलवायु,पुराहवामान,ਪੁਰਾਤਨ ਜਲਵਾਯੂ,தொல்காலநிலை,?
 parthenogenesis,партеногенез,partenogénesis,parthénogenèse,partenogênese,partenogenesi,Jungfernzeugung,партеногенез,партэнагенез,partenogenez,partenogenesis,partenohenesis,孤雌生殖,単為生殖,처녀생식,trinh sản,พาร์ทีโนเจเนซิส,توالد عذري,بکرزایی,?,?,অপুংজনি,अनिषेकजनन,अनिषेकजनन,?,கன்னிப்பிறப்பு,?
 peat bog,торфяник,turbera,tourbière,turfeira,torbiera,Torfmoor,торфовище,тарфянік,turbalık,lahan gambut,?,?,泥炭地,이탄지,đầm lầy than bùn,?,مستنقع خث,تورب‌زار,?,?,পিট জলাভূমি,पीट दलदल,पीट दलदल,ਪੀਟ ਦਲਦਲ,?,పీట్ చిత్తడి
-periwinkle,барвинок,?,pervenche,pervinca,pervinca,Immergrün,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+periwinkle,барвинок,?,pervenche,pervinca,pervinca,Immergrün,?,барвенак,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 permaculture,пермакультура,permacultura,permaculture,permacultura,permacultura,Permakultur,пермакультура,пермакультура,permakültür,permakultur,permakultura,永续农业,パーマカルチャー,퍼머컬처,?,เพอร์มาคัลเจอร์,زراعة مستدامة,پرماکالچر,پرماکلچر,?,পারমাকালচার,पर्माकल्चर,पर्माकल्चर,ਪਰਮਾਕਲਚਰ,பெர்மாகல்ச்சர்,?
-phytoncide,фитонцид,fitoncida,phytoncide,fitoncida,fitoncida,Phytonzid,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+petunia,петуния,petunia,pétunia,petúnia,petunia,Petunie,петунія,петунія,petunya,petunia,petunia,矮牵牛,ペチュニア,?,dạ yến thảo,พิทูเนีย,بتونيا,اطلسی,پیٹونیا,petunia,পেটুনিয়া,पेटूनिया,पेटुनिया,?,பெட்டூனியா,పెటూనియా
+phytoncide,фитонцид,fitoncida,phytoncide,fitoncida,fitoncida,Phytonzid,?,фітанцыд,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 phytoplankton,фитопланктон,fitoplancton,phytoplancton,fitoplâncton,fitoplancton,Phytoplankton,фітопланктон,фітапланктон,fitoplankton,fitoplankton,?,浮游植物,植物プランクトン,식물성 플랑크톤,thực vật phù du,แพลงก์ตอนพืช,عوالق نباتية,فیتوپلانکتون,فائٹوپلانکٹن,fitoplanktoni,?,पादपप्लवक,वनस्पती प्लवक,ਫਾਈਟੋਪਲੈਂਕਟਨ,?,?
-plough,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 predation,хищничество,depredación,prédation,predação,predazione,Prädation,хижацтво,драпежніцтва,?,predasi,predasyon,捕食,捕食,포식,săn mồi,การล่าเหยื่อ,افتراس,شکارگری,?,uwindaji,শিকারবৃত্তি,परभक्षण,?,ਸ਼ਿਕਾਰਖੋਰੀ,?,?
-prickle,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 producer,продуцент,productor,producteur,produtor,produttore,Produzent,продуцент,прадуцэнт,üretici,produsen,prodyuser,生产者,生産者,생산자,sinh vật sản xuất,ผู้ผลิต,منتج,تولیدکننده,پیداکار,mzalishaji,উৎপাদক,उत्पादक,उत्पादक,ਉਤਪਾਦਕ,உற்பத்தியாளர்,?
-recycling,рециклинг,reciclaje,recyclage,reciclagem,riciclaggio,Recycling,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-refraction,рефракция,refracción,réfraction,refração,rifrazione,Lichtbrechung,рефракція,рэфракцыя,kırılma,?,repraksiyon,折射,屈折,굴절,khúc xạ,การหักเห,انكسار,شکست نور,انعطاف,mpindo wa mwanga,প্রতিসরণ,अपवर्तन,अपवर्तन,ਅਪਵਰਤਨ,ஒளிவிலகல்,వక్రీభవనం
+recycling,рециклинг,reciclaje,recyclage,reciclagem,riciclaggio,Recycling,?,?,geri dönüşüm,?,?,?,再利用,?,?,?,?,بازیافت,?,?,?,?,?,?,?,?
 reintroduction,реинтродукция,reintroducción,réintroduction,reintrodução,reintroduzione,Wiederansiedlung,реінтродукція,рэінтрадукцыя,?,reintroduksi,reintroduction,?,?,재도입,?,การปล่อยคืนสู่ธรรมชาติ,إعادة توطين,?,دوبارہ آبادکاری,?,পুনঃপ্রবর্তন,पुनर्स्थापन,?,ਮੁੜ ਵਸੇਬਾ,?,పునఃప్రవేశం
-rubber,каучук,caucho,caoutchouc,borracha,caucciù,Kautschuk,каучук,каўчук,kauçuk,karet alam,goma,橡胶,天然ゴム,천연고무,?,ยางธรรมชาติ,مطاط طبيعي,کائوچو,قدرتی ربڑ,mpira asilia,প্রাকৃতিক রাবার,रबड़,रबर,?,இயற்கை ரப்பர்,సహజ రబ్బరు
+rhododendron,рододендрон,rododendro,rhododendron,rododendro,rododendro,Rhododendron,рододендрон,рададэндран,rododendron,rododendron,rhododendron,杜鹃花,シャクナゲ,?,đỗ quyên,กุหลาบพันปี,رودودندرون,رودودندرون,برانس,rododendroni,রডোডেনড্রন,?,?,?,ரோடோடென்ட்ரான்,రోడోడెండ్రాన్
+rubber,каучук,caucho,caoutchouc,borracha,caucciù,Kautschuk,каучук,каўчук,kauçuk,karet alam,goma,橡胶,天然ゴム,천연고무,cao su,ยางธรรมชาติ,مطاط طبيعي,کائوچو,قدرتی ربڑ,mpira asilia,প্রাকৃতিক রাবার,रबड़,रबर,?,இயற்கை ரப்பர்,సహజ రబ్బరు
 rue,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 rut,гон,celo,rut,cio,calore,Brunft,гін,гон,?,musim kawin,?,发情期,発情期,발정기,mùa động dục,?,موسم التزاوج,فصل جفت‌گیری,?,msimu wa kupandana,?,मदकाल,माजाचा काळ,?,?,?
-sandbar,?,restinga,?,?,tombolo,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-sedimentation,осадконакопление,sedimentación,sédimentation,sedimentação,sedimentazione,Sedimentation,?,асадканакапленне,?,sedimentasi,sedimentasyon,沉积,堆積,퇴적,trầm tích,การตกตะกอน,ترسيب,رسوب‌گذاری,ترسیب,?,?,अवसादन,अवसादन,ਤਲਛਟੀਕਰਨ,?,అవక్షేపణ
-self-regulation,саморегуляция,autorregulación,autorégulation,autorregulação,autoregolazione,Selbstregulation,саморегуляція,?,öz düzenleme,?,self-regulation,自我调节,自己調節,?,tự điều chỉnh,การควบคุมตนเอง,تنظيم ذاتي,خودتنظیمی,خود ضابطگی,kujidhibiti,স্বনিয়ন্ত্রণ,स्व-नियमन,स्वनियमन,ਸਵੈ-ਨਿਯਮਨ,?,స్వీయ నియంత్రణ
-shamrock,трилистник,trébol,trèfle,trevo,trifoglio,Kleeblatt,трилисник,трыліснік,?,?,shamrock,?,?,토끼풀,?,ใบโคลเวอร์,?,?,?,shamroki,শামরক,शैमरॉक,?,ਸ਼ੈਮਰੌਕ,முச்சிற்றிலை,?
+saxaul,саксаул,saxaul,saxaoul,saxaul,saxaul,Saxaul,саксаул,саксаул,saksavul,saksaul,saxaul,梭梭,サクサウール,삭사울,cây saxaul,?,غضا,تاغ,سیکسال,saksauli,স্যাক্সল,सैक्सौल,?,ਸੈਕਸੌਲ,சாக்சால்,?
+sedimentation,осадконакопление,sedimentación,sédimentation,sedimentação,sedimentazione,Sedimentation,?,асадканакапленне,sedimantasyon,sedimentasi,sedimentasyon,沉积,堆積,퇴적,trầm tích,การตกตะกอน,ترسيب,رسوب‌گذاری,ترسیب,?,?,अवसादन,अवसादन,ਤਲਛਟੀਕਰਨ,?,అవక్షేపణ
+shamrock,трилистник,trébol,trèfle,trevo,trifoglio,Kleeblatt,трилисник,трыліснік,yonca,semanggi,shamrock,三叶草,クローバー,토끼풀,cỏ ba lá,ใบโคลเวอร์,نبات النفل,برگ شبدر,-,shamroki,শামরক,शैमरॉक,?,ਸ਼ੈਮਰੌਕ,முச்சிற்றிலை,?
 shearing,?,?,tonte,?,tosatura,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-sheepfold,овчарня,aprisco,bergerie,?,ovile,Schafstall,?,?,?,?,?,羊圈,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-sinkhole,?,dolina,doline,?,inghiottitoio,?,?,?,?,?,?,天坑,?,?,?,หลุมยุบ,?,?,?,?,?,?,?,?,?,?
+sheepfold,овчарня,aprisco,bergerie,?,ovile,Schafstall,?,аўчарня,?,?,?,羊圈,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 sleet,?,aguanieve,grésil,?,nevischio,Schneeregen,?,?,?,?,?,冻雨,霙,진눈깨비,?,?,?,برف‌باران,?,?,?,?,?,?,?,?
 slime mold,слизевик,moho mucilaginoso,myxomycète,mixomiceto,mixomicete,Schleimpilz,слизовик,слізевік,cıvık mantar,jamur lendir,slime mold,黏菌,粘菌,점균,nấm nhầy,ราเมือก,عفن غروي,کپک لجنی,لیس دار پھپھوندی,kuvu ute,স্লাইম মোল্ড,?,?,ਸਲਾਈਮ ਮੋਲਡ,?,?
 snapdragon,?,?,?,?,?,?,?,?,aslanağzı,?,?,金鱼草,金魚草,?,?,?,?,?,?,?,?,?,?,?,?,?
-soil science,почвоведение,edafología,pédologie,pedologia,pedologia,Bodenkunde,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+soil science,почвоведение,edafología,pédologie,pedologia,pedologia,Bodenkunde,?,глебазнаўства,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 solar power,гелиоэнергетика,energía solar,énergie solaire,energia solar,energia solare,Solarenergie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-sowing,посевная,siembra,semailles,semeadura,semina,Aussaat,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+sowing,посевная,siembra,semailles,semeadura,semina,Aussaat,?,сяўба,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 speciation,видообразование,especiación,spéciation,especiação,speciazione,Artbildung,видоутворення,відаўтварэнне,türleşme,spesiasi,speciation,物种形成,種分化,?,hình thành loài,การเกิดสปีชีส์ใหม่,انتواع,گونه‌زایی,نوع سازی,uundaji wa spishi,প্রজাতিকরণ,?,?,ਪ੍ਰਜਾਤੀ ਨਿਰਮਾਣ,?,?
 stomata,устьица,estomas,stomates,estômatos,stomi,Spaltöffnungen,продихи,вусцейкі,?,stomata,stomata,气孔,気孔,기공,khí khổng,ปากใบ,ثغور,روزنه,مسام,stomata,পত্ররন্ধ্র,रंध्र,?,ਰੰਧਰ,இலைத்துளைகள்,?
-summit,верхушка,cima,sommet,cima,colmo,Gipfel,?,?,?,?,?,顶峰,山頂,?,?,?,?,?,?,?,?,?,?,?,?,?
+summit,верхушка,cima,sommet,cima,colmo,Gipfel,верхівка,верхавіна,zirve,?,?,顶峰,山頂,꼭대기,?,?,?,?,?,?,?,?,?,?,உச்சி,?
 supercell,суперячейка,supercélula,supercellule,supercélula,supercella,Superzelle,суперкомірка,суперячэйка,süper hücre,supersel,supercell,超级单体,スーパーセル,슈퍼셀,?,ซูเปอร์เซลล์,خلية عملاقة,ابرسلول,سپر سیل,?,সুপারসেল,सुपरसेल,सुपरसेल,ਸੁਪਰਸੈੱਲ,சூப்பர்செல்,?
 supermoon,суперлуние,superluna,super-lune,superlua,superluna,Supermond,супермісяць,суперпоўня,süper ay,supermoon,supermoon,超级月亮,スーパームーン,슈퍼문,siêu trăng,ซูเปอร์มูน,قمر عملاق,ابرماه,سپر مون,mwezi mkubwa,সুপারমুন,सुपरमून,सुपरमून,ਸੁਪਰਮੂਨ,?,సూపర్ మూన్
 superorganism,суперорганизм,superorganismo,superorganisme,superorganismo,superorganismo,Superorganismus,суперорганізм,суперарганізм,süperorganizma,superorganisme,superorganismo,超个体,超個体,?,?,ซูเปอร์ออร์แกนิซึม,كائن فائق,?,سپر آرگنزم,kiumbe kikuu,সুপারঅর্গানিজম,महाजीव,महाजीव,ਮਹਾਂਜੀਵ,?,?
 supervolcano,супервулкан,supervolcán,supervolcan,supervulcão,supervulcano,Supervulkan,супервулкан,супервулкан,süpervolkan,supervulkan,?,超级火山,超巨大火山,초화산,siêu núi lửa,?,بركان هائل,ابرآتشفشان,سپر آتش فشاں,volkano kubwa,সুপার আগ্নেয়গিরি,?,महाज्वालामुखी,?,பெரும் எரிமலை,?
-tableland,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 taxonomy,таксономия,taxonomía,taxonomie,taxonomia,tassonomia,Taxonomie,таксономія,таксаномія,taksonomi,taksonomi,taksonomiya,分类学,分類学,분류학,phân loại học,อนุกรมวิธาน,تصنيف,رده‌بندی,درجہ بندی,taksonomia,?,वर्गिकी,वर्गीकरणशास्त्र,ਵਰਗੀਕਰਨ ਵਿਗਿਆਨ,வகைப்பாட்டியல்,వర్గీకరణ శాస్త్రం
 thermoregulation,терморегуляция,termorregulación,thermorégulation,termorregulação,termoregolazione,Thermoregulation,терморегуляція,тэрмарэгуляцыя,?,termoregulasi,thermoregulation,体温调节,体温調節,?,điều hòa thân nhiệt,การควบคุมอุณหภูมิร่างกาย,تنظيم حراري,تنظیم دما,?,udhibiti wa joto,?,ताप नियमन,तापनियमन,?,வெப்ப ஒழுங்குபாடு,ఉష్ణ నియంత్రణ
 threshing,?,?,?,?,?,?,молотьба,?,?,?,?,打谷,脱穀,?,?,?,دراس,?,?,?,ঝাড়াই,गाहाई,झोडपणी,ਗਹਾਈ,புடைத்தல்,?
+thuja,туя,tuya,thuya,tuia,tuia,Lebensbaum,туя,туя,mazı,?,thuja,崖柏,ニオイヒバ,측백나무,trắc bách diệp,สนหางสิงห์,?,?,مور پنکھ,?,?,मोरपंखी,मोरपंखी,ਮੋਰਪੰਖੀ,?,?
 topiary,топиарий,topiaria,topiaire,topiaria,arte topiaria,Formschnitt,топіарій,тапіярый,topiari,topiari,topiary,绿雕,トピアリー,토피어리,cây tạo hình,?,?,?,شجر تراشی,?,?,टोपियरी,टोपियरी,ਟੋਪੀਅਰੀ,டோபியரி,?
 transpiration,транспирация,transpiración,transpiration,transpiração,traspirazione,Transpiration,транспірація,транспірацыя,terleme,transpirasi,transpirasyon,蒸腾作用,蒸散,증산 작용,thoát hơi nước,การคายน้ำ,نتح,تعرق,?,?,প্রস্বেদন,वाष्पोत्सर्जन,बाष्पोत्सर्जन,ਵਾਸ਼ਪ ਉਤਸਰਜਨ,நீராவிப்போக்கு,బాష్పోత్సేకం
 trap,капкан,cepo,piège,armadilha,tagliola,Falle,капкан,капкан,kapan,perangkap,bitag,捕兽夹,トラバサミ,덫,bẫy,กับดัก,فخ,تله,?,mtego,ফাঁদ,फंदा,सापळा,?,பொறி,ఉచ్చు
-vale,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
 valerian,валериана,valeriana,valériane,valeriana,valeriana,Baldrian,валеріана,валяр'яна,kediotu,valerian,valerian,缬草,?,쥐오줌풀,nữ lang,วาเลอเรียน,ناردين,سنبل‌الطیب,مشک بالا,valeriana,ভ্যালেরিয়ান,तगर,तगर,ਤਗਰ,வலேரியன்,వలేరియన్
 variability,изменчивость,variabilidad,variabilité,variabilidade,variabilità,Variabilität,мінливість,зменлівасць,değişkenlik,variabilitas,?,变异,変異,변이,biến dị,ความแปรผัน,تباين,تغییرپذیری,تغیر پذیری,ubadilikaji,পরিবর্তনশীলতা,परिवर्तनशीलता,परिवर्तनशीलता,ਪਰਿਵਰਤਨਸ਼ੀਲਤਾ,மாறுபாடு,?
-vegetation,растительность,vegetación,végétation,vegetação,vegetazione,Vegetation,?,?,?,?,?,植被,植生,?,?,?,?,?,?,?,?,?,?,?,?,?
-volcanology,вулканология,vulcanología,volcanologie,vulcanologia,vulcanologia,Vulkanologie,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+vegetation,растительность,vegetación,végétation,vegetação,vegetazione,Vegetation,?,расліннасць,?,?,?,植被,植生,?,?,?,نبات,?,?,?,?,वनस्पति,?,?,?,?
 wallflower,?,alhelí,?,?,?,Goldlack,?,?,şebboy,?,?,?,ウォールフラワー,?,?,?,خيري,?,?,?,?,?,?,?,?,?
 watershed,водораздел,divisoria de aguas,ligne de partage des eaux,divisor de águas,spartiacque,Wasserscheide,вододіл,водападзел,?,?,watershed,分水岭,分水嶺,분수령,đường phân thủy,สันปันน้ำ,?,آبپخشان,?,?,জলবিভাজিকা,जलविभाजक,जलविभाजक,?,நீர்ப்பிரிமேடு,జలవిభాజకం
 wildlife refuge,заказник,reserva natural,réserve naturelle,reserva natural,riserva naturale,Naturschutzgebiet,заказник,заказнік,koruma alanı,suaka margasatwa,santuwaryo ng hayop,保护区,?,보호구역,khu bảo tồn,เขตรักษาพันธุ์สัตว์ป่า,محمية,پناهگاه حیات وحش,?,hifadhi ya wanyamapori,অভয়ারণ্য,अभयारण्य,अभयारण्य,ਜੰਗਲੀ ਜੀਵ ਰੱਖ,வனவிலங்கு சரணாலயம்,వన్యప్రాణి అభయారణ్యం
