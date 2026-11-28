@@ -224,8 +224,9 @@ test('name tags: tap fills the first empty field, tap again removes the name', (
 test('players of the game: empty rows are dropped once two names are filled', () => {
   const label = i => 'Player ' + (i + 1);
   assert.deepEqual(C.playerNames(['Маша', '', 'Оля', ' '], label), ['Маша', 'Оля']);
-  assert.deepEqual(C.playerNames(['Маша', '', ''], label), ['Маша', 'Player 2', 'Player 3']);
+  assert.deepEqual(C.playerNames(['Маша', '', ''], label), ['Маша', 'Player 2']);
   assert.deepEqual(C.playerNames(['', ''], label), ['Player 1', 'Player 2']);
+  assert.deepEqual(C.playerNames([''], label), ['Player 1', 'Player 2'], 'never fewer than two players');
 });
 
 test('reload after the time ran out goes to the question, not to a pause', () => {
@@ -248,4 +249,73 @@ test('skip turn can be undone before the next turn starts', () => {
   assert.equal(C.unskipTurn(g), false, 'nothing to undo at the very start');
   C.startTurn(g, 0, C.makeRng(1));
   assert.equal(C.unskipTurn(g), false, 'not while a turn is running');
+});
+
+test('every word result records how long it took (pauses excluded)', () => {
+  const g = game(3, 10);
+  const rng = C.makeRng(21);
+  C.startTurn(g, 0, rng);
+  C.guess(g, 4000, rng);
+  C.pause(g, 5000); C.resume(g, 60_000);
+  C.guess(g, 62_000, rng);
+  C.endTurnEarly(g, 63_000);
+  assert.deepEqual(g.turn.log.map(r => r.ms), [4000, 3000, 1000]);
+  C.confirmTurn(g);
+  assert.deepEqual(g.history[0].res.map(r => r.ms), [4000, 3000, 1000]);
+});
+
+test('hard words: most attempts first', () => {
+  const g = game(3, 6);
+  g.history = [
+    { no: 1, e: 0, g: 1, res: [{ w: 0, ok: false, ms: 9000 }, { w: 1, ok: true, ms: 2000 }] },
+    { no: 2, e: 1, g: 2, res: [{ w: 0, ok: false, ms: 8000 }, { w: 2, ok: false, ms: 5000 }] },
+    { no: 3, e: 2, g: 0, res: [{ w: 0, ok: true, ms: 3000 }, { w: 2, ok: true, ms: 1000 }] },
+  ];
+  const h = C.hardWords(g);
+  assert.deepEqual(h.map(x => [x.w, x.tries, x.people, x.ok]), [[0, 3, 3, true], [2, 2, 3, true]]);
+});
+
+test('stats and Elo: totals add up, ratings move by points per turn, anon players are skipped', () => {
+  const g = C.newGame({ names: ['Аня', 'Боря', 'Вика', 'Игрок 4'], words: W(20), explainSec: 60, extraSec: 10, wordLang: 'both', seed: 1 });
+  g.players[3].anon = true;
+  g.history = [
+    { no: 1, e: 0, g: 1, res: [{ w: 0, ok: true }, { w: 1, ok: true }, { w: 2, ok: true }] },
+    { no: 2, e: 1, g: 2, res: [{ w: 3, ok: true }] },
+    { no: 3, e: 2, g: 0, res: [{ w: 4, ok: false }] },
+    { no: 4, e: 3, g: 0, res: [{ w: 5, ok: true }] },
+  ];
+  const { stats, deltas } = C.addGameToStats(null, g);
+  assert.equal(stats.games, 1);
+  assert.equal(Object.keys(stats.players).length, 3, 'anon player not tracked');
+  assert.equal(stats.players['аня'].ex, 3);
+  assert.equal(stats.players['аня'].gu, 1);
+  assert.equal(stats.players['боря'].pairs['аня'].w, 3);
+  const sum = Object.values(deltas).reduce((a, d) => a + d.after - d.before, 0);
+  assert.ok(Math.abs(sum) <= 2, 'Elo is (almost) zero-sum: ' + sum);
+  assert.ok(deltas['аня'].after > deltas['вика'].after, 'more points per turn → higher rating');
+  const again = C.addGameToStats(stats, g);
+  assert.equal(again.stats.games, 2);
+  assert.equal(again.stats.players['аня'].games, 2);
+  const table = C.playerTable(again.stats);
+  assert.equal(table[0].name, 'Боря', 'Боря: 4 points in 2 turns beats Аня: 4 points in 3 turns');
+  const forgotten = C.forgetPlayer(again.stats, 'АНЯ');
+  assert.equal(forgotten.players['аня'], undefined);
+  assert.equal(forgotten.players['боря'].pairs['аня'], undefined);
+});
+
+test('two-player games do not change ratings', () => {
+  const g = C.newGame({ names: ['Аня', 'Боря'], words: W(5), explainSec: 60, extraSec: 10, wordLang: 'both', seed: 1 });
+  g.history = [{ no: 1, e: 0, g: 1, res: [{ w: 0, ok: true }] }];
+  const { stats, deltas } = C.addGameToStats(null, g);
+  assert.deepEqual(deltas, {});
+  assert.equal(stats.players['аня'].elo, C.ELO_START);
+});
+
+test('player list keeps exactly one empty row at the end', () => {
+  assert.deepEqual(C.withTrailingRow([]), ['']);
+  assert.deepEqual(C.withTrailingRow(['Маша']), ['Маша', '']);
+  assert.deepEqual(C.withTrailingRow(['Маша', '', '']), ['Маша', '']);
+  assert.deepEqual(C.withTrailingRow(['Маша', '', 'Оля']), ['Маша', '', 'Оля', '']);
+  const full = Array.from({ length: 12 }, (_, i) => 'P' + i);
+  assert.deepEqual(C.withTrailingRow(full), full, 'no extra row at the maximum');
 });

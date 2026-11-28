@@ -51,7 +51,22 @@
         16
       ],
       "level": "beige",
-      "scope": "animals, plants, weather, landscapes, natural phenomena, ecology"
+      "scope": "plants, weather, landscapes, natural phenomena, seasons, ecology (animals have their own theme)"
+    },
+    {
+      "id": "animals",
+      "group": "world",
+      "title": "Животные",
+      "short": "Животные",
+      "emoji": "🐾",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "beige",
+      "scope": "animals, birds, fish, insects, their bodies, homes, behaviour and life"
     },
     {
       "id": "food",
@@ -99,6 +114,20 @@
       "scope": "sky, planets, stars, the universe, time, life, the big questions"
     },
     {
+      "id": "earth",
+      "group": "world",
+      "title": "Земля и климат",
+      "short": "Земля",
+      "emoji": "🌋",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "turquoise",
+      "scope": "geography without proper names, landforms, geology, oceans, climate and weather systems, the planet as a whole"
+    },
+    {
       "id": "home",
       "group": "close",
       "title": "Дом и вещи",
@@ -112,6 +141,21 @@
       ],
       "level": "purple",
       "scope": "housing, furniture, dishes, clothes, tools, household items and chores"
+    },
+    {
+      "id": "clothes",
+      "group": "close",
+      "title": "Одежда и мода",
+      "short": "Одежда",
+      "emoji": "👕",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "purple",
+      "scope": "clothes, shoes, accessories, fabrics, sewing, fashion and style"
     },
     {
       "id": "family",
@@ -170,7 +214,22 @@
         16
       ],
       "level": "red",
-      "scope": "sports, equipment, games, toys, hobbies, competitions"
+      "scope": "sports, athletes, equipment, competitions, training (games and toys have their own theme)"
+    },
+    {
+      "id": "games",
+      "group": "play",
+      "title": "Игры и хобби",
+      "short": "Игры",
+      "emoji": "🎲",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "red",
+      "scope": "games, toys, puzzles, board and card games, hobbies, collecting, crafts for fun"
     },
     {
       "id": "adventure",
@@ -215,7 +274,22 @@
         16
       ],
       "level": "green",
-      "scope": "music, drawing and painting, theatre, film, literature, crafts, creativity"
+      "scope": "drawing and painting, theatre, film, literature, crafts, creativity (music has its own theme)"
+    },
+    {
+      "id": "music",
+      "group": "play",
+      "title": "Музыка",
+      "short": "Музыка",
+      "emoji": "🎵",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "green",
+      "scope": "musical instruments, sounds, singing, dance, genres without names, concerts, music theory"
     },
     {
       "id": "jobs",
@@ -231,6 +305,21 @@
       ],
       "level": "blue",
       "scope": "professions, workplaces, tools of trades, roles at work, careers"
+    },
+    {
+      "id": "school",
+      "group": "society",
+      "title": "Школа и учёба",
+      "short": "Школа",
+      "emoji": "🎒",
+      "ages": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "level": "blue",
+      "scope": "school, classroom things, subjects, studying, exams, university, learning itself"
     },
     {
       "id": "money",
@@ -251,7 +340,7 @@
       "group": "society",
       "title": "Закон и порядок",
       "short": "Закон",
-      "emoji": "⚖️",
+      "emoji": "👮",
       "ages": [
         8,
         12,
@@ -275,6 +364,20 @@
       "scope": "eras and everyday life of the past, archaeology, civilizations, culture and heritage"
     },
     {
+      "id": "media",
+      "group": "society",
+      "title": "Медиа и общение",
+      "short": "Медиа",
+      "emoji": "📰",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "orange",
+      "scope": "news, journalism, advertising, social media, communication channels, the internet as media"
+    },
+    {
       "id": "science",
       "group": "mind",
       "title": "Наука",
@@ -287,6 +390,20 @@
       ],
       "level": "orange",
       "scope": "physics, chemistry, biology, mathematics, the scientific method"
+    },
+    {
+      "id": "math",
+      "group": "mind",
+      "title": "Математика",
+      "short": "Математика",
+      "emoji": "📐",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "orange",
+      "scope": "numbers, shapes, measurement, operations, geometry, probability, mathematical ideas"
     },
     {
       "id": "tech",
@@ -329,6 +446,34 @@
       ],
       "level": "yellow",
       "scope": "logic, proof, memory and attention, thinking errors, debate and arguments, ideas of philosophy and of the scientific method"
+    },
+    {
+      "id": "values",
+      "group": "mind",
+      "title": "Ценности и этика",
+      "short": "Ценности",
+      "emoji": "⚖️",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "green",
+      "scope": "virtues and values, ethics, justice, freedom, responsibility, dignity, ideas of the good life"
+    },
+    {
+      "id": "language",
+      "group": "mind",
+      "title": "Язык и слова",
+      "short": "Язык",
+      "emoji": "🔤",
+      "ages": [
+        8,
+        12,
+        16
+      ],
+      "level": "yellow",
+      "scope": "letters, words, grammar, speech, writing, translation, rhetoric, how language works"
     }
   ]
 }

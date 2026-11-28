@@ -85,13 +85,13 @@ export function pairFor(game, t) {
 }
 
 // ---------- game ----------
-export function newGame({ names, words, explainSec, extraSec, wordLang, seed }) {
+export function newGame({ names, words, explainSec, extraSec, wordLang, wordLangs, seed }) {
   return {
     v: 1,
     seed: seed >>> 0,
     players: names.map((name, id) => ({ id, name })),
-    explainSec, extraSec, wordLang,
-    words: words.map(w => ({ ru: w.ru, en: w.en, k: w.k })),
+    explainSec, extraSec, wordLang, wordLangs: wordLangs || null,
+    words: words.map(w => Object.assign({}, w)), // each word keeps its texts in the card languages
     hat: words.map((_, i) => i),
     start: (seed >>> 0) % names.length,
     t: 0,              // turn index in the schedule (skipped turns count too)
@@ -127,6 +127,7 @@ function drawWord(game, now, rng) {
   game.hat.splice(game.hat.indexOf(w), 1);
   game.turn.word = w;
   game.turn.shownAt = now;
+  game.turn.wordAt = elapsed(game.turn, now); // turn time when the word appeared, to measure how long it took
 }
 
 export function startTurn(game, now, rng) {
@@ -142,10 +143,15 @@ function freeze(turn, now) {
   turn.since = null;
 }
 
+// How long the current word has been on the card (paused time does not count)
+function wordMs(tr, now) {
+  return Math.max(0, Math.round(elapsed(tr, now) - (tr.wordAt || 0)));
+}
+
 function finishTurn(game, now) {
   const tr = game.turn;
   freeze(tr, now);
-  if (tr.word != null) { tr.log.push({ w: tr.word, ok: false }); tr.word = null; }
+  if (tr.word != null) { tr.log.push({ w: tr.word, ok: false, ms: wordMs(tr, now) }); tr.word = null; }
   tr.paused = false;
   tr.done = true;
 }
@@ -157,7 +163,7 @@ export function guess(game, now, rng) {
   if (now - tr.shownAt < GUARD_MS) return 'ignored';
   const { phase } = phaseOf(game, now);
   if (phase === 'over') return 'ignored';
-  tr.log.push({ w: tr.word, ok: true });
+  tr.log.push({ w: tr.word, ok: true, ms: wordMs(tr, now) });
   tr.word = null;
   if (phase === 'extra' || !game.hat.length) { finishTurn(game, now); return 'ended'; }
   drawWord(game, now, rng);
@@ -169,7 +175,7 @@ export function answer(game, ok, now) {
   const tr = game.turn;
   if (!tr || tr.done || tr.word == null) return false;
   if (phaseOf(game, now).phase !== 'over') return false;
-  tr.log.push({ w: tr.word, ok: !!ok });
+  tr.log.push({ w: tr.word, ok: !!ok, ms: wordMs(tr, now) });
   tr.word = null;
   finishTurn(game, now);
   return true;
@@ -221,7 +227,7 @@ export function confirmTurn(game) {
   const back = tr.log.filter(r => !r.ok).map(r => r.w);
   game.hat.push(...back);
   game.lastReturned = back;
-  game.history.push({ no: tr.no, e: tr.e, g: tr.g, res: tr.log.map(r => ({ w: r.w, ok: r.ok })) });
+  game.history.push({ no: tr.no, e: tr.e, g: tr.g, res: tr.log.map(r => ({ w: r.w, ok: r.ok, ms: r.ms })) });
   game.turn = null;
   game.t++;
   if (!game.hat.length) game.over = true;
@@ -316,6 +322,120 @@ export function toggleName(names, name, min = LIMITS.minPlayers, max = LIMITS.ma
 // with fewer names every row becomes a player with a default label
 export function playerNames(names, label) {
   const filled = names.map(n => n.trim().slice(0, LIMITS.maxName)).filter(Boolean);
-  if (filled.length >= LIMITS.minPlayers) return filled;
-  return names.map((n, i) => n.trim().slice(0, LIMITS.maxName) || label(i));
+  // fewer than two names: the missing players get default labels ("Player 2")
+  for (let i = filled.length; i < LIMITS.minPlayers; i++) filled.push(label(i));
+  return filled;
+}
+
+// The player list always ends with one empty row to type the next name into (up to the maximum)
+export function withTrailingRow(names, max = LIMITS.maxPlayers) {
+  const out = names.slice();
+  while (out.length > 1 && !out[out.length - 1].trim() && !out[out.length - 2].trim()) out.pop();
+  if ((!out.length || out[out.length - 1].trim()) && out.length < max) out.push('');
+  return out;
+}
+
+// ---------- hard words of a game ----------
+// Words that took the most attempts (turns in which they were on the card) and the most people
+export function hardWords(game, limit = 5) {
+  const m = new Map();
+  for (const h of game.history) for (const r of h.res) {
+    if (!m.has(r.w)) m.set(r.w, { w: r.w, tries: 0, people: new Set(), ok: false, ms: 0 });
+    const x = m.get(r.w);
+    x.tries++;
+    x.people.add(h.e); x.people.add(h.g);
+    x.ok = x.ok || r.ok;
+    x.ms += r.ms || 0;
+  }
+  return [...m.values()].filter(x => x.tries > 1)
+    .sort((a, b) => b.tries - a.tries || b.people.size - a.people.size || b.ms - a.ms)
+    .slice(0, limit).map(x => ({ w: x.w, tries: x.tries, people: x.people.size, ok: x.ok, ms: x.ms }));
+}
+
+// ---------- player statistics and Elo rating across games ----------
+export const ELO_START = 1000;
+export const statKey = name => String(name).trim().toLocaleLowerCase();
+
+export function emptyStats() { return { v: 1, games: 0, words: 0, players: {} }; }
+
+// Adds a finished game to the statistics. Players flagged anon (default "Player N" names) are not tracked.
+// Elo: every pair of rated players is a match decided by points per turn played (explaining + guessing turns),
+// K = 32 / (n − 1). Two-player games are cooperative and do not change ratings.
+export function addGameToStats(stats, game) {
+  const st = stats && stats.v === 1 ? JSON.parse(JSON.stringify(stats)) : emptyStats();
+  const sc = scores(game);
+  const turnsAs = game.players.map(() => ({ ex: 0, gu: 0 }));
+  for (const h of game.history) { turnsAs[h.e].ex++; turnsAs[h.g].gu++; }
+  const tracked = game.players.filter(p => !p.anon);
+  const rank = ranking(game);
+  const topPlace = Math.min(...rank.map(p => p.place));
+  st.games++;
+  st.words += guessedCount(game);
+  for (const p of tracked) {
+    const k = statKey(p.name);
+    const s = st.players[k] || (st.players[k] = { name: p.name, elo: ELO_START, games: 0, wins: 0, ex: 0, gu: 0, exTurns: 0, guTurns: 0, pairs: {} });
+    s.name = p.name;
+    s.games++;
+    s.ex += sc[p.id].ex; s.gu += sc[p.id].gu;
+    s.exTurns += turnsAs[p.id].ex; s.guTurns += turnsAs[p.id].gu;
+    if (rank.find(r => r.id === p.id).place === topPlace && game.players.length > 2) s.wins++;
+  }
+  for (const h of game.history) {
+    const a = game.players[h.e], b = game.players[h.g];
+    if (a.anon || b.anon) continue;
+    const ok = h.res.filter(r => r.ok).length;
+    for (const [x, y] of [[a, b], [b, a]]) {
+      const pairs = st.players[statKey(x.name)].pairs;
+      const pk = statKey(y.name);
+      const pr = pairs[pk] || (pairs[pk] = { name: y.name, w: 0, t: 0 });
+      pr.name = y.name; pr.w += ok; pr.t++;
+    }
+  }
+  const deltas = {};
+  if (tracked.length >= 3) {
+    const rate = p => {
+      const t = turnsAs[p.id].ex + turnsAs[p.id].gu;
+      return t ? (sc[p.id].ex + sc[p.id].gu) / t : 0;
+    };
+    const before = Object.fromEntries(tracked.map(p => [statKey(p.name), st.players[statKey(p.name)].elo]));
+    const K = 32 / (tracked.length - 1);
+    for (const p of tracked) {
+      const kp = statKey(p.name);
+      let d = 0;
+      for (const q of tracked) {
+        if (q === p) continue;
+        const kq = statKey(q.name);
+        const expected = 1 / (1 + Math.pow(10, (before[kq] - before[kp]) / 400));
+        const ra = rate(p), rb = rate(q);
+        const score = Math.abs(ra - rb) < 1e-9 ? 0.5 : ra > rb ? 1 : 0;
+        d += K * (score - expected);
+      }
+      const after = Math.round(before[kp] + d);
+      st.players[kp].elo = after;
+      deltas[kp] = { name: p.name, before: before[kp], after };
+    }
+  }
+  return { stats: st, deltas };
+}
+
+export function forgetPlayer(stats, name) {
+  if (!stats || !stats.players) return stats;
+  const st = JSON.parse(JSON.stringify(stats));
+  const k = statKey(name);
+  delete st.players[k];
+  for (const p of Object.values(st.players)) if (p.pairs) delete p.pairs[k];
+  return st;
+}
+
+// Rating table for the stats screen: players sorted by Elo, with averages and the best partner
+export function playerTable(stats) {
+  if (!stats || !stats.players) return [];
+  return Object.values(stats.players).map(p => {
+    const best = Object.values(p.pairs || {}).filter(x => x.t >= 2).sort((a, b) => b.w / b.t - a.w / a.t)[0] || null;
+    return {
+      name: p.name, elo: p.elo, games: p.games, wins: p.wins,
+      exAvg: p.exTurns ? p.ex / p.exTurns : 0, guAvg: p.guTurns ? p.gu / p.guTurns : 0,
+      ex: p.ex, gu: p.gu, best: best && { name: best.name, avg: best.w / best.t },
+    };
+  }).sort((a, b) => b.elo - a.elo || b.games - a.games || a.name.localeCompare(b.name));
 }

@@ -1,13 +1,16 @@
-// Every text key used by the UI must exist in Russian and in English: node --test
+// Every text key used by the UI must exist in English (the fallback) and in Russian;
+// every other language file may only use known keys: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const app = readFileSync(join(root, 'src/app.js'), 'utf8');
-const TEXT = new Function(readFileSync(join(root, 'src/i18n.js'), 'utf8') + '; return TEXT;')();
+const TEXT = Object.fromEntries(readdirSync(join(root, 'src/i18n')).filter(f => f.endsWith('.json'))
+  .map(f => [f.replace('.json', ''), JSON.parse(readFileSync(join(root, 'src/i18n', f), 'utf8'))]));
+const themes = JSON.parse(readFileSync(join(root, 'dicts/themes.json'), 'utf8'));
 
 function usedKeys() {
   const keys = new Set();
@@ -17,17 +20,30 @@ function usedKeys() {
   return [...keys];
 }
 
-test('every UI text key exists in both languages', () => {
+test('every UI text key exists in English and Russian', () => {
   const keys = usedKeys();
   assert.ok(keys.length > 50, 'found the keys in app.js');
-  for (const lang of ['ru', 'en']) {
-    const missing = keys.filter(k => TEXT[lang][k] === undefined);
-    assert.deepEqual(missing, [], `missing in ${lang}`);
+  for (const lang of ['en', 'ru']) assert.deepEqual(keys.filter(k => TEXT[lang][k] === undefined), [], `missing in ${lang}`);
+});
+
+test('every language names all themes and groups', () => {
+  for (const [lang, T] of Object.entries(TEXT)) {
+    assert.deepEqual(themes.themes.map(t => t.id).filter(id => !T.themes || !T.themes[id]), [], `themes missing in ${lang}`);
+    assert.deepEqual(themes.groups.map(g => g.id).filter(id => !T.groups || !T.groups[id]), [], `groups missing in ${lang}`);
   }
 });
 
-test('both languages have the same keys', () => {
-  const ru = Object.keys(TEXT.ru).sort(), en = Object.keys(TEXT.en).sort();
-  assert.deepEqual(ru.filter(k => !en.includes(k)), [], 'only in ru');
-  assert.deepEqual(en.filter(k => !ru.includes(k)), [], 'only in en');
+test('language files have the same keys and the same {placeholders} as English', () => {
+  const en = TEXT.en;
+  for (const [lang, T] of Object.entries(TEXT)) {
+    if (lang === 'en') continue;
+    assert.deepEqual(Object.keys(en).filter(k => T[k] === undefined), [], `missing in ${lang}`);
+    assert.deepEqual(Object.keys(T).filter(k => en[k] === undefined), [], `unknown keys in ${lang}`);
+    for (const k of Object.keys(en)) {
+      if (typeof en[k] !== 'string') continue;
+      const want = (en[k].match(/\{\w+\}/g) || []).sort().join();
+      const got = (String(T[k]).match(/\{\w+\}/g) || []).sort().join();
+      assert.equal(got, want, `placeholders of "${k}" in ${lang}`);
+    }
+  }
 });
