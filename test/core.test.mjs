@@ -482,16 +482,17 @@ test('deleting a player erases her from the whole log, following renames back in
   // the first Аня (now Анна) is deleted: her games before and after the rename, the rename, the baseline
   const noAnna = C.forgetInLog(log, 'АННА');
   assert.equal(noAnna.length, 3, 'the rename entry is gone');
-  assert.deepEqual(noAnna[1].players, [null, 'Боря', 'Вика']);
+  assert.ok(C.isGone(noAnna[1].players[0]) && noAnna[1].players.slice(1).join() === 'Боря,Вика');
   assert.deepEqual(noAnna[2].players, ['Аня', 'Боря', 'Вика'], 'the new Аня stays');
   assert.equal(noAnna[0].stats.players['аня'], undefined);
+  assert.ok(!C.playerTable(C.foldLog(noAnna)).some(p => C.isGone(p.name)), 'the stand-in never shows');
   const st = C.foldLog(noAnna);
   assert.equal(st.players['анна'], undefined);
   assert.equal(st.players['аня'].games, 1);
   assert.equal(st.players['боря'].games, 3, 'the others keep all their games');
   // the second Аня is deleted: only the last game loses her
   const noNew = C.forgetInLog(log, 'Аня');
-  assert.deepEqual(noNew[3].players, [null, 'Боря', 'Вика']);
+  assert.ok(C.isGone(noNew[3].players[0]));
   assert.deepEqual(noNew[1].players, ['Аня', 'Боря', 'Вика'], 'the first Аня (now Анна) stays');
   assert.equal(noNew.length, 4);
   assert.equal(C.foldLog(noNew).players['анна'].games, 2);
@@ -527,4 +528,24 @@ test('a round with known words counts for the rating but not for the speed histo
   assert.equal(log[1].round, 2);
   assert.deepEqual(C.foldLog(log), s2);
   assert.equal(C.logTimeline(log)[0].points.length, 1);
+});
+
+test('deleting a person does not change anybody else\'s rating', () => {
+  const g1 = logGame(['Аня', 'Боря', 'Вика'], [[0, 1, [true, true]], [1, 2, [true]], [2, 0, [false]]], 1);
+  const g2 = logGame(['Аня', 'Боря', 'Вика', 'Гена'], [[2, 3, [true, true, true]], [3, 0, [true]], [0, 1, [false]], [1, 2, [true]]], 2);
+  const log = [C.gameEntry(g1, 'a'), C.gameEntry(g2, 'b')];
+  const before = C.foldLog(log), after = C.foldLog(C.forgetInLog(log, 'Вика'));
+  for (const k of ['аня', 'боря', 'гена']) assert.equal(after.players[k].elo, before.players[k].elo, k);
+  assert.equal(C.playerTable(after).length, 3);
+  assert.ok(!C.logTimeline(C.forgetInLog(log, 'Вика')).some(p => p.key === 'вика'));
+});
+
+test('the chart follows a rename of letter case only, and starts with the speed history kept before the log', () => {
+  const g1 = logGame(['аня', 'Боря', 'Вика'], [[0, 1, [true]], [1, 2, [true]], [2, 0, [true]]], 1);
+  const log = [C.gameEntry(g1, 'a'), { t: 'rename', v: 1, at: 'b', from: 'аня', to: 'Аня' }];
+  assert.equal(C.logTimeline(log)[0].name, 'Аня');
+  const base = { t: 'baseline', v: 1, at: '0', stats: C.addGameToStats(C.addGameToStats(null, g1).stats, g1).stats };
+  const tl = C.logTimeline([base, C.gameEntry(g1, 'c')]);
+  const anya = tl.find(p => p.key === 'аня');
+  assert.deepEqual(anya.points.map(p => p.n), [1, 2, 3], 'two games from before the log, then the logged one');
 });

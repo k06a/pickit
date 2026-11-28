@@ -44,7 +44,7 @@ const hasCell = id => Dict.cells.has(id);
 // ---------- storage (may be unavailable — then the game just remembers nothing) ----------
 const Store = {
   get(k, d) { try { const v = localStorage.getItem('hat.v1.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('hat.v1.' + k, JSON.stringify(v)); } catch (e) { } },
+  set(k, v) { try { localStorage.setItem('hat.v1.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }, // false: storage full or off
   del(k) { try { localStorage.removeItem('hat.v1.' + k); } catch (e) { } },
 };
 
@@ -248,7 +248,7 @@ function estimate(st) {
 }
 function learnPace(g) {
   const turns = g.history.length, guessed = guessedCount(g);
-  if (S.demo || turns < 2 || !g.explainSec) return;
+  if (S.demo || turns < 2 || !g.explainSec || g.round > 1) return; // known words are guessed faster
   const pace = guessed / turns * 60 / g.explainSec;
   const old = Number(Store.get('pace', pace)) || pace;
   Store.set('pace', Math.round((old * 0.5 + pace * 0.5) * 10) / 10);
@@ -264,9 +264,10 @@ function readLog() {
 }
 function writeLog(log) {
   const st = foldLog(log);
-  if (S.demo) { S.demo.log = log; S.demo.stats = st; return; }
-  Store.set('log', log);
+  if (S.demo) { S.demo.log = log; S.demo.stats = st; return true; }
+  if (!Store.set('log', log)) return false; // the statistics cache must never get ahead of the log
   Store.set('stats', st);
+  return true;
 }
 const currentStats = () => (S.demo ? S.demo.stats : Store.get('stats', null));
 const nowIso = () => new Date().toISOString();
@@ -283,10 +284,9 @@ function recordStats(g) {
   if (S.demo || g.statsDone) return;
   const log = readLog(), entry = gameEntry(g, nowIso());
   const r = addGameToStats(foldLog(log), gameOfEntry(entry));
-  writeLog(log.concat(entry));
   g.elo = r.deltas;
   g.moves = r.moves;
-  g.statsDone = true;
+  g.statsDone = writeLog(log.concat(entry)); // not saved (storage full): the results still show, nothing half-written
 }
 
 // ---------- sound, vibration, screen ----------
@@ -562,6 +562,7 @@ function teamChart() {
   S.chart = d;
   if (!d.N) return '';
   const { st, shown, top, X, Y, x0, x1, rt } = chartGeom(d);
+  const pick = S.chartN && S.chartN <= d.N ? S.chartN : d.N; // the picked game stays picked when the chart is redrawn
   const grid = [0, top / 2, top].map(v => `<line class="gl" x1="${x0}" x2="${x1}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`).join('');
   const lab = v => `<text x="${rt ? CH.W - 2 : 2}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="${rt ? 'end' : 'start'}">${num1(v)}</text>`;
   const xlab = n => `<text x="${X(n).toFixed(1)}" y="${CH.H - 4}" text-anchor="middle">${n}</text>`;
@@ -569,7 +570,7 @@ function teamChart() {
   const lines = shown.map(p => {
     const pts = p.rows.filter(r => r[st.mode] != null);
     const line = pts.length > 1 ? `<polyline class="tl" style="stroke:${p.color}" points="${pts.map(r => `${X(r.n).toFixed(1)},${Y(r[st.mode + 'T']).toFixed(1)}`).join(' ')}"/>` : '';
-    const dots = pts.map(r => `<circle class="dt" data-n="${r.n}" style="fill:${p.color}" cx="${X(r.n).toFixed(1)}" cy="${Y(r[st.mode]).toFixed(1)}" r="${dotR}"/>`).join('');
+    const dots = pts.map(r => `<circle class="dt${r.n === pick ? ' on' : ''}" data-n="${r.n}" style="fill:${p.color}" cx="${X(r.n).toFixed(1)}" cy="${Y(r[st.mode]).toFixed(1)}" r="${dotR}"/>`).join('');
     return line + dots;
   }).join('');
   const tags = d.people.map(p => {
@@ -580,9 +581,9 @@ function teamChart() {
   const list = p => p.rows.filter(r => r[st.mode] != null).map(r => `${r.n}: ${num1(r[st.mode])}`).join(', ');
   const aria = shown.map(p => `${p.name} — ${list(p)}`).join('; ');
   return `<div class="card tchart" id="tchart"><div class="tc-head"><h4>${t('wpm')}</h4><div class="tc-modes">${modes}</div></div>`
-    + `<div class="tc-r" aria-live="polite">${chartReadout(d, d.N)}</div>`
+    + `<div class="tc-r" aria-live="polite">${chartReadout(d, pick)}</div>`
     + `<svg viewBox="0 0 ${CH.W} ${CH.H}" tabindex="0" role="img" aria-label="${esc(t('wpm') + ': ' + aria)}">${grid}${lab(0)}${lab(top)}${xlab(1)}${d.N > 1 ? xlab(d.N) : ''}`
-    + `<line class="xh" x1="${X(d.N).toFixed(1)}" x2="${X(d.N).toFixed(1)}" y1="${CH.t}" y2="${CH.H - CH.b}"/>${lines}</svg>`
+    + `<line class="xh" x1="${X(pick).toFixed(1)}" x2="${X(pick).toFixed(1)}" y1="${CH.t}" y2="${CH.H - CH.b}"/>${lines}</svg>`
     + `<div class="tc-tags">${tags}</div></div>`;
 }
 // Version, build date and time (in the player's time zone) and a link to the release tag, under the rules
@@ -606,6 +607,7 @@ function pickGame(n) {
   if (!d || !d.N || !box) return;
   n = Math.max(1, Math.min(d.N, n));
   box.dataset.n = n;
+  S.chartN = n;
   const x = chartGeom(d).X(n).toFixed(1), xh = box.querySelector('.xh');
   xh.setAttribute('x1', x); xh.setAttribute('x2', x);
   box.querySelectorAll('.dt').forEach(c => c.classList.toggle('on', +c.dataset.n === n));
@@ -657,7 +659,7 @@ const SCREENS = {
     const dups = dupIndexes(names);
     const keys = listKeys(names, 'p', true);
     const rows = names.map((n, i) => playerRow(n, i, names.length, dups.has(i), keys[i])).join('');
-    const tags = memory.filter(n => hasName(names, n)).concat(memory.filter(n => !hasName(names, n))); // the players of this game first
+    const tags = stableOrder('tags', memory.filter(n => hasName(names, n)).concat(memory.filter(n => !hasName(names, n)))); // the players of this game first
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), 'start'), t('playersTitle'), t('step', { a: 1 }))}
       <div class="body">
@@ -716,7 +718,7 @@ const SCREENS = {
       return `<div class="chips">${btns}${cust}</div>${step}`;
     };
     const full = st.wordLangs.length >= MAX_WORD_LANGS;
-    const langChips = [...new Set([...st.wordLangs, ...pinnedLangs()])].map(l => { // the chosen ones first
+    const langChips = stableOrder('chips', [...new Set([...st.wordLangs, ...pinnedLangs()])]).map(l => { // the chosen ones first
       const on = st.wordLangs.includes(l);
       return `<button class="chip lc ${on ? 'on' : ''} ${!on && full ? 'off' : ''}" data-k="c:${l}" data-act="wlang" data-v="${l}" title="${esc(langLabel(l))}"><i class="e">${langFlag(l)}</i>${esc(LANG[l] ? LANG[l].self : l)}</button>`;
     }).join('') + `<button class="chip lc add" data-k="c:+" data-act="open-wordlang" aria-label="${esc(t('addLang'))}">+</button>`;
@@ -873,7 +875,7 @@ const SCREENS = {
     // another round with the same words: one button per way to explain, the next one in the classic order lit
     const nextMode = MODE_ORDER[(MODE_ORDER.indexOf(g.mode || 'words') + 1) % MODE_ORDER.length];
     const again = `<div class="again"><div class="lbl">${emo(E.LOOP)} ${t('againTitle')}</div><div class="modes">${MODE_ORDER.map(m =>
-      `<button class="mode${m === nextMode ? ' next' : ''}" data-act="replay" data-v="${m}">${emo(MODES[m].e)}<span>${t(MODES[m].name)}</span></button>`).join('')}</div></div>`;
+      `<button class="mode${m === nextMode ? ' sug' : ''}" data-act="replay" data-v="${m}">${emo(MODES[m].e)}<span>${t(MODES[m].name)}</span></button>`).join('')}</div></div>`;
     return `<div class="scr">
       ${top(iconBtn('go', '<svg><use href="#home"/></svg>', t('toMenu'), 'start'), t('gameOver'), sub)}
       <div class="body">
@@ -961,7 +963,9 @@ function playerRow(n, i, total, bad, key) {
 function langListHtml(mode) {
   // on top: what is selected, then English and the languages of the system; below the line: the rest
   const chosen = mode === 'ui' ? [S.ui.lang] : pinnedLangs();
-  const first = [...new Set([...chosen, 'en', ...localeLangs()])].filter(id => LANG[id]);
+  const top = [...new Set([...chosen, 'en', ...localeLangs()])].filter(id => LANG[id]);
+  // the top block is fixed while the sheet is open: a language pinned now joins it the next time
+  const first = (S.order && S.order.langs) || ((S.order || (S.order = {})).langs = top);
   const rest = LANGS.slice().sort((a, b) => a.en.localeCompare(b.en)).map(l => l.id).filter(id => !first.includes(id));
   const row = id => {
     const l = LANG[id], q = `${id} ${l.en} ${l.self}`.toLowerCase();
@@ -1108,6 +1112,8 @@ function render() {
 
 function go(screen) {
   if (screen !== 'start') S.undo = null;
+  S.order = {};
+  S.chartN = null;
   S.renaming = null;
   if (screen !== 'handoff') S.skipUndo = null;
   S.screen = screen;
@@ -1117,7 +1123,15 @@ function go(screen) {
   render();
   S.inputAt = performance.now() + 450; // a tap that lands on a freshly shown screen belongs to the previous one (double tap)
 }
-function openSheet(sheet) { S.sheet = sheet; render(); Guard.arm(); }
+function openSheet(sheet) { S.sheet = sheet; if (S.order) delete S.order.langs; render(); Guard.arm(); }
+// "The chosen first" is decided when a screen or sheet opens and kept while it stays open: a tap never moves the
+// item under the finger (the next tap would hit another one); new items join at the end
+function stableOrder(name, list) {
+  const o = S.order || (S.order = {});
+  if (!o[name]) return (o[name] = list.slice());
+  const kept = o[name].filter(x => list.includes(x));
+  return (o[name] = kept.concat(list.filter(x => !kept.includes(x))));
+}
 
 // The word is sized as large as possible while still fitting entirely in its part of the card
 function fitWord(el) {
@@ -1394,6 +1408,7 @@ function renameEverywhere(from, to) {
     return g;
   };
   writeLog(readLog().concat({ t: 'rename', v: LOG_V, at: nowIso(), from, to }));
+  chartKey(from, to);
   if (S.demo) S.demo.names = ren(S.demo.names);
   else {
     Store.set('names', ren(nameMemory()));
@@ -1417,9 +1432,17 @@ function finishRename() {
   render();
 }
 
+// Who is hidden on the chart is kept by name: follow a rename, forget a deleted person
+function chartKey(from, to) {
+  const st = chartState(), k = statKey(from);
+  if (!st.off.includes(k)) return;
+  S.ui.chart = Object.assign(st, { off: st.off.filter(x => x !== k).concat(to ? [statKey(to)] : []) });
+  Store.set('ui', S.ui);
+}
 // Deleting a person deletes their analytics too: their name is erased from the whole log (see forgetInLog)
 function forgetPlayerEverywhere(name) {
-  writeLog(forgetInLog(readLog(), name));
+  writeLog(forgetInLog(readLog(), name, GONE + ':' + Date.now()));
+  chartKey(name, null);
   if (S.demo) S.demo.names = forgetName(S.demo.names, name);
   else Store.set('names', forgetName(nameMemory(), name));
 }
@@ -1488,6 +1511,8 @@ const ACTIONS = {
     const g = replayGame(prev, d.v, newSeed());
     g.id = g.seed;
     g.setup = prev.setup;
+    g.prevId = prev.id;
+    S.prevGame = prev;
     S.game = g;
     saveGame();
     go('handoff');
@@ -1522,6 +1547,11 @@ const ACTIONS = {
   'back-setup': () => {
     const g = S.game;
     if (!g) return go('settings');
+    if (!g.history.length && g.t === 0 && !g.turn && g.round > 1) { // another round not begun: back to the results
+      dropGame(g);
+      const prev = S.prevGame || finishedGame(g.prevId);
+      if (prev) { S.game = prev; return go('results'); }
+    }
     if (!g.history.length && g.t === 0 && !g.turn) {
       dropGame(g);
       S.setup = normalizeSetup(setupOfGame(g));

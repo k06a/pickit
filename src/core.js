@@ -502,7 +502,7 @@ export function forgetPlayer(stats, name) {
 // Returns null when there is no such player, the new name is empty, or it belongs to another player
 // (two people would silently merge). A change of letter case only is a rename too.
 export function renamePlayer(stats, from, to) {
-  const name = String(to || '').trim().slice(0, LIMITS.maxName);
+  const name = isGone(to) ? to : String(to || '').trim().slice(0, LIMITS.maxName);
   if (!stats || !stats.players || !name) return null;
   const a = statKey(from), b = statKey(name);
   if (!stats.players[a] || (a !== b && stats.players[b])) return null;
@@ -524,8 +524,8 @@ export function renamePlayer(stats, from, to) {
 // Rating table for the stats screen: players sorted by Elo, with averages and the best partner
 export function playerTable(stats) {
   if (!stats || !stats.players) return [];
-  return Object.values(stats.players).map(p => {
-    const best = Object.values(p.pairs || {}).filter(x => x.t >= 2).sort((a, b) => b.w / b.t - a.w / a.t)[0] || null;
+  return Object.values(stats.players).filter(p => !isGone(p.name)).map(p => {
+    const best = Object.values(p.pairs || {}).filter(x => x.t >= 2 && !isGone(x.name)).sort((a, b) => b.w / b.t - a.w / a.t)[0] || null;
     return {
       name: p.name, elo: p.elo, games: p.games, wins: p.wins,
       exAvg: p.exTurns ? p.ex / p.exTurns : 0, guAvg: p.guTurns ? p.gu / p.guTurns : 0,
@@ -591,8 +591,13 @@ export function foldLog(log) {
   return st || emptyStats();
 }
 
-// Erases a player (by the name they have now) from the whole log, following their renames back in time
-export function forgetInLog(log, name) {
+// A deleted person: their name is replaced by a token nobody can type, so their seat still plays its part in the
+// other players' Elo exactly as before, while tables, charts and pair records never show it
+export const GONE = '\u0000gone';
+export const isGone = name => String(name || '').startsWith(GONE);
+// Erases a player (by the name they have now) from the whole log, following their renames back in time.
+// "token" names the stand-in (a different one per deletion: two deleted people stay two players)
+export function forgetInLog(log, name, token = GONE + ':' + statKey(name)) {
   const names = new Set([statKey(name)]), out = [];
   for (let i = (log || []).length - 1; i >= 0; i--) {
     const e = log[i];
@@ -603,10 +608,10 @@ export function forgetInLog(log, name) {
       if (names.has(from)) names.delete(from); // before this rename "from" was somebody else's name
       out.push(e);
     } else if (e.t === 'game') {
-      out.push(Object.assign({}, e, { players: e.players.map(p => (p && names.has(statKey(p)) ? null : p)) }));
+      out.push(Object.assign({}, e, { players: e.players.map(p => (p && names.has(statKey(p)) ? token : p)) }));
     } else if (e.t === 'baseline') {
       let st = e.stats;
-      for (const n of names) st = forgetPlayer(st, n);
+      for (const n of names) st = renamePlayer(st, n, token) || st; // kept as a stand-in, like in the games
       out.push(Object.assign({}, e, { stats: st }));
     } else out.push(e);
   }
@@ -621,9 +626,19 @@ export function logTimeline(log) {
   let n = 0;
   for (const e of log || []) {
     if (!e || e.v !== LOG_V) continue;
+    if (e.t === 'baseline' && e.stats && e.stats.players) {
+      // speed history kept before the log: those games have no dates and come first
+      for (const sp of Object.values(e.stats.players)) {
+        if (isGone(sp.name) || !(sp.hist || []).length) continue;
+        const np = { name: sp.name, key: statKey(sp.name), points: sp.hist.map((h, i) => Object.assign({ n: i + 1, at: null }, h)) };
+        people.set(np.key, np); order.push(np);
+        n = Math.max(n, sp.hist.length);
+      }
+      continue;
+    }
     if (e.t === 'rename') {
-      const p = people.get(statKey(e.from));
-      if (p && !people.has(statKey(e.to))) { people.delete(statKey(e.from)); p.name = e.to; p.key = statKey(e.to); people.set(p.key, p); }
+      const p = people.get(statKey(e.from)), same = statKey(e.from) === statKey(e.to);
+      if (p && (same || !people.has(statKey(e.to)))) { people.delete(statKey(e.from)); p.name = e.to; p.key = statKey(e.to); people.set(p.key, p); }
       continue;
     }
     if (e.t !== 'game' || !e.players.some(Boolean) || e.round > 1) continue; // speed: rounds with fresh words only
@@ -635,7 +650,7 @@ export function logTimeline(log) {
       time[h.g].gu += ok; time[h.g].guS += sec;
     }
     e.players.forEach((name, i) => {
-      if (!name) return;
+      if (!name || isGone(name)) return;
       const k = statKey(name);
       if (!people.has(k)) { const np = { name, key: k, points: [] }; people.set(k, np); order.push(np); }
       const p = people.get(k);
@@ -643,5 +658,5 @@ export function logTimeline(log) {
       p.points.push(Object.assign({ n, at: e.at }, time[i]));
     });
   }
-  return order;
+  return order.filter(p => !isGone(p.name));
 }

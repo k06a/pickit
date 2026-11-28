@@ -381,27 +381,37 @@ try {
     await click(`[data-act="pin-lang"][data-v="${target}"]`);
     check('the language sheet is redrawn without sliding in again (no flicker)', await js(`document.querySelector('.overlay').classList.contains('still')`));
     const order = await js(`[...document.querySelectorAll('#llist > *')].map(e => e.dataset.k)`);
-    check('a language just chosen moves up, above the line', order.indexOf('l:' + target) < order.indexOf('l:—') && order0.indexOf('l:' + target) > order0.indexOf('l:—'));
+    check('a language just pinned stays under the finger while the list is open', JSON.stringify(order) === JSON.stringify(order0));
+    await click('.sheet [data-act="sheet-close"]');
+    await click('[data-act="open-wordlang"]');
+    const order2 = await js(`[...document.querySelectorAll('#llist > *')].map(e => e.dataset.k)`);
+    check('…and is on top, above the line, when the list opens again', order2.indexOf('l:' + target) < order2.indexOf('l:—') && order0.indexOf('l:' + target) > order0.indexOf('l:—'));
   }
   check('English and the system languages stay on top', (await js(`[...document.querySelectorAll('#llist > *')].map(e => e.dataset.k)`)).indexOf('l:en') < (await js(`[...document.querySelectorAll('#llist > *')].map(e => e.dataset.k)`)).indexOf('l:—'));
   await open(`${url}?r=3#demo=players&lang=ru`);
   const rows0 = await count('#plist .prow');
+  check('the players of this game come first among the name tags when the screen opens', await js(`(() => { const t = [...document.querySelectorAll('.ntag')].map(e => e.classList.contains('on')); return t.indexOf(false) < 0 || t.lastIndexOf(true) < t.indexOf(false); })()`));
+  const tags0 = await js(`[...document.querySelectorAll('.ntag')].map(e => e.dataset.n).join()`);
   await click('[data-act="del-player"][data-i="0"]');
   check('a removed player fades out where it was', await js(`document.querySelectorAll('#plist .prow.flip-out').length`) === 1 && await count('#plist .prow') === rows0 - 1);
   await sleep(800);
   check('…and is gone after the animation', await js(`document.querySelectorAll('.flip-out').length`) === 0);
-  check('the players of this game come first among the name tags', await js(`(() => { const t = [...document.querySelectorAll('.ntag')].map(e => e.classList.contains('on')); return t.indexOf(false) < 0 || t.lastIndexOf(true) < t.indexOf(false); })()`));
+  check('the tags keep their places while the screen is open', await js(`[...document.querySelectorAll('.ntag')].filter(e => !e.closest('.flip-out')).map(e => e.dataset.n).join()`) === tags0);
+
 
   console.log('Another round with the same words');
   await open(`${url}?r=1#demo=results&lang=ru`);
   const wordsBefore = await js(`document.querySelectorAll('.tr:not(.h)').length`) && await js(`(() => { const s = document.querySelector('.tt small'); return s ? s.textContent : ''; })()`);
   check('the results offer another round in four ways, the next one in the classic order lit', await count('[data-act="replay"]') === 4
-    && await count('[data-act="replay"].next[data-v="gestures"]') === 1 && (await text('.again .lbl')).includes('теми же словами'));
+    && await count('[data-act="replay"].sug[data-v="gestures"]') === 1 && (await text('.again .lbl')).includes('теми же словами'));
   await click('[data-act="replay"][data-v="gestures"]');
   check('another round: the handoff says round 2, the same words, gestures', await screen() === 'handoff'
     && (await text('.tt small')).includes('раунд 2') && (await text('.ruleline')).includes('жест'));
   check('…every word of the game is back in the hat', (await text('.duo svg text')) === '40');
   check('…the explainer shows the way to explain', (await text('.side.ex')).includes('\u{1F450}'));
+  await click('[data-act="back-setup"]');
+  check('"back" before another round starts returns to the results of the game', await screen() === 'results');
+  await click('[data-act="replay"][data-v="gestures"]');
   await click('[data-act="start-turn"]');
   check('…and so does the turn', (await text('.role.ok .st')).includes('показывает') && (await text('.tt small')).includes('жестами'));
 
