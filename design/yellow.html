@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>PICKIT — «жёлтый» интерфейс</title>
+<style>
+:root{
+  --bg:#F6EEDC; --card:#FFFDF7; --ink:#14121A; --gold:#F5B82E; --gold-d:#B98512;
+  --green:#187A41; --green-d:#0E5229; --red:#C7362F; --orange:#B8540A;
+  --muted:#6B6257; --line:#DCCFAF; --green-bg:#DDF0E3; --red-bg:#F8DEDB; --wait-bg:#EFE7D4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#E7E0D0;color:var(--ink);line-height:1.3}
+button{font:inherit;color:inherit;border:0;background:none}
+a{color:inherit}
+.e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;line-height:1;display:inline-block}
+
+/* ---------- board ---------- */
+.head{max-width:1280px;margin:0 auto;padding:28px 20px 4px}
+.head h1{font-size:30px;font-weight:800;display:flex;align-items:center;gap:12px}
+.head h1 svg{width:56px;height:42px;flex:none}
+.head>p{margin-top:8px;font-size:16px;color:#3D372F;max-width:900px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.legend .e{font-size:24px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:stretch}
+.flow .ph{border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.45;flex:1 1 160px;border:2px solid transparent}
+.flow .ph b{display:block;font-size:15px;margin-bottom:2px}
+.flow .ph .e{font-size:20px;vertical-align:-3px}
+.flow .ph.w{background:var(--wait-bg);border-color:#CDBF9F}
+.flow .ph.g{background:var(--green-bg);border-color:var(--green)}
+.flow .ph.o{background:#FBE7CF;border-color:var(--orange)}
+.flow .ph.r{background:var(--red-bg);border-color:var(--red)}
+.flow .sig{align-self:center;font-weight:800;font-size:13px;text-align:center;line-height:1.3;flex:0 0 auto}
+.flow .sig .e{font-size:22px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:44px 20px;max-width:1280px;margin:0 auto;padding:28px 20px 70px}
+.frame{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ttl{width:380px;max-width:100%;display:flex;align-items:center;gap:10px}
+.ttl .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.ttl b{font-size:18px;font-weight:800;flex:1}
+.ttl a{font-size:13px;color:#7A5A00;white-space:nowrap}
+.desc{width:380px;max-width:100%;font-size:14px;color:#453F35;line-height:1.4}
+.phone{box-sizing:content-box;width:360px;height:740px;border:10px solid var(--ink);border-radius:42px;overflow:hidden;background:var(--bg);box-shadow:0 14px 34px rgba(20,18,26,.22);flex:none}
+.phone:target{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;z-index:50;box-shadow:none}
+@media (max-width:430px){
+  .board{grid-template-columns:1fr;padding:20px 10px 50px}
+  .phone{width:calc(100vw - 40px);border-width:8px;border-radius:34px}
+}
+
+/* ---------- screen ---------- */
+.scr{height:100%;display:flex;flex-direction:column;gap:10px;padding:14px 16px 18px;background:var(--bg);overflow:hidden}
+.scr.dark{background:var(--ink);color:var(--bg)}
+.scr.t-orange{background:#FBE7CF}
+.scr.t-red{background:#F6DAD6}
+.grow{flex:1;min-height:0}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.top{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;min-height:44px;flex:none}
+.tt{text-align:center;line-height:1.15;min-width:0}
+.tt b{display:block;font-size:17px;font-weight:800}
+.tt small{font-size:12.5px;color:var(--muted)}
+.dark .tt small{color:#C4BAA6}
+.sp{width:40px;height:40px}
+.top.wide{grid-template-columns:auto 1fr 40px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;height:40px;font-weight:800;font-size:14px;letter-spacing:.04em}
+.seg span{display:flex;align-items:center;justify-content:center;width:46px}
+.seg span.on{background:var(--ink);color:var(--bg)}
+.ic{width:40px;height:40px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:18px;flex:none}
+.ic i{display:block;width:4px;height:14px;background:currentColor;border-radius:1px}
+.ic svg{width:20px;height:20px}
+.mut{color:var(--muted)}
+.dark .mut{color:#C4BAA6}
+
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:62px;border-radius:20px;font-size:18px;font-weight:800;letter-spacing:.02em;text-align:center;padding:8px 14px;flex:none}
+.btn.ink{background:var(--ink);color:var(--bg);box-shadow:0 5px 0 rgba(20,18,26,.3)}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 5px 0 var(--gold-d)}
+.btn.ghost{background:var(--card);border:2.5px solid var(--ink)}
+.btn.sm{min-height:48px;font-size:14.5px;letter-spacing:0;border-radius:16px;padding:8px 6px}
+.btn small{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px}
+.btn.ink small{color:#C4BAA6}
+.btn.ok{background:var(--green);color:#fff;min-height:88px;font-size:25px;border-radius:24px;box-shadow:0 6px 0 var(--green-d)}
+.btn.no{background:var(--card);border:2.5px solid var(--ink);min-height:88px;border-radius:24px;font-size:23px;box-shadow:0 6px 0 rgba(20,18,26,.3)}
+.btn.ok small{color:#fff;opacity:.92}
+.btn.no small{color:var(--muted)}
+.btn.ok small,.btn.no small{font-size:13px;font-weight:700}
+.btn.skip{background:var(--card);border:2.5px solid var(--ink);min-height:88px;border-radius:24px;font-size:13px;gap:3px;box-shadow:0 6px 0 rgba(20,18,26,.3);padding:6px}
+.btn.skip svg{width:50px;height:38px;transform:rotate(180deg)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.actions{display:grid;grid-template-columns:100px 1fr;gap:12px;flex:none;padding-bottom:6px}
+.actions.one{grid-template-columns:1fr}
+.actions.yn{grid-template-columns:1fr 1fr}
+.linkc{text-align:center;font-size:14px;font-weight:700;flex:none;text-decoration:underline;text-underline-offset:3px}
+.ask{text-align:center;font-size:17px;font-weight:800;flex:none}
+
+/* ---------- phase bar ---------- */
+.band{border-radius:18px;padding:10px 14px 12px;color:#fff;flex:none}
+.band-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.band-t{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;letter-spacing:.02em;line-height:1.1;min-width:0}
+.band-t .e{font-size:28px;flex:none}
+.clock{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;flex:none}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.32);margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:4px}
+.band.green{background:var(--green)}
+.band.orange{background:var(--orange)}
+.band.red{background:var(--red)}
+.band.grey{background:#DDD3BC;color:var(--ink)}
+.band.grey .bar{background:rgba(20,18,26,.16)} .band.grey .bar i{background:var(--ink)}
+.band.ink{background:var(--ink);color:var(--bg)}
+.band.hurry .clock{background:#fff;color:var(--red);border-radius:14px;padding:4px 10px;margin:-4px 0}
+
+/* ---------- roles: who talks, who answers ---------- */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.role{display:flex;align-items:center;gap:8px;border-radius:16px;border:2px solid;padding:7px 10px;min-height:62px;color:var(--ink);min-width:0}
+.role>.e{font-size:32px;flex:none}
+.role div{min-width:0}
+.role .nm{font-size:17px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role .st{font-size:14.5px;font-weight:800;line-height:1.15;margin-top:2px;white-space:nowrap}
+.role.ok{background:var(--green-bg);border-color:var(--green)} .role.ok .st{color:var(--green)}
+.role.no{background:var(--red-bg);border-color:var(--red)} .role.no .st{color:var(--red)}
+.role.wait{background:var(--wait-bg);border-color:#CDBF9F} .role.wait .st{color:#5E5546}
+.role.pts{background:#FCEBC0;border-color:var(--gold-d)} .role.pts .st{color:var(--ink)}
+.role.pts .st{font-size:26px;font-weight:900;line-height:1}
+
+/* ---------- word card ---------- */
+.wordcard{flex:1;min-height:0;background:var(--card);border:3px solid var(--ink);border-radius:28px;box-shadow:0 6px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden;margin-bottom:6px}
+.lang{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;position:relative}
+.lang+.lang{border-top:2px dashed var(--line)}
+.lang.l2{flex:1.7}
+.lg{position:absolute;left:12px;top:9px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);border:1.5px solid var(--line);border-radius:7px;padding:1px 6px;background:var(--bg)}
+.word{font-weight:800;line-height:1.1;text-align:center;letter-spacing:.01em;font-size:min(calc((100cqw - 36px)/(var(--n)*.74)),calc((100cqh - 46px)/(var(--l,1)*1.2)),104px)}
+.wordcard.closed{align-items:center;justify-content:center}
+.wordcard.closed svg{width:120px;height:90px}
+.wordcard.closed p{font-weight:800;font-size:20px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted);flex:none}
+.meta b{color:var(--ink)}
+.meta svg{width:24px;height:18px;vertical-align:-3px}
+
+/* ---------- start ---------- */
+.hat-xl{width:180px;height:135px}
+.logo{font-size:54px;font-weight:900;letter-spacing:.1em;margin:10px 0 0 .1em;line-height:1}
+.tag{font-size:17px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* ---------- players ---------- */
+.note{background:#EDE3C9;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35;flex:none}
+.note .e{font-size:18px;vertical-align:-3px}
+.plist{display:flex;flex-direction:column;gap:8px;flex:none}
+.prow{display:grid;grid-template-columns:30px 1fr 44px;gap:8px;align-items:center}
+.prow>i{font-style:normal;font-weight:800;color:var(--muted);text-align:center;font-size:16px}
+.inp{height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;padding:0 14px;font-size:18px;font-weight:700}
+.prow em{font-style:normal;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;font-weight:700}
+.inp.ph{color:#B4A685;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.ntag{display:inline-flex;align-items:center;height:40px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-size:15px;font-weight:700;position:relative}
+.ntag .tx{padding:0 6px 0 14px;white-space:nowrap}
+.ntag .xx{width:34px;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;border-left:1.5px solid var(--line);border-radius:0 20px 20px 0}
+.ntag.on{background:var(--gold);border-color:var(--ink)}
+.ntag.on .tx::before{content:"✓ "}
+.ntag.on .xx{border-color:rgba(20,18,26,.25);color:var(--ink)}
+.tap{box-shadow:0 0 0 5px rgba(24,122,65,.35)}
+.tap::after{content:"\1F446";font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;position:absolute;right:-6px;bottom:-26px;font-size:26px;line-height:1;z-index:2}
+.xx.tap{box-shadow:0 0 0 4px rgba(199,54,47,.45);background:var(--red-bg);color:var(--red);position:relative}
+.xx.tap::after{right:-10px;bottom:-28px}
+.gone{opacity:.45;text-decoration:line-through}
+.swipe{position:relative;flex:none}
+.swipe-bg{position:absolute;inset:0 0 5px 0;border-radius:20px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:20px;font-weight:800;font-size:16px;gap:8px}
+.swipe-bg .e{font-size:22px}
+.swipe>.btn{position:relative;z-index:1}
+.swipe>.btn:has(+.del){padding-left:52px;padding-right:52px}
+.swipe.moved>.btn{transform:translateX(-150px)}
+.swipe.moved::after{content:"\1F448";font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;position:absolute;left:120px;top:50%;font-size:30px;z-index:3;transform:translateY(-30%)}
+.swipe .del{position:absolute;right:10px;top:calc(50% - 2px);transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;z-index:2;opacity:.7}
+.swipe .btn.ink+.del{color:var(--bg)}
+.swipe.hover .del{opacity:1;background:var(--red);border-color:var(--red);color:#fff}
+.toast{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 10px 10px 16px;font-size:14.5px;font-weight:600;flex:none}
+.toast b{background:var(--gold);color:var(--ink);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:800}
+.fnote{font-size:14px;color:var(--muted);text-align:center;flex:none}
+
+/* ---------- dictionaries: theme × age grid ---------- */
+.dgrid{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;flex:none}
+.gr{display:grid;grid-template-columns:1fr repeat(4,42px);align-items:center;gap:2px;padding:0 8px 0 10px;min-height:33px;border-top:1px solid var(--line)}
+.gr.h{border-top:0;background:#EDE3C9;min-height:32px;font-size:14px;font-weight:800;text-align:center}
+.gr.h span{text-decoration:underline;text-decoration-color:#B4A685;text-underline-offset:3px}
+.gr.h .all{text-align:left;font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:none}
+.th{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden}
+.th .e{font-size:19px}
+.gr.star{background:#FFF6DC}
+.bx{width:26px;height:26px;border-radius:8px;border:2px solid #CDBF9F;background:#fff;margin:0 auto;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.bx.on{background:var(--gold);border-color:var(--ink)} .bx.on::after{content:"✓"}
+.bx.na{border:0;background:none;color:#CDBF9F} .bx.na::after{content:"—"}
+.sum{display:flex;justify-content:space-between;align-items:center;font-size:14px;flex:none;padding:0 4px}
+.sum b{font-size:16px}
+.sum a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+
+/* ---------- settings ---------- */
+.lbl{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;flex:none;margin-top:2px;display:flex;align-items:center;gap:7px}
+.lbl .e{font-size:18px}
+.chips{display:grid;grid-template-columns:repeat(5,1fr) 1.35fr;gap:6px;flex:none}
+.chips.c3{grid-template-columns:repeat(3,1fr)}
+.chip{height:44px;min-width:0;padding:0 4px;border-radius:22px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.chip.on{background:var(--gold);border:2.5px solid var(--ink);font-weight:800}
+.hint{font-size:13.5px;color:var(--muted);flex:none;display:flex;align-items:center;gap:6px}
+.hint .e{font-size:18px}
+.dsum{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;flex:none}
+.dsum>.e{font-size:26px}
+.dsum div{flex:1;font-size:14px;line-height:1.3}
+.dsum b{font-size:15px}
+.dsum a{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- phone handoff ---------- */
+.spot{flex:1;min-height:70px;display:flex;align-items:center;justify-content:center}
+.circle{height:min(100%,150px);aspect-ratio:1;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.circle svg{width:72%;height:56%}
+.over{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--gold);text-align:center;flex:none}
+.over .e{font-size:16px;vertical-align:-2px;margin-right:4px}
+.bigname{font-size:46px;font-weight:900;text-align:center;line-height:1;letter-spacing:.03em;flex:none}
+.rules{border:1.5px solid #4B4654;border-radius:14px;padding:8px 12px;font-size:14.5px;line-height:1.3;flex:none;display:flex;flex-direction:column;gap:5px}
+.rules p{display:flex;align-items:center;gap:10px}
+.rules .e{font-size:20px;flex:none;width:24px;text-align:center}
+
+/* ---------- turn summary ---------- */
+.list{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;flex:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px 0 14px;min-height:46px;border-top:1px solid var(--line);font-weight:800;font-size:15px}
+.row:first-child{border-top:0}
+.row>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{flex:none}
+.row small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:6px;letter-spacing:.02em}
+.pill{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--green);color:#fff}
+.pill.back{background:var(--wait-bg);border:2px solid var(--ink);padding:4px 10px}
+.next{text-align:center;font-size:15px;flex:none;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.next .e{font-size:20px}
+
+/* ---------- results ---------- */
+.win{text-align:center;flex:none}
+.win svg{width:104px;height:78px}
+.win .over{color:var(--gold-d)}
+.win h2{font-size:44px;font-weight:900;line-height:1;letter-spacing:.03em;margin-top:2px}
+.table{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;flex:none}
+.tr{display:grid;grid-template-columns:28px 1fr 56px 56px 50px;gap:6px;align-items:center;padding:7px 12px;border-top:1px solid var(--line);min-height:50px;text-align:center}
+.tr.h{min-height:0;padding:6px 12px;border-top:0;background:#EDE3C9;font-size:12px;font-weight:700;color:var(--muted)}
+.tr.h .e{font-size:24px}
+.tr>i{font-style:normal;font-weight:800;font-size:16px;color:var(--muted)}
+.tr b{font-size:17px;font-weight:800;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr span{font-size:19px;font-weight:800}
+.tr .mx{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;border-radius:17px;background:var(--gold);padding:0 6px}
+.tr strong{font-size:24px;font-weight:900}
+.tr .md{font-size:24px;line-height:1}
+.scr.party{position:relative}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.confetti i{position:absolute;display:block;border-radius:2px}
+.tnote{font-size:13px;color:var(--muted);text-align:center;flex:none}
+.tnote .e{font-size:16px;vertical-align:-2px}
+
+/* ---------- how to play ---------- */
+.steps{display:flex;flex-direction:column;gap:7px;flex:none}
+.step{border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;border-left:8px solid;display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center}
+.step>.e{font-size:28px}
+.step b{display:block;font-size:15px}
+.step.w{background:var(--wait-bg);border-color:#8A7F6C}
+.step.g{background:var(--green-bg);border-color:var(--green)}
+.step.o{background:#FBE7CF;border-color:var(--orange)}
+.step.r{background:var(--red-bg);border-color:var(--red)}
+.step .inl{font-size:17px;vertical-align:-3px}
+
+/* ---------- small phones ---------- */
+@media (max-width:340px){
+  .scr{padding:10px 12px 14px;gap:8px}
+  .band{padding:8px 12px 10px}
+  .band-t{font-size:16px} .band-t .e{font-size:24px}
+  .clock{font-size:36px}
+  .role{padding:6px 8px;gap:6px} .role>.e{font-size:28px}
+  .role .nm{font-size:15px} .role .st{font-size:12.5px}
+  .btn{font-size:16px}
+  .btn.ok{font-size:21px;min-height:80px}
+  .btn.no{font-size:20px;min-height:80px}
+  .btn.skip{min-height:80px}
+  .actions{grid-template-columns:88px 1fr;gap:10px}
+  .meta{font-size:12.5px}
+  .chip{font-size:15px}
+  .rules{font-size:13px}
+  .bigname{font-size:38px}
+  .gr{grid-template-columns:1fr repeat(4,36px);min-height:30px}
+  .th{font-size:14px}
+}
+@media (max-height:600px){
+  .scr{overflow-y:auto}
+  .spot{flex:none;height:70px;min-height:0}
+}
+
+/* ---------- the turn ribbon: the whole turn as one line ---------- */
+.rib{position:relative;margin-top:22px;height:14px;border-radius:7px;background:var(--card);display:flex;gap:2px;padding:2px;align-items:stretch}
+.rib .g{background:var(--green);border-radius:5px 2px 2px 5px}
+.rib .o{background:var(--orange);border-radius:2px 5px 5px 2px}
+.rib .o.pulse{box-shadow:0 0 0 3px rgba(184,84,10,.45)}
+.rib .past{position:absolute;left:2px;top:2px;bottom:2px;background:rgba(255,253,247,.62);border-radius:5px}
+.rib .cur{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.rib .stop{position:absolute;right:-8px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#E9DFC9;border:2px solid var(--card)}
+.rib .stop.on{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.rib .mk{position:absolute;top:-21px;font-size:13px;line-height:1;transform:translateX(-50%);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;white-space:nowrap}
+.band.grey .rib,.dark .band.grey .rib{background:#F7F1E3}
+.band.grey .rib .g{background:#8C8473}
+.band.grey .rib .o{background:#B3A890}
+.band .clock small{font-size:14px;font-weight:700;margin-left:6px;opacity:.85}
+
+/* ---------- legend of the turn ---------- */
+.legend3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4px;align-items:center;flex:none}
+.legend3 .lc{border-radius:12px;padding:6px 4px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.2;color:#fff}
+.legend3 .lc .e{font-size:17px}
+.legend3 .lc.g{background:var(--green)} .legend3 .lc.o{background:var(--orange)} .legend3 .lc.r{background:var(--red)}
+.legend3 .sg{font-size:13px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-align:center;line-height:1}
+.legend3.two{grid-template-columns:1fr auto 1fr}
+
+/* ---------- handoff ---------- */
+.hatn{position:relative;width:120px;height:90px;flex:none;margin:0 auto}
+.hatn svg{width:100%;height:100%}
+.hatn b{position:absolute;left:0;right:0;top:63%;text-align:center;font-size:17px;font-weight:900;color:var(--ink)}
+.answer{text-align:center;font-size:17px;font-weight:700;flex:none;color:#C4BAA6}
+.answer b{color:var(--bg);font-size:24px;font-weight:900;letter-spacing:.03em}
+.answer .e{font-size:22px;vertical-align:-3px}
+.ruleline{text-align:center;font-size:14px;color:#C4BAA6;flex:none}
+.ruleline .e{font-size:16px;vertical-align:-2px}
+
+/* ---------- consequences ---------- */
+.cons{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:700;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px;flex:none}
+.cons span{white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:2px}
+.dot.g{background:var(--green)} .dot.o{background:var(--orange)}
+
+/* ---------- players in a circle ---------- */
+.lhead{font-size:14px;font-weight:800;color:var(--muted);flex:none;display:flex;justify-content:space-between}
+.circlelist{position:relative;display:flex;flex-direction:column;gap:8px;flex:none}
+.circlelist::before{content:"";position:absolute;left:14px;top:26px;bottom:34px;border-left:2px dashed #CDBF9F}
+.circlelist .prow>i{position:relative;z-index:1;background:var(--bg);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid #CDBF9F;font-size:14px}
+.backto{font-size:13px;font-weight:800;color:var(--muted);padding-left:4px;flex:none}
+
+/* ---------- round chips on the turn summary ---------- */
+.round{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;flex:none;display:flex;flex-direction:column;gap:8px}
+.round h4{font-size:12.5px;letter-spacing:.08em;color:var(--muted);font-weight:800}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rc{border-radius:999px;padding:6px 12px;font-size:14.5px;font-weight:800;border:2px solid var(--line);background:#fff;display:flex;align-items:center;gap:4px}
+.rc.done{opacity:.45}
+.rc.next{background:var(--gold);border-color:var(--ink)}
+.rc.ans{border-color:var(--green);background:var(--green-bg)}
+.rc .e{font-size:16px}
+.arrow{font-weight:900;color:var(--muted)}
+
+/* ---------- start: quiet secondary row ---------- */
+.quiet{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.quiet .btn{min-height:48px;font-size:15px;border-radius:16px;box-shadow:none;border-width:2px}
+.btn.outline{background:transparent;border:2.5px dashed var(--ink);box-shadow:none}
+
+/* ---------- rules as a loop ---------- */
+.conn{text-align:center;font-size:13px;font-weight:800;color:var(--muted);line-height:1;flex:none;margin:-2px 0}
+.conn .e{font-size:16px}
+.step.k{background:var(--ink);color:var(--bg);border-color:#5E5546}
+.step .pair2{font-size:18px;margin-left:4px}
+.loop{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800;color:var(--muted);flex:none}
+
+/* ---------- sign sheet ---------- */
+.sheetrow{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px;flex:none;font-size:14px;line-height:1.3}
+.sheetrow .sw{height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.sheetrow b{display:block;font-size:14.5px}
+.sw.g{background:var(--green)} .sw.o{background:var(--orange)} .sw.r{background:var(--red)} .sw.k{background:var(--ink)} .sw.gold{background:var(--gold)} .sw.n{background:none}
+.empty{width:40px;height:38px}
+.tr .turns{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.tr b{line-height:1.1}
+.fair{font-size:13px;color:var(--muted);text-align:center;flex:none}
+.dark .wordcard.closed,.dark .btn.ghost{color:var(--ink)}
+.circle .hatn{width:74%;height:56%}
+.circle .hatn svg{width:100%;height:100%}
+.rib .mk.end{transform:translateX(-80%)}
+.step>.e.b2{font-size:15px;white-space:nowrap;letter-spacing:-3px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hat" viewBox="0 0 200 150">
+    <ellipse cx="100" cy="122" rx="96" ry="22" fill="#14121A"/>
+    <path d="M46 122 L38 30 Q100 6 162 30 L154 122 Q100 142 46 122Z" fill="#14121A"/>
+    <ellipse cx="100" cy="30" rx="62" ry="15" fill="#2E2A38"/>
+    <path d="M44 98 Q100 118 156 98 L154 122 Q100 142 46 122Z" fill="#F5B82E"/>
+    <path d="M57 50 L60 90" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="snd" viewBox="0 0 24 24">
+    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+    <path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<header class="head">
+  <h1><svg><use href="#hat"/></svg>PICKIT — «жёлтый» интерфейс (предложение)</h1>
+  <p>16 экранов. Принципы: цвет — это фаза, значок — кто может говорить; весь ход — одна лента; последствие написано на кнопке, которая его вызывает; экран не обещает того, чего не будет; никаких всплывающих подсказок — интерфейс объясняет себя устройством. Текущая раскадровка: <a href="sketches.html">sketches.html</a>.</p>
+</header>
+<main class="board">
+<div class="frame">
+  <div class="ttl"><span class="n">1</span><b>Словарь знаков</b><a href="#y1">на весь экран</a></div>
+  <section class="phone" id="y1"><div class="scr "><div class="top"><span class="sp"></span><div class="tt"><b>Знаки PICKIT</b></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="band green"><div class="band-row"><div class="band-t"><i class="e">&#x1F5E3;&#xFE0F;</i><span>ЛЕНТА ХОДА</span></div><div class="clock">0:42</div></div><div class="rib"><i class="g" style="flex:60"></i><i class="o" style="flex:10"></i><span class="past" style="width:calc(25.7% - 4px)"></span><span class="mk" style="left:85.7%">&#x1F514;</span><span class="mk end" style="left:100%">&#x1F514;&#x1F514;</span><span class="stop"></span><span class="cur" style="left:25.7%"></span></div></div><p class="fnote">Весь ход — одна лента: зелёное — объясняй, 🔔 — сигнал, оранжевое — только ответ, 🔔🔔 — время вышло. Кружок — «мы здесь», пройденное бледнеет.</p><div class="sheetrow"><span class="sw g"><i class="e">&#x1F5E3;&#xFE0F;</i></span><div><b>Зелёный — объясняй</b>🗣️ говорит, 🙋 отвечает</div></div><div class="sheetrow"><span class="sw o"><i class="e">&#x1F910;</i></span><div><b>Оранжевый — тихо, только ответ</b>🤐 молчит, 🙋 ещё отвечает</div></div><div class="sheetrow"><span class="sw r"><i class="e">&#x1F514;&#x1F514;</i></span><div><b>Красный — время вышло</b>🤐🤐 все молчат, отмечаем «успели?»</div></div><div class="sheetrow"><span class="sw k"><i class="e">&#x23F8;&#xFE0F;</i></span><div><b>Тёмный — время стоит, слово скрыто</b>передача телефона и пауза</div></div><div class="sheetrow"><span class="sw gold">✓</span><div><b>Золотой — выбрано, моё</b>чипы, теги, следующий игрок</div></div></div></section>
+  <p class="desc">Один знак — одно значение на всех экранах. Это лист для вас, не экран игры: в игре те же знаки объясняют себя сами, без подсказок.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">2</span><b>Старт</b><a href="#y2">на весь экран</a></div>
+  <section class="phone" id="y2"><div class="scr "><div class="top wide"><span class="seg"><span class="on">RU</span><span class="">EN</span></span><span></span><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">PICKIT</h2><p class="tag">Вытяни. Объясни. Пойми.</p></div><button class="btn ink">ПРОДОЛЖИТЬ<small>ход 6 · в шляпе: 28</small></button><button class="btn ghost">ПОВТОРИТЬ<small>Маша, Петя, Оля, Папа · 13 словарей · 40 слов</small></button><div class="quiet"><button class="btn ghost">Новая игра</button><button class="btn ghost">Как играть</button></div></div></section>
+  <p class="desc">Главное действие одно. «Новая игра» и «Как играть» — тихой строкой, когда есть сохранения. Слоган: «Вытяни. Объясни. Пойми.» / «Pick it. Get it.»</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">3</span><b>Старт: первый раз</b><a href="#y3">на весь экран</a></div>
+  <section class="phone" id="y3"><div class="scr "><div class="top wide"><span class="seg"><span class="on">RU</span><span class="">EN</span></span><span></span><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="grow col"><svg class="hat-xl"><use href="#hat"/></svg><h2 class="logo">PICKIT</h2><p class="tag">Вытяни. Объясни. Пойми.</p></div><button class="btn ink">НОВАЯ ИГРА</button><button class="btn outline">КАК ИГРАТЬ<small>1 минута</small></button></div></section>
+  <p class="desc">Сохранений нет — одна большая кнопка «Новая игра», а «Как играть» рядом с честной оценкой: 1 минута. Никаких всплывающих окон.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">4</span><b>Игроки</b><a href="#y4">на весь экран</a></div>
+  <section class="phone" id="y4"><div class="scr "><div class="top"><span class="ic">←</span><div class="tt"><b>Кто играет?</b><small>шаг 1 из 3</small></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="lhead"><span>По кругу, как сидите ↻</span></div><div class="circlelist"><div class="prow"><i>1</i><span class="inp">Маша</span><em>✕</em></div><div class="prow"><i>2</i><span class="inp">Петя</span><em>✕</em></div><div class="prow"><i>3</i><span class="inp">Оля</span><em>✕</em></div><div class="prow"><i>4</i><span class="inp">Папа</span><em>✕</em></div></div><p class="backto">↩ после 4 — снова 1</p><div class="pair"><button class="btn sm ghost">+ Добавить</button><button class="btn sm ghost">Перемешать</button></div><div class="lbl">Знакомые имена</div><div class="tags"><span class="ntag on"><span class="tx">Маша</span><span class="xx">✕</span></span><span class="ntag on"><span class="tx">Петя</span><span class="xx">✕</span></span><span class="ntag on"><span class="tx">Оля</span><span class="xx">✕</span></span><span class="ntag on"><span class="tx">Папа</span><span class="xx">✕</span></span><span class="ntag"><span class="tx">Бабушка</span><span class="xx">✕</span></span><span class="ntag"><span class="tx">Дядя Ваня</span><span class="xx">✕</span></span><span class="ntag"><span class="tx">Лиза</span><span class="xx">✕</span></span><span class="ntag"><span class="tx">Тимур</span><span class="xx">✕</span></span></div><div class="grow"></div><p class="fnote">4 игрока · телефон идёт по кругу</p><button class="btn ink">ДАЛЕЕ: СЛОВАРИ →</button></div></section>
+  <p class="desc">Правило «телефон идёт к соседу» видно по самому списку: номера связаны пунктиром, после последнего — снова первый. Абзац с объяснением больше не нужен. Подвал честный: не обещает, что каждый объяснит каждому.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">5</span><b>Словари</b><a href="#y5">на весь экран</a></div>
+  <section class="phone" id="y5"><div class="scr "><div class="top"><span class="ic">←</span><div class="tt"><b>Словари</b><small>шаг 2 из 3</small></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="dgrid"><div class="gr h"><span class="all">тема</span><span>6+</span><span>8+</span><span>12+</span><span>16+</span></div><div class="gr"><span class="th"><i class="e">🌿</i>Природа</span><span class="bx "></span><span class="bx on"></span><span class="bx on"></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">🏠</i>Дом</span><span class="bx "></span><span class="bx "></span><span class="bx "></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">🍲</i>Еда</span><span class="bx "></span><span class="bx on"></span><span class="bx "></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">👷</i>Люди</span><span class="bx "></span><span class="bx "></span><span class="bx on"></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">🚌</i>Город</span><span class="bx "></span><span class="bx "></span><span class="bx "></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">⚽</i>Спорт</span><span class="bx "></span><span class="bx on"></span><span class="bx "></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">😊</i>Чувства</span><span class="bx "></span><span class="bx "></span><span class="bx "></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">🎨</i>Искусство</span><span class="empty"></span><span class="bx "></span><span class="bx "></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">🔬</i>Наука</span><span class="empty"></span><span class="bx "></span><span class="bx on"></span><span class="bx on"></span></div><div class="gr"><span class="th"><i class="e">💻</i>Техника</span><span class="empty"></span><span class="bx "></span><span class="bx on"></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">💰</i>Общество</span><span class="empty"></span><span class="bx "></span><span class="bx "></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">🏺</i>История</span><span class="empty"></span><span class="bx "></span><span class="bx on"></span><span class="bx "></span></div><div class="gr"><span class="th"><i class="e">🔄</i>Системы</span><span class="empty"></span><span class="bx "></span><span class="bx on"></span><span class="bx on"></span></div><div class="gr"><span class="th"><i class="e">🧠</i>Мышление</span><span class="empty"></span><span class="bx "></span><span class="bx on"></span><span class="bx on"></span></div></div><div class="sum"><span>Выбрано: <b>13</b> · ≈ <b>3 640</b> слов</span><a>Сбросить</a></div><div class="grow"></div><button class="btn ink">ДАЛЕЕ: НАСТРОЙКИ →</button></div></section>
+  <p class="desc">Вместо 37 прочерков — пустые клетки: и так понятно, что словаря нет. Подсветка «Системы/Мышление» убрана. Число слов то же, что потом в настройках (без повторов).</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">6</span><b>Настройки</b><a href="#y6">на весь экран</a></div>
+  <section class="phone" id="y6"><div class="scr "><div class="top"><span class="ic">←</span><div class="tt"><b>Настройки</b><small>шаг 3 из 3</small></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="dsum"><i class="e">&#x1F4DA;</i><div><b>13 словарей</b><br>≈ 3 640 слов</div><a>Изменить</a></div><div class="lbl"><i class="e">&#x1F30D;</i>Язык слов</div><div class="chips c3"><span class="chip">Русский</span><span class="chip">English</span><span class="chip on">Оба</span></div><div class="lbl"><i class="e">&#x1F3A9;</i>Слов в шляпе</div><div class="chips"><span class="chip">20</span><span class="chip">30</span><span class="chip on">40</span><span class="chip">60</span><span class="chip">100</span><span class="chip">Своё</span></div><div class="lbl"><span class="dot g"></span><i class="e">&#x1F5E3;&#xFE0F;</i>Время на объяснение, с</div><div class="chips"><span class="chip">20</span><span class="chip">30</span><span class="chip">45</span><span class="chip on">60</span><span class="chip">90</span><span class="chip">Своё</span></div><div class="lbl"><span class="dot o"></span><i class="e">&#x1F514;</i>Доп. время — только ответ, с</div><div class="chips"><span class="chip">Нет</span><span class="chip">5</span><span class="chip on">10</span><span class="chip">15</span><span class="chip">20</span><span class="chip">Своё</span></div><div class="legend3"><div class="lc g"><i class="e">&#x1F5E3;&#xFE0F;</i><i class="e">&#x1F64B;</i><br>60 с</div><span class="sg">&#x1F514;</span><div class="lc o"><i class="e">&#x1F910;</i><i class="e">&#x1F64B;</i><br>10 с</div><span class="sg">&#x1F514;&#x1F514;</span><div class="lc r"><i class="e">&#x1F910;</i><i class="e">&#x1F910;</i><br>да / нет?</div></div><div class="grow"></div><div class="cons"><span>≈ 10 ходов</span>·<span>≈ 15 мин</span>·<span>каждый объяснит 2–3 раза</span></div><button class="btn ink">НАЧАТЬ ИГРУ</button></div></section>
+  <p class="desc">Под выбором времени — тот же ход, что будет в игре: зелёное 60 с, 🔔, оранжевое 10 с, 🔔🔔. Над кнопкой — последствия выбора до старта. Отдельная строка «🤐 не говорит · 🙋 ещё отвечает» больше не нужна: это видно в легенде.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">7</span><b>Настройки: без доп. времени</b><a href="#y7">на весь экран</a></div>
+  <section class="phone" id="y7"><div class="scr "><div class="top"><span class="ic">←</span><div class="tt"><b>Настройки</b><small>шаг 3 из 3</small></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="dsum"><i class="e">&#x1F4DA;</i><div><b>13 словарей</b><br>≈ 3 640 слов</div><a>Изменить</a></div><div class="lbl"><i class="e">&#x1F30D;</i>Язык слов</div><div class="chips c3"><span class="chip">Русский</span><span class="chip">English</span><span class="chip on">Оба</span></div><div class="lbl"><i class="e">&#x1F3A9;</i>Слов в шляпе</div><div class="chips"><span class="chip">20</span><span class="chip">30</span><span class="chip on">40</span><span class="chip">60</span><span class="chip">100</span><span class="chip">Своё</span></div><div class="lbl"><span class="dot g"></span><i class="e">&#x1F5E3;&#xFE0F;</i>Время на объяснение, с</div><div class="chips"><span class="chip">20</span><span class="chip">30</span><span class="chip">45</span><span class="chip on">60</span><span class="chip">90</span><span class="chip">Своё</span></div><div class="lbl"><span class="dot o"></span><i class="e">&#x1F514;</i>Доп. время — только ответ, с</div><div class="chips"><span class="chip on">Нет</span><span class="chip">5</span><span class="chip">10</span><span class="chip">15</span><span class="chip">20</span><span class="chip">Своё</span></div><div class="legend3 two"><div class="lc g"><i class="e">&#x1F5E3;&#xFE0F;</i><i class="e">&#x1F64B;</i><br>60 с</div><span class="sg">&#x1F514;&#x1F514;</span><div class="lc r"><i class="e">&#x1F910;</i><i class="e">&#x1F910;</i><br>да / нет?</div></div><div class="grow"></div><div class="cons"><span>≈ 10 ходов</span>·<span>≈ 13 мин</span>·<span>каждый объяснит 2–3 раза</span></div><button class="btn ink">НАЧАТЬ ИГРУ</button></div></section>
+  <p class="desc">Выбрали «Нет» — оранжевая часть исчезла сразу и в легенде, и потом в игре: после 60 с сразу время вышло.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">8</span><b>Передача телефона</b><a href="#y8">на весь экран</a></div>
+  <section class="phone" id="y8"><div class="scr dark"><div class="top"><span class="ic">≡</span><div class="tt"><b>Ход 5</b></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="band grey "><div class="band-row"><div class="band-t"><i class="e">&#x23F8;&#xFE0F;</i><span>ВРЕМЯ СТОИТ</span></div><div class="clock">1:00</div></div><div class="rib"><i class="g" style="flex:60"></i><i class="o" style="flex:10"></i><span class="past" style="width:calc(0.0% - 4px)"></span><span class="mk" style="left:85.7%">&#x1F514;</span><span class="mk end" style="left:100%">&#x1F514;&#x1F514;</span><span class="stop"></span><span class="cur" style="left:0.0%"></span></div></div><div class="legend3"><div class="lc g"><i class="e">&#x1F5E3;&#xFE0F;</i><i class="e">&#x1F64B;</i><br>60 с</div><span class="sg">&#x1F514;</span><div class="lc o"><i class="e">&#x1F910;</i><i class="e">&#x1F64B;</i><br>10 с</div><span class="sg">&#x1F514;&#x1F514;</span><div class="lc r"><i class="e">&#x1F910;</i><i class="e">&#x1F910;</i><br>да / нет?</div></div><div class="spot"><div class="circle"><div class="hatn"><svg><use href="#hat"/></svg><b>31</b></div></div></div><p class="over"><i class="e">&#x1F4F1;</i>ТЕЛЕФОН БЕРЁТ</p><h2 class="bigname">МАША</h2><p class="answer"><i class="e">&#x1F64B;</i> отвечает <b>ПЕТЯ</b></p><p class="ruleline"><i class="e">&#x1F6AB;</i> само слово · однокоренные · жесты</p><button class="btn gold">Я МАША — СТАРТ</button><a class="linkc mut">Пропустить ход</a></div></section>
+  <p class="desc">Тёмный экран — время стоит, слово скрыто. Перед стартом объясняющий видит весь свой ход как схему, а не абзац. Число слов — прямо на ленте шляпы. Отвечающий — одной строкой, правила — одной строкой.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">9</span><b>Ход: объясняй</b><a href="#y9">на весь экран</a></div>
+  <section class="phone" id="y9"><div class="scr "><div class="top"><span class="ic"><i></i><i></i></span><div class="tt"><b>Ход 5</b></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="band green "><div class="band-row"><div class="band-t"><i class="e">&#x1F5E3;&#xFE0F;</i><span>ОБЪЯСНЯЙ!</span></div><div class="clock">0:39</div></div><div class="rib"><i class="g" style="flex:60"></i><i class="o" style="flex:10"></i><span class="past" style="width:calc(30.0% - 4px)"></span><span class="mk" style="left:85.7%">&#x1F514;</span><span class="mk end" style="left:100%">&#x1F514;&#x1F514;</span><span class="stop"></span><span class="cur" style="left:30.0%"></span></div></div><div class="roles"><div class="role ok"><i class="e">&#x1F5E3;&#xFE0F;</i><div><div class="nm">МАША</div><div class="st">говорит</div></div></div><div class="role ok"><i class="e">&#x1F64B;</i><div><div class="nm">ПЕТЯ</div><div class="st">отвечает</div></div></div></div><div class="wordcard"><div class="lang"><span class="lg">RU</span><div class="word" style="--n:6">ВУЛКАН</div></div><div class="lang"><span class="lg">EN</span><div class="word" style="--n:7">VOLCANO</div></div></div><div class="meta"><span>Угадано: <b>1</b></span><span><svg><use href="#hat"/></svg> в шляпе: <b>30</b></span></div><div class="actions one"><button class="btn ok">✓ УГАДАНО</button></div></div></section>
+  <p class="desc">Лента показывает весь ход: курсор в зелёной части, впереди 🔔 и короткий оранжевый хвост. Большие цифры — время до ближайшего сигнала.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">10</span><b>Ход: последние секунды</b><a href="#y10">на весь экран</a></div>
+  <section class="phone" id="y10"><div class="scr "><div class="top"><span class="ic"><i></i><i></i></span><div class="tt"><b>Ход 5</b></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="band green hurry"><div class="band-row"><div class="band-t"><i class="e">&#x1F5E3;&#xFE0F;</i><span>ОБЪЯСНЯЙ!</span></div><div class="clock">0:04</div></div><div class="rib"><i class="g" style="flex:60"></i><i class="o pulse" style="flex:10"></i><span class="past" style="width:calc(80.0% - 4px)"></span><span class="mk" style="left:85.7%">&#x1F514;</span><span class="mk end" style="left:100%">&#x1F514;&#x1F514;</span><span class="stop"></span><span class="cur" style="left:80.0%"></span></div></div><div class="roles"><div class="role ok"><i class="e">&#x1F5E3;&#xFE0F;</i><div><div class="nm">МАША</div><div class="st">говорит</div></div></div><div class="role ok"><i class="e">&#x1F64B;</i><div><div class="nm">ПЕТЯ</div><div class="st">отвечает</div></div></div></div><div class="wordcard"><div class="lang"><span class="lg">RU</span><div class="word" style="--n:8">ЛАБИРИНТ</div></div><div class="lang"><span class="lg">EN</span><div class="word" style="--n:9">LABYRINTH</div></div></div><div class="meta"><span>Угадано: <b>2</b></span><span><svg><use href="#hat"/></svg> в шляпе: <b>29</b></span></div><div class="actions one"><button class="btn ok">✓ УГАДАНО</button></div></div></section>
+  <p class="desc">Отдельного «Скоро сигнал» больше нет — фаза та же, «Объясняй!». Цифры краснеют, тикает, а оранжевый хвост впереди курсора мягко пульсирует: видно, что будет дальше.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">11</span><b>Ход: тихо, только ответ</b><a href="#y11">на весь экран</a></div>
+  <section class="phone" id="y11"><div class="scr t-orange"><div class="top"><span class="ic"><i></i><i></i></span><div class="tt"><b>Ход 5</b></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="band orange "><div class="band-row"><div class="band-t"><i class="e">&#x1F514;</i><span>ТИХО! ТОЛЬКО ОТВЕТ</span></div><div class="clock">0:08</div></div><div class="rib"><i class="g" style="flex:60"></i><i class="o" style="flex:10"></i><span class="past" style="width:calc(88.6% - 4px)"></span><span class="mk" style="left:85.7%">&#x1F514;</span><span class="mk end" style="left:100%">&#x1F514;&#x1F514;</span><span class="stop"></span><span class="cur" style="left:88.6%"></span></div></div><div class="roles"><div class="role no"><i class="e">&#x1F910;</i><div><div class="nm">МАША</div><div class="st">не говорит</div></div></div><div class="role ok"><i class="e">&#x1F64B;</i><div><div class="nm">ПЕТЯ</div><div class="st">отвечает</div></div></div></div><div class="wordcard"><div class="lang l2"><span class="lg">RU</span><div class="word" style="--n:7;--l:2">ИЗОБРЕ-<br>ТАТЕЛЬ</div></div><div class="lang"><span class="lg">EN</span><div class="word" style="--n:8">INVENTOR</div></div></div><div class="actions one"><button class="btn ok">✓ УГАДАНО<small>и ход окончен</small></button></div></div></section>
+  <p class="desc">🔔 — курсор перешёл в оранжевую часть, зелёная побледнела. Название фазы — «ТИХО! ТОЛЬКО ОТВЕТ», так же, как в правилах. На кнопке написано последствие: угадал — слово засчитано и ход окончен.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">12</span><b>Ход: время вышло</b><a href="#y12">на весь экран</a></div>
+  <section class="phone" id="y12"><div class="scr t-red"><div class="top"><span class="sp"></span><div class="tt"><b>Ход 5</b></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="band red "><div class="band-row"><div class="band-t"><i class="e">&#x1F514;&#x1F514;</i><span>ВРЕМЯ ВЫШЛО</span></div><div class="clock">0:00</div></div><div class="rib"><i class="g" style="flex:60"></i><i class="o" style="flex:10"></i><span class="past" style="width:calc(100.0% - 4px)"></span><span class="mk" style="left:85.7%">&#x1F514;</span><span class="mk end" style="left:100%">&#x1F514;&#x1F514;</span><span class="stop on"></span><span class="cur" style="left:100.0%"></span></div></div><div class="roles"><div class="role no"><i class="e">&#x1F910;</i><div><div class="nm">МАША</div><div class="st">не говорит</div></div></div><div class="role no"><i class="e">&#x1F910;</i><div><div class="nm">ПЕТЯ</div><div class="st">не отвечает</div></div></div></div><div class="wordcard"><div class="lang l2"><span class="lg">RU</span><div class="word" style="--n:7;--l:2">ИЗОБРЕ-<br>ТАТЕЛЬ</div></div><div class="lang"><span class="lg">EN</span><div class="word" style="--n:8">INVENTOR</div></div></div><p class="ask">Петя успел угадать?</p><div class="actions yn"><button class="btn no">✕ НЕТ<small>слово в шляпу</small></button><button class="btn ok">✓ ДА<small>засчитать</small></button></div></div></section>
+  <p class="desc">🔔🔔 — лента пройдена, горит красная точка. Вопрос обращён к отвечающему по имени, на кнопках — последствия.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">13</span><b>Пауза</b><a href="#y13">на весь экран</a></div>
+  <section class="phone" id="y13"><div class="scr dark"><div class="top"><span class="sp"></span><div class="tt"><b>Ход 5</b></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="band grey "><div class="band-row"><div class="band-t"><i class="e">&#x23F8;&#xFE0F;</i><span>ПАУЗА</span></div><div class="clock">0:14<small>до 🔔</small></div></div><div class="rib"><i class="g" style="flex:60"></i><i class="o" style="flex:10"></i><span class="past" style="width:calc(65.7% - 4px)"></span><span class="mk" style="left:85.7%">&#x1F514;</span><span class="mk end" style="left:100%">&#x1F514;&#x1F514;</span><span class="stop"></span><span class="cur" style="left:65.7%"></span></div></div><p class="answer">Вернёмся: <i class="e">&#x1F5E3;&#xFE0F;</i> <b>МАША</b> → <i class="e">&#x1F64B;</i> <b>ПЕТЯ</b></p><p class="ruleline">Пауза включилась сама: телефон заблокировали</p><div class="wordcard closed"><svg><use href="#hat"/></svg><p>Слово скрыто</p></div><button class="btn gold">ПРОДОЛЖИТЬ ХОД</button><div class="pair"><button class="btn sm ghost">Закончить ход</button><button class="btn sm ghost">Завершить игру</button></div></div></section>
+  <p class="desc">Тёмная, как передача телефона: время стоит, слово скрыто. Вместо двух карточек «пауза» — одна строка: к кому и с какого места вернёмся. Если пауза включилась сама — честно сказано почему.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">14</span><b>Итог хода</b><a href="#y14">на весь экран</a></div>
+  <section class="phone" id="y14"><div class="scr "><div class="top"><span class="sp"></span><div class="tt"><b>Итог хода 5</b></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="band ink"><div class="band-row"><div class="band-t"><i class="e">&#x2705;</i><span>ХОД ОКОНЧЕН</span></div></div></div><div class="roles"><div class="role pts"><i class="e">&#x1F5E3;&#xFE0F;</i><div><div class="nm">МАША</div><div class="st">+3</div></div></div><div class="role pts"><i class="e">&#x1F64B;</i><div><div class="nm">ПЕТЯ</div><div class="st">+3</div></div></div></div><div class="list"><div class="row"><span>СЕКРЕТ<small>SECRET</small></span><span class="pill ok">✓ угадано</span></div><div class="row"><span>ВУЛКАН<small>VOLCANO</small></span><span class="pill ok">✓ угадано</span></div><div class="row"><span>ЛАБИРИНТ<small>LABYRINTH</small></span><span class="pill ok">✓ угадано</span></div><div class="row"><span>ИЗОБРЕТАТЕЛЬ<small>INVENTOR</small></span><span class="pill back">↩ в шляпу</span></div></div><p class="fnote">Ошиблись? Нажмите на слово.</p><div class="round"><h4>КРУГ 2 · В ШЛЯПЕ 28</h4><div class="rchips"><span class="rc done">✓ Маша</span><span class="rc next"><i class="e">&#x1F4F1;</i><i class="e">&#x1F5E3;&#xFE0F;</i> Петя</span><span class="arrow">→</span><span class="rc ans"><i class="e">&#x1F64B;</i> Оля</span><span class="rc">Папа</span></div></div><div class="grow"></div><button class="btn ink">ПЕРЕДАТЬ ТЕЛЕФОН → ПЕТЯ</button></div></section>
+  <p class="desc">Строка «Дальше:» превратилась в круг: видно, кто уже объяснял в этом круге (✓), кто берёт телефон (📱🗣️) и кто отвечает (🙋). Каждый за столом видит, когда его очередь. Очков на чипах нет — общего рейтинга здесь по-прежнему нет.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">15</span><b>Результаты</b><a href="#y15">на весь экран</a></div>
+  <section class="phone" id="y15"><div class="scr party"><div class="confetti"><i style="left:33.2%;top:69.2%;width:10px;height:13px;background:#F5B82E;transform:rotate(357deg);opacity:.85"></i><i style="left:97.0%;top:24.4%;width:7px;height:20px;background:#C7362F;transform:rotate(120deg);opacity:.85"></i><i style="left:90.4%;top:79.0%;width:8px;height:18px;background:#187A41;transform:rotate(8deg);opacity:.85"></i><i style="left:72.2%;top:58.4%;width:6px;height:14px;background:#3B6FD8;transform:rotate(82deg);opacity:.85"></i><i style="left:15.5%;top:90.5%;width:6px;height:16px;background:#E86FB0;transform:rotate(198deg);opacity:.85"></i><i style="left:55.8%;top:80.8%;width:9px;height:20px;background:#7A4FD0;transform:rotate(166deg);opacity:.85"></i><i style="left:81.8%;top:13.7%;width:9px;height:14px;background:#F5B82E;transform:rotate(300deg);opacity:.85"></i><i style="left:10.5%;top:30.6%;width:10px;height:16px;background:#C7362F;transform:rotate(329deg);opacity:.85"></i><i style="left:2.5%;top:87.8%;width:10px;height:14px;background:#187A41;transform:rotate(53deg);opacity:.85"></i><i style="left:21.7%;top:16.6%;width:9px;height:14px;background:#3B6FD8;transform:rotate(38deg);opacity:.85"></i><i style="left:23.7%;top:58.8%;width:8px;height:18px;background:#E86FB0;transform:rotate(217deg);opacity:.85"></i><i style="left:33.1%;top:1.3%;width:11px;height:16px;background:#7A4FD0;transform:rotate(186deg);opacity:.85"></i><i style="left:49.1%;top:65.0%;width:8px;height:20px;background:#F5B82E;transform:rotate(215deg);opacity:.85"></i><i style="left:40.0%;top:73.9%;width:9px;height:15px;background:#C7362F;transform:rotate(44deg);opacity:.85"></i><i style="left:77.1%;top:0.2%;width:8px;height:17px;background:#187A41;transform:rotate(198deg);opacity:.85"></i><i style="left:75.0%;top:91.8%;width:9px;height:13px;background:#3B6FD8;transform:rotate(305deg);opacity:.85"></i><i style="left:7.9%;top:61.8%;width:8px;height:12px;background:#E86FB0;transform:rotate(355deg);opacity:.85"></i><i style="left:30.9%;top:37.5%;width:12px;height:19px;background:#7A4FD0;transform:rotate(298deg);opacity:.85"></i><i style="left:32.9%;top:18.4%;width:11px;height:11px;background:#F5B82E;transform:rotate(12deg);opacity:.85"></i><i style="left:38.7%;top:54.5%;width:11px;height:20px;background:#C7362F;transform:rotate(243deg);opacity:.85"></i><i style="left:92.5%;top:27.0%;width:7px;height:13px;background:#187A41;transform:rotate(177deg);opacity:.85"></i><i style="left:36.3%;top:16.0%;width:10px;height:17px;background:#3B6FD8;transform:rotate(30deg);opacity:.85"></i><i style="left:12.5%;top:89.5%;width:10px;height:13px;background:#E86FB0;transform:rotate(54deg);opacity:.85"></i><i style="left:22.6%;top:91.6%;width:10px;height:20px;background:#7A4FD0;transform:rotate(332deg);opacity:.85"></i><i style="left:52.8%;top:49.0%;width:7px;height:18px;background:#F5B82E;transform:rotate(112deg);opacity:.85"></i><i style="left:68.6%;top:41.4%;width:9px;height:15px;background:#C7362F;transform:rotate(163deg);opacity:.85"></i><i style="left:47.4%;top:64.8%;width:6px;height:18px;background:#187A41;transform:rotate(352deg);opacity:.85"></i><i style="left:49.2%;top:23.3%;width:7px;height:19px;background:#3B6FD8;transform:rotate(108deg);opacity:.85"></i><i style="left:33.0%;top:75.9%;width:10px;height:19px;background:#E86FB0;transform:rotate(56deg);opacity:.85"></i><i style="left:47.3%;top:86.2%;width:9px;height:17px;background:#7A4FD0;transform:rotate(5deg);opacity:.85"></i><i style="left:84.4%;top:40.2%;width:7px;height:11px;background:#F5B82E;transform:rotate(248deg);opacity:.85"></i><i style="left:56.3%;top:76.5%;width:8px;height:14px;background:#C7362F;transform:rotate(263deg);opacity:.85"></i><i style="left:35.8%;top:10.5%;width:10px;height:17px;background:#187A41;transform:rotate(99deg);opacity:.85"></i><i style="left:57.7%;top:41.8%;width:8px;height:17px;background:#3B6FD8;transform:rotate(349deg);opacity:.85"></i><i style="left:13.6%;top:73.9%;width:7px;height:14px;background:#E86FB0;transform:rotate(83deg);opacity:.85"></i><i style="left:56.2%;top:16.7%;width:6px;height:13px;background:#7A4FD0;transform:rotate(136deg);opacity:.85"></i><i style="left:62.5%;top:14.9%;width:6px;height:18px;background:#F5B82E;transform:rotate(180deg);opacity:.85"></i><i style="left:14.7%;top:58.5%;width:9px;height:17px;background:#C7362F;transform:rotate(208deg);opacity:.85"></i><i style="left:64.5%;top:60.5%;width:9px;height:12px;background:#187A41;transform:rotate(303deg);opacity:.85"></i><i style="left:25.5%;top:93.7%;width:8px;height:19px;background:#3B6FD8;transform:rotate(235deg);opacity:.85"></i><i style="left:53.5%;top:8.3%;width:11px;height:11px;background:#E86FB0;transform:rotate(90deg);opacity:.85"></i><i style="left:67.8%;top:91.6%;width:11px;height:13px;background:#7A4FD0;transform:rotate(198deg);opacity:.85"></i><i style="left:70.1%;top:23.7%;width:11px;height:12px;background:#F5B82E;transform:rotate(17deg);opacity:.85"></i><i style="left:34.0%;top:25.1%;width:11px;height:16px;background:#C7362F;transform:rotate(11deg);opacity:.85"></i><i style="left:98.6%;top:92.6%;width:11px;height:20px;background:#187A41;transform:rotate(354deg);opacity:.85"></i><i style="left:30.3%;top:51.1%;width:7px;height:20px;background:#3B6FD8;transform:rotate(183deg);opacity:.85"></i></div><div class="top"><span class="sp"></span><div class="tt"><b>Игра окончена</b><small>40 слов · 14 ходов</small></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="grow col win"><svg><use href="#hat"/></svg><p class="over"><i class="e">&#x1F3C6;</i>ПЕРВОЕ МЕСТО</p><h2>МАША</h2></div><div class="table"><div class="tr h"><i></i><b style="font-size:12px;font-weight:700">игрок</b><span><i class="e">&#x1F5E3;&#xFE0F;</i></span><span><i class="e">&#x1F64B;</i></span><span style="font-size:12px">всего</span></div><div class="tr"><i class="md">&#x1F947;</i><b>Маша<span class="turns">4 хода</span></b><span><span class=mx>13</span></span><span>10</span><strong>23</strong></div><div class="tr"><i class="md">&#x1F948;</i><b>Петя<span class="turns">4 хода</span></b><span>10</span><span><span class=mx>12</span></span><strong>22</strong></div><div class="tr"><i class="md">&#x1F949;</i><b>Оля<span class="turns">3 хода</span></b><span>9</span><span>10</span><strong>19</strong></div><div class="tr"><i class="md">&#x1F338;</i><b>Папа<span class="turns">3 хода</span></b><span>8</span><span>8</span><strong>16</strong></div></div><p class="fair">Оля и Папа объясняли на 1 раз меньше</p><button class="btn ink">ПОВТОРИТЬ<small>те же игроки, словари и настройки</small></button><button class="btn ghost">НОВАЯ ИГРА</button></div></section>
+  <p class="desc">Под каждым именем — сколько ходов он объяснял. Если ходов было не поровну, это сказано прямо: разница в очках — от числа ходов, а не оттого, что кто-то «хуже». Медали и конфетти остаются.</p>
+</div>
+<div class="frame">
+  <div class="ttl"><span class="n">16</span><b>Как играть</b><a href="#y16">на весь экран</a></div>
+  <section class="phone" id="y16"><div class="scr "><div class="top"><span class="ic">←</span><div class="tt"><b>Как играть</b></div><span class="ic"><svg><use href="#snd"/></svg></span></div><div class="step w"><i class="e">&#x1F4F1;</i><div><b>Возьми телефон · время стоит</b>Нажми «Старт». Слово видишь только ты.</div></div><div class="step g"><i class="e">&#x1F5E3;&#xFE0F;</i><div><b>Объясняй! · 60 с</b>🗣️ говорит, 🙋 отвечает. Угадал — «Угадано», новое слово.</div></div><p class="conn"><i class="e">&#x1F514;</i> сигнал</p><div class="step o"><i class="e">&#x1F910;</i><div><b>Тихо! Только ответ · 10 с</b>🤐 молчит, 🙋 ещё может ответить.</div></div><p class="conn"><i class="e">&#x1F514;&#x1F514;</i> двойной сигнал</p><div class="step r"><i class="e b2">&#x1F514;&#x1F514;</i><div><b>Время вышло</b>🤐🤐 все молчат. Отметь: успели угадать или нет.</div></div><div class="step k"><i class="e">&#x2705;</i><div><b>Итог хода</b>Проверь слова → телефон соседу.</div></div><p class="loop"><i class="e">&#x1F501;</i> и так по кругу, пока шляпа не опустеет</p><div class="rules light"><p><i class="e">&#x1F6AB;</i><span>Нельзя: само слово, однокоренные, жесты</span></p><p><i class="e">&#x1F3A9;</i><span>Не угадали — слово остаётся в шляпе</span></p></div><div class="grow"></div><button class="btn ink">ПОНЯТНО</button></div></section>
+  <p class="desc">Правила выглядят так же, как игра: те же цвета, названия фаз, пары значков и длительности из ваших настроек. Цикл замкнут: после итога телефон идёт соседу, и всё сначала.</p>
+</div>
+</main>
+</body>
+</html>
