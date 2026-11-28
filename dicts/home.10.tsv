@@ -13,6 +13,7 @@
 бигуди	curlers
 бирка	tag
 болт	bolt
+брезент	tarpaulin
 бритва	razor
 буфет	sideboard
 валик	paint roller
@@ -47,12 +48,14 @@
 домосед	homebody
 домофон	intercom
 домохозяйка	homemaker
+домработница	housekeeper
 дрель	drill
 дублёнка	sheepskin coat
 дуршлаг	colander
 духота	stuffiness
 дымоход	chimney
 жалюзи	blinds
+запасы	supplies
 заплата	patch
 запчасть	spare part
 засов	door bolt
@@ -80,6 +83,7 @@
 колонна	column
 колыбель	cradle
 кондиционер	air conditioner
+конструкция	construction
 контейнер	container
 конфорка	burner
 копоть	soot
@@ -92,6 +96,7 @@
 кочерга	fire poker
 кровельщик	roofer
 кружево	lace
+кубики	toy blocks
 кувалда	sledgehammer
 кулон	pendant
 кусачки	wire cutters
@@ -122,11 +127,13 @@
 намордник	muzzle
 напёрсток	thimble
 напильник	file
+напор	water pressure
 нейлон	nylon
 новоселье	housewarming
 ножовка	hacksaw
 ночёвка	sleepover
 обогреватель	space heater
+обстановка	furnishings
 обувница	shoe rack
 огнетушитель	fire extinguisher
 опилки	sawdust
@@ -134,6 +141,8 @@
 освежитель	air freshener
 особняк	mansion
 отбеливатель	bleach
+отключение	outage
+парка	parka
 паркет	parquet
 пенопласт	polystyrene foam
 пергамент	parchment
@@ -154,6 +163,7 @@
 подсвечник	candlestick
 подъезд	building entrance
 покрывало	bedspread
+покупки	shopping
 поленница	woodpile
 полироль	polish
 половица	floorboard
@@ -201,6 +211,7 @@
 сверло	drill bit
 светильник	lamp
 сейф	safe
+семена	seeds
 сеновал	hayloft
 сервиз	dinner set
 сервировка	table setting
@@ -245,6 +256,8 @@
 хижина	hut
 химчистка	dry cleaning
 хлам	junk
+хлопок	cotton
+хранение	storage
 хрусталь	crystal
 худи	hoodie
 цемент	cement
@@ -262,6 +275,7 @@
 шестерня	gear
 шило	awl
 ширма	folding screen
+шнурки	shoelaces
 шов	seam
 шуруп	screw
 шуруповёрт	power screwdriver

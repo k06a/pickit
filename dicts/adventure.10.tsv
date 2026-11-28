@@ -33,6 +33,7 @@
 забрало	visor
 задание	mission
 застава	outpost
+звание	rank
 знамя	banner
 иероглиф	hieroglyph
 исследователь	explorer
@@ -45,6 +46,7 @@
 континент	continent
 кораблекрушение	shipwreck
 кострище	fire pit
+курс	course
 лезвие	blade
 лекарь	healer
 маршрут	route
@@ -53,6 +55,7 @@
 металлоискатель	metal detector
 метка	mark
 мореплаватель	seafarer
+москит	mosquito
 мустанг	mustang
 мушкетёр	musketeer
 надпись	inscription
@@ -60,7 +63,9 @@
 нарты	dog sled
 находка	find
 обрыв	cliff
+обход	detour
 опасность	danger
+орбита	orbit
 осада	siege
 отвага	bravery
 отряд	squad
@@ -68,6 +73,7 @@
 переправа	crossing
 перископ	periscope
 перстень	signet ring
+пик	peak
 план	plan
 племя	tribe
 плен	captivity
@@ -133,6 +139,7 @@
 хворост	brushwood
 часовой	sentry
 шифр	cipher
+шкипер	skipper
 шпага	rapier
 шпора	spur
 штаб	headquarters

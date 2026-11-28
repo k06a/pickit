@@ -35,6 +35,7 @@
 ежедневник	planner
 журналист	journalist
 заголовок	headline
+занятие	occupation
 зарплата	salary
 звонарь	bell ringer
 зоолог	zoologist
@@ -46,10 +47,12 @@
 каменщик	bricklayer
 картограф	cartographer
 карьер	quarry
+качество	quality
 кинолог	dog handler
 кинооператор	cameraman
 клиент	client
 колба	flask
+колледж	college
 командующий	commander
 комбайнёр	combine operator
 композитор	composer
@@ -63,6 +66,7 @@
 лесопилка	sawmill
 массажист	masseur
 математик	mathematician
+материал	material
 маячник	lighthouse keeper
 метеоролог	meteorologist
 механик	mechanic
@@ -71,9 +75,14 @@
 настройщик	piano tuner
 начальник	boss
 нефтевышка	oil rig
+новости	news
+оборудование	equipment
+обучение	training
 океанолог	oceanographer
+организация	organization
 офис	office
 офицер	officer
+оценка	grade
 палеонтолог	paleontologist
 паромщик	ferryman
 переводчик	translator
@@ -86,11 +95,14 @@
 посыльный	messenger
 пробирка	test tube
 программист	programmer
+продукт	product
 проект	project
+производство	production
 противогаз	gas mask
 профессия	profession
 профессор	professor
 работа	job
+радиостанция	radio station
 радист	radio operator
 реклама	advertising
 ремонтник	repairman
@@ -104,12 +116,14 @@
 секретарь	secretary
 серп	sickle
 сканер	scanner
+скидка	discount
 скульптор	sculptor
 следователь	investigator
 смотритель	caretaker
 солист	soloist
 спецовка	coveralls
 станок	machine tool
+статья	article
 стекольщик	glazier
 стикер	sticker
 стилист	stylist
@@ -125,11 +139,15 @@
 товар	goods
 токарь	lathe operator
 точильщик	knife grinder
+труд	labor
 трудоголик	workaholic
 уборщица	cleaner
 униформа	uniform
+устройство	device
+учебник	textbook
 фабрика	factory
 физик	physicist
+фирма	firm
 флорист	florist
 фоторобот	police sketch
 химик	chemist
@@ -142,6 +160,7 @@
 шредер	shredder
 штамп	rubber stamp
 штукатур	plasterer
+экзамен	exam
 эколог	ecologist
 экономка	housekeeper
 экскаваторщик	excavator operator

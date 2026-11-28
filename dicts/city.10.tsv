@@ -1,4 +1,5 @@
 авария	accident
+авеню	avenue
 авиабилет	plane ticket
 авиакомпания	airline
 автозаправка	gas station
@@ -23,7 +24,9 @@
 велосипедист	cyclist
 вестибюль	lobby
 взлёт	takeoff
+внедорожник	off-road vehicle
 волнорез	breakwater
+въезд	entrance
 выбоина	pothole
 вывеска	signboard
 выхлоп	exhaust
@@ -37,16 +40,21 @@
 дальнобойщик	trucker
 дельфинарий	dolphinarium
 депо	depot
+дизель	diesel
 диспетчер	dispatcher
+док	dock
 долина	valley
 досмотр	security check
 доставка	delivery
+житель	resident
 задержка	delay
 индекс	zip code
 иностранец	foreigner
 кабриолет	convertible
 канал	canal
+капелла	chapel
 катамаран	catamaran
+кафетерий	cafeteria
 каюта	cabin
 квартал	city block
 кемпинг	campground
@@ -56,12 +64,14 @@
 контролёр	ticket inspector
 кочевник	nomad
 круиз	cruise
+кузов	car body
 купе	compartment
 курорт	resort
 курьер	courier
 лайнер	ocean liner
 локомотив	locomotive
 материк	continent
+местность	terrain
 микроавтобус	minibus
 миля	mile
 многоэтажка	high-rise
@@ -73,11 +83,15 @@
 набережная	waterfront
 направление	direction
 носильщик	porter
+ночлег	lodging
+область	region
 обочина	roadside
 объезд	detour
 объявление	announcement
 окраина	outskirts
+окрестности	surroundings
 ориентир	landmark
+отмена	cancellation
 отправление	departure
 очередь	queue
 пандус	ramp
@@ -94,9 +108,11 @@
 поездка	trip
 полоса	lane
 попутчик	fellow traveler
+портье	desk clerk
 прибытие	arrival
 проездной	travel pass
-проспект	avenue
+прокол	flat tire
+пропуск	pass
 прохожий	passerby
 путеводитель	guidebook
 разворот	u-turn
@@ -110,12 +126,16 @@
 решётка	grate
 рикша	rickshaw
 светоотражатель	reflector
+седан	sedan
+село	village
 скутер	scooter
 снегоуборщик	snowplow
 собор	cathedral
 спидометр	speedometer
 столица	capital
+сцепление	clutch
 танкер	tanker
+тариф	fare
 телебашня	television tower
 тепловоз	diesel locomotive
 теплоход	motor ship

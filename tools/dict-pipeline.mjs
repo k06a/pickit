@@ -233,6 +233,53 @@ function append() {
   console.log(`append: ${added} new words added to dicts/, ${dupEn} skipped (same English already in the cell)`);
 }
 
+// Applies an editors' review (PICKIT_REVIEW=<name> picks its folder) to dicts/, keeping hand edits:
+// in every reviewed cell the dropped and moved words leave, kept ones take the editors' spelling and translation
+// and join if new, moved ones join the age the editors chose; dropped words go to dicts/rejected.txt
+function applyReview() {
+  const key = s => s.trim().toLowerCase().replace(/ё/g, 'е');
+  const rejFile = join(ROOT, 'dicts', 'rejected.txt');
+  const rejected = new Set((existsSync(rejFile) ? lines(rejFile) : []).filter(l => !l.startsWith('#')).map(key));
+  const cells = new Map();
+  for (const f of ls(join(ROOT, 'dicts')).filter(f => /^[a-z]+\.\d+\.tsv$/.test(f))) cells.set(f.replace(/\.tsv$/, ''), lines(join(ROOT, 'dicts', f)).map(l => l.split('\t')));
+  const keep = new Map(), moves = [], drop = new Set(), gone = new Set(), reviewed = new Set();
+  for (const f of ls(DIR.review).filter(f => f.endsWith('.in.tsv'))) {
+    const id = f.replace(/\.in\.tsv$/, ''), base = join(DIR.review, id);
+    if (!existsSync(base + '.keep.tsv')) continue;
+    const cell = id.split('.').slice(0, 2).join('.'), theme = cell.split('.')[0];
+    reviewed.add(cell);
+    const k = lines(base + '.keep.tsv').map(l => l.split('\t')).filter(r => r[0] && r[1]);
+    const m = (existsSync(base + '.move.tsv') ? lines(base + '.move.tsv') : []).map(l => l.split('\t')).filter(r => r[0] && r[1] && r[2]);
+    for (const r of k) { if (!keep.has(cell)) keep.set(cell, []); keep.get(cell).push(r); }
+    for (const [ru, en, lvl] of m) { const a = parseInt(lvl, 10); if (validCell(theme, a)) { moves.push([`${theme}.${a}`, ru, en]); gone.add(key(ru)); } }
+    const out = new Set([...k, ...m].map(r => key(r[0])));
+    for (const l of lines(join(DIR.review, f))) { const ru = l.split('\t')[0]; if (ru && !out.has(key(ru))) { drop.add(ru); gone.add(key(ru)); } }
+  }
+  let removed = 0, fixed = 0, added = 0, moved = 0;
+  for (const cell of reviewed) {
+    const kept = new Map((keep.get(cell) || []).map(r => [key(r[0]), r]));
+    const rows = (cells.get(cell) || []).filter(r => { if (gone.has(key(r[0])) && !kept.has(key(r[0]))) { removed++; return false; } return true; })
+      .map(r => { const k = kept.get(key(r[0])); if (k && (k[0] !== r[0] || k[1] !== r[1])) { fixed++; return [k[0], k[1]]; } return r; });
+    cells.set(cell, rows);
+  }
+  const have = new Set([...cells.values()].flat().map(r => key(r[0])));
+  const put = (cell, ru, en) => {
+    const rows = cells.get(cell) || [];
+    if (have.has(key(ru)) || rejected.has(key(ru)) || rows.some(r => r[1].toLowerCase() === en.toLowerCase()) || checkEntry(ru, en, +cell.split('.')[1]).length) return false;
+    rows.push([ru, en]); cells.set(cell, rows); have.add(key(ru)); return true;
+  };
+  for (const [cell, list] of keep) for (const [ru, en] of list) if (put(cell, ru, en)) added++;
+  for (const [cell, ru, en] of moves) if (put(cell, ru, en)) moved++;
+  for (const [cell, rows] of cells) {
+    const f = join(ROOT, 'dicts', cell + '.tsv');
+    if (rows.length) writeFileSync(f, rows.map(r => `${r[0]}\t${r[1]}`).sort((a, b) => a.localeCompare(b, 'ru')).join('\n') + '\n');
+    else if (existsSync(f)) rmSync(f);
+  }
+  const newRej = [...drop].filter(w => !rejected.has(key(w)));
+  if (newRej.length) writeFileSync(rejFile, readFileSync(rejFile, 'utf8') + `# dropped by the editors of review "${process.env.PICKIT_REVIEW || 'review'}", ${new Date().toISOString().slice(0, 10)}\n` + newRej.sort().join('\n') + '\n');
+  console.log(`apply: ${reviewed.size} reviewed cells; removed ${removed}, fixed ${fixed}, new kept ${added}, moved ${moved}; ${newRej.length} new rejects`);
+}
+
 function interim(minVotes) {
   const backup = join(B, 'backup', 'interim-' + new Date().toISOString().replace(/[:.]/g, '-'));
   mkdirSync(backup, { recursive: true });
@@ -255,5 +302,6 @@ if (cmd === 'merge') merge();
 else if (cmd === 'split') split(+(args[args.indexOf('--size') + 1]) || 350);
 else if (cmd === 'assemble') assemble(args.includes('--allow-missing'));
 else if (cmd === 'append') append();
+else if (cmd === 'apply') applyReview();
 else if (cmd === 'interim') interim(+(args[args.indexOf('--min-votes') + 1]) || 1);
 else { console.log('usage: node tools/dict-pipeline.mjs merge | split [--size N] | assemble [--allow-missing] | interim [--min-votes N]'); process.exit(2); }

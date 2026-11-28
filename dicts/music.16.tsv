@@ -8,6 +8,7 @@
 валторна	french horn
 варган	jaw harp
 вибрато	vibrato
+вступление	intro
 госпел	gospel
 группи	groupie
 джукбокс	jukebox
@@ -22,8 +23,10 @@
 конга	conga
 корнет	cornet
 крещендо	crescendo
+лад	mode
 лейбл	record label
 литавры	timpani
+ложки	spoons
 мажор	major
 мазурка	mazurka
 маримба	marimba
@@ -41,10 +44,12 @@
 рэгтайм	ragtime
 саундчек	sound check
 свинг	swing
+связки	vocal cords
 ситар	sitar
 соната	sonata
 соул	soul
 стаккато	staccato
+строй	tuning
 сэмпл	sample
 тарантелла	tarantella
 тональность	key
@@ -53,6 +58,7 @@
 тюнер	tuner
 ударник	drummer
 унисон	unison
+училище	music college
 фальцет	falsetto
 фанк	funk
 фонограмма	backing track
@@ -62,4 +68,5 @@
 хедлайнер	headliner
 хорист	chorister
 чарт	chart
+щётки	brushes
 эмбиент	ambient

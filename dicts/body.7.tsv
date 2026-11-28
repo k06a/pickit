@@ -1,22 +1,32 @@
 аллергия	allergy
+бальзам	balm
 бег	running
 бедро	thigh
 бинт	bandage
 близнецы	twins
+блондин	blond
+блондинка	blonde
 боль	pain
 больница	hospital
 бормашина	dental drill
+бормотание	mumbling
 борода	beard
 бородавка	wart
 бровь	eyebrow
+брюнетка	brunette
 вата	cotton wool
+вдох	inhalation
 веко	eyelid
 веснушка	freckle
 ветрянка	chickenpox
 вкус	taste
 волосы	hair
+вонь	stench
+вошь	louse
 врач	doctor
+врун	liar
 гантель	dumbbell
+гель	gel
 гимнастика	gymnastics
 гипс	cast
 глаз	eye
@@ -28,6 +38,7 @@
 грудь	chest
 губа	lip
 десна	gum
+дрожь	shiver
 дыхание	breathing
 жар	fever
 желудок	stomach
@@ -44,8 +55,12 @@
 икота	hiccups
 йога	yoga
 йод	iodine
+капли	drops
+капсула	capsule
+каре	bob
 кашель	cough
 кивок	nod
+клиника	clinic
 кожа	skin
 колено	knee
 коса	braid
@@ -73,6 +88,7 @@
 макияж	makeup
 макушка	crown
 маникюр	manicure
+марш	march
 маска	face mask
 массаж	massage
 медсестра	nurse
@@ -95,18 +111,23 @@
 носилки	stretcher
 ныряние	diving
 обруч	hoop
+одеколон	cologne
 ожог	burn
 окулист	eye doctor
 операция	surgery
+отбой	lights out
+отдых	rest
 отжимание	push-up
 очки	glasses
 палец	finger
 пасть	jaws
 пациент	patient
 педиатр	pediatrician
+педикюр	pedicure
 перелом	fracture
 пилка	nail file
 пипетка	dropper
+писк	squeak
 плавание	swimming
 пластырь	adhesive bandage
 плач	crying
@@ -116,49 +137,66 @@
 подмышка	armpit
 поза	pose
 порез	cut
+порошок	powder
 пот	sweat
+правша	right-hander
 прививка	vaccination
 простуда	cold
 прыжок	jump
 пупок	belly button
+пучок	hair bun
 пятка	heel
+равновесие	balance
 разминка	warm-up
 рана	wound
 растяжка	stretching
 ребро	rib
+резинка	hair tie
 рентген	x-ray
 ресница	eyelash
 родинка	mole
 рост	height
 рот	mouth
 рука	arm
+санитар	orderly
+свист	whistling
 сердце	heart
 синяк	bruise
 скакалка	jump rope
 скелет	skeleton
+скорая	ambulance
 слеза	tear
 слух	hearing
 слюна	saliva
 смех	laughter
 сон	sleep
+сопли	snot
 спина	back
+справка	doctor's note
+спрей	spray
 стетоскоп	stethoscope
 стоматолог	dentist
+стон	groan
 стрижка	haircut
 ступня	foot
 таблетка	pill
 талия	waist
 тело	body
+толчок	push
 трость	cane
+туалет	restroom
 турник	pull-up bar
+тушь	mascara
 укол	shot
 укус	bite
 улыбка	smile
 ухо	ear
+ушиб	contusion
 хирург	surgeon
 ходьба	walking
 храп	snoring
 царапина	scratch
+цыпочки	tiptoe
 чёлка	bangs
 челюсть	jaw
 череп	skull
@@ -171,4 +209,5 @@
 шрам	scar
 щека	cheek
 щекотка	tickling
+щелчок	snap
 язык	tongue

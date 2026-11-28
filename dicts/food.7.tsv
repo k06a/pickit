@@ -24,6 +24,7 @@
 ветчина	ham
 вилка	fork
 виноград	grapes
+витамины	vitamins
 вишня	cherry
 газировка	soda
 гамбургер	hamburger
@@ -39,6 +40,7 @@
 дыня	melon
 еда	food
 ежевика	blackberry
+жаркое	roast
 жвачка	chewing gum
 желе	jelly
 желток	yolk
@@ -65,6 +67,7 @@
 киви	kiwi
 клубника	strawberry
 клюква	cranberry
+кок	ship's cook
 кокос	coconut
 колбаса	sausage
 компот	compote
@@ -78,6 +81,7 @@
 крыжовник	gooseberry
 кукуруза	corn
 курица	chicken
+кусок	piece
 кухня	kitchen
 лапша	noodles
 леденец	lollipop
@@ -117,7 +121,8 @@
 официант	waiter
 пар	steam
 пекарня	bakery
-пельмени	dumplings
+пекарь	baker
+пепперони	pepperoni
 перекус	snack
 перец	pepper
 персик	peach
@@ -158,6 +163,7 @@
 сковорода	frying pan
 скорлупа	shell
 сладкоежка	sweet tooth
+сладости	sweets
 слива	plum
 сливки	cream
 сметана	sour cream
@@ -165,9 +171,9 @@
 сок	juice
 соломинка	drinking straw
 соль	salt
-сосиска	sausage
 соус	sauce
 спагетти	spaghetti
+специи	spices
 стакан	glass
 столовая	cafeteria
 суп	soup
@@ -187,11 +193,12 @@
 утка	duck
 фантик	candy wrapper
 фартук	apron
-фасоль	beans
 ферма	farm
+фермер	farmer
 фрукт	fruit
 хлеб	bread
 хлопья	cereal
+чаепитие	tea party
 чай	tea
 чайник	kettle
 чашка	cup
@@ -199,6 +206,7 @@
 черника	blueberry
 чеснок	garlic
 чизбургер	cheeseburger
+чили	chili
 чипсы	chips
 шашлык	shish kebab
 шоколад	chocolate

@@ -5,16 +5,22 @@
 атмосфера	atmosphere
 атом	atom
 база	base
+баллон	gas cylinder
 бесконечность	infinity
 бортжурнал	logbook
 будущее	future
 вакуум	vacuum
+верх	top
 взрыв	explosion
 вибрация	vibration
+видимость	visibility
+возвращение	return
 возраст	age
+вопрос	question
 вращение	rotation
 время	time
 вселенная	universe
+вывод	conclusion
 выживание	survival
 высота	altitude
 газ	gas
@@ -26,12 +32,16 @@
 груз	cargo
 гуманоид	humanoid
 давление	pressure
+дата	date
 датчик	sensor
+десятилетие	decade
 диаметр	diameter
 диск	disk
 длина	length
+добро	good
 догадка	guess
 доказательство	proof
+доклад	report
 долгота	longitude
 древность	antiquity
 жидкость	liquid
@@ -45,6 +55,7 @@
 зодиак	zodiac
 зонд	probe
 идея	idea
+изменение	change
 изобретение	invention
 иллюзия	illusion
 иллюминатор	porthole
@@ -59,8 +70,10 @@
 кислород	oxygen
 клон	clone
 код	code
+конец	end
 контакт	contact
 космодром	spaceport
+край	edge
 красота	beauty
 круговорот	cycle
 летопись	chronicle
@@ -84,16 +97,20 @@
 мудрость	wisdom
 мысль	thought
 наблюдатель	observer
+наблюдение	observation
 навигатор	navigator
+наклон	tilt
 настоящее	present
 наука	science
 начало	beginning
 нашивка	patch
 невесомость	weightlessness
+низ	bottom
 новолуние	new moon
 ноль	zero
 обитатель	inhabitant
 обломок	debris
+оболочка	shell
 образец	sample
 обсерватория	observatory
 объяснение	explanation
@@ -102,11 +119,13 @@
 оранжерея	greenhouse
 организм	organism
 ось	axis
+ответ	answer
 открытие	discovery
 отсек	compartment
 отсчёт	countdown
 падение	fall
 память	memory
+панель	panel
 первопроходец	pioneer
 перегрузка	g-force
 передатчик	transmitter
@@ -116,6 +135,8 @@
 позывной	call sign
 поиск	search
 поколение	generation
+половина	half
+полчаса	half hour
 полюс	pole
 порядок	order
 послание	message
@@ -159,6 +180,7 @@
 слой	layer
 случайность	chance
 смысл	meaning
+снижение	descent
 событие	event
 совпадение	coincidence
 сомнение	doubt
@@ -178,6 +200,7 @@
 температура	temperature
 теория	theory
 тишина	silence
+тонна	ton
 топливо	fuel
 точка	point
 траектория	trajectory
@@ -194,6 +217,7 @@
 фаза	phase
 факт	fact
 фантастика	science fiction
+фокус	focus
 формула	formula
 хаос	chaos
 цель	goal

@@ -17,6 +17,7 @@
 бренд	brand
 бригадир	foreman
 бурлак	barge hauler
+бюро	bureau
 вакансия	vacancy
 вебинар	webinar
 вердикт	verdict
@@ -64,6 +65,7 @@
 клерк	clerk
 коллега	colleague
 коллектив	team
+комиссия	commission
 компания	company
 конкурент	competitor
 консультант	consultant
@@ -80,6 +82,7 @@
 лингвист	linguist
 лицензия	license
 маркетолог	marketer
+маршал	marshal
 медник	coppersmith
 менеджер	manager
 металлург	metallurgist
@@ -101,6 +104,7 @@
 парковщик	parking attendant
 парфюмер	perfumer
 патент	patent
+перевозка	transportation
 переплётчик	bookbinder
 персонал	staff
 пиротехник	pyrotechnician
@@ -131,6 +135,7 @@
 продуктивность	productivity
 прокурор	prosecutor
 промоутер	promoter
+протокол	minutes
 профориентация	career guidance
 профсоюз	labor union
 работница	employee
@@ -153,6 +158,7 @@
 смена	shift
 собеседование	job interview
 совещание	meeting
+сокращение	layoff
 специалист	specialist
 спикер	speaker
 спрос	demand
@@ -169,6 +175,9 @@
 тимбилдинг	team building
 убыток	loss
 увольнение	dismissal
+устав	charter
+учреждение	institution
+факс	fax
 филиал	branch office
 философ	philosopher
 финансист	financier

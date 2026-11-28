@@ -14,6 +14,7 @@
 блендер	blender
 блузка	blouse
 блюдце	saucer
+ботинки	ankle boots
 ботинок	boot
 бочка	barrel
 браслет	bracelet
@@ -28,6 +29,7 @@
 ваза	vase
 валенки	felt boots
 ванна	bathtub
+ванная	bathroom
 варежка	mitten
 ведро	bucket
 веер	hand fan
@@ -51,10 +53,12 @@
 губка	sponge
 дача	country house
 дверь	door
+детская	nursery
 джинсы	jeans
 диван	sofa
 динамик	loudspeaker
 дом	house
+дорожка	path
 доска	board
 дрова	firewood
 духи	perfume
@@ -66,7 +70,9 @@
 звонок	doorbell
 зонт	umbrella
 иголка	needle
+игровая	playroom
 изба	log cabin
+изгородь	hedge
 кабинет	study
 каблук	heel
 калитка	garden gate
@@ -86,8 +92,10 @@
 клубок	yarn ball
 клумба	flower bed
 ковёр	carpet
+коврик	mat
 колготки	tights
 колодец	well
+колонка	speaker
 коляска	stroller
 комбинезон	overalls
 комната	room
@@ -100,6 +108,7 @@
 корм	pet food
 кормушка	bird feeder
 коробка	box
+коробок	matchbox
 кошелёк	wallet
 кран	faucet
 краска	paint
@@ -120,6 +129,7 @@
 линейка	ruler
 лифт	elevator
 лопата	shovel
+лоток	litter box
 лупа	magnifying glass
 люстра	chandelier
 магнит	magnet
@@ -136,11 +146,13 @@
 мыльница	soap dish
 мышеловка	mousetrap
 наволочка	pillowcase
+накидка	cape
 насос	pump
 наушники	headphones
 небоскрёб	skyscraper
 нитка	thread
 ножницы	scissors
+носки	socks
 носок	sock
 ноутбук	laptop
 ночник	night light
@@ -155,8 +167,8 @@
 окно	window
 отвёртка	screwdriver
 открывалка	bottle opener
-ошейник	collar
 пакет	plastic bag
+палочки	chopsticks
 пальто	coat
 панама	bucket hat
 парта	school desk
@@ -164,6 +176,7 @@
 перечница	pepper shaker
 перила	railing
 перчатка	glove
+перчатки	gloves
 песочница	sandbox
 печка	stove
 пиджак	blazer
@@ -222,20 +235,23 @@
 сад	garden
 салфетка	napkin
 сандалии	sandals
-сапог	boot
+сапоги	boots
 сарай	shed
 сахарница	sugar bowl
 свеча	candle
 свитер	sweater
 серьга	earring
+серьги	earrings
 скалка	rolling pin
 скамейка	bench
 скворечник	birdhouse
+скотч	tape
 совок	dustpan
 сосед	neighbor
 спальня	bedroom
 спицы	knitting needles
 спичка	match
+спички	matches
 стекло	glass
 стена	wall
 стирка	laundry
@@ -267,6 +283,7 @@
 трусы	underpants
 тряпка	rag
 тумбочка	nightstand
+туфли	dress shoes
 туфля	shoe
 уборка	cleaning
 угол	corner
@@ -291,6 +308,7 @@
 шланг	hose
 шлёпанцы	flip-flops
 шляпа	hat
+шнур	cord
 шнурок	shoelace
 шорты	shorts
 штора	curtain

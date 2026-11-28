@@ -1,4 +1,5 @@
 абонемент	season ticket
+аватар	avatar
 автогол	own goal
 автогонки	auto racing
 автоспорт	motorsport
@@ -15,17 +16,23 @@
 баттерфляй	butterfly stroke
 биатлон	biathlon
 бильярд	billiards
+блок	block
 бобслей	bobsled
 болид	race car
 бомбардир	top scorer
+бонус	bonus
+босс	boss
 брасс	breaststroke
+броня	armor
 бросок	throw
 брусья	parallel bars
+валет	jack
 ватерполо	water polo
 велоспорт	cycling
 велотрек	velodrome
 ветеран	veteran
 виндсёрфинг	windsurfing
+владение	possession
 волейболист	volleyball player
 восхождение	ascent
 вувузела	vuvuzela
@@ -37,12 +44,14 @@
 гидрокостюм	wetsuit
 гидроцикл	jet ski
 гимн	anthem
+головоломка	brain teaser
 грамота	certificate
 гребля	rowing
 гроссмейстер	grandmaster
 грузило	sinker
 дайвинг	scuba diving
 дельтаплан	hang glider
+джокер	joker
 дзюдо	judo
 дисквалификация	disqualification
 дистанция	distance
@@ -56,17 +65,20 @@
 защитник	defender
 знаменосец	flag bearer
 зрелище	spectacle
+импровизация	improvisation
 инструктор	instructor
 ипподром	racetrack
 кайтсёрфинг	kitesurfing
 каллиграфия	calligraphy
 каноэ	canoe
+каратэ	karate
 картинг	karting
 кегли	skittles
 кёрлинг	curling
 киберспорт	esports
 кикбоксинг	kickboxing
 клуб	club
+козырь	trump card
 кольца	rings
 комбинация	combination
 комментатор	commentator
@@ -120,6 +132,7 @@
 попытка	attempt
 поражение	defeat
 правило	rule
+практика	practice
 предупреждение	warning
 преимущество	advantage
 приземление	landing
@@ -131,18 +144,21 @@
 прорыв	breakthrough
 профессионал	professional
 разбег	run-up
+развлечение	entertainment
 ралли	rally
 раунд	round
 рафтинг	rafting
 реакция	reaction
 реванш	rematch
 регби	rugby
+редкость	rarity
 результат	result
 рейтинг	rating
 рекордсмен	record holder
 речёвка	chant
 рикошет	ricochet
 риск	risk
+рисование	drawing
 рокировка	castling
 рупор	megaphone
 рывок	spurt
@@ -155,12 +171,14 @@
 скамья	bench
 скаут	scout
 скачки	horse racing
+сквош	squash
 скольжение	glide
 слалом	slalom
 сноубордист	snowboarder
 соперник	rival
 соревнование	competition
 состав	lineup
+софтбол	softball
 спарринг	sparring
 спиннинг	spinning rod
 спонсор	sponsor
@@ -174,6 +192,7 @@
 тайм	half
 тактика	tactics
 талисман	mascot
+танго	tango
 татами	tatami
 таэквондо	taekwondo
 темп	pace
@@ -184,9 +203,11 @@
 трибуна	grandstand
 трико	leotard
 триумф	triumph
+туз	ace
 туризм	tourism
 тяжелоатлет	weightlifter
 тяжеловес	heavyweight
+угловой	corner kick
 узда	bridle
 упорство	perseverance
 упражнение	exercise
@@ -206,6 +227,7 @@
 фотофиниш	photo finish
 фристайл	freestyle
 футзал	futsal
+хобби	hobby
 ход	move
 хореография	choreography
 чирлидер	cheerleader

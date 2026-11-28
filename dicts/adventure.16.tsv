@@ -9,15 +9,18 @@
 вербовка	recruitment
 выживальщик	survivalist
 головорез	cutthroat
+грабёж	robbery
 грог	grog
 дезертир	deserter
 декомпрессия	decompression
+десант	landing party
 десантник	paratrooper
 дешифровка	decoding
 джонка	junk
 диверсия	sabotage
 динамит	dynamite
 драгун	dragoon
+дукат	ducat
 завоевание	conquest
 завоеватель	conqueror
 заложник	hostage
@@ -25,6 +28,7 @@
 затишье	lull
 захватчик	invader
 избыточность	redundancy
+изъян	flaw
 кавалерия	cavalry
 кайло	pickax
 камикадзе	kamikaze
@@ -36,9 +40,11 @@
 квартирмейстер	quartermaster
 китобой	whaler
 клич	war cry
+кнут	whip
 кобура	holster
 коммандос	commando
 конкистадор	conquistador
+кордон	cordon
 кортик	dirk
 крах	collapse
 крестоносец	crusader
@@ -46,7 +52,9 @@
 латы	plate armor
 легион	legion
 легионер	legionnaire
+лишение	deprivation
 мародёр	looter
+медик	medic
 миссионер	missionary
 мичман	midshipman
 мститель	avenger
@@ -56,6 +64,7 @@
 обоз	wagon train
 ограбление	heist
 окоп	trench
+окружение	encirclement
 оплот	stronghold
 ополчение	militia
 осведомитель	informant
@@ -100,6 +109,8 @@
 ультрамарафон	ultramarathon
 фактория	trading post
 фальшивомонетчик	counterfeiter
+фанатик	fanatic
+феномен	phenomenon
 феод	fief
 феодализм	feudalism
 фортификация	fortification

@@ -27,6 +27,7 @@
 гной	pus
 гормон	hormone
 гортань	larynx
+грибок	fungus
 дальтонизм	color blindness
 дежавю	deja vu
 дерматолог	dermatologist
@@ -37,19 +38,24 @@
 долголетие	longevity
 донор	donor
 донорство	blood donation
+зажим	clamp
+заминка	cool-down
 знахарь	folk healer
+избавление	cure
 изжога	heartburn
 иммунитет	immunity
 имплант	implant
+калий	potassium
 капилляр	capillary
 кардиолог	cardiologist
+клапан	valve
 клаустрофобия	claustrophobia
 конечность	limb
+консультация	consultation
 корь	measles
 косоглазие	strabismus
 кровообращение	circulation
 кровоток	blood flow
-лейкоцит	white blood cell
 лимфа	lymph
 медитация	meditation
 медосмотр	checkup
@@ -59,6 +65,7 @@
 миндалина	tonsil
 миндалины	tonsils
 мозжечок	cerebellum
+мышление	thinking
 наркоз	anesthesia
 нашатырь	smelling salts
 невролог	neurologist
@@ -71,6 +78,7 @@
 ортопед	orthopedist
 пандемия	pandemic
 пенициллин	penicillin
+переливание	transfusion
 переносчик	carrier
 переохлаждение	hypothermia
 переутомление	exhaustion
@@ -78,7 +86,9 @@
 пищевод	esophagus
 позвонок	vertebra
 потоотделение	sweating
+предписание	prescription
 предплечье	forearm
+признак	trait
 профилактика	prevention
 психиатр	psychiatrist
 радужка	iris
@@ -121,6 +131,6 @@
 хрусталик	lens
 хрящ	cartilage
 цинга	scurvy
+чувствительность	sensitivity
 эпидемия	epidemic
 эпидермис	epidermis
-эритроцит	red blood cell

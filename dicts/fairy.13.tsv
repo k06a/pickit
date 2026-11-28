@@ -13,6 +13,7 @@
 варвар	barbarian
 верность	loyalty
 властелин	overlord
+врата	gate
 выкуп	ransom
 гарпия	harpy
 гильдия	guild
@@ -35,6 +36,7 @@
 зло	evil
 изгнание	exile
 империя	empire
+источник	spring
 исцеление	healing
 казна	treasury
 княжество	principality
@@ -43,10 +45,12 @@
 лорд	lord
 мана	mana
 менестрель	minstrel
+мерзавец	villain
 мистика	mysticism
 мифология	mythology
 могущество	might
 монарх	monarch
+мотив	motif
 мятежник	rebel
 неуязвимость	invulnerability
 нечисть	evil spirits
@@ -63,6 +67,7 @@
 пикси	pixie
 писарь	scribe
 плут	rogue
+повелитель	ruler
 повествование	narrative
 подданный	subject
 подкидыш	foundling
@@ -113,4 +118,5 @@
 экстрасенс	psychic
 эпилог	epilogue
 эпос	epic
+эфир	ether
 ясновидение	clairvoyance

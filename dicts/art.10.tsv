@@ -1,9 +1,11 @@
 абзац	paragraph
 автограф	autograph
 автопортрет	self-portrait
+аккорд	chord
 амфитеатр	amphitheater
 анимация	animation
 аниме	anime
+ансамбль	ensemble
 антракт	intermission
 архитектура	architecture
 аудиокнига	audiobook
@@ -30,11 +32,14 @@
 граффити	graffiti
 грим	stage makeup
 декорация	scenery
+деталь	detail
 детектив	detective story
+джаз	jazz
 диалог	dialogue
 дизайн	design
 дрессировщик	animal trainer
 дублёр	understudy
+дубль	take
 дубляж	dubbing
 дуэт	duet
 живопись	painting
@@ -48,6 +53,9 @@
 карикатура	caricature
 каскадёр	stuntman
 кастинг	casting
+каталог	catalog
+классика	classics
+клип	music video
 коллаж	collage
 коллекционер	collector
 комедия	comedy
@@ -55,9 +63,11 @@
 контур	outline
 концовка	ending
 копия	copy
+краски	paints
 критик	critic
 кукловод	puppeteer
 кулисы	wings
+куплет	verse
 легенда	legend
 листовка	flyer
 литература	literature
@@ -76,10 +86,12 @@
 мультипликатор	animator
 мюзикл	musical
 натюрморт	still life
+нота	note
 объектив	lens
-оглавление	table of contents
+опера	opera
 оператор	camera operator
 опечатка	typo
+описание	description
 орнамент	ornament
 отрывок	excerpt
 оттенок	shade
@@ -102,14 +114,17 @@
 предисловие	preface
 представление	show
 премьера	premiere
+провал	flop
 продюсер	producer
 проектор	projector
 прослушивание	audition
+профиль	profile
 псевдоним	pen name
 пуанты	pointe shoes
 публика	audience
 пьеса	play
 пяльцы	embroidery hoop
+раздел	section
 редактор	editor
 режиссёр	director
 резьба	carving
@@ -120,6 +135,7 @@
 роман	novel
 рукоделие	needlework
 рукопись	manuscript
+рэп	rap
 саундтрек	soundtrack
 сборник	anthology
 сеанс	screening
@@ -134,6 +150,7 @@
 снимок	snapshot
 сноска	footnote
 соавтор	co-author
+соло	solo
 сочинение	essay
 спецэффект	special effect
 спойлер	spoiler
@@ -143,6 +160,8 @@
 субтитры	subtitles
 съёмка	filming
 талант	talent
+тарелки	cymbals
+творец	creator
 творчество	creativity
 телесериал	tv series
 титры	credits
@@ -162,6 +181,7 @@
 фото	photograph
 фотосессия	photo shoot
 фэнтези	fantasy
+хит	hit
 холст	canvas
 цилиндр	top hat
 цитата	quote

@@ -19,8 +19,10 @@ once() {
     done
     [ -n "$langs" ] && node tools/dict-vote.mjs compare "$id" $langs > /dev/null && voted=$((voted + $(echo $langs | wc -w)))
   done
+  # someone is editing the project (anything but the translations changed): publish nothing now, try next time
+  if [ -n "$(git status --porcelain | grep -v ' dicts/tr/')" ]; then echo "$(date '+%H:%M') work in progress, skipped" >> $LOG; return; fi
   node tools/dict-vote.mjs assemble > /dev/null
-  if git diff --quiet -- dicts && [ -z "$(git ls-files --others --exclude-standard dicts)" ]; then
+  if git diff --quiet -- dicts/tr && [ -z "$(git ls-files --others --exclude-standard dicts/tr)" ]; then
     echo "$(date '+%H:%M') nothing new (voted $voted chunk×language)" >> $LOG; return
   fi
   [ -f .git/index.lock ] && { echo "$(date '+%H:%M') git busy, next time" >> $LOG; return; }
@@ -28,7 +30,7 @@ once() {
   npm test > /tmp/pickit-refresh-test.log 2>&1 || { git checkout -- VERSION index.html; echo "$(date '+%H:%M') TESTS FAILED, not published" >> $LOG; return; }
   local v; v=$(cat VERSION)
   local cov; cov=$(grep -o 'card language coverage: .*' /tmp/pickit-refresh-build.log | cut -c25-)
-  git add dicts VERSION index.html && git commit -q -m "Dictionaries $v: translations as of $(date '+%Y-%m-%d %H:%M')
+  git add dicts/tr VERSION index.html && git commit -q -m "Dictionaries $v: translations as of $(date '+%Y-%m-%d %H:%M')
 
 Card language coverage:$cov
 

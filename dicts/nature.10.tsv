@@ -1,12 +1,15 @@
 архипелаг	archipelago
 блеяние	bleating
+ботаник	botanist
 браконьер	poacher
 бриз	breeze
 бузина	elderberry
 бухта	cove
 ветряк	wind turbine
+влажность	humidity
 водопой	watering hole
 водохранилище	reservoir
+вой	howl
 вредитель	pest
 вымирание	extinction
 гейзер	geyser
@@ -16,6 +19,7 @@
 дымка	haze
 дюна	dune
 егерь	gamekeeper
+жужжание	buzz
 загрязнение	pollution
 заморозки	frost
 заповедник	nature reserve
@@ -24,16 +28,20 @@
 затмение	eclipse
 землетрясение	earthquake
 извержение	eruption
+инстинкт	instinct
+ирис	iris
 испарение	evaporation
 исток	headwaters
 каньон	canyon
 кваканье	croak
 климат	climate
 клубень	tuber
+колония	colony
 колючка	thorn
 кратер	crater
 кристалл	crystal
 крона	tree crown
+куколка	pupa
 кустарник	shrub
 лавина	avalanche
 лавр	laurel
@@ -46,6 +54,7 @@
 лоза	grapevine
 луковица	bulb
 макулатура	waste paper
+маскировка	camouflage
 метеостанция	weather station
 минерал	mineral
 мираж	mirage
@@ -53,6 +62,7 @@
 морось	drizzle
 мрамор	marble
 мычание	moo
+навоз	manure
 наст	snow crust
 незабудка	forget-me-not
 нектар	nectar
@@ -63,6 +73,7 @@
 окаменелость	fossil
 олива	olive tree
 омела	mistletoe
+опал	opal
 оползень	landslide
 опушка	forest edge
 опыление	pollination
@@ -71,6 +82,8 @@
 откос	slope
 отмель	sandbank
 оттепель	thaw
+отходы	waste
+паразит	parasite
 пастбище	pasture
 первоцвет	primrose
 перевал	mountain pass
@@ -88,7 +101,10 @@
 полуостров	peninsula
 полынь	wormwood
 пороги	rapids
+порода	breed
+потомство	offspring
 почва	soil
+прайд	pride
 прерия	prairie
 прибой	surf
 природа	nature
@@ -99,11 +115,13 @@
 пустошь	wasteland
 пыльца	pollen
 равнина	plain
+рёв	roar
 ржание	neigh
 росянка	sundew
 роща	grove
 руда	ore
 русло	riverbed
+рычание	growl
 рябь	ripple
 саванна	savanna
 сакура	cherry blossom
@@ -115,6 +133,7 @@
 смог	smog
 смола	resin
 снеготаяние	snowmelt
+соня	dormouse
 сорняк	weed
 спячка	hibernation
 сталагмит	stalagmite
@@ -124,7 +143,9 @@
 сумерки	twilight
 тайга	taiga
 термометр	thermometer
+территория	territory
 течение	current
+тис	yew
 торф	peat
 тропики	tropics
 тростник	reed
@@ -152,4 +173,5 @@
 эдельвейс	edelweiss
 экватор	equator
 экология	ecology
+яд	venom
 янтарь	amber

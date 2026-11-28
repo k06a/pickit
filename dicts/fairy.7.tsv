@@ -1,10 +1,12 @@
 арфа	harp
 башмак	shoe
 башня	tower
+бедняк	pauper
 боб	bean
 ведьма	witch
 воин	warrior
 волшебник	wizard
+волшебница	sorceress
 вор	thief
 герой	hero
 гном	gnome
@@ -20,6 +22,7 @@
 зелье	potion
 зеркало	mirror
 злодей	villain
+змей	serpent
 золото	gold
 игла	needle
 йети	yeti
@@ -43,6 +46,7 @@
 метла	broom
 меч	sword
 огр	ogre
+осколок	shard
 охотник	hunter
 палочка	wand
 печь	stove
@@ -60,6 +64,7 @@
 рыцарь	knight
 свадьба	wedding
 серебро	silver
+сияние	glow
 слуга	servant
 сова	owl
 сокровище	treasure
@@ -73,9 +78,12 @@
 трон	throne
 трус	coward
 фея	fairy
+флакон	vial
 флейта	flute
 фокусник	magician
+хитрец	trickster
 царь	tsar
+чародей	enchanter
 чудовище	monster
 шлем	helmet
 шут	jester

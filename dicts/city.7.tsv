@@ -28,6 +28,7 @@
 выход	exit
 гироскутер	hoverboard
 глобус	globe
+глушитель	muffler
 город	city
 гостиница	hotel
 грузовик	truck
@@ -68,6 +69,7 @@
 машинист	train driver
 маяк	lighthouse
 метро	subway
+минивэн	minivan
 мопед	moped
 море	sea
 мост	bridge
@@ -91,6 +93,7 @@
 педаль	pedal
 переход	crosswalk
 пешеход	pedestrian
+пикап	pickup truck
 пилот	pilot
 планетарий	planetarium
 плот	raft
@@ -102,6 +105,7 @@
 полиция	police
 порт	port
 поручень	handrail
+посёлок	settlement
 посылка	parcel
 поход	hike
 почта	post office
@@ -110,6 +114,7 @@
 пробка	traffic jam
 пропеллер	propeller
 рельс	rail
+рельсы	rails
 ресторан	restaurant
 руль	steering wheel
 рынок	market
@@ -128,7 +133,6 @@
 столб	pole
 страна	country
 строитель	builder
-стройка	construction site
 стюардесса	flight attendant
 сувенир	souvenir
 такси	taxi
