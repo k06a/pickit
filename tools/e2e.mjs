@@ -122,7 +122,7 @@ try {
   await click('[data-act="set"][data-k="extra"][data-v="10"]');
   await click('[data-act="start-game"]');
   check('game started: phone handoff screen', await screen() === 'handoff');
-  check('20 words in the hat', (await text('.hatn b')) === '20');
+  check('20 words in the hat', (await text('.hatn text')) === '20');
   check('handoff shows the whole turn as a legend', await count('#legend .lc') === 3);
   check('handoff shows who answers', (await text('.answer')).includes('отвечает'));
 
@@ -191,6 +191,15 @@ try {
   const before = await text('.bigname');
   await click('[data-act="skip-turn"]');
   check('skipping a turn passes the phone on', (await text('.bigname')) !== before);
+  check('a skipped turn can be undone', (await text('.toast')).includes(before));
+  await click('[data-act="unskip"]');
+  check('undo gives the phone back', (await text('.bigname')) === before && await count('.toast') === 0);
+  await click('[data-act="menu"]');
+  await click('.sheet [data-act="end-game"]');
+  check('ending the game asks in the app, not in a system dialog', await count('.sheet [data-act="end-yes"]') === 1);
+  await click('.sheet [data-act="menu-close"]');
+  check('…and "back to game" keeps playing', await screen() === 'handoff' && await count('.sheet') === 0);
+  await click('[data-act="skip-turn"]');
   let guard = 0;
   while (await screen() !== 'results' && guard++ < 200) {
     const s = await screen();
@@ -265,6 +274,9 @@ try {
   check('…but keeps the unfinished game', await count('[data-act="continue"]') === 1);
   await click('[data-act="new"]');
   check('known names survive deleting the setup', await count('.ntag') === 2);
+  await click('[data-act="go"][data-v="start"]');
+  await click('[data-act="go"][data-v="rules"]');
+  check('rules: the first step has its text', (await text('.step.w')).includes(await js(`document.documentElement.lang === 'en' ? 'Only you' : 'Слово видишь'`)) || (await text('.step.w')).includes('Слово видишь'));
   check('no JavaScript errors', errors.length === 0, errors.join(' | '));
 } catch (e) {
   failed++;

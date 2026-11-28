@@ -46,6 +46,8 @@ const S = {
   autoPause: '',   // why the current pause started by itself: 'hidden' | 'back'
   undo: null,
   demo: null,      // demo mode keeps its saves in memory and never touches storage
+  inputAt: 0,      // taps before this moment belong to the previous screen (double tap) and are ignored
+  skipUndo: null,  // the last skipped turn, while it can still be undone
 };
 
 function defaultSel() {
@@ -82,7 +84,10 @@ const setupSig = s => JSON.stringify([normalizedNames(s.names), s.sel.slice().so
 function listGames() {
   if (S.demo) return S.demo.games;
   const list = Store.get('games', []);
-  return (Array.isArray(list) ? list : []).filter(g => g && g.v === 1 && Array.isArray(g.players) && Array.isArray(g.words) && Array.isArray(g.hat) && !g.over);
+  // a save must be playable, otherwise it is dropped
+  return (Array.isArray(list) ? list : []).filter(g => g && g.v === 1 && !g.over && Array.isArray(g.players) && g.players.length >= 2
+    && g.players.every(p => p && typeof p.name === 'string') && Array.isArray(g.words) && Array.isArray(g.hat) && g.hat.every(i => g.words[i])
+    && Array.isArray(g.history) && (!g.turn || (g.players[g.turn.e] && g.players[g.turn.g] && (g.turn.word == null || g.words[g.turn.word]))));
 }
 function listSetups() {
   if (S.demo) return S.demo.setups;
@@ -117,7 +122,7 @@ function t(key, vars) {
   if (vars) s = String(s).replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
   return s;
 }
-const pl = (n, formsKey) => n + ' ' + plural(S.ui.lang, n, (TEXT[S.ui.lang] || TEXT.ru)[formsKey]);
+const pl = (n, formsKey) => n + '\u00A0' + plural(S.ui.lang, n, (TEXT[S.ui.lang] || TEXT.ru)[formsKey]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const up = s => String(s).toLocaleUpperCase(S.ui.lang === 'ru' ? 'ru' : 'en');
 const themeName = th => (S.ui.lang === 'en' ? THEME_EN[th.id] : th.short) || th.title;
@@ -189,6 +194,12 @@ const Snd = {
       o.start(t0); o.stop(t0 + d + 0.05);
     } catch (e) { }
   },
+  // iOS: the default (ambient) audio session is muted by the Ring/Silent switch, but turn signals must be heard.
+  // 'playback' pauses other apps' music, so it is used only while a turn is running.
+  session(on) {
+    try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch (e) { }
+    if (!on && this.ctx && this.ctx.state === 'running') try { this.ctx.suspend(); } catch (e) { }
+  },
   start() { this.tone(523, 0.14, 0.25); this.tone(784, 0.22, 0.25, 0.12); },
   tick() { this.tone(1400, 0.05, 0.12, 0, 'square'); },
   guessed() { this.tone(988, 0.1, 0.25); this.tone(1319, 0.18, 0.25, 0.08); },
@@ -196,18 +207,21 @@ const Snd = {
   double() { this.tone(660, 0.4, 0.5, 0, 'triangle'); this.tone(660, 0.5, 0.5, 0.5, 'triangle'); vib([250, 150, 250]); },
 };
 const Wake = {
-  lock: null, want: false,
+  lock: null, want: false, pending: false,
   async sync(want) {
     this.want = want;
     try {
-      if (want && !this.lock && !document.hidden && navigator.wakeLock) {
+      if (want && !this.lock && !this.pending && !document.hidden && navigator.wakeLock) {
+        this.pending = true;
         const l = await navigator.wakeLock.request('screen');
+        this.pending = false;
+        if (!this.want) { l.release(); return; } // no longer needed while the request was pending
         this.lock = l;
         l.addEventListener('release', () => { if (this.lock === l) this.lock = null; });
       } else if (!want && this.lock) {
         const l = this.lock; this.lock = null; await l.release();
       }
-    } catch (e) { }
+    } catch (e) { this.pending = false; }
   },
 };
 
@@ -332,7 +346,7 @@ const SCREENS = {
     const items = games.map(g => item('game', g.id, 'go', 'continue', t('continueItem'),
       t('continueSub', { n: g.turn ? g.turn.no : turnNo(g), h: hatAfterTurn(g), names: g.players.map(p => p.name).join(', ') })))
       .concat(setups.map(s => item('setup', s.id, '', 'repeat', t('repeatItem'),
-        `${normalizedNames(s.names).join(', ')} · ${pl(s.sel.filter(id => DICTS[id]).length, 'dictForms')} · ${pl(s.words, 'wordForms')}`)));
+        t('setupSub', { d: pl(s.sel.filter(id => DICTS[id]).length, 'dictForms'), w: s.words, names: normalizedNames(s.names).join(', ') }))));
     const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves ${items.length > 2 ? 'more' : ''}">${items.join('')}</div>` : '';
     const toast = S.undo ? `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>` : '';
     return `<div class="scr start">
@@ -345,7 +359,7 @@ const SCREENS = {
   players() {
     const names = S.setup.names, memory = nameMemory();
     const dups = dupIndexes(names);
-    const rows = names.map((n, i) => `<div class="prow"><i>${i + 1}</i><input class="inp ${dups.has(i) ? 'bad' : ''}" data-i="${i}" value="${esc(n)}" placeholder="${esc(t('playerN', { n: i + 1 }))}" maxlength="${LIMITS.maxName}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i < names.length - 1 ? 'next' : 'done'}"><button class="x" data-act="del-player" data-i="${i}" aria-label="✕" ${names.length <= LIMITS.minPlayers ? 'disabled' : ''}>✕</button></div>`).join('');
+    const rows = names.map((n, i) => `<div class="prow"><i>${i + 1}</i><input class="inp ${dups.has(i) ? 'bad' : ''}" data-i="${i}" value="${esc(n)}" placeholder="${esc(t('playerN', { n: i + 1 }))}" maxlength="${LIMITS.maxName}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i < names.length - 1 ? 'next' : 'done'}"><button class="x" data-act="del-player" data-i="${i}" aria-label="${esc(t('removePlayer', { n: i + 1 }))}" ${names.length <= LIMITS.minPlayers ? 'disabled' : ''}>✕</button></div>`).join('');
     return `<div class="scr">
       ${top(iconBtn('go', '←', t('back'), 'start'), t('playersTitle'), t('step', { a: 1 }))}
       <div class="body">
@@ -382,7 +396,7 @@ const SCREENS = {
     const words = poolSize(S.setup.sel);
     return `<div class="scr">
       ${top(iconBtn('go', '←', t('back'), 'players'), t('dictsTitle'), t('step', { a: 2 }))}
-      <div class="sum top"><span>${t('selected', { k: S.setup.sel.length, n: pl(words, 'wordForms') })}</span><button class="link" data-act="clear">${t('clear')}</button></div>
+      <div class="sum top"><span>${t('selected', { k: pl(S.setup.sel.length, 'dictForms'), n: pl(words, 'wordForms') })}</span><button class="link" data-act="clear">${t('clear')}</button></div>
       <div class="body"><div class="dgrid">${head}${groups}</div></div>
       <div class="foot">
         <button class="btn ink" data-act="go" data-v="settings" ${S.setup.sel.length ? '' : 'disabled'}>${S.setup.sel.length ? t('nextSettings') : t('needDict')}</button>
@@ -403,8 +417,8 @@ const SCREENS = {
     const wl = st.wordLang;
     return `<div class="scr">
       ${top(iconBtn('go', '←', t('back'), 'dicts'), t('settingsTitle'), t('step', { a: 3 }))}
+      <div class="dsum top">${emo(E.BOOKS)}<div><b>${pl(st.sel.length, 'dictForms')}</b><br>${t('wordsCard', { n: pl(size, 'wordForms') })}</div><button class="link" data-act="go" data-v="dicts">${t('change')}</button></div>
       <div class="body">
-        <div class="dsum">${emo(E.BOOKS)}<div><b>${pl(st.sel.length, 'dictForms')}</b><br>${t('wordsCard', { n: pl(size, 'wordForms') })}</div><button class="link" data-act="go" data-v="dicts">${t('change')}</button></div>
         <div class="lbl">${emo(E.GLOBE)}${t('wordLang')}</div>
         <div class="chips c3"><button class="chip ${wl === 'ru' ? 'on' : ''}" data-act="wlang" data-v="ru">${t('langRu')}</button><button class="chip ${wl === 'en' ? 'on' : ''}" data-act="wlang" data-v="en">${t('langEn')}</button><button class="chip ${wl === 'both' ? 'on' : ''}" data-act="wlang" data-v="both">${t('langBoth')}</button></div>
         <div class="lbl">${emo(E.HAT)}${t('wordsInHat')}</div>
@@ -426,13 +440,14 @@ const SCREENS = {
       ${top(iconBtn('menu', '≡', t('menu')), t('turn', { n: turnNo(g) }))}
       ${band('grey', E.PAUSE, t('timeStopped'), fmt(mainMs(g)), ribbon(g.explainSec, g.extraSec, 0))}
       ${legend(g.explainSec, g.extraSec)}
-      <div class="spot"><div class="circle"><div class="hatn">${HAT()}<b>${g.hat.length}</b></div></div></div>
+      <div class="spot"><div class="circle"><div class="hatn"><svg viewBox="0 0 200 150" role="img" aria-label="${t('inHat', { n: g.hat.length })}"><use href="#hat"/><text x="100" y="88" text-anchor="middle" font-size="${String(g.hat.length).length > 2 ? 38 : 46}" font-weight="900" fill="#F5B82E">${g.hat.length}</text></svg></div></div></div>
       <p class="over">${emo(E.PHONE)}${t('phoneTo')}</p>
       <h2 class="bigname">${esc(P[e].name)}</h2>
       <p class="answer">${emo(E.HAND)} ${t('answering')} <b>${esc(up(P[gu].name))}</b></p>
       <p class="ruleline">${emo(E.NO)} ${t('rulesLine')}</p>
       <button class="btn gold" data-act="start-turn">${esc(t('imStart', { name: up(P[e].name) }))}</button>
-      <button class="link mut" data-act="skip-turn">${t('skipTurn')}</button>
+      ${S.skipUndo ? `<div class="toast" role="status"><span>${t('skipped', { name: esc(S.skipUndo.name) })}</span><button data-act="unskip">${t('undo')}</button></div>`
+        : `<button class="link mut" data-act="skip-turn">${t('skipTurn')}</button>`}
     </div>`;
   },
 
@@ -463,7 +478,7 @@ const SCREENS = {
     if (ph.phase === 'main') {
       const hurry = key === 'main-h';
       return `<div class="scr turn">
-        ${top(iconBtn('pause', PAUSE_ICON, t('paused')), t('turn', { n: tr.no }))}
+        ${top(iconBtn('pause', PAUSE_ICON, t('pauseBtn')), t('turn', { n: tr.no }))}
         ${band('green', E.SPEAK, t('explainNow'), fmt(ph.left), ribbon(g.explainSec, g.extraSec, pos, { pulse: hurry }), (hurry ? 'hurry ' : '') + flash)}
         ${roles(role('ok', E.SPEAK, ex, t('talks')), role('ok', E.HAND, gu, t('answers')))}
         ${cardHtml(w, g.wordLang, pop)}
@@ -473,10 +488,11 @@ const SCREENS = {
     }
     if (ph.phase === 'extra') {
       return `<div class="scr turn t-orange">
-        ${top(iconBtn('pause', PAUSE_ICON, t('paused')), t('turn', { n: tr.no }))}
+        ${top(iconBtn('pause', PAUSE_ICON, t('pauseBtn')), t('turn', { n: tr.no }))}
         ${band('orange', E.BELL, t('quietAnswer'), fmt(ph.left), ribbon(g.explainSec, g.extraSec, pos), flash)}
         ${roles(role('no', E.ZIP, ex, t('noTalk')), role('ok', E.HAND, gu, t('answers')))}
         ${cardHtml(w, g.wordLang, pop)}
+        <div class="meta"><span>${t('guessedN', { n: guessed })}</span>${hatMeta(g.hat.length)}</div>
         <div class="actions"><button class="btn ok" data-act="guess">${t('gotIt')}<small>${t('andTurnEnds')}</small></button></div>
       </div>`;
     }
@@ -549,11 +565,11 @@ const SCREENS = {
     let fair = '';
     if (fewer.length) {
       const diffs = new Set(fewer.map(p => maxT - p.turns));
-      fair = diffs.size === 1 ? t('fairNote', { names: fewer.map(p => esc(p.name)).join(', '), d: pl([...diffs][0], 'timesForms') }) : t('fairGeneric');
+      fair = diffs.size === 1 ? t('fairNote', { names: fewer.map(p => esc(p.name)).join(', '), d: pl([...diffs][0], 'turnForms') }) : t('fairGeneric');
     }
     const sub = t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') });
     return `<div class="scr">
-      ${top(iconBtn('go', '⌂', t('toMenu'), 'start'), t('gameOver'), sub)}
+      ${top(iconBtn('go', '<svg><use href="#home"/></svg>', t('toMenu'), 'start'), t('gameOver'), sub)}
       <div class="body">
         <div class="grow col win">${HAT()}${head}</div>
         <div class="table"><div class="tr h"><i></i><b class="tl">${t('player')}</b><span>${emo(E.SPEAK)}</span><span>${emo(E.HAND)}</span><span class="tl">${t('total')}</span></div>${rows}</div>
@@ -589,9 +605,14 @@ const SCREENS = {
 };
 
 function menuHtml() {
+  if (S.menu === 'end') return `<div class="overlay" data-act="menu-close"><div class="sheet" data-act="noop">
+    <h3>${t('confirmEnd')}</h3>
+    <button class="btn ink" data-act="end-yes">${t('endYes')}</button>
+    <button class="btn ghost" data-act="menu-close">${t('backToGame')}</button>
+  </div></div>`;
   return `<div class="overlay" data-act="menu-close"><div class="sheet" data-act="noop">
     <h3>${t('menu')}</h3>
-    <button class="btn ink" data-act="menu-close">${t('back')}</button>
+    <button class="btn ink" data-act="menu-close">${t('backToGame')}</button>
     <button class="btn ghost" data-act="end-game">${t('endGame')}</button>
     <button class="btn ghost" data-act="go" data-v="start">${t('toMenu')}</button>
   </div></div>`;
@@ -603,26 +624,35 @@ const GAME_SCREENS = new Set(['handoff', 'turn', 'summary']);
 
 function render() {
   const fn = SCREENS[S.screen] || SCREENS.start;
-  const prevBody = root.querySelector('.body');
-  const keepScroll = prevBody && root.dataset.screen === S.screen ? prevBody.scrollTop : 0;
+  const same = root.dataset.screen === S.screen;
+  const prevBody = root.querySelector('.body'), prevScr = root.querySelector('.scr');
+  const keepBody = same && prevBody ? prevBody.scrollTop : 0, keepScr = same && prevScr ? prevScr.scrollTop : 0;
   root.innerHTML = fn() + (S.menu ? menuHtml() : '');
   root.dataset.screen = S.screen;
-  const body = root.querySelector('.body');
-  if (body && keepScroll) body.scrollTop = keepScroll;
+  const body = root.querySelector('.body'), scr = root.querySelector('.scr');
+  if (body && keepBody) body.scrollTop = keepBody;
+  if (scr && keepScr) scr.scrollTop = keepScr; // phones held sideways scroll the whole screen
   fitWords();
+  fitName();
   Confetti.sync(S.screen === 'results');
   hintSwipe();
   Wake.sync(GAME_SCREENS.has(S.screen));
+  Snd.session(S.ui.sound && S.screen === 'turn' && !!S.game && !!S.game.turn && !S.game.turn.paused && !S.game.turn.done);
+  // keep the browser bar the colour of the screen (dark handoff and pause, orange and red phases)
+  const tc = document.querySelector('meta[name=theme-color]');
+  if (tc && scr) tc.content = getComputedStyle(scr).backgroundColor;
   schedule();
 }
 
 function go(screen) {
   if (screen !== 'start') S.undo = null;
+  if (screen !== 'handoff') S.skipUndo = null;
   S.screen = screen;
   S.menu = false;
   S.custom = {};
-  if (GAME_SCREENS.has(screen)) Guard.arm();
+  if (screen !== 'start') Guard.arm();
   render();
+  S.inputAt = performance.now() + 450; // a tap that lands on a freshly shown screen belongs to the previous one (double tap)
 }
 
 // The word is sized as large as possible while still fitting entirely in its half of the card
@@ -643,6 +673,16 @@ function fitWord(el) {
   el.style.fontSize = lo + 'px';
   if (!fits()) el.style.overflowWrap = 'anywhere';
 }
+// Shrink the handoff name until it fits on one line instead of cutting it with an ellipsis
+function fitName() {
+  const el = root.querySelector('.bigname');
+  if (!el) return;
+  el.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(el).fontSize);
+  if (el.scrollWidth > el.clientWidth + 1) fs = Math.max(20, Math.floor(fs * el.clientWidth / el.scrollWidth));
+  el.style.fontSize = fs + 'px';
+  while (el.scrollWidth > el.clientWidth + 1 && fs > 20) { fs -= 1; el.style.fontSize = fs + 'px'; }
+}
 function fitWords() {
   const els = [...root.querySelectorAll('.lang .word')];
   els.forEach(fitWord);
@@ -658,9 +698,18 @@ function applyScale() {
   document.documentElement.style.fontSize = (16 * k).toFixed(2) + 'px';
 }
 applyScale();
-let resizeT = 0;
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { applyScale(); fitWords(); }, 80); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWords);
+let resizeT = 0, lastW = window.innerWidth;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeT);
+  resizeT = setTimeout(() => {
+    // the on-screen keyboard changes only the height: keep the scale while a name is being typed
+    const typing = document.activeElement && document.activeElement.classList.contains('inp');
+    if (!(typing && window.innerWidth === lastW)) applyScale();
+    lastW = window.innerWidth;
+    fitWords(); fitName();
+  }, 80);
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitWords(); fitName(); });
 
 // ---------- turn timer ----------
 const hurryMs = g => Math.min(5000, mainMs(g) / 3);
@@ -678,6 +727,7 @@ function loop() {
     else if (key === 'over') { Snd.double(); S.flash = true; }
     saveGame();
     render();
+    if (key === 'over') S.inputAt = performance.now() + 450; // "yes / no" appear under the finger that was on "Got it"
     return;
   }
   const c = document.getElementById('clock');
@@ -700,13 +750,14 @@ const Guard = {
 };
 window.addEventListener('popstate', () => {
   Guard.armed = false;
+  if (S.menu) { S.menu = false; render(); Guard.arm(); return; } // "back" closes the menu sheet
   const g = S.game;
   if (S.screen === 'turn' && g && g.turn && !g.turn.done && !g.turn.paused) { if (pause(g, Date.now())) S.autoPause = 'back'; saveGame(); render(); }
   else if (GAME_SCREENS.has(S.screen)) { S.menu = true; render(); }
   else if (S.screen === 'players' || S.screen === 'rules' || S.screen === 'results') { go('start'); return; }
   else if (S.screen === 'dicts') { go('players'); }
   else if (S.screen === 'settings') { go('dicts'); }
-  else return; // on the home screen "back" works as usual
+  else { history.back(); return; } // home screen: drop our extra entry so "back" really leaves at once
   Guard.arm();
 });
 
@@ -722,6 +773,7 @@ function deleteSave(kind, id) {
   clearTimeout(undoTimer);
   undoTimer = setTimeout(() => { S.undo = null; if (S.screen === 'start') render(); }, 6000);
   render();
+  S.inputAt = performance.now() + 450; // the next save slides under the cursor
 }
 function undoDelete() {
   const u = S.undo;
@@ -796,6 +848,7 @@ function startGame() {
   if (!S.demo) Store.set('recent', rememberWords(Array.isArray(recent) ? recent : [], words));
   S.game = newGame({ names, words, explainSec: st.explain, extraSec: st.extra, wordLang: st.wordLang, seed: newSeed() });
   S.game.id = S.game.seed;
+  S.game.setup = { names: st.names.slice(), sel: st.sel.slice(), wordLang: st.wordLang, words: st.words, explain: st.explain, extra: st.extra };
   rememberSetup(st);
   saveGame();
   go('handoff');
@@ -812,9 +865,7 @@ function finishGame() {
   saveGame(); // removes the finished game from the saves
   go('results');
 }
-function confirmEnd() {
-  if (window.confirm(t('confirmEnd'))) { endGame(S.game, Date.now()); finishGame(); }
-}
+
 function setValue(key, v) {
   const [lo, hi] = RANGE[key];
   S.setup[key] = Math.min(hi, Math.max(lo, v));
@@ -822,20 +873,29 @@ function setValue(key, v) {
 
 const ACTIONS = {
   'ui-lang': d => { S.ui.lang = d.v; Store.set('ui', S.ui); render(); },
-  sound: () => { S.ui.sound = !S.ui.sound; Store.set('ui', S.ui); if (S.ui.sound) Snd.tick(); render(); },
+  sound: () => { S.ui.sound = !S.ui.sound; Store.set('ui', S.ui); render(); if (S.ui.sound) { Snd.unlock(); Snd.tick(); } },
   go: d => go(d.v),
   new: () => { S.setup = freshSetup(); go('players'); },
-  // "Play again": the same setup, prefilled, to adjust and start
+  // "Play again": the same setup, prefilled, to adjust and start. From the results screen it is the setup
+  // of the game that just ended (older saves without it: a setup with the same players, else rebuilt from the game)
   repeat: d => {
-    const src = d.id ? listSetups().find(s => String(s.id) === String(d.id)) : listSetups()[0];
-    S.setup = normalizeSetup(src || (S.game && { names: S.game.players.map(p => p.name), wordLang: S.game.wordLang, words: S.game.words.length, explain: S.game.explainSec, extra: S.game.extraSec }));
+    const g = S.game;
+    let src = d.id ? listSetups().find(s => String(s.id) === String(d.id)) : null;
+    if (!d.id && g) {
+      const names = g.players.map(p => p.name).join('\n');
+      src = g.setup || listSetups().find(s => normalizedNames(s.names).join('\n') === names)
+        || { names: g.players.map(p => p.name), wordLang: g.wordLang, words: g.words.length, explain: g.explainSec, extra: g.extraSec };
+    }
+    S.setup = normalizeSetup(src || listSetups()[0]);
     go('players');
   },
   continue: d => {
     const g = listGames().find(x => String(x.id) === String(d.id));
     if (!g) return render();
+    // only a turn that was still running when saved was paused by leaving the page
+    const running = g.turn && !g.turn.done && !g.turn.paused;
     S.game = restore(g, g.savedAt || Date.now());
-    S.autoPause = S.game.turn && S.game.turn.paused && !S.game.turn.done ? 'hidden' : '';
+    S.autoPause = running && S.game.turn.paused ? 'hidden' : '';
     resumeGame();
   },
   'del-save': d => deleteSave(d.kind, d.id),
@@ -875,11 +935,25 @@ const ACTIONS = {
     saveGame();
     go('turn');
   },
-  'skip-turn': () => { skipTurn(S.game); saveGame(); render(); },
+  'skip-turn': () => {
+    const g = S.game, name = g.players[pairFor(g, g.t).e].name;
+    if (!skipTurn(g)) return;
+    saveGame();
+    go('handoff'); // arms the double-tap guard: the next name appears under the finger
+    S.skipUndo = { name, t: g.t, history: g.history.length };
+    render();
+  },
+  unskip: () => {
+    const g = S.game, u = S.skipUndo;
+    S.skipUndo = null;
+    if (u && g.t === u.t && g.history.length === u.history && unskipTurn(g)) saveGame();
+    go('handoff');
+  },
   menu: () => { S.menu = true; render(); },
   'menu-close': () => { S.menu = false; render(); },
   noop: () => { },
-  'end-game': () => { S.menu = false; confirmEnd(); },
+  'end-game': () => { S.menu = 'end'; render(); },
+  'end-yes': () => { S.menu = false; endGame(S.game, Date.now()); finishGame(); },
   guess: () => {
     const g = S.game;
     const res = guess(g, Date.now(), RNG);
@@ -919,7 +993,7 @@ const PRESSABLE = '.btn,.ic,.chip,.seg button,.bx,.th,.agecol,.row,.x,.link,.nta
 let pressed = null;
 root.addEventListener('pointerdown', e => {
   const el = e.target.closest(PRESSABLE);
-  if (!el || el.disabled) return;
+  if (!el || el.disabled || performance.now() < S.inputAt) return;
   el.classList.add('pressed');
   pressed = el;
 }, { passive: true });
@@ -931,6 +1005,7 @@ root.addEventListener('click', e => {
   if (Date.now() < Swipe.mute) return;
   const el = e.target.closest('[data-act]');
   if (!el || el.disabled) return;
+  if (e.isTrusted && performance.now() < S.inputAt && el.dataset.act !== 'sound') return;
   Snd.unlock();
   const fn = ACTIONS[el.dataset.act];
   if (fn) fn(el.dataset, el, e);
@@ -975,6 +1050,7 @@ window.addEventListener('pagehide', saveGame);
   const demo = /[#&]demo=(\w+)/.exec(location.hash);
   if (demo) return Demo(demo[1]);
   migrateSaves();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
   if (Store.get('names', null) === null) Store.set('names', rememberNames([], listSetups().flatMap(s => s.names).filter(n => typeof n === 'string' && !/^(Игрок|Player) \d+$/.test(n.trim()))));
   S.setup = normalizeSetup(listSetups()[0]);
   render();

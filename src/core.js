@@ -249,9 +249,17 @@ export function restore(game, savedAt) {
   if (tr && !tr.done && tr.since != null) {
     tr.elapsed += Math.max(0, savedAt - tr.since);
     tr.since = null;
-    tr.paused = true;
+    // a turn whose time ran out while the page was closed goes straight to the "guessed in time?" question
+    tr.paused = tr.elapsed < (game.explainSec + game.extraSec) * 1000;
   }
   return game;
+}
+
+// Undo of "Skip turn": possible only while the next turn has not started
+export function unskipTurn(game) {
+  if (game.turn || game.over || game.t <= 0) return false;
+  game.t--;
+  return true;
 }
 
 // ---------- scores ----------

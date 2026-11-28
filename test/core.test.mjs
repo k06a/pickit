@@ -227,3 +227,25 @@ test('players of the game: empty rows are dropped once two names are filled', ()
   assert.deepEqual(C.playerNames(['Маша', '', ''], label), ['Маша', 'Player 2', 'Player 3']);
   assert.deepEqual(C.playerNames(['', ''], label), ['Player 1', 'Player 2']);
 });
+
+test('reload after the time ran out goes to the question, not to a pause', () => {
+  const g = game(3);
+  const rng = C.makeRng(11);
+  C.startTurn(g, 0, rng);
+  const saved = JSON.parse(JSON.stringify(g));
+  C.restore(saved, 50_000);
+  assert.equal(saved.turn.paused, false);
+  assert.equal(C.phaseOf(saved, 999_999).phase, 'over');
+  assert.equal(C.answer(saved, true, 999_999), true);
+});
+
+test('skip turn can be undone before the next turn starts', () => {
+  const g = game(4);
+  C.skipTurn(g);
+  assert.equal(g.t, 1);
+  assert.equal(C.unskipTurn(g), true);
+  assert.equal(g.t, 0);
+  assert.equal(C.unskipTurn(g), false, 'nothing to undo at the very start');
+  C.startTurn(g, 0, C.makeRng(1));
+  assert.equal(C.unskipTurn(g), false, 'not while a turn is running');
+});
