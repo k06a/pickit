@@ -17,6 +17,7 @@
 бэкап	backup
 вереница	file
 виджет	widget
+вики	wiki
 движок	game engine
 девайс	device
 декодер	decoder
@@ -30,6 +31,7 @@
 зависание	freeze
 запись	recording
 иконка	icon
+инженерия	engineering
 интеграция	integration
 интерпретатор	interpreter
 информатика	computer science
@@ -79,6 +81,7 @@
 релиз	release
 рендеринг	rendering
 ридер	e-reader
+самописец	flight recorder
 свайп	swipe
 серверная	server room
 сервопривод	servo motor
@@ -103,6 +106,7 @@
 утилита	utility
 фонограф	phonograph
 формат	file format
+форматирование	formatting
 хостинг	hosting
 хотспот	hotspot
 шифрование	encryption

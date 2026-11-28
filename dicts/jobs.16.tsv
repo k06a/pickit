@@ -7,19 +7,23 @@
 анемометр	anemometer
 артиллерист	gunner
 архивист	archivist
+бакалавриат	bachelor's degree
 бальзамировщик	embalmer
+биотехнолог	biotechnologist
 биохимик	biochemist
 богослов	theologian
 ведомство	government agency
 взятка	bribe
 винодел	winemaker
 винокурня	distillery
+внедрение	implementation
 вознаграждение	reward
 выработка	output
 вычет	deduction
 вышибала	bouncer
 гастроэнтеролог	gastroenterologist
 геймдизайнер	game designer
+генеалог	genealogist
 гериатр	geriatrician
 гинеколог	gynecologist
 горняк	miner
@@ -34,9 +38,11 @@
 дружинник	vigilante
 жестянщик	tinsmith
 забойщик	slaughterer
+законодатель	legislator
 закупка	procurement
 закупщик	buyer
 занятость	employment
+зоопсихолог	animal psychologist
 индексация	indexation
 индустрия	industry
 интендант	quartermaster
@@ -47,6 +53,7 @@
 капиталист	capitalist
 капрал	corporal
 картель	cartel
+кафедра	academic department
 колесник	wheelwright
 коллектор	debt collector
 колорист	colorist
@@ -64,6 +71,7 @@
 ликвидация	liquidation
 лоббист	lobbyist
 локаут	lockout
+магистратура	master's degree
 мануфактура	manufactory
 масштабирование	scaling
 материаловед	materials scientist
@@ -108,7 +116,9 @@
 подкастер	podcaster
 подотчётность	accountability
 подразделение	division
+подхалимство	sycophancy
 подёнщик	day laborer
+полиграфия	printing industry
 политик	politician
 политолог	political scientist
 полковник	colonel
@@ -120,6 +130,8 @@
 призывник	recruit
 продвижение	promotion
 пролетариат	proletariat
+промышленник	industrialist
+пропагандист	propagandist
 протеже	protege
 профайлер	profiler
 профессионализм	professionalism
@@ -130,16 +142,21 @@
 рантье	rentier
 ревматолог	rheumatologist
 регистратор	registrar
+редколлегия	editorial board
+резолюция	resolution
 реквизитор	prop master
 ремонтник	repairman
 реорганизация	reorganization
+роботизация	robotization
 ростовщик	moneylender
 руководство	management
 рыбовод	fish farmer
 саботаж	sabotage
 самозанятость	self-employment
+светорежиссёр	lighting designer
 связист	signalman
 сдельщина	piecework
+сезонник	seasonal worker
 секретарша	receptionist
 сенатор	senator
 сержант	sergeant
@@ -163,6 +180,7 @@
 тренинг	training
 трибунал	tribunal
 тунеядец	freeloader
+тьютор	tutor
 урбанист	urban planner
 уролог	urologist
 учредитель	founder
