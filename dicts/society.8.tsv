@@ -1,0 +1,288 @@
+монета	coin
+купюра	banknote
+мелочь	loose change
+сдача	change
+наличные	cash
+копилка	piggy bank
+карманные деньги	pocket money
+бумажник	wallet
+валюта	currency
+обменный пункт	currency exchange
+банкомат	cash machine
+водяной знак	watermark
+голограмма	hologram
+фальшивка	counterfeit
+золотая лихорадка	gold rush
+сокровище	treasure
+нумизмат	coin collector
+жетон	token
+счётчик	utility meter
+сбережения	savings
+заначка	secret stash
+бюджет	budget
+траты	expenses
+долг	debt
+чаевые	tip
+чек	receipt
+миллионер	millionaire
+богатство	wealth
+бедность	poverty
+роскошь	luxury
+потребность	need
+скряга	miser
+транжира	spendthrift
+казна	treasury
+зарплата	salary
+аванс	advance payment
+премия	bonus
+пенсия	pension
+стипендия	scholarship
+гонорар	fee
+награда	reward
+выручка	revenue
+прибыль	profit
+налог	tax
+бизнес	business
+предприниматель	entrepreneur
+фирма	company
+филиал	branch office
+партнёр	partner
+владелец	owner
+посредник	middleman
+производитель	manufacturer
+бренд	brand
+логотип	logo
+слоган	slogan
+реклама	advertising
+спам	spam
+спонсор	sponsor
+коммерческая тайна	trade secret
+экономика	economy
+промышленность	industry
+сельское хозяйство	agriculture
+туризм	tourism
+экспорт	export
+караван	caravan
+дефицит	shortage
+излишек	surplus
+запас	reserve
+сырьё	raw material
+нефть	crude oil
+фабрика	factory
+цех	workshop
+конвейер	assembly line
+станок	machine tool
+шахта	mine
+стройка	construction site
+склад	warehouse
+погрузчик	forklift
+контейнер	shipping container
+доставка	delivery
+курьер	courier
+постамат	parcel locker
+трек-номер	tracking number
+товар	goods
+услуга	service
+качество	quality
+заказ	order
+сделка	deal
+бартер	barter
+аукцион	auction
+торговля	trade
+каталог	catalog
+прокат	rental
+абонемент	season ticket
+интернет-магазин	online store
+супермаркет	supermarket
+ярмарка	fair
+барахолка	flea market
+секонд-хенд	thrift store
+антиквариат	antiques
+химчистка	dry cleaner
+касса	checkout
+очередь	queue
+ценник	price tag
+этикетка	label
+штрихкод	barcode
+скидка	discount
+купон	coupon
+кешбэк	cashback
+подарочная карта	gift card
+пробник	free sample
+тележка	shopping cart
+витрина	store window
+манекен	mannequin
+прилавок	counter
+примерочная	fitting room
+вывеска	signboard
+гарантия	warranty
+возврат	refund
+жалоба	complaint
+горячая линия	hotline
+срок годности	expiration date
+упаковка	packaging
+продавец	seller
+покупатель	customer
+отзыв	review
+удалённая работа	remote work
+отпуск	vacation
+отгул	day off
+больничный	sick leave
+обеденный перерыв	lunch break
+сверхурочные	overtime
+командировка	business trip
+собеседование	job interview
+резюме	resume
+вакансия	job opening
+стажёр	intern
+подмастерье	apprentice
+ремесло	craft
+гильдия	guild
+офис	office
+штаб	headquarters
+начальник	boss
+заместитель	deputy
+коллега	colleague
+бухгалтер	accountant
+трудоголик	workaholic
+бригада	crew
+визитка	business card
+бейдж	name tag
+униформа	uniform
+совещание	meeting
+презентация	presentation
+корпоратив	office party
+дедлайн	deadline
+карьера	career
+повышение	promotion
+прибавка	pay raise
+диплом	diploma
+контракт	contract
+переговоры	negotiations
+документ	document
+анкета	questionnaire
+штамп	rubber stamp
+архив	archive
+государство	state
+правительство	government
+президент	president
+министр	minister
+мэр	mayor
+губернатор	governor
+парламент	parliament
+ратуша	town hall
+чиновник	official
+выборы	election
+голосование	voting
+бюллетень	ballot
+кандидат	candidate
+дебаты	debate
+большинство	majority
+конституция	constitution
+закон	law
+флаг	flag
+герб	coat of arms
+гимн	national anthem
+столица	capital
+граница	border
+таможня	customs
+виза	visa
+контрабанда	smuggling
+посол	ambassador
+шпион	spy
+союз	alliance
+гражданин	citizen
+иностранец	foreigner
+удостоверение	identity card
+лицензия	license
+население	population
+перепись	census
+общество	society
+поколение	generation
+молодёжь	youth
+образование	education
+город-побратим	sister city
+совершеннолетие	age of majority
+суд	court
+присяжные	jury
+свидетель	witness
+адвокат	lawyer
+подозреваемый	suspect
+улика	clue
+алиби	alibi
+отпечаток пальца	fingerprint
+фоторобот	police sketch
+собака-ищейка	sniffer dog
+детектор лжи	lie detector
+сыщик	detective
+полиция	police
+патруль	patrol
+шериф	sheriff
+вор	thief
+мошенник	scammer
+вандал	vandal
+сигнализация	burglar alarm
+камера наблюдения	security camera
+охранник	security guard
+клятва	oath
+штраф	fine
+плагиат	plagiarism
+запрет	ban
+разрешение	permission
+обязанность	duty
+равенство	equality
+свобода	freedom
+бюро находок	lost and found
+газета	newspaper
+журнал	magazine
+репортёр	reporter
+редактор	editor
+новости	news
+заголовок	headline
+статья	article
+интервью	interview
+прямой эфир	live broadcast
+ведущий	host
+диктор	announcer
+ток-шоу	talk show
+викторина	quiz
+бегущая строка	news ticker
+подкаст	podcast
+блогер	blogger
+стример	streamer
+мем	meme
+комментарий	comment
+вирусное видео	viral video
+челлендж	challenge
+флешмоб	flash mob
+социальная сеть	social network
+слух	rumor
+сарафанное радио	word of mouth
+сенсация	sensation
+опрос	survey
+рейтинг	rating
+знаменитость	celebrity
+автограф	autograph
+бестселлер	bestseller
+тираж	print run
+плакат	poster
+билборд	billboard
+листовка	flyer
+объявление	announcement
+телеграмма	telegram
+глашатай	town crier
+рупор	megaphone
+конверт	envelope
+адрес	address
+почтовый индекс	zip code
+волонтёр	volunteer
+пожертвование	donation
+взаимопомощь	mutual aid
+клуб	club
+комитет	committee
+лидер	leader
+доля	share
+мода	fashion
+тренд	trend
+толпа	crowd
+читательский билет	library card

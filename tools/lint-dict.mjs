@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+// Dictionary checker: node tools/lint-dict.mjs [files...]  (no arguments: all dicts/*.tsv)
+// Line format: russian word<TAB>english word
+import { readFileSync, readdirSync } from 'node:fs'
+import { dirname, join, basename } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const meta = JSON.parse(readFileSync(join(root, 'dicts/themes.json'), 'utf8'))
+const themeIds = new Set(meta.themes.map(t => t.id))
+
+export const LIMITS = {
+  6:  { ruWords: 1, ruChars: 10, enWords: 2, enChars: 16 },
+  8:  { ruWords: 2, ruChars: 18, enWords: 3, enChars: 22 },
+  12: { ruWords: 4, ruChars: 30, enWords: 4, enChars: 30 },
+  16: { ruWords: 4, ruChars: 30, enWords: 5, enChars: 32 },
+}
+const RU = /^[А-Яа-яЁё]+(?:[ -][А-Яа-яЁё]+)*$/
+const EN = /^[A-Za-z]+(?:[' -][A-Za-z]+)*(?:')?$/
+export const keyOf = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я]/g, '')
+
+export function lintFile(path) {
+  const name = basename(path)
+  const m = /^([a-z]+)\.(6|8|12|16)\.tsv$/.exec(name)
+  const errors = [], entries = []
+  if (!m || !themeIds.has(m[1])) return { name, errors: [`file name must be <theme>.<age>.tsv, got ${name}`], entries }
+  const age = Number(m[2]), lim = LIMITS[age]
+  const seenRu = new Map(), seenEn = new Map()
+  const lines = readFileSync(path, 'utf8').split('\n')
+  lines.forEach((line, i) => {
+    const n = i + 1
+    if (line.trim() === '') return
+    if (line !== line.trim()) errors.push(`${n}: leading or trailing whitespace`)
+    const parts = line.trim().split('\t')
+    if (parts.length !== 2) { errors.push(`${n}: expected exactly two TAB-separated fields: «${line}»`); return }
+    const [ru, en] = parts.map(s => s.trim())
+    if (!RU.test(ru)) errors.push(`${n}: Russian field allows only Cyrillic letters, space, hyphen: «${ru}»`)
+    if (!EN.test(en)) errors.push(`${n}: English field allows only Latin letters, space, hyphen, apostrophe: «${en}»`)
+    const ruW = ru.split(/[ ]/), enW = en.split(/[ ]/)
+    if (ruW.length > lim.ruWords) errors.push(`${n}: too many words (${ruW.length} > ${lim.ruWords}): «${ru}»`)
+    if (ru.length > lim.ruChars) errors.push(`${n}: too long (${ru.length} > ${lim.ruChars}): «${ru}»`)
+    if (ru.split(/[ -]/).some(w => w.length > 16)) errors.push(`${n}: word longer than 16 letters: «${ru}»`)
+    if (enW.length > lim.enWords) errors.push(`${n}: too many English words (${enW.length} > ${lim.enWords}): «${en}»`)
+    if (en.length > lim.enChars) errors.push(`${n}: English too long (${en.length} > ${lim.enChars}): «${en}»`)
+    const k = keyOf(ru), ke = keyOf(en)
+    if (seenRu.has(k)) errors.push(`${n}: duplicate Russian word «${ru}» (already on line ${seenRu.get(k)})`)
+    else seenRu.set(k, n)
+    if (seenEn.has(ke)) errors.push(`${n}: duplicate English word «${en}» (already on line ${seenEn.get(ke)}: two different Russian words with the same translation)`)
+    else seenEn.set(ke, n)
+    entries.push({ ru, en, key: k, line: n })
+  })
+  return { name, theme: m[1], age, errors, entries }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  let files = process.argv.slice(2)
+  if (!files.length) files = readdirSync(join(root, 'dicts')).filter(f => f.endsWith('.tsv')).sort().map(f => join(root, 'dicts', f))
+  let bad = 0, total = 0
+  const byTheme = new Map()
+  for (const f of files) {
+    let r
+    try { r = lintFile(f) } catch (e) { console.log(`ERROR ${f}: ${e.message}`); bad++; continue }
+    total += r.entries.length
+    if (r.errors.length) { bad++; console.log(`ERRORS ${r.name} (${r.entries.length} lines):`); r.errors.slice(0, 60).forEach(e => console.log('  ' + e)); if (r.errors.length > 60) console.log(`  … and ${r.errors.length - 60} more`) }
+    else console.log(`OK ${r.name}: ${r.entries.length}`)
+    if (r.theme) { if (!byTheme.has(r.theme)) byTheme.set(r.theme, []); byTheme.get(r.theme).push(r) }
+  }
+  // the same word in different ages of one theme
+  for (const [theme, rs] of byTheme) {
+    const seen = new Map()
+    for (const r of rs.sort((a, b) => a.age - b.age)) for (const e of r.entries) {
+      if (seen.has(e.key) && seen.get(e.key) !== r.age) { console.log(`DUPLICATE in theme ${theme}: «${e.ru}» is in both ${seen.get(e.key)}+ and ${r.age}+ (line ${e.line} of ${r.name})`); bad++ }
+      else if (!seen.has(e.key)) seen.set(e.key, r.age)
+    }
+  }
+  console.log(`Total: ${total} words in ${files.length} files${bad ? `, problems: ${bad}` : ', no errors'}`)
+  process.exit(bad ? 1 : 0)
+}

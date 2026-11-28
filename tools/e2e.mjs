@@ -1,0 +1,206 @@
+#!/usr/bin/env node
+// End-to-end check of the built index.html in real headless Chrome.
+// The page clock is stubbed so turn time can be fast-forwarded instantly.
+// Usage: node tools/e2e.mjs [path to Chrome]
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const CHROME = process.argv[2] || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const PORT = 9300 + Math.floor(Math.random() * 600);
+const profile = mkdtempSync(join(tmpdir(), 'hat-e2e-'));
+const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let ws, seq = 0;
+const pending = new Map();
+const errors = [];
+function send(method, params = {}) {
+  const id = ++seq;
+  ws.send(JSON.stringify({ id, method, params }));
+  return new Promise((res, rej) => pending.set(id, { res, rej }));
+}
+async function connect() {
+  for (let i = 0; i < 100; i++) {
+    try {
+      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+      const page = list.find(t => t.type === 'page');
+      if (page) { ws = new WebSocket(page.webSocketDebuggerUrl); break; }
+    } catch (e) { }
+    await sleep(100);
+  }
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  ws.onmessage = ev => {
+    const m = JSON.parse(ev.data);
+    if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); }
+    if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map(a => a.value ?? a.description).join(' '));
+  };
+}
+async function js(expr) {
+  const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+  return r.result.value;
+}
+let loaded;
+async function open(url) {
+  loaded = new Promise(r => { const h = ev => { const m = JSON.parse(ev.data); if (m.method === 'Page.loadEventFired') { ws.removeEventListener('message', h); r(); } }; ws.addEventListener('message', h); });
+  await send('Page.navigate', { url });
+  await loaded;
+  await sleep(150);
+}
+
+let passed = 0, failed = 0;
+function check(name, ok, info = '') {
+  if (ok) { passed++; console.log('  ✓ ' + name); }
+  else { failed++; console.log('  ✗ ' + name + (info ? ' — ' + info : '')); }
+}
+const screen = () => js(`document.getElementById('app').dataset.screen`);
+const click = async (sel) => { await js(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) throw new Error('no element ' + ${JSON.stringify(sel)}); el.click(); })()`); await sleep(40); };
+const text = sel => js(`(document.querySelector(${JSON.stringify(sel)}) || {}).textContent || ''`);
+const count = sel => js(`document.querySelectorAll(${JSON.stringify(sel)}).length`);
+const adv = async ms => { await js(`window.__adv(${ms})`); await sleep(350); };
+
+try {
+  await connect();
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const real = Date.now.bind(Date); let off = +(sessionStorage.getItem('off') || 0); Date.now = () => real() + off; window.__adv = ms => { off += ms; sessionStorage.setItem('off', off); }; window.confirm = () => true; })();` });
+  const url = 'file://' + join(root, 'index.html');
+  await open(url);
+
+  console.log('Start screen and setup');
+  check('start screen opened', await screen() === 'start');
+  check('"failed to start" placeholder removed', await count('#nojs') === 0);
+  await click('[data-act="ui-lang"][data-v="ru"]');
+  check('UI switched to Russian', (await text('.logo')) === 'ШЛЯПА');
+  await click('[data-act="ui-lang"][data-v="en"]');
+  check('and back to English', (await text('.logo')) === 'THE HAT');
+  await click('[data-act="ui-lang"][data-v="ru"]');
+  await click('[data-act="new"]');
+  check('players screen', await screen() === 'players');
+  await js(`(() => { const v = ['Аня', 'Боря', 'Вика', '']; document.querySelectorAll('.inp').forEach((el, i) => { el.value = v[i]; el.dispatchEvent(new Event('input', { bubbles: true })); }); })()`);
+  await click('[data-act="del-player"][data-i="3"]');
+  check('3 players left', await count('.inp') === 3);
+  await js(`(() => { const el = document.querySelectorAll('.inp')[2]; el.value = 'аня'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  check('duplicate name disables "Next"', await js(`document.getElementById('next').disabled`) === true);
+  await js(`(() => { const el = document.querySelectorAll('.inp')[2]; el.value = 'Вика'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await click('[data-act="to-dicts"]');
+  check('decks screen', await screen() === 'dicts');
+  await click('[data-act="clear"]');
+  check('cannot proceed without decks', await js(`document.querySelector('[data-v="settings"]').disabled`) === true);
+  const firstCell = await js(`document.querySelector('.bx:not(.na)').dataset.id`);
+  await click(`[data-act="cell"][data-id="${firstCell}"]`);
+  check('deck cell gets selected', await count('.bx.on') === 1);
+  await click('.agecol[data-age="6"]');
+  const col6 = await count('.bx.on');
+  check('tapping an age selects its column', col6 >= 1);
+  await click('[data-act="go"][data-v="settings"]');
+  check('settings screen', await screen() === 'settings');
+  await click('[data-act="set"][data-k="words"][data-v="20"]');
+  await click('[data-act="custom"][data-k="extra"]');
+  await click('[data-act="step"][data-k="extra"][data-d="1"]');
+  check('custom extra time: 11 s', (await text('.stepper b')) === '11');
+  await click('[data-act="set"][data-k="extra"][data-v="10"]');
+  await click('[data-act="start-game"]');
+  check('game started: phone handoff screen', await screen() === 'handoff');
+  check('20 words in the hat', (await text('.tt small')).includes('20'));
+
+  console.log('Turn: main time, double tap, extra time');
+  await click('[data-act="start-turn"]');
+  check('turn in progress', await screen() === 'turn');
+  check('"Explain!" banner', (await text('.band-t')).includes('ОБЪЯСНЯЙ'));
+  check('word shown in two languages', await count('.lang .word') === 2);
+  const fs = await js(`[...document.querySelectorAll('.lang .word')].map(e => e.style.fontSize)`);
+  check('both words have the same size', fs[0] === fs[1], JSON.stringify(fs));
+  check('large word font (≥ 34px)', parseFloat(fs[0]) >= 34, fs[0]);
+  check('no "Skip" button', await count('[data-act="skip"]') === 0);
+  const w1 = await text('.lang .word');
+  await adv(1000);
+  await click('[data-act="guess"]');
+  await click('[data-act="guess"]');
+  check('double tap counted one word', (await text('.meta')).includes('1'));
+  check('new word after "Got it"', (await text('.lang .word')) !== w1);
+  await adv(30_000);
+  check('signal: "answer only" screen', await js(`document.querySelector('.scr').classList.contains('t-orange')`));
+  check('explainer 🤐 is silent', (await text('.role.no .st')).includes('не говорит'));
+  await click('[data-act="guess"]');
+  check('guessed in extra time → turn summary', await screen() === 'summary');
+  check('2 words in the summary', await count('.row') === 2);
+  await click('[data-act="toggle"][data-i="0"]');
+  check('mark can be corrected', (await text('.role.pts .st')).trim() === '+1');
+  await click('[data-act="toggle"][data-i="0"]');
+  check('no overall leaderboard in the summary', await count('.table') === 0);
+  await click('[data-act="confirm"]');
+  check('next turn', await screen() === 'handoff' && (await text('.tt b')).includes('2'));
+
+  console.log('Time is up: "Guessed in time?" prompt');
+  await click('[data-act="start-turn"]');
+  await adv(41_000);
+  check('red "time is up" screen', await js(`document.querySelector('.scr').classList.contains('t-red')`));
+  check('both 🤐', await count('.role.no') === 2);
+  await click('[data-act="answer"][data-v="0"]');
+  check('"No" → word back to the hat', (await text('.pill')).includes('шляпу'));
+  await click('[data-act="confirm"]');
+
+  console.log('Pause and reload mid-turn');
+  await click('[data-act="start-turn"]');
+  await adv(5000);
+  await click('[data-act="pause"]');
+  check('pause: word hidden', await count('.wordcard.closed') === 1);
+  await adv(100_000);
+  check('clock stops while paused', (await text('#clock')) === '0:25', await text('#clock'));
+  await click('[data-act="resume"]');
+  await adv(1000);
+  await click('[data-act="guess"]');
+  await open(url);
+  check('after reload: start screen with "Continue"', await count('[data-act="continue"]') === 1);
+  await click('[data-act="continue"]');
+  check('continue: turn is paused', await count('.wordcard.closed') === 1);
+  await click('[data-act="end-turn"]');
+  check('"End turn" → summary', await screen() === 'summary');
+  check('words guessed before reload are kept', await count('.pill.ok') === 1);
+  await click('[data-act="confirm"]');
+
+  console.log('Skipping a turn and playing until the hat is empty');
+  const before = await text('.bigname');
+  await click('[data-act="skip-turn"]');
+  check('skipping a turn passes the phone on', (await text('.bigname')) !== before);
+  let guard = 0;
+  while (await screen() !== 'results' && guard++ < 200) {
+    const s = await screen();
+    if (s === 'handoff') await click('[data-act="start-turn"]');
+    else if (s === 'turn') {
+      if (await count('[data-act="answer"]')) await click('[data-act="answer"][data-v="1"]');
+      else { await adv(400); await click('[data-act="guess"]'); }
+    } else if (s === 'summary') await click('[data-act="confirm"]');
+    else break;
+  }
+  check('hat is empty → results', await screen() === 'results');
+  const sums = await js(`[...document.querySelectorAll('.tr:not(.h)')].map(r => [...r.querySelectorAll('span, strong')].filter(e => !e.querySelector('span')).map(e => +e.textContent))`);
+  const ex = sums.reduce((a, r) => a + r[0], 0), gu = sums.reduce((a, r) => a + r[1], 0);
+  check('explaining points = guessing points = 20', ex === 20 && gu === 20, `${ex}/${gu}`);
+  check('3 players in the table', sums.length === 3);
+  await click('[data-act="repeat"]');
+  check('"Play again" → new game right away', await screen() === 'handoff' && (await text('.tt b')).includes('1'));
+  await click('[data-act="menu"]');
+  await click('.sheet [data-act="go"][data-v="start"]');
+  check('start screen has "Play again"', await count('[data-act="repeat"]') === 1);
+  check('and "Continue" for the game in progress', await count('[data-act="continue"]') === 1);
+  check('no JavaScript errors', errors.length === 0, errors.join(' | '));
+} catch (e) {
+  failed++;
+  console.log('  ✗ crash: ' + e.message);
+  if (errors.length) console.log('    page errors: ' + errors.join(' | '));
+} finally {
+  try { ws && ws.close(); } catch (e) { }
+  chrome.kill();
+  await sleep(200);
+  rmSync(profile, { recursive: true, force: true });
+}
+console.log(`\nChecks: ${passed + failed}, passed: ${passed}, failed: ${failed}`);
+process.exit(failed ? 1 : 0);

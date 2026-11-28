@@ -1,0 +1,24 @@
+# The Hat
+
+A timed word-explaining party game for one phone passed around the circle. The whole game is a single `index.html` file: no server, and it works offline once loaded.
+
+- Play: https://k06a.github.io/pickit/
+- Screen storyboard: https://k06a.github.io/pickit/design/sketches.html
+
+On iPhone, open the link in Safari: iOS opens a forwarded HTML file in a preview without JavaScript, and the game will not start there. On Android the file also works locally in Chrome.
+
+## How it works
+
+- `src/core.js` — game rules without UI (pair schedule, hat, timer, scoring)
+- `src/app.js`, `src/style.css`, `src/i18n.js`, `src/template.html` — UI in Russian and English
+- `src/pack.js` — dictionary packing and a tiny built-in DEFLATE decoder
+- `dicts/<theme>.<age>.tsv` — dictionaries: `russian<TAB>english`, themes and ages in `dicts/themes.json`
+- `tools/build.mjs` — bundles everything into one minified `index.html` with compressed dictionaries
+
+```sh
+npm install
+npm test            # rule tests
+npm run lint        # dictionary checks
+npm run build       # build index.html
+node tools/e2e.mjs  # end-to-end check in Chrome
+```

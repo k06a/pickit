@@ -1,0 +1,198 @@
+// Core tests: node --test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import * as C from '../src/core.js';
+
+const W = n => Array.from({ length: n }, (_, i) => ({ ru: 'слово' + i, en: 'word' + i, k: 'k' + i }));
+const names = n => Array.from({ length: n }, (_, i) => 'P' + i);
+const game = (n, words = 10, extra = 10, seed = 42) =>
+  C.newGame({ names: names(n), words: W(words), explainSec: 30, extraSec: extra, wordLang: 'both', seed });
+
+test('schedule: per cycle everyone explains to everyone exactly once, explainers rotate in order', () => {
+  for (let n = 2; n <= 12; n++) for (const seed of [1, 7, 123456]) {
+    const g = game(n, 10, 10, seed);
+    const per = n * (n - 1);
+    for (let cycle = 0; cycle < 3; cycle++) {
+      const pairs = new Set();
+      for (let t = cycle * per; t < (cycle + 1) * per; t++) {
+        const { e, g: gu } = C.pairFor(g, t);
+        assert.notEqual(e, gu);
+        assert.equal(e, (g.start + t) % n, 'explainers rotate strictly in order');
+        pairs.add(e + '>' + gu);
+      }
+      assert.equal(pairs.size, per, `n=${n} cycle=${cycle}`);
+    }
+  }
+});
+
+test('schedule: in each round everyone explains once and guesses once', () => {
+  for (let n = 2; n <= 12; n++) {
+    const g = game(n);
+    for (let r = 0; r < 2 * (n - 1); r++) {
+      const gs = new Set();
+      for (let i = 0; i < n; i++) gs.add(C.pairFor(g, r * n + i).g);
+      assert.equal(gs.size, n);
+    }
+  }
+});
+
+test('turn: guessed → next word; double-tap protection', () => {
+  const g = game(3, 10);
+  const rng = C.makeRng(1);
+  C.startTurn(g, 1000, rng);
+  assert.equal(C.guess(g, 1100, rng), 'ignored', 'too soon after the word is shown');
+  assert.equal(C.guess(g, 1400, rng), 'next');
+  assert.equal(C.guess(g, 1500, rng), 'ignored', 'second tap 100 ms later');
+  assert.equal(C.guess(g, 1800, rng), 'next');
+  assert.equal(g.turn.log.length, 2);
+  assert.equal(g.hat.length, 7);
+});
+
+test('turn: a guess in extra time counts and ends the turn; after it, only the question', () => {
+  const g = game(3, 10, 10);
+  const rng = C.makeRng(2);
+  C.startTurn(g, 0, rng);
+  assert.equal(C.phaseOf(g, 29_999).phase, 'main');
+  assert.equal(C.phaseOf(g, 30_000).phase, 'extra');
+  assert.equal(C.guess(g, 31_000, rng), 'ended');
+  assert.equal(g.turn.done, true);
+  assert.deepEqual(g.turn.log.map(r => r.ok), [true]);
+
+  const h = game(3, 10, 10);
+  C.startTurn(h, 0, rng);
+  assert.equal(C.phaseOf(h, 40_000).phase, 'over');
+  assert.equal(C.guess(h, 40_000, rng), 'ignored');
+  assert.equal(C.answer(h, false, 40_000), true);
+  assert.equal(h.turn.done, true);
+  assert.deepEqual(h.turn.log.map(r => r.ok), [false]);
+  C.confirmTurn(h);
+  assert.equal(h.hat.length, 10, 'unguessed word returned to the hat');
+});
+
+test('without extra time, "time is up" comes immediately', () => {
+  const g = game(2, 5, 0);
+  const rng = C.makeRng(3);
+  C.startTurn(g, 0, rng);
+  assert.equal(C.phaseOf(g, 30_000).phase, 'over');
+  assert.equal(C.answer(g, true, 30_000), true);
+  C.confirmTurn(g);
+  assert.equal(C.scores(g)[g.history[0].e].ex, 1);
+});
+
+test('pause stops the clock, resuming does not eat into it', () => {
+  const g = game(3);
+  const rng = C.makeRng(4);
+  C.startTurn(g, 0, rng);
+  C.pause(g, 10_000);
+  assert.equal(C.phaseOf(g, 500_000).left, 20_000);
+  C.resume(g, 500_000);
+  assert.equal(C.phaseOf(g, 505_000).left, 15_000);
+  assert.equal(C.guess(g, 500_100, rng), 'ignored', 'protection right after resuming');
+});
+
+test('reload mid-turn becomes a pause with the remaining time', () => {
+  const g = game(3);
+  const rng = C.makeRng(5);
+  C.startTurn(g, 0, rng);
+  const saved = JSON.parse(JSON.stringify(g));
+  C.restore(saved, 12_000);
+  assert.equal(saved.turn.paused, true);
+  assert.equal(C.phaseOf(saved, 999_999).left, 18_000);
+});
+
+test('turn summary: correcting a mark changes scores and the hat', () => {
+  const g = game(3, 10);
+  const rng = C.makeRng(6);
+  C.startTurn(g, 0, rng);
+  C.guess(g, 1000, rng);
+  C.guess(g, 2000, rng);
+  C.endTurnEarly(g, 3000);
+  assert.deepEqual(g.turn.log.map(r => r.ok), [true, true, false]);
+  C.toggleResult(g, 1);
+  assert.equal(C.hatAfterTurn(g), 9);
+  C.confirmTurn(g);
+  const s = C.scores(g);
+  assert.equal(s[g.history[0].e].ex, 1);
+  assert.equal(s[g.history[0].g].gu, 1);
+  assert.equal(g.hat.length, 9);
+});
+
+test('a word returned to the hat is not drawn first next turn', () => {
+  for (let seed = 0; seed < 50; seed++) {
+    const g = game(3, 4, 10, seed);
+    const rng = C.makeRng(seed);
+    C.startTurn(g, 0, rng);
+    const first = g.turn.word;
+    C.endTurnEarly(g, 1000);
+    C.confirmTurn(g);
+    C.startTurn(g, 2000, rng);
+    assert.notEqual(g.turn.word, first);
+  }
+});
+
+test('random games: no words are lost, scores add up, the game ends', () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    const rng = C.makeRng(seed);
+    const n = 2 + (seed % 7), total = 5 + (seed % 30);
+    const g = game(n, total, seed % 3 === 0 ? 0 : 10, seed);
+    let now = 0, guard = 0;
+    while (!g.over && guard++ < 2000) {
+      if (rng() < 0.05) { C.skipTurn(g); continue; }
+      C.startTurn(g, now, rng);
+      while (!g.turn.done) {
+        now += 200 + Math.floor(rng() * 4000);
+        const r = rng();
+        if (r < 0.05) { C.pause(g, now); now += 5000; C.resume(g, now); continue; }
+        if (r < 0.07) { C.endTurnEarly(g, now); break; }
+        if (C.phaseOf(g, now).phase === 'over') C.answer(g, rng() < 0.5, now);
+        else C.guess(g, now, rng);
+      }
+      if (rng() < 0.2 && g.turn.log.length) C.toggleResult(g, 0);
+      const inHand = g.turn.log.length;
+      assert.equal(g.hat.length + inHand + C.guessedCount(g), total);
+      C.confirmTurn(g);
+      assert.equal(g.hat.length + C.guessedCount(g), total);
+      if (rng() < 0.01) C.endGame(g, now);
+    }
+    assert.ok(g.over, 'game is over');
+    const s = C.scores(g);
+    const ex = s.reduce((a, p) => a + p.ex, 0), gu = s.reduce((a, p) => a + p.gu, 0);
+    assert.equal(ex, C.guessedCount(g));
+    assert.equal(gu, C.guessedCount(g));
+    JSON.parse(JSON.stringify(g));
+  }
+});
+
+test('ending early counts words guessed in the current turn', () => {
+  const g = game(3, 10);
+  const rng = C.makeRng(9);
+  C.startTurn(g, 0, rng);
+  C.guess(g, 1000, rng);
+  C.endGame(g, 2000);
+  assert.equal(g.over, true);
+  assert.equal(C.guessedCount(g), 1);
+  assert.equal(g.hat.length, 9);
+});
+
+test('word selection: least recently played first', () => {
+  const pool = W(20);
+  const recent = pool.slice(0, 15).map(w => w.k);
+  const got = C.pickWords(pool, 8, recent, C.makeRng(1));
+  assert.equal(got.length, 8);
+  const fresh = got.filter(w => !recent.includes(w.k));
+  assert.equal(fresh.length, 5, 'all five fresh words are taken');
+  const old = got.filter(w => recent.includes(w.k)).map(w => recent.indexOf(w.k));
+  assert.deepEqual(old.sort((a, b) => a - b), [0, 1, 2], 'the rest are the oldest');
+});
+
+test('dictionaries: parsing and merging without duplicates', () => {
+  const pool = C.buildPool({ 'a.8': 'кот\tcat\nЁж\thedgehog\n', 'b.8': 'кот\tcat\nдом\thouse' }, ['a.8', 'b.8']);
+  assert.deepEqual(pool.map(w => w.ru), ['кот', 'Ёж', 'дом']);
+});
+
+test('places: tied scores share a place', () => {
+  const g = game(3, 4);
+  g.history = [{ no: 1, e: 0, g: 1, res: [{ w: 0, ok: true }] }, { no: 2, e: 1, g: 2, res: [{ w: 1, ok: true }] }, { no: 3, e: 2, g: 0, res: [{ w: 2, ok: true }] }];
+  const r = C.ranking(g);
+  assert.deepEqual(r.map(p => p.place), [1, 1, 1]);
+});
