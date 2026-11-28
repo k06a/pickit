@@ -1,4 +1,3 @@
-скорая помощь	ambulance
 бетономешалка	cement mixer
 фургон	van
 пикап	pickup truck
@@ -10,13 +9,11 @@
 тандем	tandem bicycle
 рикша	rickshaw
 дирижабль	airship
-воздушный шар	hot-air balloon
 дельтаплан	hang glider
 монорельс	monorail
 фуникулёр	funicular
 дрезина	handcar
 локомотив	locomotive
-подводная лодка	submarine
 катер	motorboat
 байдарка	kayak
 катамаран	catamaran
@@ -26,11 +23,9 @@
 контейнеровоз	container ship
 шлюпка	lifeboat
 шхуна	schooner
-плавучий дом	houseboat
 гидроцикл	jet ski
 дилижанс	stagecoach
 кучер	coachman
-собачья упряжка	dog sled
 караван	caravan
 капот	hood
 дворники	windshield wipers
@@ -39,9 +34,6 @@
 глушитель	muffler
 автокресло	car seat
 домкрат	car jack
-коробка передач	gearbox
-слепая зона	blind spot
-тормозной путь	stopping distance
 светоотражатель	reflector
 автошкола	driving school
 водитель	driver
@@ -49,29 +41,18 @@
 автостоп	hitchhiking
 дальнобойщик	trucker
 перекрёсток	intersection
-круговое движение	roundabout
 разметка	road markings
 обочина	road shoulder
-подземный переход	underpass
 эстакада	overpass
 серпантин	switchback
 объезд	detour
 кювет	ditch
 указатель	signpost
-платная дорога	toll road
-кольцевая дорога	ring road
-выделенная полоса	bus lane
-зелёная волна	green wave
 регулировщик	traffic cop
-час пик	rush hour
-разводной мост	drawbridge
-кратчайший путь	shortest route
 скорость	speed
 расстояние	distance
 направление	direction
-спальный район	bedroom community
 окраина	outskirts
-центр города	downtown
 пригород	suburb
 столица	capital
 мегаполис	metropolis
@@ -101,57 +82,39 @@
 купол	dome
 шпиль	spire
 фундамент	foundation
-строительные леса	scaffolding
 кирпич	brick
 бетон	concrete
 чертёж	blueprint
 макет	scale model
 архитектор	architect
-пожарная лестница	fire escape
-запасной выход	emergency exit
 беседка	gazebo
 гидрант	fire hydrant
-водосточная труба	downspout
 электростанция	power plant
 плотина	dam
 водохранилище	reservoir
 акведук	aqueduct
-бюро находок	lost and found
-телефонная будка	phone booth
-рекламный щит	billboard
 витрина	shop window
 афиша	poster
-торговый автомат	vending machine
 склад	warehouse
 супермаркет	supermarket
-торговый центр	shopping mall
 универмаг	department store
 киоск	kiosk
 ярмарка	fair
-блошиный рынок	flea market
 химчистка	dry cleaner
 парикмахерская	hair salon
 закусочная	diner
 аквапарк	water park
-колесо обозрения	Ferris wheel
 аттракцион	amusement ride
-ботанический сад	botanical garden
-смотровая площадка	observation deck
 экскурсия	guided tour
 гид	tour guide
 путеводитель	guidebook
 экспонат	exhibit
 панорама	panorama
-уличный музыкант	street musician
 заповедник	nature reserve
-вагон-ресторан	dining car
 проводник	conductor
-стоп-кран	emergency brake
 семафор	semaphore
 депо	depot
 расписание	schedule
-зал ожидания	waiting room
-камера хранения	luggage storage
 носильщик	porter
 контролёр	ticket inspector
 проездной	transit pass
@@ -160,7 +123,6 @@
 очередь	queue
 стюардесса	flight attendant
 диспетчер	dispatcher
-чёрный ящик	black box
 шасси	landing gear
 взлёт	takeoff
 приземление	landing
@@ -168,10 +130,7 @@
 автопилот	autopilot
 рейс	flight
 авиакомпания	airline
-бизнес-класс	business class
-ручная кладь	carry-on
 регистрация	check-in
-посадочный талон	boarding pass
 досмотр	security check
 терминал	terminal
 трап	gangway
@@ -189,14 +148,11 @@
 мачта	mast
 трюм	cargo hold
 каюта	cabin
-спасательный круг	life preserver
-подзорная труба	spyglass
 перископ	periscope
 кораблекрушение	shipwreck
 укачивание	motion sickness
 круиз	cruise
 прилив	high tide
-попутный ветер	tailwind
 путешественник	traveler
 приключение	adventure
 экспедиция	expedition
@@ -208,7 +164,6 @@
 турагентство	travel agency
 бронирование	reservation
 хостел	hostel
-ключ-карта	key card
 горничная	maid
 швейцар	doorman
 разговорник	phrasebook
@@ -217,7 +172,6 @@
 валюта	currency
 граница	border
 переходник	plug adapter
-селфи-палка	selfie stick
 бирка	luggage tag
 попутчик	fellow traveler
 загар	suntan
@@ -235,7 +189,6 @@
 оазис	oasis
 атлас	atlas
 масштаб	scale
-стороны света	cardinal directions
 полюс	pole
 экватор	equator
 полушарие	hemisphere
@@ -258,43 +211,29 @@
 каньон	canyon
 гейзер	geyser
 риф	reef
-горный хребет	mountain range
 вершина	summit
 перевал	mountain pass
 долина	valley
 обрыв	cliff
 верфь	shipyard
-бортовой журнал	logbook
 канализация	sewer system
-водонапорная башня	water tower
 снегоочиститель	snowplow
 погрузчик	forklift
 тропики	tropics
 степь	steppe
-вечная мерзлота	permafrost
 гостеприимство	hospitality
 акклиматизация	acclimatization
-пункт назначения	destination
 отправление	departure
 прибытие	arrival
 чаевые	tip
-план эвакуации	evacuation plan
-почтовый индекс	postal code
 выбоина	pothole
 флюгер	weather vane
 громоотвод	lightning rod
 траволатор	moving walkway
-вращающаяся дверь	revolving door
 пандус	wheelchair ramp
-секонд-хенд	thrift store
-верёвочный парк	ropes course
-родной город	hometown
-номерной знак	license plate
 фляга	canteen
 овраг	ravine
 отмель	sandbar
-морской волк	sea dog
-сухопутная крыса	landlubber
 ледоруб	ice ax
 доставка	delivery
 водоворот	whirlpool

@@ -3,7 +3,6 @@
 выдра	otter
 рысь	lynx
 росомаха	wolverine
-летучая мышь	bat
 сурикат	meerkat
 мангуст	mongoose
 сурок	marmot
@@ -40,7 +39,6 @@
 петух	rooster
 индюк	turkey
 гусь	goose
-почтовый голубь	homing pigeon
 сорока	magpie
 грач	rook
 жаворонок	lark
@@ -63,8 +61,6 @@
 сверчок	cricket
 цикада	cicada
 шелкопряд	silkworm
-морской конёк	seahorse
-рыба-клоун	clownfish
 креветка	shrimp
 кальмар	squid
 устрица	oyster
@@ -75,7 +71,6 @@
 угорь	eel
 планктон	plankton
 губка	sponge
-рак-отшельник	hermit crab
 моллюск	mollusk
 жаба	toad
 саламандра	salamander
@@ -88,7 +83,6 @@
 тираннозавр	tyrannosaurus
 птеродактиль	pterodactyl
 окаменелость	fossil
-ледниковый период	ice age
 вымирание	extinction
 млекопитающее	mammal
 рептилия	reptile
@@ -101,8 +95,6 @@
 паразит	parasite
 падальщик	scavenger
 вредитель	pest
-исчезающий вид	endangered species
-царь зверей	king of beasts
 рог	horn
 бивень	tusk
 клык	fang
@@ -125,9 +117,7 @@
 добыча	prey
 логово	lair
 инстинкт	instinct
-среда обитания	habitat
 личинка	larva
-жизненный цикл	life cycle
 бык	bull
 баран	ram
 мул	mule
@@ -139,7 +129,6 @@
 такса	dachshund
 пудель	poodle
 хаски	husky
-морская свинка	guinea pig
 шиншилла	chinchilla
 конура	doghouse
 намордник	muzzle
@@ -153,9 +142,7 @@
 эвкалипт	eucalyptus
 сирень	lilac
 кустарник	shrub
-хвойное дерево	conifer
 ствол	tree trunk
-годовые кольца	tree rings
 смола	resin
 листва	foliage
 стебель	stem
@@ -177,9 +164,7 @@
 алоэ	aloe
 борщевик	hogweed
 подорожник	plantain
-мать-и-мачеха	coltsfoot
 клюква	cranberry
-перекати-поле	tumbleweed
 водоросли	algae
 поганка	toadstool
 плесень	mold
@@ -193,7 +178,6 @@
 гербарий	herbarium
 клумба	flower bed
 газон	lawn
-ботанический сад	botanical garden
 сачок	butterfly net
 гром	thunder
 ливень	downpour
@@ -208,10 +192,7 @@
 осадки	precipitation
 влажность	humidity
 климат	climate
-прогноз погоды	weather forecast
 флюгер	weather vane
-северное сияние	northern lights
-полярная ночь	polar night
 мираж	mirage
 сумерки	twilight
 прибой	surf
@@ -224,11 +205,9 @@
 извержение	eruption
 кратер	crater
 магма	magma
-вечная мерзлота	permafrost
 холм	hill
 склон	slope
 вершина	summit
-горный хребет	mountain range
 долина	valley
 равнина	plain
 овраг	ravine
@@ -240,7 +219,6 @@
 саванна	savanna
 оазис	oasis
 бархан	sand dune
-зыбучие пески	quicksand
 континент	continent
 архипелаг	archipelago
 экватор	equator
@@ -282,7 +260,6 @@
 террариум	terrarium
 лесник	forester
 браконьер	poacher
-дикая природа	wildlife
 экология	ecology
 загрязнение	pollution
 смог	smog

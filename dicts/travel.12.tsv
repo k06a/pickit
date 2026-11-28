@@ -1,192 +1,68 @@
 инфраструктура	infrastructure
 урбанизация	urbanization
 агломерация	metropolitan area
-плотность населения	population density
 перенаселение	overpopulation
-генеральный план	master plan
 зонирование	zoning
 градостроитель	urban planner
-деловой район	business district
-исторический центр	historic center
-пешеходная улица	pedestrian street
-общественное пространство	public space
-зелёная зона	green space
-сетка улиц	street grid
-городская черта	city limits
 моногород	company town
-город-призрак	ghost town
-город-государство	city-state
 трущобы	slums
-коммунальная квартира	communal apartment
 снос	demolition
-населённый пункт	settlement
-сельская местность	countryside
-умный город	smart city
-пешая доступность	walking distance
-безбарьерная среда	barrier-free environment
-тактильная плитка	tactile paving
 коворкинг	coworking space
-фуд-корт	food court
 автокинотеатр	drive-in theater
 водопровод	water supply
-водоочистная станция	water treatment plant
-очистные сооружения	wastewater treatment plant
-ливневая канализация	storm drain
-центральное отопление	central heating
 трубопровод	pipeline
 электросеть	power grid
 подстанция	substation
-линия электропередачи	power line
-веерное отключение	rolling blackout
-пиковая нагрузка	peak load
-коммунальные услуги	utilities
 мусоросжигатель	incinerator
-плановый ремонт	scheduled maintenance
-запас прочности	safety margin
-общественный транспорт	public transportation
 пересадка	transfer
-транспортный узел	transport hub
 пассажиропоток	ridership
 развязка	interchange
-клеверный лист	cloverleaf
-пропускная способность	throughput
-узкое место	bottleneck
-последняя миля	last mile
-конечная остановка	last stop
-остановка по требованию	request stop
 шаттл	shuttle bus
-двухэтажный автобус	double-decker bus
-скоростной трамвай	light rail
 безбилетник	fare dodger
-перехватывающая парковка	park and ride
 велодорожка	bike lane
 велопрокат	bike share
 электросамокат	electric scooter
-схема метро	subway map
-дорога на работу	commute
-кресельный подъёмник	chairlift
-фантомная пробка	phantom traffic jam
-транспортный коллапс	gridlock
-ограничение скорости	speed limit
-лежачий полицейский	speed bump
-правила дорожного движения	traffic rules
-водительские права	driver's license
-левостороннее движение	left-hand traffic
 автомагистраль	freeway
-подушка безопасности	airbag
-круиз-контроль	cruise control
 штрафстоянка	impound lot
-дальний свет	high beams
 гололёд	black ice
 отбойник	guardrail
 паркомат	parking meter
-нулевой километр	kilometer zero
-дорожная карта	road map
-двигатель внутреннего сгорания	internal combustion engine
-гибридный автомобиль	hybrid car
-беспилотный автомобиль	self-driving car
-полный привод	four-wheel drive
-зимняя резина	winter tires
 сцепление	clutch
 амортизатор	shock absorber
 пробег	mileage
-расход топлива	fuel consumption
-зарядная станция	charging station
 аэродинамика	aerodynamics
 грузоподъёмность	load capacity
 фура	semi-truck
-железнодорожная стрелка	railroad switch
-ширина колеи	track gauge
-сортировочная станция	rail yard
-товарный поезд	freight train
-поезд на магнитной подушке	maglev train
-спальный вагон	sleeping car
-железнодорожный переезд	railroad crossing
 машинист	train engineer
 полустанок	whistle-stop
-верхняя полка	upper berth
 тамбур	vestibule
-проходческий щит	tunnel boring machine
-взлётно-посадочная полоса	runway
-диспетчерская вышка	control tower
-задержка рейса	flight delay
-прямой рейс	direct flight
 овербукинг	overbooking
 джетлаг	jet lag
-багажная лента	baggage carousel
-перевес багажа	excess baggage
-дьюти-фри	duty-free shop
 лоукостер	budget airline
-второй пилот	copilot
-кабина пилота	cockpit
-аварийная посадка	emergency landing
-запасной аэродром	alternate airport
-кислородная маска	oxygen mask
-спасательный жилет	life jacket
-бортовое питание	in-flight meal
-реактивный двигатель	jet engine
-воздушная яма	air pocket
-звуковой барьер	sound barrier
-встречный ветер	headwind
-струйное течение	jet stream
-место у окна	window seat
-лист ожидания	waitlist
-аэрофобия	fear of flying
 фюзеляж	fuselage
-транзитная зона	transit area
-точка невозврата	point of no return
-бонусные мили	frequent flyer miles
-морская миля	nautical mile
 водоизмещение	displacement
 ватерлиния	waterline
-сухой док	dry dock
 швартовка	mooring
 дрейф	drift
-сигнал бедствия	distress signal
 киль	keel
 балласт	ballast
-порт приписки	home port
-морской контейнер	shipping container
-судно на подводных крыльях	hydrofoil
 рында	ship's bell
 лоцман	harbor pilot
-смотритель маяка	lighthouse keeper
-территориальные воды	territorial waters
-открытое море	open sea
-штормовое предупреждение	storm warning
-кругосветное путешествие	round-the-world trip
 навигация	navigation
 маршрут	route
 координаты	coordinates
 широта	latitude
 долгота	longitude
-нулевой меридиан	prime meridian
-линия перемены дат	date line
-часовой пояс	time zone
 азимут	azimuth
-условные знаки	map symbols
-контурная карта	outline map
-проекция Меркатора	Mercator projection
 рельеф	terrain
-уровень моря	sea level
-магнитный полюс	magnetic pole
 картограф	cartographer
 секстант	sextant
-роза ветров	compass rose
 ориентирование	orienteering
-спутниковый снимок	satellite image
-белое пятно	blank spot
-путеводная звезда	guiding star
 триангуляция	triangulation
-климатический пояс	climate zone
 муссон	monsoon
 пассат	trade wind
-сезон дождей	rainy season
-белые ночи	white nights
-полярный круг	polar circle
 антипод	antipode
 водораздел	drainage divide
-бассейн реки	river basin
 исток	river source
 меандр	meander
 пойма	floodplain
@@ -200,109 +76,46 @@
 солончак	salt flat
 предгорье	foothills
 шельф	continental shelf
-речные пороги	rapids
-водный путь	waterway
-национальный парк	national park
-горная болезнь	altitude sickness
-солнечный удар	sunstroke
 обезвоживание	dehydration
 таможня	customs
 пошлина	customs duty
-паспортный контроль	passport control
-безвизовый режим	visa-free travel
-двойное гражданство	dual citizenship
-вид на жительство	residence permit
 эмиграция	emigration
 экспат	expat
 консульство	consulate
-контрольно-пропускной пункт	checkpoint
-нейтральная полоса	no man's land
 карантин	quarantine
 роуминг	roaming
-обменный курс	exchange rate
 страховка	insurance
-билет в одну сторону	one-way ticket
 тариф	fare
-мёртвый сезон	off-season
-горящая путёвка	last-minute deal
-туристический сбор	tourist tax
-раннее бронирование	early booking
 суточные	per diem
-список вещей	packing list
 торг	haggling
-расчётный час	checkout time
-номер люкс	suite
 кемпинг	campground
 глэмпинг	glamping
 мотель	motel
-гостевой дом	guesthouse
 полупансион	half board
 консьерж	concierge
-посуточная аренда	short-term rental
-обслуживание номеров	room service
-туристическая ловушка	tourist trap
-массовый туризм	mass tourism
-культурный шок	culture shock
-тоска по дому	homesickness
-языковой барьер	language barrier
 автопутешествие	road trip
-местный житель	local resident
 сиеста	siesta
-путевые заметки	travelogue
-цифровой кочевник	digital nomad
-студенческий обмен	student exchange
 аудиогид	audio guide
-базовый лагерь	base camp
 сплав	rafting
 трекинг	trekking
 привал	rest stop
-точка сбора	meeting point
-аптечка	first aid kit
 беруши	earplugs
 пауэрбанк	power bank
 репеллент	insect repellent
-солнцезащитный крем	sunscreen
-налобный фонарь	headlamp
-спасательное одеяло	emergency blanket
-несущая стена	load-bearing wall
 сейсмостойкость	earthquake resistance
-лифтовая шахта	elevator shaft
-противопожарная дверь	fire door
-пожарная сигнализация	fire alarm
 пентхаус	penthouse
-висячий мост	suspension bridge
-понтонный мост	pontoon bridge
 виадук	viaduct
 котлован	foundation pit
-башенный кран	tower crane
-зелёная крыша	green roof
-объект культурного наследия	heritage site
-винтовая лестница	spiral staircase
-шумозащитный экран	noise barrier
-подводный тоннель	underwater tunnel
-шумовое загрязнение	noise pollution
-световое загрязнение	light pollution
-остров тепла	heat island
-углеродный след	carbon footprint
 выбросы	emissions
 логистика	logistics
-цепочка поставок	supply chain
 грузоперевозка	freight shipping
-пункт выдачи	pickup point
-летнее время	daylight saving time
-местное время	local time
 пунктуальность	punctuality
-дом на сваях	stilt house
 квадроцикл	quad bike
 переправа	river crossing
 высотомер	altimeter
 геокэшинг	geocaching
-отопительный сезон	heating season
 субботник	community cleanup
 застройщик	property developer
-конденсационный след	contrail
-воздушное пространство	airspace
 табло	departure board
 камбуз	galley
 кошки	crampons
-сублимированная еда	freeze-dried food

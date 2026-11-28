@@ -4,15 +4,11 @@
 сдача	change
 наличные	cash
 копилка	piggy bank
-карманные деньги	pocket money
 бумажник	wallet
 валюта	currency
-обменный пункт	currency exchange
 банкомат	cash machine
-водяной знак	watermark
 голограмма	hologram
 фальшивка	counterfeit
-золотая лихорадка	gold rush
 сокровище	treasure
 нумизмат	coin collector
 жетон	token
@@ -56,10 +52,8 @@
 реклама	advertising
 спам	spam
 спонсор	sponsor
-коммерческая тайна	trade secret
 экономика	economy
 промышленность	industry
-сельское хозяйство	agriculture
 туризм	tourism
 экспорт	export
 караван	caravan
@@ -80,7 +74,6 @@
 доставка	delivery
 курьер	courier
 постамат	parcel locker
-трек-номер	tracking number
 товар	goods
 услуга	service
 качество	quality
@@ -92,11 +85,9 @@
 каталог	catalog
 прокат	rental
 абонемент	season ticket
-интернет-магазин	online store
 супермаркет	supermarket
 ярмарка	fair
 барахолка	flea market
-секонд-хенд	thrift store
 антиквариат	antiques
 химчистка	dry cleaner
 касса	checkout
@@ -107,7 +98,6 @@
 скидка	discount
 купон	coupon
 кешбэк	cashback
-подарочная карта	gift card
 пробник	free sample
 тележка	shopping cart
 витрина	store window
@@ -118,17 +108,13 @@
 гарантия	warranty
 возврат	refund
 жалоба	complaint
-горячая линия	hotline
-срок годности	expiration date
 упаковка	packaging
 продавец	seller
 покупатель	customer
 отзыв	review
-удалённая работа	remote work
 отпуск	vacation
 отгул	day off
 больничный	sick leave
-обеденный перерыв	lunch break
 сверхурочные	overtime
 командировка	business trip
 собеседование	job interview
@@ -181,7 +167,6 @@
 конституция	constitution
 закон	law
 флаг	flag
-герб	coat of arms
 гимн	national anthem
 столица	capital
 граница	border
@@ -201,8 +186,6 @@
 поколение	generation
 молодёжь	youth
 образование	education
-город-побратим	sister city
-совершеннолетие	age of majority
 суд	court
 присяжные	jury
 свидетель	witness
@@ -210,10 +193,7 @@
 подозреваемый	suspect
 улика	clue
 алиби	alibi
-отпечаток пальца	fingerprint
 фоторобот	police sketch
-собака-ищейка	sniffer dog
-детектор лжи	lie detector
 сыщик	detective
 полиция	police
 патруль	patrol
@@ -222,7 +202,6 @@
 мошенник	scammer
 вандал	vandal
 сигнализация	burglar alarm
-камера наблюдения	security camera
 охранник	security guard
 клятва	oath
 штраф	fine
@@ -232,7 +211,6 @@
 обязанность	duty
 равенство	equality
 свобода	freedom
-бюро находок	lost and found
 газета	newspaper
 журнал	magazine
 репортёр	reporter
@@ -241,23 +219,17 @@
 заголовок	headline
 статья	article
 интервью	interview
-прямой эфир	live broadcast
 ведущий	host
 диктор	announcer
-ток-шоу	talk show
 викторина	quiz
-бегущая строка	news ticker
 подкаст	podcast
 блогер	blogger
 стример	streamer
 мем	meme
 комментарий	comment
-вирусное видео	viral video
 челлендж	challenge
 флешмоб	flash mob
-социальная сеть	social network
 слух	rumor
-сарафанное радио	word of mouth
 сенсация	sensation
 опрос	survey
 рейтинг	rating
@@ -274,7 +246,6 @@
 рупор	megaphone
 конверт	envelope
 адрес	address
-почтовый индекс	zip code
 волонтёр	volunteer
 пожертвование	donation
 взаимопомощь	mutual aid
@@ -285,4 +256,3 @@
 мода	fashion
 тренд	trend
 толпа	crowd
-читательский билет	library card

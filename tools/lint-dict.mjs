@@ -10,13 +10,15 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const meta = JSON.parse(readFileSync(join(root, 'dicts/themes.json'), 'utf8'))
 const themeIds = new Set(meta.themes.map(t => t.id))
 
+// Every entry is a single Russian noun (one word, lowercase, no hyphen); the English side is
+// a noun or an established compound noun of at most two words ("traffic light")
 export const LIMITS = {
   6:  { ruWords: 1, ruChars: 10, enWords: 2, enChars: 16 },
-  8:  { ruWords: 2, ruChars: 18, enWords: 3, enChars: 22 },
-  12: { ruWords: 4, ruChars: 30, enWords: 4, enChars: 30 },
-  16: { ruWords: 4, ruChars: 30, enWords: 5, enChars: 32 },
+  8:  { ruWords: 1, ruChars: 16, enWords: 2, enChars: 22 },
+  12: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 26 },
+  16: { ruWords: 1, ruChars: 16, enWords: 2, enChars: 26 },
 }
-const RU = /^[А-Яа-яЁё]+(?:[ -][А-Яа-яЁё]+)*$/
+const RU = /^[а-яё]+$/
 const EN = /^[A-Za-z]+(?:[' -][A-Za-z]+)*(?:')?$/
 export const keyOf = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я]/g, '')
 export const THEMES = meta.themes
@@ -24,7 +26,7 @@ export const THEMES = meta.themes
 // Problems of a single entry for the given age (empty array if the entry is fine)
 export function checkEntry(ru, en, age) {
   const lim = LIMITS[age], errors = []
-  if (!RU.test(ru)) errors.push(`Russian field allows only Cyrillic letters, space, hyphen: «${ru}»`)
+  if (!RU.test(ru)) errors.push(`Russian field must be one lowercase word (Cyrillic letters only, no space or hyphen): «${ru}»`)
   if (!EN.test(en)) errors.push(`English field allows only Latin letters, space, hyphen, apostrophe: «${en}»`)
   const ruW = ru.split(/[ ]/), enW = en.split(/[ ]/)
   if (ruW.length > lim.ruWords) errors.push(`too many words (${ruW.length} > ${lim.ruWords}): «${ru}»`)

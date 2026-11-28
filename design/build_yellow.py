@@ -166,15 +166,58 @@ S('Игроки', 'Правило «телефон идёт к соседу» в
   '<div class="grow"></div><p class="fnote">4 игрока · телефон идёт по кругу</p>'
   '<button class="btn ink">ДАЛЕЕ: СЛОВАРИ →</button>')
 
-# 4 Dictionaries: empty cells instead of dashes, honest word count
+# Proposed theme taxonomy: 5 meaning groups x 4 themes, balanced across Spiral Dynamics levels
+SD = {'beige': '#C9B48A', 'purple': '#8E5CC2', 'red': '#D2453C', 'blue': '#3B6FD8', 'orange': '#E8892B', 'green': '#2E9B57', 'yellow': '#E6C02A', 'turq': '#2BB3B1'}
+SD_RU = {'beige': 'бежевый', 'purple': 'фиолетовый', 'red': 'красный', 'blue': 'синий', 'orange': 'оранжевый', 'green': 'зелёный', 'yellow': 'жёлтый', 'turq': 'бирюзовый'}
+GROUPS = [
+  ('&#x1F30D;', 'Мир вокруг', [('&#x1F33F;', 'Природа', 'beige', 'животные, растения, погода, экология'), ('&#x1F372;', 'Еда', 'beige', 'продукты, блюда, кухня'), ('&#x1F4AA;', 'Тело', 'beige', 'тело, здоровье, чувства-ощущения'), ('&#x1F30C;', 'Космос', 'turq', 'вселенная, время, жизнь, мироздание')]),
+  ('&#x1F3E1;', 'Дом и близкие', [('&#x1F3E0;', 'Дом', 'purple', 'жильё, вещи, быт'), ('&#x1F46A;', 'Семья', 'purple', 'семья, праздники, традиции'), ('&#x1F49E;', 'Чувства', 'green', 'эмоции, отношения, дружба'), ('&#x1F9DA;', 'Сказки', 'purple', 'сказочные существа, магия, мифы')]),
+  ('&#x1F3B2;', 'Игра и приключения', [('&#x26BD;', 'Спорт', 'red', 'спорт, игры, игрушки'), ('&#x1F9ED;', 'Приключения', 'red', 'герои, пираты, путешественники, клады'), ('&#x1F68C;', 'Город', 'orange', 'транспорт, город, путешествия'), ('&#x1F3A8;', 'Искусство', 'green', 'музыка, рисование, театр, кино')]),
+  ('&#x1F3DB;&#xFE0F;', 'Общество', [('&#x1F477;', 'Профессии', 'blue', 'работа, роли, служба'), ('&#x1F4B0;', 'Деньги', 'orange', 'экономика, торговля, бизнес'), ('&#x2696;&#xFE0F;', 'Закон', 'blue', 'правила, суд, государство'), ('&#x1F3FA;', 'История', 'blue', 'эпохи, археология, культура')]),
+  ('&#x1F9E0;', 'Знания и мышление', [('&#x1F52C;', 'Наука', 'orange', 'физика, химия, биология, математика'), ('&#x1F4BB;', 'Техника', 'orange', 'машины, изобретения, цифровой мир'), ('&#x1F504;', 'Системы', 'yellow', 'связи, причины, циклы, компромиссы'), ('&#x1F9E9;', 'Мышление', 'yellow', 'логика, доводы, ошибки мышления')]),
+]
+YOUNG = {'Природа', 'Еда', 'Тело', 'Космос', 'Дом', 'Семья', 'Сказки', 'Спорт', 'Приключения', 'Город', 'Искусство', 'Профессии'}  # themes with a 6+ level
+
+# 4a The taxonomy sheet (for the customer, not a game screen)
+CSS += '''
+.tax{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 10px 8px;flex:none}
+.tax h4{font-size:13px;font-weight:800;letter-spacing:.04em;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.tax h4 .e{font-size:16px}
+.tax p{display:grid;grid-template-columns:22px 92px 1fr;gap:6px;align-items:center;font-size:12px;line-height:1.25;padding:2px 0}
+.tax p .e{font-size:15px}
+.tax p b{font-size:13.5px}
+.sdd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.sdline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--muted);flex:none}
+.gr.gh{background:#F3EAD3;min-height:34px;border-top:2px solid var(--line)}
+.gr.gh .th{grid-column:1 / -1;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gr.gh .th .e{font-size:16px}
+.dgrid.tall .gr{min-height:31px}
+.dgrid.tall .bx{width:24px;height:24px}
+.phone:has(.scr.sheet){height:auto}
+.scr.sheet{height:auto;overflow:visible}
+'''
+def tax_sheet():
+    out = ''
+    for gem, gname, items in GROUPS:
+        rows = ''.join(f'<p><i class="e">{e}</i><b>{n}</b><span><i class="sdd" style="background:{SD[c]}"></i>{d}</span></p>' for e, n, c, d in items)
+        out += f'<div class="tax"><h4><i class="e">{gem}</i>{gname}</h4>{rows}</div>'
+    legend = ''.join(f'<span><i class="sdd" style="background:{SD[k]}"></i>{SD_RU[k]}</span>' for k in SD)
+    return out + f'<div class="sdline">{legend}</div>'
+S('Темы: 5 групп по смыслу', 'Это лист для вас, не экран игры. 20 тем в пяти группах; точка — «домашний» уровень спиральной динамики темы: бежевый 3, фиолетовый 3, красный 2, синий 3, оранжевый 4, зелёный 2 (+ экология в «Природе»), жёлтый 2, бирюзовый 1. В игре цвета уровней не показываются — зелёный, оранжевый и красный там уже значат фазы хода.',
+  top(SP, 'Темы PICKIT') + tax_sheet(), 'sheet')
+
+# 4 Dictionaries: grouped grid, empty cells instead of dashes, honest word count
 themes = sk.themes
 sel = {('nature', 8), ('nature', 12), ('food', 8), ('people', 12), ('sport', 8), ('science', 12), ('science', 16), ('tech', 12), ('history', 12), ('systems', 12), ('systems', 16), ('mind', 12), ('mind', 16)}
+sel2 = {('Природа', 8), ('Космос', 8), ('Космос', 12), ('Чувства', 12), ('Сказки', 8), ('Приключения', 8), ('Наука', 12), ('Системы', 12), ('Системы', 16), ('Мышление', 12), ('Мышление', 16), ('История', 12), ('Деньги', 12)}
 rows = ['<div class="gr h"><span class="all">тема</span><span>6+</span><span>8+</span><span>12+</span><span>16+</span></div>']
-for t in themes:
-    cells = ''.join('<span class="empty"></span>' if a not in t['ages'] else f'<span class="bx {"on" if (t["id"], a) in sel else ""}"></span>' for a in (6, 8, 12, 16))
-    rows.append(f'<div class="gr"><span class="th"><i class="e">{t["emoji"]}</i>{t["short"]}</span>{cells}</div>')
-S('Словари', 'Вместо 37 прочерков — пустые клетки: и так понятно, что словаря нет. Подсветка «Системы/Мышление» убрана. Число слов то же, что потом в настройках (без повторов).',
-  top(BACK, 'Словари', 'шаг 2 из 3') + '<div class="dgrid">' + ''.join(rows) + '</div>'
+for gem, gname, items in GROUPS:
+    rows.append(f'<div class="gr gh"><span class="th"><i class="e">{gem}</i>{gname}</span></div>')
+    for e, n, c, d in items:
+        cells = ''.join('<span class="empty"></span>' if (a == 6 and n not in YOUNG) else f'<span class="bx {"on" if (n, a) in sel2 else ""}"></span>' for a in (6, 8, 12, 16))
+        rows.append(f'<div class="gr"><span class="th"><i class="e">{e}</i>{n}</span>{cells}</div>')
+S('Словари', '20 тем в пяти группах по смыслу; заголовок группы — тоже кнопка: выбирает всю группу. Вместо прочерков — пустые клетки (у тем без уровня 6+). Число слов то же, что потом в настройках (без повторов). Экран прокручивается.',
+  top(BACK, 'Словари', 'шаг 2 из 3') + '<div class="dgrid tall">' + ''.join(rows) + '</div>'
   '<div class="sum"><span>Выбрано: <b>13</b> · ≈ <b>3 640</b> слов</span><a>Сбросить</a></div><div class="grow"></div>'
   '<button class="btn ink">ДАЛЕЕ: НАСТРОЙКИ →</button>')
 

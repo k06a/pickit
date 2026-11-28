@@ -8,7 +8,6 @@
 тарелки	cymbals
 орган	pipe organ
 волынка	bagpipes
-губная гармошка	harmonica
 колокол	bell
 смычок	bow
 струна	string
@@ -32,7 +31,6 @@
 вальс	waltz
 дуэт	duet
 соло	solo
-абсолютный слух	perfect pitch
 серенада	serenade
 фанфары	fanfare
 джаз	jazz
@@ -41,11 +39,9 @@
 мюзикл	musical
 оркестр	orchestra
 хор	choir
-рок-группа	rock band
 вокалист	vocalist
 дирижёр	conductor
 композитор	composer
-барабанная дробь	drumroll
 концерт	concert
 гастроли	tour
 хит	hit
@@ -70,7 +66,6 @@
 силуэт	silhouette
 фон	background
 узор	pattern
-основные цвета	primary colors
 симметрия	symmetry
 поза	pose
 художник	artist
@@ -82,27 +77,19 @@
 копия	copy
 подлинник	original
 подделка	fake
-наскальный рисунок	cave painting
 калейдоскоп	kaleidoscope
-оптическая иллюзия	optical illusion
 мрамор	marble
 миниатюра	miniature
-песочная анимация	sand animation
 скульптор	sculptor
 статуя	statue
 глина	clay
-гончарный круг	potter's wheel
 коллаж	collage
 аппликация	applique
-папье-маше	papier-mache
 вышивка	embroidery
 кружево	lace
-лоскутное одеяло	patchwork quilt
 прялка	spinning wheel
-ткацкий станок	loom
 ювелир	jeweler
 стеклодув	glassblower
-восковая фигура	wax figure
 ремесло	craft
 бонсай	bonsai
 выставка	exhibition
@@ -131,12 +118,10 @@
 энциклопедия	encyclopedia
 автограф	autograph
 псевдоним	pen name
-главный герой	main character
 злодей	villain
 персонаж	character
 сюжет	plot
 мораль	moral
-счастливый конец	happy ending
 продолжение	sequel
 серия	episode
 роман	novel
@@ -147,8 +132,6 @@
 аудиокнига	audiobook
 бестселлер	bestseller
 свиток	scroll
-гусиное перо	quill
-пишущая машинка	typewriter
 переводчик	translator
 палиндром	palindrome
 ребус	rebus
@@ -182,10 +165,8 @@
 мим	mime
 репетиция	rehearsal
 аплодисменты	applause
-кукольный театр	puppet theater
 марионетка	marionette
 дублёр	understudy
-уличный артист	street performer
 канатоходец	tightrope walker
 дрессировщик	animal trainer
 арена	circus ring
@@ -193,14 +174,11 @@
 фокус	magic trick
 шапито	big top
 ведущий	host
-цирковой номер	circus act
-страховочная сетка	safety net
 фильм	movie
 мультипликатор	animator
 каскадёр	stuntman
 раскадровка	storyboard
 спецэффекты	special effects
-зелёный экран	green screen
 озвучка	voice acting
 субтитры	subtitles
 трейлер	trailer
@@ -212,14 +190,12 @@
 фанат	fan
 спойлер	spoiler
 кастинг	casting
-замедленная съёмка	slow motion
 фотоаппарат	camera
 селфи	selfie
 вспышка	flash
 объектив	lens
 штатив	tripod
 панорама	panorama
-крупный план	close-up
 архитектор	architect
 чертёж	blueprint
 макет	scale model
@@ -229,20 +205,15 @@
 шпиль	spire
 фасад	facade
 флюгер	weather vane
-винтовая лестница	spiral staircase
 беседка	gazebo
-пряничный домик	gingerbread house
 танцор	dancer
 балет	ballet
 пуанты	pointe shoes
 пачка	tutu
 чечётка	tap dance
-брейк-данс	breakdance
 дискотека	disco
-лазерное шоу	laser show
 пируэт	pirouette
 праздник	holiday
-день рождения	birthday
 подарок	gift
 сюрприз	surprise
 букет	bouquet
@@ -258,16 +229,10 @@
 пиньята	pinata
 желание	wish
 валентинка	valentine
-бенгальский огонь	sparkler
-небесный фонарик	sky lantern
-пижамная вечеринка	pajama party
-хлеб-соль	bread and salt
-чайная церемония	tea ceremony
 флешмоб	flash mob
 конкурс	contest
 жюри	jury
 премия	award
-красная дорожка	red carpet
 фестиваль	festival
 традиция	tradition
 талисман	lucky charm
@@ -276,8 +241,6 @@
 этикет	etiquette
 рукопожатие	handshake
 самовар	samovar
-семейная реликвия	family heirloom
-капсула времени	time capsule
 килт	kilt
 сомбреро	sombrero
 вдохновение	inspiration
@@ -286,7 +249,6 @@
 вундеркинд	child prodigy
 воображение	imagination
 творчество	creativity
-мастер-класс	master class
 логотип	logo
 шрифт	font
 дизайнер	designer

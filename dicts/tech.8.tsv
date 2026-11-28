@@ -9,7 +9,6 @@
 пробел	space bar
 кнопка	button
 процессор	processor
-материнская плата	motherboard
 чип	microchip
 флешка	flash drive
 принтер	printer
@@ -18,16 +17,13 @@
 наушники	headphones
 микрофон	microphone
 стилус	stylus
-сенсорный экран	touchscreen
 шредер	paper shredder
 видеозвонок	video call
 уведомление	notification
 рингтон	ringtone
-режим полёта	airplane mode
 зарядка	charger
 батарейка	battery
 антенна	antenna
-вышка связи	cell tower
 радио	radio
 спутник	satellite
 телеграф	telegraph
@@ -39,11 +35,8 @@
 закладка	bookmark
 браузер	browser
 поисковик	search engine
-всплывающее окно	pop-up
-электронная почта	email
 роутер	router
 сервер	server
-облачное хранилище	cloud storage
 скачивание	download
 спам	spam
 аккаунт	account
@@ -55,17 +48,12 @@
 подписчик	follower
 блогер	blogger
 мем	meme
-прямой эфир	livestream
-чат-бот	chatbot
 подкаст	podcast
-экранное время	screen time
 файл	file
 папка	folder
 корзина	recycle bin
-рабочий стол	desktop
 значок	icon
 курсор	cursor
-буфер обмена	clipboard
 автозамена	autocorrect
 перезагрузка	reboot
 скриншот	screenshot
@@ -83,10 +71,6 @@
 приложение	app
 уровень	level
 геймер	gamer
-финальный босс	final boss
-точка сохранения	save point
-таблица рекордов	leaderboard
-виртуальный мир	virtual world
 симулятор	simulator
 пинбол	pinball
 спецэффекты	special effects
@@ -95,17 +79,10 @@
 киборг	cyborg
 дрон	drone
 экзоскелет	exoskeleton
-механическая рука	robotic arm
-голосовой помощник	voice assistant
-умный дом	smart home
-распознавание лиц	facial recognition
-отпечаток пальца	fingerprint
-фитнес-браслет	fitness tracker
 термостат	thermostat
 таймер	timer
 холодильник	fridge
 микроволновка	microwave
-стиральная машина	washing machine
 посудомойка	dishwasher
 кондиционер	air conditioner
 блендер	blender
@@ -114,10 +91,8 @@
 газонокосилка	lawn mower
 мусоропровод	garbage chute
 самовар	samovar
-консервный нож	can opener
 присоска	suction cup
 снегоуборщик	snowblower
-кодовый замок	combination lock
 генератор	generator
 электростанция	power plant
 ток	electric current
@@ -127,14 +102,10 @@
 переходник	adapter
 изолента	electrical tape
 предохранитель	fuse
-короткое замыкание	short circuit
 громоотвод	lightning rod
-солнечная панель	solar panel
 ветряк	wind turbine
-водяная мельница	watermill
 топливо	fuel
 энергосбережение	energy saving
-лошадиная сила	horsepower
 перегрев	overheating
 рычаг	lever
 шестерёнка	gear
@@ -150,25 +121,15 @@
 тиски	vise
 противовес	counterweight
 конвейер	conveyor belt
-заводная игрушка	wind-up toy
-гаечный ключ	wrench
 паяльник	soldering iron
-отбойный молоток	jackhammer
 сварка	welding
 каска	hard hat
-строительные леса	scaffolding
-печатный станок	printing press
-паровой двигатель	steam engine
 прялка	spinning wheel
 счёты	abacus
-песочные часы	hourglass
-солнечные часы	sundial
-пишущая машинка	typewriter
 пластинка	vinyl record
 кассета	cassette
 дискета	floppy disk
 катапульта	catapult
-подзорная труба	spyglass
 калейдоскоп	kaleidoscope
 калькулятор	calculator
 изобретатель	inventor
@@ -180,7 +141,6 @@
 селфи	selfie
 фильтр	filter
 проектор	projector
-камера наблюдения	security camera
 субтитры	subtitles
 громкость	volume
 плейлист	playlist
@@ -190,54 +150,37 @@
 радар	radar
 перископ	periscope
 рентген	x-ray
-ночное видение	night vision
-детектор лжи	lie detector
 металлоискатель	metal detector
 шагомер	pedometer
 лазер	laser
 огнетушитель	fire extinguisher
 светоотражатель	reflector
 сигнализация	alarm system
-слуховой аппарат	hearing aid
 метеостанция	weather station
 флюгер	weather vane
-подводная лодка	submarine
 иллюминатор	porthole
-воздушный шар	hot air balloon
 дирижабль	airship
 дельтаплан	hang glider
 гидросамолёт	seaplane
 монорельс	monorail
 фуникулёр	funicular
-канатная дорога	cable car
 вездеход	all-terrain vehicle
 бетономешалка	cement mixer
 комбайн	combine harvester
 погрузчик	forklift
-асфальтовый каток	road roller
 буксир	tugboat
 контейнеровоз	container ship
 шлюз	canal lock
-разводной мост	drawbridge
-чёрный ящик	black box
 дворники	windshield wipers
 поворотник	turn signal
-тормозной путь	braking distance
 автокресло	car seat
-стоп-кран	emergency brake
 электромобиль	electric car
 моноколесо	electric unicycle
 скафандр	spacesuit
 луноход	lunar rover
 космодром	spaceport
-космический мусор	space junk
-обратный отсчёт	countdown
 звездолёт	starship
-машина времени	time machine
 телепорт	teleporter
-реактивный ранец	jetpack
-силовое поле	force field
-торговый автомат	vending machine
 штрихкод	barcode
 инкубатор	incubator
 разбрызгиватель	sprinkler
@@ -248,7 +191,6 @@
 вафельница	waffle iron
 чеснокодавилка	garlic press
 плоскогубцы	pliers
-клеевой пистолет	glue gun
 степлер	stapler
 дырокол	hole punch
 точилка	pencil sharpener
@@ -257,8 +199,6 @@
 плуг	plow
 наковальня	anvil
 шарманка	barrel organ
-шариковая ручка	ballpoint pen
-гончарный круг	potter's wheel
 тепловизор	thermal camera
 стетоскоп	stethoscope
 сейф	safe
@@ -266,26 +206,16 @@
 канализация	sewer system
 отопление	heating
 трансформатор	transformer
-вращающаяся дверь	revolving door
-пожарный гидрант	fire hydrant
 пандус	wheelchair ramp
 утечка	leak
 засор	clog
-отключение света	power outage
-замедленная съёмка	slow motion
 громкоговоритель	loudspeaker
 аудиокнига	audiobook
 фотоловушка	camera trap
 видеорегистратор	dashcam
-пузырчатая плёнка	bubble wrap
-лава-лампа	lava lamp
 спойлер	spoiler
-тёмная тема	dark mode
 картридж	ink cartridge
-онлайн-урок	online class
 бензобак	gas tank
-выхлопные газы	exhaust fumes
 кабриолет	convertible
-номерной знак	license plate
 шасси	landing gear
 антигравитация	antigravity

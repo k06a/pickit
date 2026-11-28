@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync, gzipSync, constants } from 'node:zlib';
-import { lintFile } from './lint-dict.mjs';
+import { lintFile, checkEntry } from './lint-dict.mjs';
 import { packDicts } from '../src/pack.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,8 +26,9 @@ const cells = {};
 const skipped = [];
 for (const f of readdirSync(join(root, 'dicts')).filter(f => /^[a-z]+\.(6|8|12|16)\.tsv$/.test(f)).sort()) {
   const r = lintFile(join(root, 'dicts', f));
-  if (r.errors.length) { skipped.push(`${f} (${r.errors.length} errors)`); continue; }
-  cells[f.replace(/\.tsv$/, '')] = r.entries.map(e => ({ ru: e.ru, en: e.en }));
+  const ok = r.entries.filter(e => !checkEntry(e.ru, e.en, r.age).length);
+  if (ok.length < r.entries.length) skipped.push(`${f} (${r.entries.length - ok.length} invalid entries dropped)`);
+  if (ok.length) cells[f.replace(/\.tsv$/, '')] = ok.map(e => ({ ru: e.ru, en: e.en }));
 }
 const packed = Buffer.from(packDicts(cells), 'utf8');
 const deflated = deflateRawSync(packed, { level: 9, memLevel: 9, strategy: constants.Z_DEFAULT_STRATEGY });
@@ -72,4 +73,4 @@ const total = Buffer.byteLength(html);
 console.log(`index.html: ${kb(total)} (over the network with gzip ≈ ${kb(gzipSync(html, { level: 9 }).length)})`);
 console.log(`  dictionaries: ${Object.keys(cells).length} cells, ${words} words, ${kb(packed.length)} of text → ${kb(dictB64.length)} in the file`);
 console.log(`  code: ${kb(Buffer.byteLength(js))}, styles: ${kb(Buffer.byteLength(css))}${esbuild ? ' (minified)' : ''}`);
-if (skipped.length) console.log('Skipped dictionaries with errors: ' + skipped.join(', '));
+if (skipped.length) console.log('Dictionary problems: ' + skipped.join(', '));
