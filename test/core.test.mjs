@@ -677,3 +677,25 @@ test('long numbers are grouped the way the language does it, with the usual digi
   assert.equal(C.fmtNum(2961, 'no such language!'), '2961');
   assert.equal(C.fmtNum(NaN, 'en'), 'NaN'); assert.equal(C.fmtNum('12', 'en'), '12');
 });
+
+test('sound: a dead engine is resumed, then replaced; a clock that stands still means dead', () => {
+  const run = (time, wall) => ({ state: 'running', time, wall });
+  assert.equal(C.audioHealth(null, null), 'rebuild', 'no engine yet');
+  assert.equal(C.audioHealth({ state: 'closed', time: 0, wall: 0 }, null), 'rebuild');
+  // suspended or interrupted (a call, a locked screen): ask once, and if that did not help, make a new one
+  for (const state of ['suspended', 'interrupted']) {
+    assert.equal(C.audioHealth({ state, time: 1, wall: 1000 }, null, 0), 'resume', state);
+    assert.equal(C.audioHealth({ state, time: 1, wall: 2000 }, null, 1), 'rebuild', state + ' after a resume that did not help');
+  }
+  // running and its clock moves: fine
+  assert.equal(C.audioHealth(run(5, 9000), null), 'ok');
+  assert.equal(C.audioHealth(run(6, 10000), run(5, 9000)), 'ok');
+  assert.equal(C.audioHealth(run(5.4, 9400), run(5, 9000)), 'ok');
+  // "running", but a second went by and its clock did not move: dead
+  assert.equal(C.audioHealth(run(5, 10000), run(5, 9000)), 'rebuild');
+  assert.equal(C.audioHealth(run(5.01, 60000), run(5, 9000)), 'rebuild');
+  // two looks too close to each other say nothing about the clock
+  assert.equal(C.audioHealth(run(5, 9100), run(5, 9000)), 'ok');
+  // the look before was not of a running engine: nothing to compare with
+  assert.equal(C.audioHealth(run(0, 5000), { state: 'suspended', time: 0, wall: 1000 }), 'ok');
+});

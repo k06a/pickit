@@ -351,16 +351,41 @@ function recordStats(g) {
 // ---------- sound, vibration, screen ----------
 function vib(p) { if (S.ui.sound) try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } }
 const Snd = {
-  ctx: null,
-  // the audio context is (re)created and woken before every sound: iOS may suspend or close it between turns,
-  // after a call, a lock of the screen or a switch to another app — the sound must never drop out
-  ensure() {
+  ctx: null, seen: null, failed: 0, renew: false, checkedAt: 0,
+  make() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    if (!this.ctx || this.ctx.state === 'closed') this.ctx = new AC();
-    if (this.ctx.state !== 'running') { try { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
+    const old = this.ctx;
+    this.ctx = new AC();
+    this.seen = null; this.failed = 0; this.renew = false;
+    if (old && old.state !== 'closed') { try { const p = old.close(); if (p && p.catch) p.catch(() => { }); } catch (e) { } } // phones allow only a few
     return this.ctx;
   },
+  resume() { try { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => { }); } catch (e) { } },
+  // before every sound: an engine exists and has been asked to run (a sound from a timer cannot do more)
+  ensure() {
+    if (!this.ctx || this.ctx.state === 'closed') this.make();
+    if (this.ctx && this.ctx.state !== 'running') this.resume();
+    return this.ctx;
+  },
+  // on every touch, the only moment a phone lets a page start or restart its sound: look at the engine and
+  // resume it, or make a new one if it is dead (see audioHealth); after a return to the page always a new one
+  touch() {
+    if (!S.ui.sound) return;
+    const wall = performance.now();
+    if (wall - this.checkedAt < 300) return; // one touch fires several events
+    this.checkedAt = wall;
+    try {
+      const c = this.ctx, now = c ? { state: c.state, time: c.currentTime, wall } : null;
+      const todo = this.renew ? 'rebuild' : audioHealth(now, this.seen, this.failed);
+      if (todo === 'rebuild') { this.make(); this.resume(); return; }
+      if (todo === 'resume') { this.failed++; this.resume(); } else this.failed = 0;
+      this.seen = now;
+    } catch (e) { }
+  },
+  // the page comes back from the background, a call or a locked screen: the engine may be dead while saying it
+  // runs, so the next touch makes a new one; until then ask the old one to go on
+  back() { if (this.ctx) { this.renew = true; if (S.ui.sound) this.resume(); } },
   unlock() { try { this.ensure(); } catch (e) { } },
   tone(f, d, v = 0.3, at = 0, type = 'sine') {
     if (!S.ui.sound) return;
@@ -381,12 +406,6 @@ const Snd = {
   bell(f, at, v, d) {
     for (const [k, a, dk] of [[1, 1, 1], [2, 0.6, 0.75], [2.76, 0.45, 0.6], [5.4, 0.25, 0.4], [8.93, 0.12, 0.25]]) this.tone(f * k, d * dk, v * a, at);
   },
-  // iOS: a short-sounds session ("transient") instead of media playback, so no speaker appears in the Dynamic Island;
-  // used only while a turn is running
-  session(on) {
-    try { if (navigator.audioSession) navigator.audioSession.type = on ? 'transient' : 'auto'; } catch (e) { }
-    if (on) this.unlock();
-  },
   start() { this.tone(523, 0.14, 0.25); this.tone(784, 0.22, 0.25, 0.12); },
   tick(extra) { this.tone(extra ? 1050 : 1400, 0.06, extra ? 0.16 : 0.13, 0, 'square'); },
   guessed() { this.tone(988, 0.1, 0.25); this.tone(1319, 0.18, 0.25, 0.08); },
@@ -394,7 +413,13 @@ const Snd = {
   signal() { this.bell(880, 0, 0.32, 1.8); vib(300); },
   double() { this.bell(1175, 0, 0.3, 0.8); this.bell(1175, 0.17, 0.32, 1.3); vib([120, 70, 120]); },
 };
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.ui.sound && S.screen === 'turn') Snd.unlock(); });
+// iOS: the sounds of a game are short signals, not media: an "ambient" session shows no speaker in the Dynamic
+// Island and mixes with other apps. It is set once: changing the kind of session while playing interrupts the sound.
+try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { }
+for (const ev of ['touchend', 'click', 'keydown']) document.addEventListener(ev, () => Snd.touch(), { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) Snd.back(); });
+window.addEventListener('pageshow', () => Snd.back());
+window.addEventListener('focus', () => Snd.back());
 const Wake = {
   lock: null, want: false, pending: false,
   async sync(want) {
@@ -1252,7 +1277,6 @@ function render() {
   Confetti.sync(S.screen === 'results' && !S.sheet);
   hintSwipe();
   Wake.sync(GAME_SCREENS.has(S.screen));
-  Snd.session(S.ui.sound && S.screen === 'turn' && !!S.game && !!S.game.turn && !S.game.turn.paused && !S.game.turn.done);
   // keep the browser bar the colour of the screen (dark handoff and pause, orange and red phases)
   const tc = document.querySelector('meta[name=theme-color]');
   if (tc && scr) tc.content = getComputedStyle(scr).backgroundColor;
@@ -2070,4 +2094,4 @@ function Demo(which) {
   render();
 }
 // for the end-to-end tests (demo pages only): the word pool as the game computes it
-if (/demo=/.test(location.hash)) window.__pickit = { pool, Dict };
+if (/demo=/.test(location.hash)) window.__pickit = { pool, Dict, Snd, S };

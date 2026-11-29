@@ -39,7 +39,7 @@ if (!PARTS.includes(PART)) { console.log(`unknown part "${PART}": ${PARTS.join('
 // every part gets its own debugging port from the parent: two Chromes on one port would read each other's pages
 const PORT = +(ARGS.find(a => a.startsWith('--port=')) || '').slice(7) || 9300 + Math.floor(Math.random() * 600);
 const profile = mkdtempSync(join(tmpdir(), 'hat-e2e-'));
-const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(CHROME, ['--headless=new', '--autoplay-policy=no-user-gesture-required', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let ws, seq = 0;
@@ -490,6 +490,32 @@ try {
   const st1 = await st();
   check('scrolled up, "new game" moves with the saves while the hat stands still', st1.btn[0] === st0.btn[0] - st0.max && st1.hat.join() === st0.hat.join(), JSON.stringify(st1));
   check('the list never reaches the top row and fades out under it; at its end the last save is whole', st1.list[0] >= st1.top[1] && /gradient/.test(st1.mask) && !st1.more);
+
+  // What an iPhone does to the sound after a call or a locked screen, played out by hand: the engine suspended,
+  // closed, deaf to "resume", or the page back from the background. A touch must bring the sound back every time.
+  console.log('Sound comes back after it was cut off');
+  await open(`${url}?r=snd#demo=main&lang=ru`);
+  await js(`window.__pickit.S.ui.sound = true`);
+  const tap = async () => { await sleep(350); await js(`document.dispatchEvent(new Event('click'))`); await sleep(250); };
+  const snd = () => js(`(() => { const c = window.__pickit.Snd.ctx; window.__ctxs = window.__ctxs || []; if (c && !window.__ctxs.includes(c)) window.__ctxs.push(c); return c ? c.state + '#' + window.__ctxs.indexOf(c) : 'none'; })()`);
+  await tap();
+  check('the first touch starts the sound engine', await snd() === 'running#0', await snd());
+  await js(`window.__pickit.Snd.ctx.suspend()`); await tap();
+  check('suspended (a call, another app): a touch resumes the same engine', await snd() === 'running#0', await snd());
+  await js(`window.__pickit.Snd.ctx.close()`); await tap();
+  check('closed by the system: a touch makes a new engine', await snd() === 'running#1', await snd());
+  await js(`(async () => { const c = window.__pickit.Snd.ctx; await c.suspend(); c.resume = () => Promise.resolve(); })()`);
+  await tap();
+  const deaf = await snd();
+  await tap();
+  check('stuck — it will not resume: the second touch replaces it', deaf === 'suspended#1' && await snd() === 'running#2', `${deaf} → ${await snd()}`);
+  await js(`window.dispatchEvent(new Event('pageshow'))`); await tap();
+  check('back from the background the engine may lie that it runs: the next touch always makes a new one', await snd() === 'running#3', await snd());
+  await tap(); await tap();
+  check('…and while all is well the engine is left alone', await snd() === 'running#3', await snd());
+  check('at most one engine is alive at a time', await js(`window.__ctxs.filter(c => c.state !== 'closed').length`) === 1);
+  await js(`window.__pickit.S.ui.sound = false`); await js(`window.__pickit.Snd.ctx.suspend()`); await tap();
+  check('with the sound off nothing is woken', await snd() === 'suspended#3', await snd());
 
   console.log('Words exist in every chosen card language');
   await open(`${url}?r=pool#demo=results&lang=ru`);
