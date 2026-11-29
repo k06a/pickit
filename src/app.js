@@ -351,7 +351,7 @@ function recordStats(g) {
 // ---------- sound, vibration, screen ----------
 function vib(p) { if (S.ui.sound) try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } }
 const Snd = {
-  ctx: null, failed: 0, renew: false, checkedAt: 0,
+  ctx: null, failed: 0, renew: false, checkedAt: 0, awake: false, asleep: false, nap: 0,
   make() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -367,7 +367,25 @@ const Snd = {
   ensure() {
     if (!this.ctx || this.ctx.state === 'closed') this.make();
     if (this.ctx && this.ctx.state !== 'running') this.resume();
+    this.asleep = false;
+    this.rest();
     return this.ctx;
+  },
+  // An iPhone shows a speaker in the Dynamic Island for as long as a page keeps a sound engine running. The clock
+  // of a turn needs it running (ticks and bells come from a timer); everywhere else it is put to sleep a moment
+  // after the last sound and woken by the next one, which there always follows a touch.
+  keep(awake) {
+    this.awake = awake;
+    if (awake) { if (this.ctx || S.ui.sound) this.ensure(); } else this.rest();
+  },
+  rest() {
+    clearTimeout(this.nap);
+    if (this.awake) return;
+    this.nap = setTimeout(() => {
+      if (this.awake || !this.ctx || this.ctx.state !== 'running') return;
+      this.asleep = true;
+      try { const p = this.ctx.suspend(); if (p && p.catch) p.catch(() => { }); } catch (e) { }
+    }, 2500); // the longest bell rings for under two seconds
   },
   // on every touch, the only moment a phone lets a page start or restart its sound: look at the engine and
   // resume it, or make a new one if it is dead (see audioHealth); after a return to the page always a new one
@@ -377,8 +395,9 @@ const Snd = {
     if (wall - this.checkedAt < 300) return; // one touch fires several events
     this.checkedAt = wall;
     try {
+      if (this.asleep && !this.renew) return; // put to sleep on purpose: the next sound wakes it
       const todo = this.renew ? 'rebuild' : audioHealth(this.ctx ? this.ctx.state : null, this.failed);
-      if (todo === 'rebuild') { this.make(); this.resume(); return; }
+      if (todo === 'rebuild') { this.make(); this.resume(); this.asleep = false; this.rest(); return; }
       if (todo === 'resume') { this.failed++; this.resume(); } else this.failed = 0;
     } catch (e) { }
   },
@@ -1068,6 +1087,13 @@ const SCREENS = {
   },
 };
 
+// the clock of a turn is running: the explaining or the answer-only time, not paused
+function turnTicking() {
+  const g = S.game;
+  if (S.screen !== 'turn' || !g || !g.turn || g.turn.paused || g.turn.done) return false;
+  const ph = phaseOf(g, Date.now()).phase;
+  return ph === 'main' || ph === 'extra';
+}
 // ---------- dictionaries that are still loading ----------
 const themeHere = id => { const th = Dict.themes.get(id); return !!th && Dict.here(th); };
 // some of the chosen decks have not arrived yet
@@ -1283,6 +1309,7 @@ function render() {
   Confetti.sync(S.screen === 'results' && !S.sheet);
   hintSwipe();
   Wake.sync(GAME_SCREENS.has(S.screen));
+  Snd.keep(S.ui.sound && turnTicking());
   // keep the browser bar the colour of the screen (dark handoff and pause, orange and red phases)
   const tc = document.querySelector('meta[name=theme-color]');
   if (tc && scr) tc.content = getComputedStyle(scr).backgroundColor;

@@ -495,11 +495,11 @@ try {
   // closed, deaf to "resume", or the page back from the background. A touch must bring the sound back every time.
   console.log('Sound comes back after it was cut off');
   await open(`${url}?r=snd#demo=main&lang=ru`);
-  await js(`window.__pickit.S.ui.sound = true`);
+  await js(`window.__pickit.S.ui.sound = true; window.__pickit.Snd.keep(true)`); // the clock of a turn is running: the engine stays awake
   const tap = async () => { await sleep(350); await js(`document.dispatchEvent(new Event('click'))`); await sleep(250); };
   const snd = () => js(`(() => { const c = window.__pickit.Snd.ctx; window.__ctxs = window.__ctxs || []; if (c && !window.__ctxs.includes(c)) window.__ctxs.push(c); return c ? c.state + '#' + window.__ctxs.indexOf(c) : 'none'; })()`);
   await tap();
-  check('the first touch starts the sound engine', await snd() === 'running#0', await snd());
+  check('the sound engine runs while the clock of a turn does', await snd() === 'running#0', await snd());
   await js(`window.__pickit.Snd.ctx.suspend()`); await tap();
   check('suspended (a call, another app): a touch resumes the same engine', await snd() === 'running#0', await snd());
   await js(`window.__pickit.Snd.ctx.close()`); await tap();
@@ -514,7 +514,18 @@ try {
   await tap(); await tap();
   check('…and while all is well the engine is left alone', await snd() === 'running#3', await snd());
   check('at most one engine is alive at a time', await js(`window.__ctxs.filter(c => c.state !== 'closed').length`) === 1);
-  await js(`window.__pickit.S.ui.sound = false`); await js(`window.__pickit.Snd.ctx.suspend()`); await tap();
+  // away from a running turn the engine sleeps, so the phone shows no speaker; a sound wakes it, a touch alone does not
+  await js(`window.__pickit.Snd.keep(false)`); await sleep(3000);
+  check('no turn is running: the engine goes to sleep by itself', await snd() === 'suspended#3', await snd());
+  await tap(); await tap();
+  check('…touches leave it asleep, and do not take it for dead', await snd() === 'suspended#3', await snd());
+  await js(`window.__pickit.Snd.tick()`); await sleep(300);
+  check('…a sound wakes it', await snd() === 'running#3', await snd());
+  await sleep(3000);
+  check('…and it sleeps again after the sound', await snd() === 'suspended#3', await snd());
+  await js(`window.__pickit.Snd.keep(true)`); await sleep(300);
+  check('a turn starts: the engine is awake for its clock', await snd() === 'running#3', await snd());
+  await js(`window.__pickit.Snd.keep(false); window.__pickit.S.ui.sound = false`); await sleep(3000); await tap();
   check('with the sound off nothing is woken', await snd() === 'suspended#3', await snd());
 
   console.log('Words exist in every chosen card language');
