@@ -247,7 +247,7 @@
  "topic": "主题",
  "translating": "翻译中",
  "allowSkip": "可以跳过词：讲解者扣1分",
- "skipOpt": "跳过词",
+ "skipOpt": "跳过词：讲解者 −1",
  "skipWord": "跳过",
  "customGroup": "我的词库",
  "uploadDict": "从文件导入词库",

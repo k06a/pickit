@@ -35,8 +35,11 @@ const Dict = {
   // the block of a theme is in the page, whole: the parser has moved on to what follows it, or has finished
   here(th) {
     if (th.here) return true;
+    if (th.bad) return false;
     const el = document.getElementById('dz-t-' + th.id);
-    if (el && (el.nextElementSibling || document.readyState !== 'loading')) th.here = true;
+    // the last block has nothing after it but the end mark: a page that broke off in the middle has no mark,
+    // and its last block, cut short, never counts
+    if (el && (el.nextElementSibling || (document.readyState !== 'loading' && document.getElementById('dz-end')))) th.here = true;
     return !!th.here;
   },
   ready(cell) { const c = this.cells.get(cell); return !!c && this.here(c.theme); },
@@ -46,8 +49,10 @@ const Dict = {
   // the words of a theme language by language, or null while its block is on the way
   data(th) {
     if (!th.data && this.here(th)) {
-      const text = new TextDecoder().decode(inflateRaw(base64ToBytes(document.getElementById('dz-t-' + th.id).textContent.trim())));
-      th.data = themeColumns(text, DICT_INDEX.cols, th.n);
+      try {
+        const text = new TextDecoder().decode(inflateRaw(base64ToBytes(document.getElementById('dz-t-' + th.id).textContent.trim())));
+        th.data = themeColumns(text, DICT_INDEX.cols, th.n);
+      } catch (e) { th.here = false; th.bad = true; } // a damaged block: the theme stays unavailable, the game goes on
     }
     return th.data || null;
   },
@@ -828,7 +833,7 @@ const SCREENS = {
         ${chips('explain')}
         <div class="lbl"><span class="dot o"></span>${emo(E.BELL)}${t('extraTime')}</div>
         ${chips('extra')}
-        <button class="chip tgl ${st.skips ? 'on' : ''}" data-act="skips" aria-pressed="${!!st.skips}"><span class="box">${st.skips ? '✓' : ''}</span><span>⏭ ${t('skipOpt')}: <bdi>−1</bdi> ${emo(E.SPEAK)}</span></button>
+        <button class="chip tgl ${st.skips ? 'on' : ''}" data-act="skips" aria-pressed="${!!st.skips}"><span class="box">${st.skips ? '✓' : ''}</span><span>⏭ ${t('skipOpt')} ${emo(E.SPEAK)}</span></button>
         <div class="gap"></div>
         <div class="lbl">${t('flowTitle')}</div>
         ${flow(st.explain, st.extra)}
@@ -965,7 +970,7 @@ const SCREENS = {
         <p class="tnote">${t('legend')}${g.hat.length ? ' · ' + t('leftInHat', { n: g.hat.length }) : ''}</p>
         ${movesHtml(g)}
         ${hardHtml}
-        <button class="btn sm ghost" data-act="go" data-v="history">${emo(E.SCROLL)} ${t('historyBtn')}</button>
+        <button class="btn sm ghost" data-act="go" data-v="history"><span class="line">${emo(E.SCROLL)} ${t('historyBtn')}</span></button>
       </div>
       <div class="foot">
         <div class="pair"><button class="btn gold" data-act="again">${t('repeat')}<small>${emo(E.LOOP)} ${t('sameWords')}</small></button>

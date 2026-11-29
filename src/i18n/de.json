@@ -257,7 +257,7 @@
  "topic": "Thema",
  "translating": "wird übersetzt",
  "allowSkip": "Wörter dürfen übersprungen werden: −1 Punkt für den Erklärer",
- "skipOpt": "Überspringen",
+ "skipOpt": "Überspringen: −1 für den Erklärer",
  "skipWord": "Überspringen",
  "customGroup": "Eigene Wörterbücher",
  "uploadDict": "Wörterbuch aus Datei laden",

@@ -257,7 +257,7 @@
  "topic": "topic",
  "translating": "translation in progress",
  "allowSkip": "Words may be skipped: −1 point for the explainer",
- "skipOpt": "Skip words",
+ "skipOpt": "Skip words: −1 for the explainer",
  "skipWord": "Skip",
  "customGroup": "My dictionaries",
  "uploadDict": "Load a dictionary from a file",

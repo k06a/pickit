@@ -257,7 +257,7 @@
  "topic": "mada",
  "translating": "tafsiri inaandaliwa",
  "allowSkip": "Maneno yanaweza kurukwa: anayeeleza −1 alama",
- "skipOpt": "Kuruka neno",
+ "skipOpt": "Kuruka neno: anayeeleza −1",
  "skipWord": "Ruka",
  "customGroup": "Kamusi zangu",
  "uploadDict": "Pakia kamusi kutoka faili",

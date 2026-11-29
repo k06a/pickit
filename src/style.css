@@ -12,6 +12,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;line-height:1;display:inline-block}
 #nojs{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font-size:18px}
 #nojs a{font-weight:800}
+.js #nojs{display:none} /* scripts run: while the game loads the hat is shown, not "the game did not start" */
 
 /* ---------- screen ---------- */
 #app{position:fixed;inset:0}
@@ -658,3 +659,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
    showing half a row at the edge */
 *{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* a sign and its words on one line inside a button */
+.btn .line{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%}
+.btn .line .e{font-size:1.2em;line-height:1}

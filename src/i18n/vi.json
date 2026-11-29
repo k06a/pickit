@@ -247,7 +247,7 @@
  "topic": "chủ đề",
  "translating": "đang dịch",
  "allowSkip": "Được bỏ qua từ: người giải thích bị −1 điểm",
- "skipOpt": "Bỏ qua từ",
+ "skipOpt": "Bỏ qua từ: người giải thích −1",
  "skipWord": "Bỏ qua",
  "customGroup": "Từ điển của tôi",
  "uploadDict": "Tải từ điển từ tệp",

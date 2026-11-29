@@ -267,7 +267,7 @@
  "topic": "tema",
  "translating": "traducción en curso",
  "allowSkip": "Se pueden saltar palabras: −1 punto para quien explica",
- "skipOpt": "Saltar palabras",
+ "skipOpt": "Saltar palabras: −1 para quien explica",
  "skipWord": "Saltar",
  "customGroup": "Mis diccionarios",
  "uploadDict": "Cargar un diccionario desde un archivo",

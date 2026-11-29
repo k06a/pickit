@@ -267,7 +267,7 @@
  "topic": "thème",
  "translating": "traduction en cours",
  "allowSkip": "On peut passer des mots : −1 point pour qui explique",
- "skipOpt": "Passer un mot",
+ "skipOpt": "Passer un mot : −1 pour qui explique",
  "skipWord": "Passer",
  "customGroup": "Mes dictionnaires",
  "uploadDict": "Charger un dictionnaire depuis un fichier",

@@ -257,7 +257,7 @@
  "topic": "konu",
  "translating": "çeviri sürüyor",
  "allowSkip": "Kelime geçilebilir: anlatana −1 puan",
- "skipOpt": "Kelime pas geçme",
+ "skipOpt": "Kelime pas geçme: anlatana −1",
  "skipWord": "Geç",
  "customGroup": "Kendi sözlüklerim",
  "uploadDict": "Dosyadan sözlük yükle",

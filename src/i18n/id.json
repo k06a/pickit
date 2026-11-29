@@ -247,7 +247,7 @@
  "topic": "topik",
  "translating": "sedang diterjemahkan",
  "allowSkip": "Kata boleh dilewati: −1 poin untuk yang menjelaskan",
- "skipOpt": "Lewati kata",
+ "skipOpt": "Lewati kata: −1 untuk yang menjelaskan",
  "skipWord": "Lewati",
  "customGroup": "Kamus saya",
  "uploadDict": "Muat kamus dari berkas",

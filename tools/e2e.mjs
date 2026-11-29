@@ -14,7 +14,7 @@ const ARGS = process.argv.slice(2);
 const CHROME = ARGS.find(a => !a.startsWith('--')) || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 // The checks are independent parts; each runs in its own Chrome, all at once. "--part=<name>" runs one of them.
 const WIDE = 4; // the "nothing is wider than the screen" pass is the longest: it is cut in this many slices
-const PARTS = ['game', 'demo', ...Array.from({ length: WIDE }, (_, i) => 'wide' + i), 'frame', 'slow'];
+const PARTS = ['game', 'demo', ...Array.from({ length: WIDE }, (_, i) => 'wide' + i), 'frame', 'slow', 'tenths'];
 const PART = (ARGS.find(a => a.startsWith('--part=')) || '').slice(7);
 if (!PART) {
   const t0 = Date.now();
@@ -602,7 +602,7 @@ try {
       check('the code sits before the dictionaries in the page', html.indexOf('id="dz-ui"') < starts[0].at && html.lastIndexOf('</script>', starts[0].at) > html.indexOf('id="dz-ui"') && starts.length >= 25);
       want = starts[0].at; // everything up to the first dictionary
       await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
-      for (let i = 0; i < 50 && !(await js(`!!document.querySelector('#app .scr')`).catch(() => false)); i++) await sleep(100);
+      for (let i = 0; i < 50 && !(await js(`!!document.querySelector('#app[data-screen]')`).catch(() => false)); i++) await sleep(100);
       check('the game starts before any dictionary has arrived', await screen() === 'start' && await count('#nojs') === 0
         && await js(`document.readyState`) === 'loading' && await count('script[id^="dz-t-"]') === 0, `${Math.round(starts[0].at / 1024)} of ${Math.round(html.length / 1024)} KB`);
       await click('[data-act="new"]');
@@ -645,6 +645,101 @@ try {
       check('the whole page arrives while a turn is played, and the turn goes on', await js(`document.readyState`) !== 'loading' && await screen() === 'turn');
       check('every dictionary block is in the page, in the same order', await js(`[...document.querySelectorAll('script[id^="dz-t-"]')].map(e => e.id.slice(5)).join()`) === starts.map(s => s.id).join());
       check('no JavaScript errors while loading', errors.length === before, errors.slice(before).join(' | '));
+    } finally { server.close(); if (res) res.destroy(); }
+  }
+  }
+  if (PART === 'tenths') {
+  // The same page handed out a tenth at a time, and a page that breaks off for good in the middle
+  {
+    const html = readFileSync(join(root, 'index.html')), page = html.toString('latin1');
+    const starts = [...page.matchAll(/<script type="application\/octet-stream" id="dz-t-([a-z]+)">/g)].map(m => ({ id: m[1], at: m.index, body: m.index + m[0].length }));
+    const endMark = page.indexOf('<i id="dz-end"'), endTag = page.indexOf('>', endMark) + 1;
+    const codeEnd = page.lastIndexOf('</script>', starts[0].at) + 9;
+    // a theme is whole once the parser has seen the tag that follows it
+    const whole = sent => starts.filter((_, i) => sent >= (i + 1 < starts.length ? starts[i + 1].body : endTag)).length;
+    let res = null, sent = 0, want = 0, cutAt = 0;
+    const pump = () => {
+      if (!res || want <= sent) return;
+      res.write(html.subarray(sent, want)); sent = want;
+      if (sent >= html.length || (cutAt && sent >= cutAt)) res.end(); // the whole page, or a connection that drops
+    };
+    const upTo = async n => { want = Math.min(n, html.length); pump(); await sleep(450); };
+    const server = createServer((req, r) => {
+      if (req.url.split('?')[0] !== '/') { r.writeHead(404); r.end(); return; }
+      r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      res = r; sent = 0; pump();
+    });
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const state = () => js(`(() => { const app = document.getElementById('app'), bar = document.querySelector('#dload b');
+      return { started: !!app.dataset.screen, screen: app.dataset.screen || '', splash: !!document.querySelector('.splash'), nojs: !!document.getElementById('nojs') && getComputedStyle(document.getElementById('nojs')).display !== 'none',
+        blocks: document.querySelectorAll('script[id^="dz-t-"]').length, awake: document.querySelectorAll('.gr.tree[data-th]:not(.wait)').length, rows: document.querySelectorAll('.gr.tree[data-th]').length,
+        bar: bar ? bar.textContent.replace(/[^0-9/]/g, '') : '', ready: document.readyState }; })()`);
+    const typeName = name => js(`(() => { const all = ${live('.inp')}; const el = all[all.length - 1]; el.value = ${JSON.stringify(name)}; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    try {
+      console.log('The page arrives a tenth at a time');
+      const before = errors.length;
+      want = 2000; cutAt = 0; // the first bytes go at once: a browser waits for them before it shows anything
+      await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/?tenths` });
+      await sleep(300);
+      let onDecks = false, played = false, lastAwake = -1, grew = 0;
+      for (let pct = 10; pct <= 100; pct += 10) {
+        const bytes = Math.floor(html.length * pct / 100);
+        await upTo(bytes);
+        if (pct === 100) for (let i = 0; i < 30 && (await state()).ready === 'loading'; i++) await sleep(100);
+        const st = await state(), codeIn = bytes >= codeEnd, expect = whole(bytes);
+        if (!codeIn) { // the code has not arrived: the hat waits, nothing says "the game did not start"
+          check(`${pct}%: before the code is in, the hat is shown and no "did not start"`, !st.started && st.splash && !st.nojs, JSON.stringify(st));
+          continue;
+        }
+        if (!onDecks) { // the game is on: go to the decks and stay there, watching the themes come
+          check(`${pct}%: the game is on the screen`, st.started && st.screen === 'start' && !st.splash, JSON.stringify(st));
+          await click('[data-act="new"]'); await typeName('Аня'); await typeName('Боря'); await click('#next');
+          await click('[data-act="clear"]').catch(() => { });
+          onDecks = true;
+        }
+        const now = await state();
+        check(`${pct}%: ${expect} of ${starts.length} themes are whole, and exactly those are awake`, now.screen === 'dicts' && now.awake === expect && now.rows === starts.length
+          && (expect === starts.length ? now.bar === '' : now.bar === `${expect}/${starts.length}`), `${JSON.stringify(now)}, ${Math.round(bytes / 1024)} KB`);
+        if (now.awake > lastAwake && lastAwake >= 0) grew++;
+        lastAwake = now.awake;
+        if (!played && expect >= 2 && pct < 100) { // play a turn in the middle of the download, then come back to the decks
+          played = true;
+          await click('.agecol[data-age="10"]');
+          await click('[data-act="go"][data-v="settings"]');
+          await click('[data-act="start-game"]');
+          await click('[data-act="start-turn"]');
+          const word = (await text('.word')).trim();
+          await click('[data-act="guess"]');
+          check(`${pct}%: a game is played while the page is still loading`, await screen() === 'turn' && word.length > 0 && (await state()).ready === 'loading', word);
+          await click('[data-act="pause"]'); await click('[data-act="ask-leave"]'); await click('[data-act="leave-yes"]');
+          await click('[data-act="new"]'); await click('#next');
+        }
+      }
+      check('the themes woke up step by step, not all at once', grew >= 4, `woke up in ${grew} steps`);
+      check('at the end every theme is awake and the bar is gone', lastAwake === starts.length && await count('#dload') === 0);
+      check('no JavaScript errors on the way', errors.length === before, errors.slice(before).join(' | '));
+
+      console.log('The connection drops for good in the middle of the page');
+      const errs = errors.length;
+      const cut = starts[9].body + Math.floor((starts[10].at - starts[9].body) / 2); // the tenth theme is cut in half
+      want = cut; cutAt = cut;
+      await js(`localStorage.clear(); sessionStorage.clear()`); // a first visit, not a return to the screen of the run before
+      await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/?cut` });
+      for (let i = 0; i < 60 && (await state().catch(() => ({ ready: 'loading' }))).ready === 'loading'; i++) await sleep(100);
+      const c0 = await state();
+      check('a page cut short still starts the game', c0.started && c0.screen === 'start' && c0.ready !== 'loading', JSON.stringify(c0));
+      await click('[data-act="new"]'); await typeName('Аня'); await typeName('Боря'); await click('#next');
+      const c1 = await state();
+      check('the themes that arrived whole can be chosen; the one cut in half and the rest cannot', c1.awake === 9 && c1.blocks === 10 && c1.bar === `9/${starts.length}`, JSON.stringify(c1));
+      await click('[data-act="clear"]').catch(() => { });
+      await click('.agecol[data-age="13"]');
+      const sel = await js(`[...document.querySelectorAll('[data-act="cell"].on')].map(b => b.dataset.id.split('.')[0])`);
+      check('…a column takes only whole themes', sel.length > 0 && sel.every(id => starts.slice(0, 9).some(x => x.id === id)), sel.join());
+      await click('[data-act="go"][data-v="settings"]');
+      await click('[data-act="start-game"]');
+      await click('[data-act="start-turn"]');
+      check('…and a game is played with them', await screen() === 'turn' && (await text('.word')).trim().length > 0);
+      check('no JavaScript errors from the broken block', errors.length === errs, errors.slice(errs).join(' | '));
     } finally { server.close(); if (res) res.destroy(); }
   }
   }

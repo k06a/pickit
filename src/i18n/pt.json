@@ -267,7 +267,7 @@
  "topic": "tema",
  "translating": "tradução em andamento",
  "allowSkip": "Pode pular palavras: −1 ponto para quem explica",
- "skipOpt": "Pular palavras",
+ "skipOpt": "Pular palavras: −1 para quem explica",
  "skipWord": "Pular",
  "customGroup": "Meus dicionários",
  "uploadDict": "Carregar um dicionário de um arquivo",
