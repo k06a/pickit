@@ -351,13 +351,14 @@ function recordStats(g) {
 // ---------- sound, vibration, screen ----------
 function vib(p) { if (S.ui.sound) try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } }
 const Snd = {
-  ctx: null, seen: null, failed: 0, renew: false, checkedAt: 0,
+  ctx: null, failed: 0, renew: false, checkedAt: 0,
   make() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     const old = this.ctx;
+    playbackSession(); // again here, inside a touch, before the engine is made: some versions take it only then
     this.ctx = new AC();
-    this.seen = null; this.failed = 0; this.renew = false;
+    this.failed = 0; this.renew = false;
     if (old && old.state !== 'closed') { try { const p = old.close(); if (p && p.catch) p.catch(() => { }); } catch (e) { } } // phones allow only a few
     return this.ctx;
   },
@@ -376,11 +377,9 @@ const Snd = {
     if (wall - this.checkedAt < 300) return; // one touch fires several events
     this.checkedAt = wall;
     try {
-      const c = this.ctx, now = c ? { state: c.state, time: c.currentTime, wall } : null;
-      const todo = this.renew ? 'rebuild' : audioHealth(now, this.seen, this.failed);
+      const todo = this.renew ? 'rebuild' : audioHealth(this.ctx ? this.ctx.state : null, this.failed);
       if (todo === 'rebuild') { this.make(); this.resume(); return; }
       if (todo === 'resume') { this.failed++; this.resume(); } else this.failed = 0;
-      this.seen = now;
     } catch (e) { }
   },
   // the page comes back from the background, a call or a locked screen: the engine may be dead while saying it
@@ -413,9 +412,11 @@ const Snd = {
   signal() { this.bell(880, 0, 0.32, 1.8); vib(300); },
   double() { this.bell(1175, 0, 0.3, 0.8); this.bell(1175, 0.17, 0.32, 1.3); vib([120, 70, 120]); },
 };
-// iOS: the sounds of a game are short signals, not media: an "ambient" session shows no speaker in the Dynamic
-// Island and mixes with other apps. It is set once: changing the kind of session while playing interrupts the sound.
-try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { }
+// iOS: the sound of the game must be heard with the ring switch on silent too, like a game's, so the page asks for
+// a "playback" session ("ambient" and "transient" ones are muted by that switch: on most phones, no sound at all).
+// It is set once: changing the kind of session while playing interrupts the sound.
+const playbackSession = () => { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { } };
+playbackSession();
 for (const ev of ['touchend', 'click', 'keydown']) document.addEventListener(ev, () => Snd.touch(), { capture: true, passive: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) Snd.back(); });
 window.addEventListener('pageshow', () => Snd.back());

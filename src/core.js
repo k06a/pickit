@@ -332,16 +332,15 @@ export function estimateTurns({ words, explainSec, names, stats, pace }) {
 
 // ---------- is the sound alive? ----------
 // What to do with the sound engine (a Web Audio context), from what it says about itself. On an iPhone a call, a
-// locked screen or another app leave it "interrupted" or "suspended", and now and then "running" with a clock that
-// stands still; asking it to resume does not always help, and only a new one does. A new one can be made only
-// while the player touches the screen, so this is asked on every touch.
-//   now, before: { state, time (the clock of the engine, seconds), wall (the real clock, ms) }; before may be null
+// locked screen or another app leave it "interrupted" or "suspended"; asking it to resume does not always help,
+// and only a new one does. A new one can be made only while the player touches the screen, so this is asked on
+// every touch.
+//   state: what the engine says ('running', 'suspended', 'interrupted', 'closed'), or null when there is none
 //   failed: how many touches in a row have asked it to resume without it running afterwards
 // Returns 'ok', 'resume' (ask it to go on) or 'rebuild' (throw it away and make a new one).
-export function audioHealth(now, before, failed = 0) {
-  if (!now || now.state === 'closed') return 'rebuild';
-  if (now.state !== 'running') return failed >= 1 ? 'rebuild' : 'resume';
-  if (before && before.state === 'running' && now.wall - before.wall >= 400 && now.time - before.time < 0.02) return 'rebuild';
+export function audioHealth(state, failed = 0) {
+  if (!state || state === 'closed') return 'rebuild';
+  if (state !== 'running') return failed >= 1 ? 'rebuild' : 'resume';
   return 'ok';
 }
 
