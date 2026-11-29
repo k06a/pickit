@@ -1013,10 +1013,12 @@ const SCREENS = {
     const hard = hardWords(g, 5);
     // the hardest words in three columns — how many people met the word, in how many turns, how long it was on the
     // card — with the largest of each column lit; guessed or back in the hat is shown only in games with skipping
-    const hmax = k => Math.max(...hard.map(h => h[k]));
-    const hcell = (h, k, text) => `<span class="n">${h[k] > 0 && h[k] === hmax(k) ? `<span class="mx">${text}</span>` : text}</span>`;
+    // time is compared the way it is shown, in whole seconds: words that took the same number of seconds are lit together
+    const hval = (h, k) => (k === 'ms' ? (h.ms > 0 ? Math.max(1, Math.round(h.ms / 1000)) : 0) : h[k]);
+    const hmax = k => Math.max(...hard.map(h => hval(h, k)));
+    const hcell = (h, k, text) => `<span class="n">${hval(h, k) > 0 && hval(h, k) === hmax(k) ? `<span class="mx">${text}</span>` : text}</span>`;
     const hardHtml = hard.length ? `<div class="card${g.skips ? ' sk' : ''}" id="hard"><div class="hw h"><h4>${t('hardWords')}</h4><span class="n">${emo('\u{1F465}')}</span><span class="n">${emo(E.LOOP)}</span><span class="n">${emo('\u23F1\uFE0F')}</span>${g.skips ? '<span></span>' : ''}</div>${hard.map(h =>
-      `<div class="hw"><span class="hw1">${wordLine(g, g.words[h.w])}</span>${hcell(h, 'people', h.people)}${hcell(h, 'tries', h.tries)}${hcell(h, 'ms', h.ms > 0 ? t('secs', { s: Math.max(1, Math.round(h.ms / 1000)) }) : '—')}${g.skips ? `<span class="pill ${h.ok ? 'ok' : 'back'}">${h.ok ? '✓' : '↩'}</span>` : ''}</div>`).join('')}</div>` : '';
+      `<div class="hw"><span class="hw1">${wordLine(g, g.words[h.w])}</span>${hcell(h, 'people', h.people)}${hcell(h, 'tries', h.tries)}${hcell(h, 'ms', h.ms > 0 ? t('secs', { s: hval(h, 'ms') }) : '—')}${g.skips ? `<span class="pill ${h.ok ? 'ok' : 'back'}">${h.ok ? '✓' : '↩'}</span>` : ''}</div>`).join('')}</div>` : '';
     const sub = [roundSub(g), t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') })].filter(Boolean).join(' · ');
     return `<div class="scr">
       ${top(iconBtn('go', '<svg><use href="#home"/></svg>', t('toMenu'), 'start'), t('gameOver'), sub)}
@@ -2136,4 +2138,4 @@ function Demo(which) {
   render();
 }
 // for the end-to-end tests (demo pages only): the word pool as the game computes it
-if (/demo=/.test(location.hash)) window.__pickit = { pool, Dict, Snd, S };
+if (/demo=/.test(location.hash)) window.__pickit = { pool, Dict, Snd, S, render };

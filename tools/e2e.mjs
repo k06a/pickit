@@ -536,6 +536,17 @@ try {
   }
   check('concepts without a Russian word are played without Russian', await js(`(() => { const { pool, Dict } = window.__pickit, all = [...Dict.cells.keys()]; return pool(all, ['en']).length > pool(all, ['ru', 'en']).length; })()`));
 
+  console.log('The hardest words: the largest of every column is lit, ties together');
+  await open(`${url}?r=hard#demo=results&lang=ru`);
+  const hardCols = () => js(`(() => { const rows = [...document.querySelectorAll('#hard .hw:not(.h)')].map(r => [...r.querySelectorAll('.n')].map(n => [n.textContent.trim(), !!n.querySelector('.mx')]));
+    return [0, 1, 2].map(c => { const v = rows.map(r => parseInt(r[c][0], 10) || 0), max = Math.max(...v); return rows.every((r, i) => r[c][1] === (v[i] === max && max > 0)) ? 'ok' : 'bad:' + rows.map(r => r[c].join('/')).join(','); }).join(' ') + ' ' + rows.length; })()`);
+  check('people, turns and seconds: exactly the largest ones are lit', /^ok ok ok [2-9]/.test(await hardCols()), await hardCols());
+  // times that differ by a fraction of a second show the same number: both must be lit
+  await js(`(() => { const { S, render } = window.__pickit; for (const h of S.game.history) for (const r of h.res) r.ms = 20000 + (r.w % 2) * 200; render(); })()`);
+  const tied = await js(`[...document.querySelectorAll('#hard .hw:not(.h)')].map(r => { const n = r.querySelectorAll('.n')[2]; return parseInt(n.textContent, 10) + (n.querySelector('.mx') ? '*' : ''); }).join('|')`);
+  const cells = tied.split('|'), top = Math.max(...cells.map(x => parseInt(x, 10)));
+  check('the same seconds, a fraction apart: all of them are lit', cells.length >= 2 && cells.filter(x => parseInt(x, 10) === top).length >= 2 && cells.every(x => (parseInt(x, 10) === top) === x.endsWith('*')), tied);
+
   console.log('Another round with the same words');
   await open(`${url}?r=1#demo=results&lang=ru`);
   const wordsBefore = await js(`document.querySelectorAll('.tr:not(.h)').length`) && await js(`(() => { const s = document.querySelector('.tt small'); return s ? s.textContent : ''; })()`);
