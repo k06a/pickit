@@ -428,6 +428,13 @@ const Snd = {
   tick(extra) { this.tone(extra ? 1050 : 1400, 0.06, extra ? 0.16 : 0.13, 0, 'square'); },
   guessed() { this.tone(988, 0.1, 0.25); this.tone(1319, 0.18, 0.25, 0.08); },
   skip() { this.tone(330, 0.12, 0.25, 0, 'triangle'); this.tone(220, 0.2, 0.25, 0.09, 'triangle'); },
+  // The phone goes from hand to hand, so everybody should hear where the game is: a pause steps down, going on
+  // steps up, a turn that ends without the bell closes with three notes down, a game ends with a rise.
+  pause() { this.tone(659, 0.12, 0.22); this.tone(440, 0.24, 0.22, 0.11); },
+  go() { this.tone(440, 0.12, 0.22); this.tone(659, 0.22, 0.24, 0.11); },
+  miss() { this.tone(294, 0.14, 0.24, 0, 'triangle'); this.tone(196, 0.28, 0.24, 0.1, 'triangle'); },
+  over() { this.tone(784, 0.12, 0.22); this.tone(659, 0.12, 0.22, 0.11); this.tone(523, 0.3, 0.24, 0.22); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, i === 3 ? 0.5 : 0.14, 0.25, i * 0.12)); this.tone(1319, 0.5, 0.14, 0.36); },
   signal() { this.bell(880, 0, 0.32, 1.8); vib(300); },
   double() { this.bell(1175, 0, 0.3, 0.8); this.bell(1175, 0.17, 0.32, 1.3); vib([120, 70, 120]); },
 };
@@ -1439,7 +1446,7 @@ window.addEventListener('popstate', () => {
   Guard.armed = false;
   if (S.sheet) { S.sheet = null; render(); Guard.arm(); return; } // "back" closes a sheet
   const g = S.game;
-  if (S.screen === 'turn' && g && g.turn && !g.turn.done && !g.turn.paused) { if (pause(g, Date.now())) S.autoPause = 'back'; saveGame(); render(); }
+  if (S.screen === 'turn' && g && g.turn && !g.turn.done && !g.turn.paused) { if (pause(g, Date.now())) { S.autoPause = 'back'; Snd.pause(); } saveGame(); render(); }
   else if (S.screen === 'handoff') { ACTIONS['back-setup'](); return; }
   else if (GAME_SCREENS.has(S.screen)) { S.sheet = { type: 'interrupt' }; render(); }
   else if (S.screen === 'ratings') { go(S.ratingsFrom || 'start'); return; }
@@ -1592,6 +1599,7 @@ function finishGame() {
   recordStats(S.game);
   saveGame(); // removes the finished game from the saves
   if (!S.demo) Store.set('finished', S.game); // …but its results and history survive a reload
+  Snd.win();
   go('results');
 }
 function setValue(key, v) {
@@ -1819,6 +1827,7 @@ const ACTIONS = {
   'skip-turn': () => {
     const g = S.game, name = g.players[pairFor(g, g.t).e].name;
     if (!skipTurn(g)) return;
+    Snd.skip();
     saveGame();
     go('handoff'); // arms the double-tap guard: the next name appears under the finger
     S.skipUndo = { name, t: g.t, history: g.history.length };
@@ -1845,7 +1854,7 @@ const ACTIONS = {
     const card = document.getElementById('card');
     if (card) { const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+1'; card.appendChild(p); setTimeout(() => p.remove(), 800); }
   },
-  answer: d => { if (answer(S.game, d.v === '1', Date.now())) { saveGame(); go('summary'); } },
+  answer: d => { if (answer(S.game, d.v === '1', Date.now())) { d.v === '1' ? Snd.guessed() : Snd.miss(); saveGame(); go('summary'); } },
   // skip the word (when the game allows it): back to the hat, a point off the explainer
   skipword: () => {
     const res = skipWord(S.game, Date.now(), RNG);
@@ -1869,9 +1878,9 @@ const ACTIONS = {
     if (id) { putCustom(customDicts().filter(d => d.id !== id)); S.setup.sel = S.setup.sel.filter(x => x !== MY + id); }
     render();
   },
-  pause: () => { if (pause(S.game, Date.now())) { S.autoPause = ''; saveGame(); render(); } },
-  resume: () => { if (resume(S.game, Date.now())) { S.autoPause = ''; tickSec = -1; saveGame(); render(); } },
-  'end-turn': () => { if (endTurnEarly(S.game, Date.now())) { saveGame(); go('summary'); } },
+  pause: () => { if (pause(S.game, Date.now())) { S.autoPause = ''; Snd.pause(); saveGame(); render(); } },
+  resume: () => { if (resume(S.game, Date.now())) { S.autoPause = ''; tickSec = -1; Snd.go(); saveGame(); render(); } },
+  'end-turn': () => { if (endTurnEarly(S.game, Date.now())) { Snd.over(); saveGame(); go('summary'); } },
   toggle: d => { if (toggleResult(S.game, +d.i)) { saveGame(); render(); } },
   confirm: () => {
     const g = S.game;
