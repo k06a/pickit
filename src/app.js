@@ -109,7 +109,7 @@ const newSeed = () => Math.floor(RNG() * 4294967296) >>> 0;
 
 // ---------- state ----------
 const DEFAULT_SETUP = { names: [''], sel: null, wordLangs: null, words: 40, explain: 60, extra: 10, skips: false };
-const PRESETS = { words: [20, 30, 40, 60, 100], explain: [20, 30, 45, 60, 90], extra: [0, 5, 10, 15, 20] };
+const PRESETS = { words: [20, 30, 40, 60, 100], explain: [20, 30, 45, 60, 90], extra: [0, 5, 7, 10, 15] };
 const RANGE = { words: [5, 300, 5], explain: [5, 300, 5], extra: [0, 60, 1] };
 const MAX_GAMES = 5, MAX_SETUPS = 10, MAX_WORD_LANGS = 3;
 
