@@ -984,7 +984,12 @@ const SCREENS = {
       fair = diffs.size === 1 ? t('fairNote', { names: fewer.map(p => esc(p.name)).join(', '), d: pl([...diffs][0], 'turnForms') }) : t('fairGeneric');
     }
     const hard = hardWords(g, 5);
-    const hardHtml = hard.length ? `<div class="card" id="hard"><h4>${t('hardWords')}</h4>${hard.map(h => `<div class="hw"><span class="hw1">${wordLine(g, g.words[h.w])}</span><span class="mut">${t('hardLine', { t: pl(h.tries, 'triesForms'), p: pl(h.people, 'playersForms') })}</span><span class="pill ${h.ok ? 'ok' : 'back'}">${h.ok ? '✓' : '↩'}</span></div>`).join('')}</div>` : '';
+    // the hardest words in three columns — how many people met the word, in how many turns, how long it was on the
+    // card — with the largest of each column lit; guessed or back in the hat is shown only in games with skipping
+    const hmax = k => Math.max(...hard.map(h => h[k]));
+    const hcell = (h, k, text) => `<span class="n">${h[k] > 0 && h[k] === hmax(k) ? `<span class="mx">${text}</span>` : text}</span>`;
+    const hardHtml = hard.length ? `<div class="card${g.skips ? ' sk' : ''}" id="hard"><div class="hw h"><h4>${t('hardWords')}</h4><span class="n">${emo('\u{1F465}')}</span><span class="n">${emo(E.LOOP)}</span><span class="n">${emo('\u23F1\uFE0F')}</span>${g.skips ? '<span></span>' : ''}</div>${hard.map(h =>
+      `<div class="hw"><span class="hw1">${wordLine(g, g.words[h.w])}</span>${hcell(h, 'people', h.people)}${hcell(h, 'tries', h.tries)}${hcell(h, 'ms', h.ms > 0 ? t('secs', { s: Math.max(1, Math.round(h.ms / 1000)) }) : '—')}${g.skips ? `<span class="pill ${h.ok ? 'ok' : 'back'}">${h.ok ? '✓' : '↩'}</span>` : ''}</div>`).join('')}</div>` : '';
     const sub = [roundSub(g), t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') })].filter(Boolean).join(' · ');
     return `<div class="scr">
       ${top(iconBtn('go', '<svg><use href="#home"/></svg>', t('toMenu'), 'start'), t('gameOver'), sub)}
@@ -993,8 +998,8 @@ const SCREENS = {
         <div class="table"><div class="tr h"><i></i><b class="tl">${t('player')}</b><span>${emo(exE(g))}</span><span>${emo(E.HAND)}</span><span class="tl">${t('total')}</span></div>${rows}</div>
         ${fair ? `<p class="tnote">${fair}</p>` : ''}
         <p class="tnote">${t('legend')}${g.hat.length ? ' · ' + t('leftInHat', { n: g.hat.length }) : ''}</p>
-        ${movesHtml(g)}
         ${hardHtml}
+        ${movesHtml(g)}
         <button class="btn sm ghost" data-act="go" data-v="history"><span class="line">${emo(E.SCROLL)} ${t('historyBtn')}</span></button>
       </div>
       <div class="foot">

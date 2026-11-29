@@ -500,7 +500,12 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .hw,.hrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;min-height:34px;font-size:14px}
 .hw1{font-weight:800;text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hw1 small{font-size:11px;font-weight:700;color:var(--muted);margin-inline-start:6px}
-.hw .mut{font-size:12.5px;white-space:nowrap}
+.hw{grid-template-columns:minmax(0,1fr) 38px 38px 54px;gap:6px}
+.card.sk .hw{grid-template-columns:minmax(0,1fr) 38px 38px 54px 38px}
+.hw .n{text-align:center;font-weight:800;font-size:15px;white-space:nowrap}
+.hw .n .mx{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;border-radius:14px;background:var(--gold);padding:0 6px}
+.hw.h{min-height:28px} .hw.h .n .e{font-size:18px}
+.hw .pill{justify-self:center}
 .hw .pill,.hrow .pill{padding:4px 10px}
 /* places in the rating table that changed with the game */
 .moves{display:flex;flex-direction:column;gap:2px}
