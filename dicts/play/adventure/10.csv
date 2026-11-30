@@ -3,7 +3,6 @@ accomplice,сообщник,cómplice,complice,cúmplice,complice,Komplize,сп�
 admiral,адмирал,almirante,amiral,almirante,ammiraglio,Admiral,адмірал,адмірал,amiral,laksamana,admiral,海军上将,提督,제독,đô đốc,พลเรือเอก,أميرال,دریاسالار,امیر البحر,admirali,অ্যাডমিরাল,एडमिरल,अॅडमिरल,ਐਡਮਿਰਲ,கடற்படைத்தளபதி,?
 adventure,приключение,aventura,aventure,aventura,avventura,Abenteuer,пригода,прыгода,macera,petualangan,pakikipagsapalaran,冒险,冒険,모험,phiêu lưu,การผจญภัย,مغامرة,ماجراجویی,مہم جوئی,matukio,অভিযান,रोमांच,साहस,ਮੁਹਿੰਮ,சாகசம்,సాహసం
 agent,агент,agente,agent,agente,agente,Agent,агент,агент,ajan,agen,ahente,特工,代理人,요원,đặc vụ,สายลับ,عميل,مأمور,ایجنٹ,wakala,এজেন্ট,एजेंट,एजंट,ਏਜੰਟ,முகவர்,ఏజెంట్
-airship,дирижабль,dirigible,dirigeable,dirigível,dirigibile,Luftschiff,дирижабль,дырыжабль,zeplin,kapal udara,airship,飞艇,飛行船,비행선,khí cầu,เรือเหาะ,منطاد,کشتی هوایی,?,?,এয়ারশিপ,एयरशिप,एअरशिप,?,?,?
 amulet,амулет,amuleto,amulette,amuleto,amuleto,Amulett,амулет,амулет,muska,jimat,anting-anting,护身符,お守り,부적,bùa,เครื่องราง,تميمة,طلسم,تعویذ,hirizi,তাবিজ,ताबीज़,ताईत,ਤਵੀਤ,தாயத்து,తాయెత్తు
 artifact,артефакт,artefacto,artefact,artefato,artefatto,Artefakt,артефакт,артэфакт,antik eser,artefak,artifact,文物,遺物,유물,cổ vật,โบราณวัตถุ,أثر,اثر باستانی,?,?,প্রত্নবস্তু,?,प्राचीन वस्तू,?,?,?
 backwoods,глушь,espesura,trou perdu,mato,lande,Wildnis,глушина,глуш,ücra,pedalaman,ilang,荒野,奥地,오지,vùng hẻo lánh,ถิ่นทุรกันดาร,البرية,بیابان,?,nyika,?,बीहड़,?,?,?,?
@@ -57,7 +56,6 @@ gang,банда,banda,bande,gangue,banda,Bande,банда,банда,çete,geng,
 gang leader,главарь,cabecilla,chef de bande,chefão,capobanda,Anführer,ватажок,верхавод,elebaşı,gembong,lider,头目,首領,우두머리,trùm,หัวหน้าแก๊ง,زعيم عصابة,سرکرده,سرغنہ,kiongozi wa genge,দলপতি,सरगना,म्होरक्या,ਸਰਗਨਾ,?,?
 gear,снаряжение,equipo,équipement,equipamento,equipaggiamento,Ausrüstung,спорядження,рыштунак,teçhizat,perlengkapan,kagamitan,装备,ギア,장비,trang bị,อุปกรณ์,عتاد,تجهیزات,سامان,vifaa,সরঞ্জাম,सामान,साहित्य,?,?,?
 glory,слава,gloria,gloire,glória,gloria,Ruhm,слава,слава,şan,kejayaan,kaluwalhatian,荣耀,栄光,영광,vinh quang,เกียรติยศ,مجد,شکوه,شان,utukufu,গৌরব,यश,कीर्ती,ਸ਼ੋਹਰਤ,புகழ்,కీర్తి
-gunpowder,порох,pólvora,poudre,pólvora,polvere da sparo,Schießpulver,порох,порах,barut,mesiu,pulbura,火药,火薬,화약,thuốc súng,ดินปืน,بارود,باروت,بارود,baruti,বারুদ,बारूद,दारू,ਬਾਰੂਦ,வெடிமருந்து,మందుగుండు
 harpoon,гарпун,arpón,harpon,arpão,arpione,Harpune,гарпун,гарпун,zıpkın,harpun,salapang,鱼叉,銛,작살,lao móc,ฉมวก,حربة,هارپون,?,?,হারপুন,हार्पून,हार्पून,?,?,?
 headquarters,штаб,cuartel general,quartier général,quartel-general,quartier generale,Hauptquartier,штаб,штаб,karargâh,markas,himpilan,总部,本部,본부,bộ chỉ huy,กองบัญชาการ,مقر,ستاد,صدر دفتر,makao makuu,সদর দপ্তর,मुख्यालय,मुख्यालय,?,தலைமையகம்,?
 healer,лекарь,curandero,guérisseur,curandeiro,guaritore,Heiler,цілитель,лекар,şifacı,tabib,manggagamot,治疗师,治療師,치료사,thầy thuốc,หมอ,معالج,طبیب,معالج,mganga,চিকিৎসক,वैद्य,वैद्य,ਵੈਦ,?,వైద్యుడు
@@ -68,7 +66,6 @@ hike,турпоход,excursión,randonnée,trilha,escursione,Wanderung,похі
 impostor,самозванец,impostor,imposteur,impostor,impostore,Hochstapler,самозванець,самазванец,sahtekâr,penyamar,impostor,冒名者,偽者,사칭자,kẻ mạo danh,ผู้แอบอ้าง,منتحل,مدعی دروغین,بہروپیا,mdanganyifu,ভণ্ড,ढोंगी,ढोंगी,ਬਹੁਰੂਪੀਆ,?,?
 ingot,слиток,lingote,lingot,lingote,lingotto,Barren,злиток,злітак,külçe,batangan,ingot,锭,インゴット,주괴,thỏi,แท่งโลหะ,سبيكة,شمش,?,?,?,सिल्ली,?,?,?,?
 jewel,драгоценность,joya,bijou,joia,gioiello,Juwel,коштовність,каштоўнасць,mücevher,permata,hiyas,珠宝,宝石,보석,đá quý,อัญมณี,جوهرة,جواهر,جواہر,johari,রত্ন,रत्न,रत्न,ਗਹਿਣਾ,ரத்தினம்,ఆభరణం
-kayak,каяк,kayak,kayak,caiaque,kayak,Kajak,каяк,каяк,kano,kayak,kayak,皮划艇,カヤック,카약,thuyền kayak,เรือคายัค,كاياك,کایاک,کیاک,?,কায়াক,कयाक,कयाक,ਕਾਇਆਕ,?,?
 kindling,растопка,yesca,petit bois,gravetos,legnetti,Anzündholz,розпалка,распалка,çıra,kayu bakar,panggatong,引火柴,焚きつけ,불쏘시개,củi nhóm,เชื้อไฟ,?,?,?,kuni za kuwashia,?,जलावन,?,?,?,?
 knight,витязь,caballero,chevalier,cavaleiro,cavaliere,Recke,витязь,віцязь,şövalye,ksatria,kabalyero,骑士,騎士,기사,hiệp sĩ,อัศวิน,فارس,دلاور,?,shujaa,নাইট,वीर,?,ਯੋਧਾ,?,వీరుడు
 lookout,впередсмотрящий,vigía,vigie,vigia,vedetta,Ausguck,спостерігач,назіральнік,pruva gözcüsü,pengintai,bantay,瞭望员,見張り,망꾼,người canh gác,คนเฝ้าสังเกตการณ์,المراقب,دیده‌بان,?,mlinzi,?,?,?,?,?,?
