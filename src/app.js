@@ -26,12 +26,17 @@ const roundSub = g => (g && g.round > 1 ? `${t('roundSub', { n: g.round })} · $
 // The double signal is drawn as two overlapping bells so it never looks like the single one
 const BELL2 = '<span class="b2"><i>\u{1F514}</i><i>\u{1F514}</i></span>';
 
-// ---------- dictionaries: one compressed block per theme, unpacked on first use ----------
+// ---------- dictionaries: one packed block per theme, unpacked language by language ----------
 // The blocks come after the code, in the order of the decks screen, so the game runs while the page is still
 // loading: a theme can be used as soon as its block has arrived (Dict.ready). A word has a number, its place among
 // all the words in the order of the blocks.
+// Inside a block every language is packed on its own (cmColumn in pack.js), and only the languages of the cards
+// are unpacked, with Russian and English, by which a word is known. A language is unpacked theme by theme in the
+// order of the page, after the languages it leans on (DICT_INDEX.lean); Dict.warm does it ahead, a column at a
+// time between the frames, and whatever is asked for earlier is unpacked on the spot.
 const Dict = {
   cells: new Map(), themes: new Map(), order: [], langs: DICT_INDEX.langs, total: 0, arrived: 0,
+  models: new Map(), // language → { m: its model while it is being unpacked, at: how many themes are done }
   // the block of a theme is in the page, whole: the parser has moved on to what follows it, or has finished
   here(th) {
     if (th.here) return true;
@@ -46,25 +51,63 @@ const Dict = {
   // how many themes have arrived, of how many
   progress() { let n = 0; for (const th of this.order) if (this.here(th)) n++; return { n, of: this.order.length }; },
   done() { const p = this.progress(); return p.n === p.of; },
-  // the words of a theme language by language, or null while its block is on the way
-  data(th) {
-    if (!th.data && this.here(th)) {
-      try {
-        const text = new TextDecoder().decode(inflateRaw(base64ToBytes(document.getElementById('dz-t-' + th.id).textContent.trim())));
-        th.data = themeColumns(text, DICT_INDEX.cols, th.n);
-      } catch (e) { th.here = false; th.bad = true; } // a damaged block: the theme stays unavailable, the game goes on
+  // the packed columns of a theme, one per language of DICT_INDEX.cols
+  codes(th) { return th.codes || (th.codes = cmSplit(base64ToBytes(document.getElementById('dz-t-' + th.id).textContent.trim()), DICT_INDEX.cols.length)); },
+  // Unpacks a little more of a language: up to so many lines of its next theme, or of a language that theme leans
+  // on. False when there is nothing to do: everything that has arrived is unpacked, or the next block is damaged.
+  advance(lang, lines) {
+    const at = DICT_INDEX.cols.indexOf(lang), lean = DICT_INDEX.lean[lang] || [];
+    if (at < 0) return false;
+    let st = this.models.get(lang);
+    if (!st) this.models.set(lang, st = { m: null, at: 0, job: null });
+    const th = this.order[st.at];
+    if (!th || th.bad || !this.here(th)) return false;
+    try {
+      if (!st.job) {
+        const behind = lean.find(l => !th.bytes[l]);
+        if (behind) return this.advance(behind, lines);
+        st.job = cmStart(st.m || (st.m = cmModel(lean.length)), th.n, lean.map(l => th.bytes[l]), null, this.codes(th)[at]);
+      }
+      if (!cmRun(st.job, lines)) return true;
+      th.words[lang] = new TextDecoder('utf-8', { fatal: true }).decode(st.job.out).split('\n').slice(0, th.n); // not UTF-8: damaged
+      th.bytes[lang] = st.job.out;
+      st.job = null;
+      if (++st.at === this.order.length) st.m = null; // the whole language is unpacked: its model is not needed any more
+      return true;
+    } catch (e) {
+      // a damaged block: a language cannot go past it, so this theme and those after it stay unavailable, the game goes on
+      for (const x of this.order.slice(st.at)) { x.here = false; x.bad = true; }
+      return false;
     }
-    return th.data || null;
+  },
+  // the words of a theme in a language, or null while its block is on the way: what is not unpacked yet is, on the spot
+  col(th, lang) {
+    if (!this.here(th)) return null;
+    while (!th.words[lang]) if (!this.advance(lang, 1e9)) return null;
+    return th.words[lang];
   },
   text(lang, i) {
-    const th = this.order.find(x => i >= x.start && i < x.start + x.n), d = th && this.data(th);
-    return (d && d[lang] && d[lang][i - th.start]) || '';
+    const th = this.order.find(x => i >= x.start && i < x.start + x.n), d = th && this.col(th, lang);
+    return (d && d[i - th.start]) || '';
+  },
+  // Unpacks ahead what a game is going to need, a few milliseconds at a time, so that nothing has to wait for it:
+  // the languages of the cards (with Russian and English) in every theme that has arrived
+  warm() {
+    if (this.warming) return;
+    const step = () => {
+      this.warming = 0;
+      const t0 = performance.now();
+      for (const lang of new Set(['ru', 'en', ...(cardLangs().length ? cardLangs() : defaultWordLangs())])) {
+        while (this.advance(lang, 40)) if (performance.now() - t0 > 6) { this.warming = setTimeout(step, 0); return; }
+      }
+    };
+    this.warming = setTimeout(step, 0);
   },
 };
 for (const [id, n] of DICT_INDEX.cells) {
   const tid = id.split('.')[0];
   let th = Dict.themes.get(tid);
-  if (!th) { th = { id: tid, start: Dict.total, n: 0, here: false, data: null }; Dict.themes.set(tid, th); Dict.order.push(th); }
+  if (!th) { th = { id: tid, at: Dict.order.length, start: Dict.total, n: 0, here: false, bytes: {}, words: {} }; Dict.themes.set(tid, th); Dict.order.push(th); }
   Dict.cells.set(id, { theme: th, start: Dict.total, n });
   th.n += n; Dict.total += n;
 }
@@ -271,9 +314,9 @@ function pool(sel, langs) {
       for (const w of (d ? d.words : [])) { const k = '~' + w.toLocaleLowerCase(); if (!seen.has(k)) { seen.add(k); out.push({ k, c: id, own: w }); } }
       continue;
     }
-    const c = Dict.cells.get(id), d = c && Dict.data(c.theme);
-    if (!d) continue; // no such deck, or its theme is still on the way
-    const ru = d.ru, en = d.en, cols = need.map(l => d[l]);
+    const c = Dict.cells.get(id), ru = c && Dict.col(c.theme, 'ru'), en = ru && Dict.col(c.theme, 'en');
+    const cols = en ? need.map(l => Dict.col(c.theme, l)) : [];
+    if (!en || cols.some(col => !col)) continue; // no such deck, or its theme is still on the way
     for (let i = c.start, j = c.start - c.theme.start; i < c.start + c.n; i++, j++) {
       const k = wordKey(ru[j] || '') || (en[j] ? '=' + en[j].toLowerCase() : ''); // a concept without Russian: keyed by its English
       if (k && !seen.has(k) && cols.every(col => col[j])) { seen.add(k); out.push({ i, k, c: id }); }
@@ -1133,6 +1176,7 @@ function dictsArrived() {
   const n = Dict.progress().n;
   if (n === arrivedSeen) return;
   arrivedSeen = n;
+  Dict.warm();
   if (S.sheet) return; // an open sheet is redrawn when it closes
   if (S.screen === 'settings') return render();
   if (S.screen !== 'dicts' || root.dataset.screen !== 'dicts') return;
@@ -1172,7 +1216,7 @@ function langListHtml(mode) {
   const row = id => {
     const l = LANG[id], q = `${id} ${l.en} ${l.self}`.toLowerCase();
     if (mode === 'ui') {
-      const on = S.ui.lang === id, ready = !!TEXT[id];
+      const on = S.ui.lang === id, ready = id in TEXT; // "in": asking for the texts of a language would unpack them
       return `<button class="lrow ${on ? 'on' : ''}" data-k="l:${id}" data-act="set-uilang" data-v="${id}" data-q="${esc(q)}" ${ready ? '' : 'disabled'}><i class="e fl">${langFlag(id)}</i><span>${esc(langLabel(id))}</span>${on ? '<b>✓</b>' : ready ? '' : `<small>${t('translating')}</small>`}</button>`;
     }
     const on = pinnedLangs().includes(id), ready = Dict.langs.includes(id);
@@ -1323,6 +1367,7 @@ function render() {
   const tc = document.querySelector('meta[name=theme-color]');
   if (tc && scr) tc.content = getComputedStyle(scr).backgroundColor;
   schedule();
+  Dict.warm(); // the card languages may have changed, or a theme has arrived
 }
 
 function go(screen) {

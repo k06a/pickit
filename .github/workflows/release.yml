@@ -50,7 +50,7 @@ jobs:
       - uses: actions/cache@v4
         if: steps.plan.outputs.do == 'build'
         with:
-          path: build/zcache # Zopfli-packed blocks by content: an unchanged theme costs nothing
+          path: build/zcache # packed languages by content: unchanged dictionaries cost nothing
           key: zcache-${{ github.run_id }}
           restore-keys: zcache-
       - name: Check, build, commit, tag, push
