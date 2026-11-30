@@ -72,7 +72,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 - Every finished game is kept in an append-only log on the phone; all numbers are recomputed from it, so new statistics apply to old games.
 
 **Made to be passed around**
-- One file, about 2.7 MB. It starts after the first 250 KB and loads the dictionaries while you type the names.
+- One file, about 1.6 MB. It starts after the first 250 KB and loads the dictionaries while you type the names.
 - Works offline and from a saved copy; nothing is sent anywhere.
 - Portrait and landscape, phones and tablets; no horizontal scrolling on any screen in any language.
 
@@ -82,7 +82,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 
 - `src/core.js` — game rules without UI: pair schedule, hat, timer, scoring, statistics, the analytics log
 - `src/app.js`, `src/style.css`, `src/template.html`, `src/flip.js`, `src/i18n.js` — the UI; `src/i18n/<lang>.json` — its texts in 27 languages
-- `src/pack.js` — dictionary packing and a tiny built-in DEFLATE decoder (no dependency on what the browser offers)
+- `src/pack.js` — the coder of the data blocks: a context-mixing packer and unpacker of the dictionaries and of the UI texts (no dependency on what the browser offers)
 - `dicts/` — the dictionaries, described in [`dicts/README.md`](dicts/README.md):
   `dicts/<group>/<theme>/<age>.csv`, one concept per row and one column per language (`en,ru,es,fr,…`); a cell is
   the word, `-` (the language has no word for it) or `?` (not translated yet). Groups, themes and ages are in
@@ -97,19 +97,20 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
     reviewed and added; every translation is made twice independently and accepted when the two agree, a third one
     and an editor settle the rest
   - `e2e.mjs` — end-to-end check in Chrome; `screens.mjs` — the screenshots above
+  - `bundle.mjs` reads a built `index.html` back the way the game does, for the checks of the build
 
 ### The bundle
 
-The whole game is one `index.html` (about 2.7 MB, 1.9 MB over the network with gzip). Nothing else is requested,
+The whole game is one `index.html` (about 1.6 MB, 1.2 MB over the network with gzip). Nothing else is requested,
 so the page works offline and from a saved copy. Its parts, in the order they sit in the file:
 
 | Part | Size | Share |
 |---|---|---|
 | Markup, meta tags, the icon | 4 KB | — |
-| Styles (minified, all sizes in rem) | 45 KB | 2% |
-| UI texts, 27 languages | 93 KB | 4% |
-| Code (minified) | 110 KB | 4% |
-| Dictionaries, 34 themes × 27 languages | 2,401 KB | 91% |
+| Styles (minified, all sizes in rem) | 45 KB | 3% |
+| UI texts, 27 languages | 74 KB | 5% |
+| Code (minified) | 115 KB | 7% |
+| Dictionaries, 34 themes × 27 languages | 1,396 KB | 85% |
 
 **The game runs while the page is still loading.** The code comes before the dictionaries, so the game is on the
 screen after the first 250 KB, 9% of the file; the dictionaries follow, one block per theme, in the order of the
@@ -132,28 +133,50 @@ Only the first visit over a slow network gains: later visits come from the brows
 
 **Data blocks.** Texts and dictionaries sit in the page as `<script type="application/octet-stream" id="dz-…">`
 blocks, which the browser does not run: `dz-ui` with the UI texts of all languages, before the code, and one
-`dz-t-<theme>` per theme after it. A block is plain UTF-8 text packed as a raw DEFLATE stream and written in
-base64. base64 adds a third, and gzip on the way to the browser takes it off again.
+`dz-t-<theme>` per theme after it. A block is a row of *columns*, one per language, each packed on its own and
+all written in base64. base64 adds a third, and gzip on the way to the browser takes it off again: 64 equally
+likely characters cost it exactly 6 bits each. (A denser alphabet such as base122 makes the file 14% smaller on
+disk and 4% *larger* over the network, because gzip cannot do the same with 7-bit characters and their two-byte
+escapes. Measured, not shipped.)
 
-**A dictionary block** holds the words of one theme language by language: the lines of the first language, then of
-the second, and so on (`DICT_INDEX.cols`), every language the same number of lines, the youngest age first. Line N
-of every language is the same concept, so nothing is keyed or repeated: a card is line N of each chosen language.
-An empty line means the language has no word for the concept or it is not translated yet; the game draws a concept
-only when every chosen card language has it. Ages are a list of "`theme.age` → how many lines in a row"
-(`DICT_INDEX.cells`). A theme is unpacked when a game first needs it.
+**A dictionary block** holds the words of one theme language by language (`DICT_INDEX.cols`), every language the
+same number of lines, the youngest age first. Line N of every language is the same concept, so nothing is keyed or
+repeated: a card is line N of each chosen language. An empty line means the language has no word for the concept
+or it is not translated yet; the game draws a concept only when every chosen card language has it. Ages are a list
+of "`theme.age` → how many lines in a row" (`DICT_INDEX.cells`).
 
-**What the layout costs.** A block per language packs best (the same script side by side), a block per theme lets
-the page be used as it loads. Per theme is 6.5% larger; putting the languages that share words next to each other
-inside a block (Russian, Ukrainian, Belarusian; the Romance languages; Hindi and Marathi…) brings that down to
-3.5%, 55 KB. Other layouts measured with DEFLATE: all languages in one stream +2%, concepts interleaved row by row
-+29%. Brotli over everything would be 18% smaller but needs a far heavier unpacker in the page.
+**Packing** (`cmColumn` in `src/pack.js`). A column is coded bit by bit with an arithmetic coder. The chance of
+every bit is mixed from the predictions of 7 to 14 counters, each found by a context: the 1, 2, 3, 4 and 6 bytes
+before, the whole word so far, the line above (Russian is sorted, so it shares its beginning with the next word),
+and — the largest gain — the same word in one or two *related languages* that are unpacked first: Ukrainian and
+Belarusian lean on Russian, Portuguese and Italian on Spanish and English, Marathi, Punjabi, Bengali, Telugu and
+Tamil on Hindi (their scripts are laid out alike in Unicode), Persian on Arabic, Urdu on Persian, Japanese on
+Chinese, Korean on both, the other Latin-script languages on English (`LEAN` in `tools/build.mjs`, measured pair
+by pair). A language keeps its model from theme to theme, in the order of the page. The UI texts are packed the
+same way: a line per key, every language leaning on English.
 
-**Packing.** Ordinary builds use zlib at level 9. A release (`--release`, or `--zopfli` to try) packs every block
-with Zopfli, the dev dependency `@gfx/zopfli` (WebAssembly, installed by `npm install`): 1,000 iterations, a thread
-per block, the same format and the same unpacker, about 6% smaller. Every block is unpacked and compared with its
-source; packed blocks are cached in `build/zcache` by content, so a release takes a few minutes the first time (five to six on
-four cores) and seconds afterwards, and new words repack only their theme. Without the package a release falls back
-to zlib.
+| The dictionaries, 5.6 MB of text | Packed |
+|---|---|
+| DEFLATE (zlib 9), a block per theme | 2,009 KB |
+| the same with Zopfli, as shipped up to 0.1.22 | 1,799 KB |
+| LZMA (`xz -9e`), a block per theme / all in one stream | 1,750 / 1,586 KB |
+| Brotli 11, a block per theme / all in one stream | 1,699 / 1,573 KB |
+| this coder, every language alone | 1,336 KB |
+| this coder, languages leaning on their relatives | 1,047 KB |
+
+Words are too short and too different for a coder that looks for repeats; what is left to predict is the next
+letter, and a related language predicts it best. Tried on top and not kept, each worth under 1%: a correction
+table after the mixer, bit histories instead of chances, counters inherited from shorter contexts, contexts of the
+word between spaces, of the endings of the leaned-on word, of words that repeat across themes.
+
+The price is time: the unpacker does about 1 MB of text a second on a laptop and a quarter of that on a slow
+phone, some thirty times slower than DEFLATE was. So the game unpacks only what it plays: the languages of the cards,
+with Russian and English, by which a word is known (two languages of 27 are 430 KB of text, half a second), a
+few milliseconds at a time while the players type their names (`Dict.warm`); whatever is needed earlier is
+unpacked on the spot. A model takes 8 MB while its language is being unpacked. Everything is done in integers,
+so every browser predicts exactly the bits the build did; the build unpacks every column again and compares it
+with the source, and keeps packed languages in `build/zcache` by content (20 seconds from scratch, under a second
+afterwards).
 
 **Storage in the browser.** Everything stays on the phone (`localStorage`): the draft of the settings, saved games,
 remembered names, and the analytics log — an append-only list of finished games, renames and deletions whose format
@@ -164,10 +187,10 @@ start, so a new way of counting applies to all past games.
 
 ```sh
 npm install
-npm test                        # rule, packing and dictionary tests
+npm test                        # rule, packing and dictionary tests; the built page unpacks into its source
 npm run lint                    # dictionary checks
 npm run build                   # build index.html
-node tools/e2e.mjs              # end-to-end check in Chrome: 8 parts side by side, a slow network included
+node tools/e2e.mjs              # end-to-end check in Chrome: 10 parts side by side, a slow network included
 node tools/screens.mjs          # the screenshots of this page and the link preview
 node tools/export-dicts.mjs     # the dictionaries with an index, for people who bring words
 ```
@@ -180,6 +203,12 @@ GitHub Actions (`.github/workflows/release.yml`): it checks the dictionaries and
 `index.html` and `VERSION` to `main` and tags `v<version>`. A release built and committed by hand is only tagged.
 The version, the build time (in the player's time zone) and a link to the tag are shown at the bottom of
 "How to play".
+
+The data of the page is packed by a coder of its own, so every build is checked for giving back what went in.
+`test/bundle.test.mjs` (a part of `npm test`) builds the page, unpacks every word of every language and every UI
+text from it and compares them with `dicts/` and `src/i18n/`; the `unpack` part of `tools/e2e.mjs` makes the page
+unpack its own data in Chrome and compares that word for word. Both run on every pull request
+(`.github/workflows/test.yml`) and on the page a release is about to publish: a mismatch stops the release.
 
 ## License
 

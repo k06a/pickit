@@ -8,13 +8,14 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readBundle, unpackWords, unpackTexts } from './bundle.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ARGS = process.argv.slice(2);
 const CHROME = ARGS.find(a => !a.startsWith('--')) || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 // The checks are independent parts; each runs in its own Chrome, all at once. "--part=<name>" runs one of them.
 const WIDE = 4; // the "nothing is wider than the screen" pass is the longest: it is cut in this many slices
-const PARTS = ['game', 'demo', ...Array.from({ length: WIDE }, (_, i) => 'wide' + i), 'frame', 'slow', 'tenths'];
+const PARTS = ['game', 'demo', ...Array.from({ length: WIDE }, (_, i) => 'wide' + i), 'frame', 'slow', 'tenths', 'unpack'];
 const PART = (ARGS.find(a => a.startsWith('--part=')) || '').slice(7);
 if (!PART) {
   const t0 = Date.now();
@@ -790,6 +791,35 @@ try {
       check('no JavaScript errors from the broken block', errors.length === errs, errors.slice(errs).join(' | '));
     } finally { server.close(); if (res) res.destroy(); }
   }
+  }
+  if (PART === 'unpack') {
+  // The unpacker of the page itself (minified, in a real browser) against the same unpacker run here from
+  // src/pack.js: every language of every theme and the UI texts of every language, word for word. What is unpacked
+  // here is compared with dicts/ and src/i18n/ by test/bundle.test.mjs, so the two together say that the page gives
+  // back its source.
+  console.log('The page unpacks its own data');
+  const bundle = readBundle(readFileSync(join(root, 'index.html'), 'utf8'));
+  const want = unpackWords(bundle), texts = unpackTexts(bundle);
+  await open(`${url}?r=unpack#demo=start&lang=en`);
+  const order = await js(`window.__pickit.Dict.order.map(th => [th.id, th.n])`);
+  check('the page counts the themes as the index does', JSON.stringify(order) === JSON.stringify(bundle.themes.map(th => [th.id, th.n])));
+  check('every block has arrived', await js(`window.__pickit.Dict.done()`) === true);
+  const wrong = [];
+  let words = 0;
+  for (const lang of bundle.index.cols) {
+    const got = await js(`window.__pickit.Dict.order.map(th => window.__pickit.Dict.col(th, ${JSON.stringify(lang)}))`);
+    want[lang].forEach((w, ti) => {
+      const g = got[ti] || [], at = w.findIndex((x, i) => x !== g[i]);
+      if (g.length !== w.length || at >= 0) wrong.push(`${lang} in ${bundle.themes[ti].id}: ${got[ti] ? `line ${at + 1} is ${JSON.stringify(g[at])}, not ${JSON.stringify(w[at])}` : 'not unpacked'}`);
+      words += w.filter(Boolean).length;
+    });
+  }
+  check(`the words of all ${bundle.index.cols.length} languages in all ${bundle.themes.length} themes are unpacked by the page word for word (${words} words)`, !wrong.length && words > 100000, wrong.slice(0, 5).join('; '));
+  check('no theme is marked as damaged, no model is kept after a language is unpacked', await js(`window.__pickit.Dict.order.every(th => !th.bad) && [...window.__pickit.Dict.models.values()].every(st => !st.m && !st.job)`) === true);
+  const bad = [];
+  for (const lang of bundle.ui.langs) if (await js(`JSON.stringify(window.__pickit.TEXT[${JSON.stringify(lang)}])`) !== JSON.stringify(texts[lang])) bad.push(lang);
+  check(`the UI texts of all ${bundle.ui.langs.length} languages are unpacked by the page word for word`, !bad.length && bundle.ui.langs.length > 20, bad.join());
+  check('no JavaScript errors while unpacking', errors.length === 0, errors.join(' | '));
   }
 } catch (e) {
   failed++;
