@@ -53,7 +53,7 @@
         25
       ],
       "level": "beige",
-      "scope": "plants, weather, landscapes, natural phenomena, seasons, ecology (animals have their own theme)"
+      "scope": "weather, landscapes, natural phenomena, seasons, ecology (animals and plants have their own themes)"
     },
     {
       "id": "animals",
@@ -70,6 +70,22 @@
       ],
       "level": "beige",
       "scope": "animals, birds, fish, insects, their bodies, homes, behaviour and life"
+    },
+    {
+      "id": "plants",
+      "group": "world",
+      "title": "Растения и сад",
+      "short": "Растения",
+      "emoji": "🌻",
+      "ages": [
+        7,
+        10,
+        13,
+        16,
+        25
+      ],
+      "level": "beige",
+      "scope": "trees, flowers, grasses, mushrooms, parts of plants, how plants grow, gardens, fields and growing crops (fruit and vegetables as food stay in food)"
     },
     {
       "id": "food",
@@ -135,6 +151,22 @@
       "scope": "geography without proper names, landforms, geology, oceans, climate and weather systems, the planet as a whole"
     },
     {
+      "id": "materials",
+      "group": "world",
+      "title": "Материалы и вещества",
+      "short": "Материалы",
+      "emoji": "🧱",
+      "ages": [
+        7,
+        10,
+        13,
+        16,
+        25
+      ],
+      "level": "orange",
+      "scope": "what things are made of: wood, metals, stone, glass, plastics, leather, fibres; building materials, minerals and gems, fuels, chemical elements and substances (fabrics stay in clothes)"
+    },
+    {
       "id": "home",
       "group": "close",
       "title": "Дом и вещи",
@@ -195,7 +227,22 @@
         25
       ],
       "level": "green",
-      "scope": "emotions, moods, character traits, friendship, relationships, care, conflicts and reconciliation"
+      "scope": "emotions, moods, friendship, relationships, care, conflicts and reconciliation (characters have their own theme)"
+    },
+    {
+      "id": "people",
+      "group": "close",
+      "title": "Люди и характеры",
+      "short": "Люди",
+      "emoji": "👥",
+      "ages": [
+        10,
+        13,
+        16,
+        25
+      ],
+      "level": "green",
+      "scope": "kinds of people by character, behaviour and looks (chatterbox, slowpoke, show-off, dreamer), temperaments, character traits"
     },
     {
       "id": "fairy",
@@ -275,7 +322,23 @@
         25
       ],
       "level": "orange",
-      "scope": "transport, the city, buildings, roads, travel, geography without proper names"
+      "scope": "the city, streets and squares, buildings, shops, travel and tourism, geography without proper names (transport has its own theme)"
+    },
+    {
+      "id": "transport",
+      "group": "play",
+      "title": "Транспорт",
+      "short": "Транспорт",
+      "emoji": "🚂",
+      "ages": [
+        7,
+        10,
+        13,
+        16,
+        25
+      ],
+      "level": "orange",
+      "scope": "vehicles of every kind (cars, trains, ships, aircraft, bikes), their parts, drivers and passengers, roads and traffic, stations, ports and airports"
     },
     {
       "id": "art",

@@ -24,8 +24,6 @@ hut,шалаш,choza,cabane,cabana,capanna,Hütte,курінь,будан,kulüb
 knot,узел,nudo,nœud,nó,nodo,Knoten,вузол,вузел,düğüm,simpul,buhol,绳结,結び目,매듭,nút thắt,เงื่อน,عقدة,گره,گانٹھ,fundo,গিঁট,गाँठ,गाठ,ਗੰਢ,முடிச்சு,ముడి
 lantern,фонарь,farol,lanterne,lanterna,lanterna,Laterne,ліхтар,ліхтар,fener,lentera,lampara,灯笼,ランタン,랜턴,đèn lồng,ตะเกียง,فانوس,فانوس,لالٹین,fanusi,লণ্ঠন,लालटेन,कंदील,ਲਾਲਟੈਣ,லாந்தர்,లాంతరు
 lasso,лассо,lazo,lasso,laço,lazo,Lasso,ласо,ласо,kement,laso,lasso,套索,投げ縄,올가미,dây thòng lọng,บ่วง,لاسو,کمند,کمند,?,ফাঁস,लासो,लासो,ਕਮੰਦ,?,?
-lifeboat,шлюпка,bote,canot,bote,scialuppa,Beiboot,шлюпка,шлюпка,filika,sekoci,bangka,小艇,救命ボート,구명보트,xuồng,เรือเล็ก,قارب نجاة,قایق نجات,لائف بوٹ,mashua ya uokozi,লাইফবোট,छोटी नाव,?,?,?,?
-mast,мачта,mástil,mât,mastro,albero maestro,Mast,щогла,мачта,direk,tiang,palo,桅杆,マスト,돛대,cột buồm,เสากระโดง,صاري,دکل,مستول,mlingoti,মাস্তুল,मस्तूल,डोलकाठी,ਮਸਤੂਲ,பாய்மரம்,?
 medal,медаль,medalla,médaille,medalha,medaglia,Medaille,медаль,медаль,madalya,medali,medalya,奖牌,メダル,메달,huy chương,เหรียญ,ميدالية,مدال,تمغہ,medali,পদক,पदक,पदक,ਤਮਗ਼ਾ,பதக்கம்,పతకం
 mine,шахта,mina,mine,mina,miniera,Bergwerk,шахта,шахта,maden,tambang,minahan,矿井,鉱山,광산,hầm mỏ,เหมือง,منجم,معدن,کان,chimbo,খনি,खान,खाण,ਖਾਣ,சுரங்கம்,గని
 mountaineer,альпинист,alpinista,alpiniste,alpinista,alpinista,Bergsteiger,альпініст,альпініст,dağcı,pendaki gunung,mountaineer,登山者,登山家,등산가,người leo núi,นักปีนเขา,متسلق,کوهنورد,کوہ پیما,mpanda milima,পর্বতারোহী,पर्वतारोही,गिर्यारोहक,ਪਰਬਤਾਰੋਹੀ,மலையேறி,పర్వతారోహకుడు
@@ -55,10 +53,8 @@ spark,искра,chispa,étincelle,faísca,scintilla,Funke,іскра,іскра
 spy,шпион,espía,espion,espião,spia,Spion,шпигун,шпіён,casus,mata-mata,espiya,间谍,スパイ,스파이,gián điệp,สายลับ,جاسوس,جاسوس,جاسوس,jasusi,গুপ্তচর,जासूस,हेर,ਜਾਸੂਸ,உளவாளி,గూఢచారి
 stick,палка,palo,bâton,pau,bastone,Stock,палиця,палка,sopa,tongkat,patpat,棍子,棒,막대기,gậy,ไม้,عصا,چوب,لاٹھی,fimbo,লাঠি,डंडा,काठी,ਸੋਟੀ,குச்சி,కర్ర
 storm,шторм,tormenta,tempête,tempestade,tempesta,Sturm,шторм,шторм,fırtına,badai,bagyo,风暴,嵐,폭풍,bão,พายุ,عاصفة,طوفان,طوفان,dhoruba,ঝড়,आंधी,वादळ,ਤੂਫ਼ਾਨ,புயல்,తుఫాను
-submarine,подлодка,submarino,sous-marin,submarino,sottomarino,U-Boot,підводний човен,субмарына,denizaltı,kapal selam,submarino,潜艇,潜水艦,잠수함,tàu ngầm,เรือดำน้ำ,غواصة,زیردریایی,آبدوز,nyambizi,ডুবোজাহাজ,पनडुब्बी,पाणबुडी,ਪਣਡੁੱਬੀ,நீர்மூழ்கிக்கப்பல்,జలాంతర్గామి
 telescope,телескоп,telescopio,télescope,telescópio,telescopio,Teleskop,телескоп,тэлескоп,teleskop,teleskop,telescope,望远镜,望遠鏡,망원경,kính viễn vọng,กล้องโทรทรรศน์,تليسكوب,تلسکوپ,دوربین,darubini,টেলিস্কোপ,दूरबीन,दुर्बीण,ਟੈਲੀਸਕੋਪ,டெலஸ்கோப்,టెలిస్కోప్
 temple,храм,templo,temple,templo,tempio,Tempel,храм,храм,tapınak,kuil,templo,寺庙,寺,사원,đền,วัด,معبد,معبد,مندر,hekalu,মন্দির,मन्दिर,मंदिर,ਮੰਦਰ,கோயில்,గుడి
 trap,ловушка,trampa,piège,armadilha,trappola,Falle,пастка,пастка,tuzak,jebakan,bitag,陷阱,罠,덫,bẫy,กับดัก,فخ,تله,پھندا,mtego,ফাঁদ,जाल,सापळा,ਫੰਦਾ,பொறி,ఉచ్చు
 tunnel,туннель,túnel,tunnel,túnel,tunnel,Tunnel,тунель,тунэль,tünel,terowongan,tunel,隧道,トンネル,터널,đường hầm,อุโมงค์,نفق,تونل,سرنگ,handaki,সুড়ঙ্গ,सुरंग,बोगदा,ਸੁਰੰਗ,சுரங்கம்,సొరంగం
-wagon,повозка,carreta,charrette,carroça,carro,Karren,віз,воз,at arabası,gerobak,kariton,马车,荷車,수레,xe ngựa,เกวียน,عربة,ارابه,گاڑی,gari la ng'ombe,গাড়ি,गाड़ी,गाडी,ਗੱਡਾ,வண்டி,బండి
 walkie-talkie,рация,walkie-talkie,talkie-walkie,walkie-talkie,walkie-talkie,Funkgerät,рація,рацыя,telsiz,walkie-talkie,walkie-talkie,对讲机,トランシーバー,무전기,bộ đàm,วิทยุสื่อสาร,جهاز لاسلكي,بی‌سیم,واکی ٹاکی,redio ya mkono,ওয়াকিটকি,वॉकी-टॉकी,वॉकी-टॉकी,ਵਾਕੀ ਟਾਕੀ,?,?

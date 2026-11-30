@@ -49,19 +49,22 @@ name for it).
 
 ### world — The world around us (Мир вокруг)
 
-- `nature` — Природа; ages 7+ 10+ 13+ 16+ 25+. plants, weather, landscapes, natural phenomena, seasons, ecology (animals have their own theme)
+- `nature` — Природа; ages 7+ 10+ 13+ 16+ 25+. weather, landscapes, natural phenomena, seasons, ecology (animals and plants have their own themes)
 - `animals` — Животные; ages 7+ 10+ 13+ 16+ 25+. animals, birds, fish, insects, their bodies, homes, behaviour and life
+- `plants` — Растения и сад; ages 7+ 10+ 13+ 16+ 25+. trees, flowers, grasses, mushrooms, parts of plants, how plants grow, gardens, fields and growing crops (fruit and vegetables as food stay in food)
 - `food` — Еда; ages 7+ 10+ 13+ 16+ 25+. foods, dishes, drinks, cooking, tastes, kitchen
 - `body` — Тело и здоровье; ages 7+ 10+ 13+ 16+ 25+. body parts, senses, health, medicine, hygiene, movement
 - `space` — Космос и мироздание; ages 7+ 10+ 13+ 16+ 25+. sky, planets, stars, the universe, time, life, the big questions
 - `earth` — Земля и климат; ages 10+ 13+ 16+ 25+. geography without proper names, landforms, geology, oceans, climate and weather systems, the planet as a whole
+- `materials` — Материалы и вещества; ages 7+ 10+ 13+ 16+ 25+. what things are made of: wood, metals, stone, glass, plastics, leather, fibres; building materials, minerals and gems, fuels, chemical elements and substances (fabrics stay in clothes)
 
 ### close — Home and loved ones (Дом и близкие)
 
 - `home` — Дом и вещи; ages 7+ 10+ 13+ 16+ 25+. housing, furniture, dishes, clothes, tools, household items and chores
 - `clothes` — Одежда и мода; ages 7+ 10+ 13+ 16+ 25+. clothes, shoes, accessories, fabrics, sewing, fashion and style
 - `family` — Семья и праздники; ages 7+ 10+ 13+ 16+ 25+. family members and roles, generations, holidays, traditions, rituals, celebrations
-- `feelings` — Чувства и отношения; ages 10+ 13+ 16+ 25+. emotions, moods, character traits, friendship, relationships, care, conflicts and reconciliation
+- `feelings` — Чувства и отношения; ages 10+ 13+ 16+ 25+. emotions, moods, friendship, relationships, care, conflicts and reconciliation (characters have their own theme)
+- `people` — Люди и характеры; ages 10+ 13+ 16+ 25+. kinds of people by character, behaviour and looks (chatterbox, slowpoke, show-off, dreamer), temperaments, character traits
 - `fairy` — Сказки и магия; ages 7+ 10+ 13+ 16+ 25+. fairy-tale creatures and characters, magic objects, spells, myths and legends
 
 ### play — Play and adventure (Игра и приключения)
@@ -69,7 +72,8 @@ name for it).
 - `sport` — Спорт и игры; ages 7+ 10+ 13+ 16+ 25+. sports, athletes, equipment, competitions, training (games and toys have their own theme)
 - `games` — Игры и хобби; ages 7+ 10+ 13+ 16+ 25+. games, toys, puzzles, board and card games, hobbies, collecting, crafts for fun
 - `adventure` — Приключения и герои; ages 7+ 10+ 13+ 16+ 25+. heroes, explorers, pirates, knights, treasure, expeditions, quests, survival, courage
-- `city` — Город и путешествия; ages 7+ 10+ 13+ 16+ 25+. transport, the city, buildings, roads, travel, geography without proper names
+- `city` — Город и путешествия; ages 7+ 10+ 13+ 16+ 25+. the city, streets and squares, buildings, shops, travel and tourism, geography without proper names (transport has its own theme)
+- `transport` — Транспорт; ages 7+ 10+ 13+ 16+ 25+. vehicles of every kind (cars, trains, ships, aircraft, bikes), their parts, drivers and passengers, roads and traffic, stations, ports and airports
 - `art` — Искусство и творчество; ages 7+ 10+ 13+ 16+ 25+. drawing and painting, theatre, film, literature, crafts, creativity (music has its own theme)
 - `music` — Музыка; ages 7+ 10+ 13+ 16+ 25+. musical instruments, sounds, singing, dance, genres without names, concerts, music theory
 
