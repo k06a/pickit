@@ -146,6 +146,8 @@ let js = [
   `const BUILD = ${JSON.stringify(BUILD)};`,
   `const DICT_INDEX = ${JSON.stringify(DICT_INDEX)};`,
   strip(read('src/pack.js')),
+  // the unpacker in WebAssembly (src/unpack.c), a few kilobytes: before the first text is unpacked
+  `cmWasmUse(base64ToBytes(${JSON.stringify(readFileSync(join(root, 'src', 'unpack.wasm')).toString('base64'))}));`,
   `const UI = ${JSON.stringify(UI)};`,
   "const TEXT = uiTexts(cmSplit(base64ToBytes(document.getElementById('dz-ui').textContent.trim()), UI.langs.length), UI.langs, UI.keys);",
   strip(read('src/core.js')),

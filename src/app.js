@@ -2183,4 +2183,4 @@ function Demo(which) {
   render();
 }
 // for the end-to-end tests (demo pages only): the word pool as the game computes it
-if (/demo=/.test(location.hash)) window.__pickit = { pool, Dict, Snd, S, render, TEXT };
+if (/demo=/.test(location.hash)) window.__pickit = { pool, Dict, Snd, S, render, TEXT, wasm: cmWasmOn() };
