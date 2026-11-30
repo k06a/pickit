@@ -172,9 +172,12 @@ node tools/export-dicts.mjs     # the dictionaries with an index, for people who
 
 ## Releases
 
-`VERSION` holds the published version (from 0.1.0). To publish: `node tools/build.mjs --release` raises the last
-number and stamps the build date and time, then commit, tag `v<version>` and push with the tags. The version, the
-build time (in the player's time zone) and a link to the tag are shown at the bottom of "How to play".
+`VERSION` holds the published version (from 0.1.0). Every push to `main` that changes the game is published by
+GitHub Actions (`.github/workflows/release.yml`): it checks the dictionaries and the tests, runs
+`node tools/build.mjs --release`, which raises the last number and stamps the build date and time, commits
+`index.html` and `VERSION` to `main` and tags `v<version>`. A release built and committed by hand is only tagged.
+The version, the build time (in the player's time zone) and a link to the tag are shown at the bottom of
+"How to play".
 
 ## License
 
