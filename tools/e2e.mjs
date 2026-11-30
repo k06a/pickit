@@ -8,7 +8,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readBundle, unpackWords, unpackTexts } from './bundle.mjs';
+import { readBundle, unpackWords, unpackTexts, unpackRarity } from './bundle.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ARGS = process.argv.slice(2);
@@ -52,7 +52,8 @@ function send(method, params = {}) {
   return new Promise((res, rej) => pending.set(id, { res, rej }));
 }
 async function connect() {
-  for (let i = 0; i < 100; i++) {
+  // a cold Chrome on a build machine may take longer than ten seconds to open its debugging port: a minute, then give up
+  for (let i = 0; i < 600 && !ws; i++) {
     try {
       const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
       const page = list.find(t => t.type === 'page');
@@ -60,6 +61,7 @@ async function connect() {
     } catch (e) { }
     await sleep(100);
   }
+  if (!ws) throw new Error(`Chrome did not open its debugging port ${PORT} in a minute`);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   ws.onmessage = ev => {
     const m = JSON.parse(ev.data);
@@ -146,6 +148,8 @@ try {
   const firstCell = await js(`document.querySelector('[data-act="cell"]').dataset.id`);
   await click(`[data-act="cell"][data-id="${firstCell}"]`);
   check('deck cell gets selected', await count('.bx.on') === 1);
+  check('…and the box of its group is half filled: some of the column, not all of it', await count('[data-act="gcol"].part') === 1
+    && await js(`document.querySelector('[data-act="gcol"].part').getAttribute('aria-pressed')`) === 'mixed' && await count('[data-act="gcol"].on') === 0);
   await click('.agecol[data-age="7"]');
   const col6 = await count('.bx.on');
   check('tapping an age selects its column', col6 >= 1);
@@ -163,7 +167,8 @@ try {
   await click(`[data-act="gcol"][data-group="${grp}"][data-age="10"]`);
   check('group rows stick under the ages row while scrolling', await js(`(() => { const b = document.querySelector('.dbody'), g = document.querySelectorAll('.gr.gh')[1], h = document.getElementById('agehead'); b.scrollTop = g.getBoundingClientRect().top - h.getBoundingClientRect().bottom + 60; const r = g.getBoundingClientRect(), a = h.getBoundingClientRect(); const ok = Math.abs(r.top - a.bottom) <= 2; b.scrollTop = 0; return ok; })()`));
   check('the table keeps its round top corners', await js(`parseFloat(getComputedStyle(document.querySelector('.gr.gh')).borderTopLeftRadius) >= 12`));
-  check('the summary next to "Next" names topics, ages and words', /\d/.test(await text('#dsel')) && (await text('#dsel')).includes('+'));
+  check('the summary next to "Next" names topics, the oldest age and words, on one line', await count('#dsel .st') === 3 && (await text('#dsel .st:nth-child(2)')).trim().endsWith('10+')
+    && await js(`(() => { const el = document.querySelector('#dsel .stats'); return new Set([...el.children].map(c => c.offsetTop)).size === 1 && el.scrollWidth <= el.clientWidth; })()`), await text('#dsel'));
   check('the age header stays on top of the grid', await js(`getComputedStyle(document.getElementById('agehead')).position`) === 'sticky');
   await click('[data-act="go"][data-v="settings"]');
   check('settings screen', await screen() === 'settings');
@@ -480,6 +485,84 @@ try {
   await js(`(() => { const el = document.getElementById('rnd'); el.value = 'Наши'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); })()`);
   check('✏️ renames a custom dictionary', await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Наши')`));
 
+  console.log('The difficulty slider of the decks screen');
+  await open(`${url}?r=rar#demo=dicts&lang=ru`);
+  {
+    const P = 'window.__pickit';
+    const range = () => js(`JSON.stringify(${P}.S.setup.rare)`);
+    const label = () => js(`document.getElementById('rarv').textContent`);
+    const words = async () => +(await js(`[...document.querySelectorAll('#dsel .st')].pop().textContent`)).replace(/\D/g, '');
+    // the track and where its stops are, in percent: the ends of the segments
+    const track = () => js(`(() => { const t = document.getElementById('rart'), b = t.getBoundingClientRect(), at = [0]; for (const sg of t.querySelectorAll('.sg')) at.push(at[at.length - 1] + parseFloat(sg.style.width)); return { x: b.left, y: b.top + b.height / 2, w: b.width, at }; })()`);
+    // takes the knob that stands on a stop and brings it to another stop
+    const drag = async (from, to) => {
+      const t = await track(), x = i => t.x + t.w * t.at[i] / 100, a = x(from), b = x(to);
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: a, y: t.y, button: 'left', buttons: 1, clickCount: 1 });
+      for (let i = 1; i <= 8; i++) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: a + (b - a) * i / 8, y: t.y, button: 'left', buttons: 1 });
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: b, y: t.y, button: 'left', buttons: 0, clickCount: 1 });
+      await sleep(40);
+    };
+    // the segments are as long as their levels have words in the chosen decks: 6% each and a share of the other 70%
+    const fits = async () => {
+      const sizes = await js(`${P}.levelSizes(${P}.S.setup.sel)`), total = sizes.reduce((a, b) => a + b, 0), { at } = await track();
+      return sizes.length === 5 && total > 0 && Math.abs(at[5] - 100) < 0.05 && sizes.every((n, i) => Math.abs(at[i + 1] - at[i] - 6 - 70 * n / total) < 0.05);
+    };
+    // the words of the chosen decks in a part of the scale, as the game would draw them
+    const inRange = r => js(`${P}.pool(${P}.S.setup.sel, null, ${JSON.stringify(r)}).map(w => ${P}.Dict.text('ru', w.i))`);
+    const usual = await words();
+    check('the slider starts without the last level: the rarest tenth of the words stays out', await range() === '[0,90]' && await count('#rar .rk') === 2 && await count('#rar .sg') === 5 && await count('#rar .sg.in') === 4
+      && usual > 1000 && (await text('#rar .rh span')) === 'Сложность:' && await label() === 'простые – редкие', `${await range()} ${usual} ${await label()}`);
+    const first = (await track()).at;
+    check('a segment is as long as its level has words in the chosen decks', await fits() && first[1] > 12 && first[5] - first[4] < first[1], first.join());
+    {
+      // a notch can be felt: the knob rests on it while the finger moves on a little, lands on the next one with a tick
+      await js(`(() => { window.__ticks = 0; navigator.vibrate = () => { window.__ticks++; return true; }; })()`);
+      const t = await track(), x = p => t.x + t.w * p / 100, a = t.at[4], b = t.at[5];
+      const hi = () => js(`+document.getElementById('rar').style.getPropertyValue('--hi')`), ticks = () => js('window.__ticks');
+      const move = p => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x(p), y: t.y, button: 'left', buttons: 1 });
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: x(a), y: t.y, button: 'left', buttons: 1, clickCount: 1 });
+      await move(a + 2);
+      check('the knob rests on its notch while the finger moves on a little', Math.abs(await hi() - a) < 0.01 && await range() === '[0,90]', String(await hi()));
+      await move((a + b) / 2);
+      const between = await hi();
+      check('…then goes with the finger: between two notches nothing changes yet', between > a + 0.5 && between < b - 0.5 && await range() === '[0,90]' && await ticks() === 0, `${between} ${await range()}`);
+      await move(b - 2);
+      check('…and lands on the next notch a little early, with a tick: the range changes there', Math.abs(await hi() - b) < 0.01 && await range() === '[0,100]' && await ticks() === 1, `${await hi()} ${await range()} ${await ticks()}`);
+      await move(a + 4);
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x(a + 4), y: t.y, button: 'left', buttons: 0, clickCount: 1 });
+      await sleep(40);
+      check('a knob let go between two notches goes to the nearer one', Math.abs(await hi() - a) < 0.01 && await range() === '[0,90]' && await ticks() === 2 && await words() === usual, `${await hi()} ${await range()} ${await ticks()}`);
+    }
+    await drag(4, 5);
+    const all = await words();
+    check('the right knob at the end takes every word in', await range() === '[0,100]' && all > usual && await label() === 'простые – диковинные' && await count('#rar .sg.in') === 5, `${await range()} ${all} ${await label()}`);
+    await drag(5, 3);
+    const easy = await words();
+    check('the right knob moved left leaves the rare words out: the summary counts fewer words at once', await range() === '[0,75]' && easy < usual && easy > all * 0.5 && await label() === 'простые – нечастые', `${await range()} ${easy} of ${all}`);
+    await drag(0, 2);
+    const mid = await words();
+    check('the left knob moved right leaves the common words out as well: one level is named alone', await range() === '[50,75]' && mid < easy * 0.6 && mid > 0 && await label() === 'нечастые' && await count('#rar .sg.in') === 1, `${await range()} ${mid} ${await label()}`);
+    await drag(2, 5);
+    check('a knob pushes the other one: they stay a level apart', await range() === '[90,100]' && await label() === 'диковинные', await range());
+    const rare = await inRange([90, 100]), common = await inRange([0, 25]);
+    check('the two ends of the scale hold different words: everyday ones and exotic ones', rare.length > 20 && common.length > 20 && !rare.some(w => common.includes(w))
+      && (await inRange([0, 100])).length === all && await words() === rare.length, `${common.slice(0, 5).join()} | ${rare.slice(0, 5).join()}`);
+    await js(`(() => { const k = document.querySelector('#rar .rk.lo'); k.focus(); for (const key of ['Home', 'ArrowRight']) k.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); })()`);
+    check('the arrows of the keyboard move a knob level by level', await range() === '[25,100]' && await js(`document.querySelector('#rar .rk.lo').getAttribute('aria-valuenow') + document.querySelector('#rar .rk.lo').getAttribute('aria-valuetext')`) === '1знакомые', await range());
+    const hard = await words();
+    await click('[data-act="cell"][data-id$=".25"]:not(.on)');
+    const then = (await track()).at;
+    check('choosing a deck keeps the range and redraws the segments: a deck for adults makes the rare end longer', await range() === '[25,100]' && await words() > hard && await fits()
+      && then[5] - then[4] > first[5] - first[4] && await count('#rar .sg.in') === 4, then.join());
+    await click('[data-act="go"][data-v="settings"]');
+    const shown = +(await text('.dsum')).replace(/\s/g, '').match(/\d+/g).pop(); // "35 словарей, 3 215 слов": the last number
+    check('the settings count the words of the range, and the game is made of them', shown === await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [25, 100]).length`) && shown < await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [0, 100]).length`), String(shown));
+    await click('[data-act="start-game"]');
+    const allowed = new Set(await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [25, 100]).map(w => w.k)`));
+    const played = await js(`${P}.S.game.words.map(w => w.k)`);
+    check('…no word of the game is from the part that was left out', await screen() === 'handoff' && played.length > 0 && played.every(k => allowed.has(k)) && await js(`JSON.stringify(${P}.S.game.setup.rare)`) === '[25,100]');
+  }
+
   console.log('Start screen: the list scrolls over the hat, not over the top row');
   await open(`${url}?r=st#demo=start&lang=ru`);
   const st = () => js(`(() => { const r = q => { const b = document.querySelector(q).getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; }; const s = document.getElementById('sscroll');
@@ -794,12 +877,12 @@ try {
   }
   if (PART === 'unpack') {
   // The unpackers of the page itself (minified, in a real browser) against the unpacker run here from src/pack.js:
-  // every language of every theme and the UI texts of every language, word for word. Twice: with the WebAssembly
+  // every language of every theme, the rarity of every word and the UI texts of every language, word for word. Twice: with the WebAssembly
   // unpacker the page prefers and with the JavaScript one it falls back to where there is no WebAssembly. What is
   // unpacked here is compared with dicts/ and src/i18n/ by test/bundle.test.mjs, so the two together say that the
   // page gives back its source.
   const bundle = readBundle(readFileSync(join(root, 'index.html'), 'utf8'));
-  const want = unpackWords(bundle), texts = unpackTexts(bundle);
+  const want = unpackWords(bundle), texts = unpackTexts(bundle), bands = unpackRarity(bundle).map(b => [...b]);
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (/nowasm/.test(location.search)) window.WebAssembly = undefined;` });
   for (const engine of ['WebAssembly', 'JavaScript']) {
     console.log(`The page unpacks its own data: ${engine}`);
@@ -822,6 +905,8 @@ try {
       });
     }
     check(`the words of all ${bundle.index.cols.length} languages in all ${bundle.themes.length} themes are unpacked by the page word for word (${words} words, ${(ms / 1000).toFixed(1)} s)`, !wrong.length && words > 100000, wrong.slice(0, 5).join('; '));
+    const rare = await js(`window.__pickit.Dict.order.map(th => { const b = window.__pickit.Dict.rare(th); return b && [...b]; })`);
+    check(`the rarity of the words of all ${bundle.themes.length} themes is unpacked by the page band for band (${bundle.index.rare} bands)`, JSON.stringify(rare) === JSON.stringify(bands) && bands.flat().length === bundle.themes.reduce((s, th) => s + th.n, 0));
     check('no theme is marked as damaged, no model is kept after a language is unpacked', await js(`window.__pickit.Dict.order.every(th => !th.bad) && [...window.__pickit.Dict.models.values()].every(st => !st.m && !st.job)`) === true);
     const bad = [];
     for (const lang of bundle.ui.langs) if (await js(`JSON.stringify(window.__pickit.TEXT[${JSON.stringify(lang)}])`) !== JSON.stringify(texts[lang])) bad.push(lang);

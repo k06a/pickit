@@ -14,9 +14,9 @@ Everything is UTF-8.
 
 CSV with a header; fields with a comma or a quote are quoted the usual way ("" for a quote). Columns:
 
-`en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te`
+`en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te,rarity`
 
-One row is one concept, the same thing named in every language. A cell holds:
+One row is one concept, the same thing named in every language. A cell of a language holds:
 
 - the word — a noun in its dictionary form, lowercase unless the language needs a capital (German nouns);
 - `-` — the language has no word or usual short name for this concept (untranslatable). Final: do not translate;
@@ -26,6 +26,23 @@ The game draws a concept only when it has a word in every card language the play
 are both skipped. Rows are sorted by the English word. `en`, the first column, is always filled and identifies the
 concept inside a file; `ru` may be `?` (a concept that came without a Russian word) or `-` (Russian has no short
 name for it).
+
+## Rarity
+
+The last column, `rarity`, is a number of the concept, not a word: from 0 (the most common words of a language:
+"time", "year", "house") to 100 (a word no corpus knows), or `?` until it is counted. «мама» is 15, «кошка» 30,
+«вилка» 49, «катакомбы» 58, «эпистемология» 69, «спагеттификация» 95. The game cuts the concepts into twenty bands
+of about the same size by this number and groups them into five levels of difficulty: everyday (up to 45), familiar
+(46–56), uncommon (57–66), rare (67–74) and exotic (75 and more). The difficulty slider of the decks screen leaves
+out the levels the players do not want: the rare words for an easier game, the common ones for a harder one. By
+default the exotic words are out: 1% of the words for 7+, 7% for 13+, 15% for 16+ and half of the words for 25+.
+
+`node tools/rarity.mjs` counts it for the rows that have `?` (`--all` for every row; it needs python3 with
+`wordfreq`). The number comes from how often the word is met in texts in eleven languages (en, ru, es, fr, pt, it, de,
+uk, ar, zh, ja), brought to one scale; Russian is half of the answer. How exactly is written at the top of
+`tools/rarity.mjs`. It is a measure of written texts: a household word a child knows («прищепка», «точилка») reads
+rarer than it feels. A number may be corrected by hand; `--all` would count it again. A row that still has `?` is
+played as if it were as rare as the middle of its file.
 
 ## Rules for a word
 
@@ -131,8 +148,8 @@ name for it).
 ## Editing
 
 - Add rows for new concepts and fill `?` cells in the existing rows. A new concept needs at least `en`; put `?` in
-  the languages you do not have. Never leave a cell empty.
-- Keep the header and all 27 columns in every row, the folder and file names, UTF-8 and the comma as the separator
+  the languages you do not have and in `rarity`. Never leave a cell empty.
+- Keep the header and all 28 columns in every row, the folder and file names, UTF-8 and the comma as the separator
   (Excel tends to change both when saving).
-- To move a concept to another theme or age, move its whole row: the translations travel with it.
+- To move a concept to another theme or age, move its whole row: the translations and the rarity travel with it.
 - Check the result: `npm run lint`, then `node tools/build.mjs`.
