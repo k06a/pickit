@@ -188,8 +188,9 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .bx{width:40px;height:38px;display:flex;align-items:center;justify-content:center;margin:0 auto;transition:transform .08s}
 .bx::before{content:"";width:28px;height:28px;border-radius:8px;border:2px solid #CDBF9F;background:#fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
 .bx.on::before{content:"✓";background:var(--gold);border-color:var(--ink)}
-/* the box of a group when only some of its topics are chosen: half a mark */
-.bx.part::before{background:linear-gradient(135deg,var(--gold) 50%,#fff 50%);border-color:var(--ink)}
+/* the box of a group when only some of its topics are chosen: a pale fill and a dark square in the middle, the
+   third state of a checkbox */
+.bx.part::before{background:linear-gradient(var(--ink),var(--ink)) center/42% 42% no-repeat,linear-gradient(rgba(245,184,46,.38),rgba(245,184,46,.38)),#fff;border-color:var(--ink)}
 .bx.na{pointer-events:none}
 .bx.na::before{content:"—";border:0;background:none;color:#CDBF9F}
 .sum{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;flex:none;padding:0 4px;gap:8px}
