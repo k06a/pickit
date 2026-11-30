@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseCsv, cellFiles, COLUMNS, TODO, NONE } from './dict-store.mjs'
+import { parseCsv, cellFiles, HEADER, TODO, NONE, rarityOf } from './dict-store.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const meta = JSON.parse(readFileSync(join(root, 'dicts/themes.json'), 'utf8'))
@@ -66,11 +66,12 @@ export function lintFile(path) {
     if (!themeIds.has(theme) || !Number.isInteger(age)) return { name: label, errors: [`a dictionary must be <group>/<theme>/<age>.csv, got ${path}`], entries: [] }
     const [head, ...rows] = parseCsv(readFileSync(path, 'utf8'))
     const errors = []
-    if (!head || head.join(',') !== COLUMNS.join(',')) errors.push(`1: the header must be ${COLUMNS.join(',')}`)
+    if (!head || head.join(',') !== HEADER.join(',')) errors.push(`1: the header must be ${HEADER.join(',')}`)
     const pairs = []
     rows.forEach((r, i) => {
       const n = i + 2
-      if (r.length !== COLUMNS.length) errors.push(`${n}: expected ${COLUMNS.length} fields, got ${r.length}`)
+      if (r.length !== HEADER.length) errors.push(`${n}: expected ${HEADER.length} fields, got ${r.length}`)
+      else if (r[r.length - 1] !== TODO && rarityOf(r[r.length - 1]) === undefined) errors.push(`${n}: the rarity must be a whole number from 0 to 100, or ${TODO} until it is counted (node tools/rarity.mjs): «${r[r.length - 1]}»`)
       if (r.some(v => v !== v.trim() || v === '')) errors.push(`${n}: an empty field or spaces around a value (write ${TODO} for "not translated yet")`)
       const en = (r[0] || '').trim(), ru = (r[1] || '').trim()
       if (!en || en === TODO) errors.push(`${n}: the English word is required`)

@@ -628,6 +628,18 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .dsel .ages{color:var(--muted);white-space:normal}
 .dsel .clr{flex:none;height:32px;padding:0 12px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:13.5px;font-weight:700;white-space:nowrap;transition:transform .08s}
 .dsel.none{justify-content:center;padding:5px 12px;color:var(--muted);font-size:14.5px}
+/* the rarity slider above it: from the most common words to the rarest, what lies between the two knobs is played */
+.dfoot{display:contents}
+.rar{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:0 12px;min-height:46px;flex:none;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.15}
+.rar .re{flex:0 1 auto;min-width:0;max-width:28%;overflow-wrap:anywhere;text-align:center}
+.rar .rt{flex:1 1 0;min-width:90px;position:relative;height:42px;margin:0 13px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rar .rt::before{content:"";position:absolute;left:-13px;right:-13px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--line)}
+.rar .rf{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--gold-d);inset-inline-start:calc(var(--lo)*1%);inset-inline-end:calc(100% - var(--hi)*1%)}
+.rar .rk{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);box-shadow:0 2px 0 rgba(20,18,26,.25);transition:transform .08s}
+.rar .rk.lo{inset-inline-start:calc(var(--lo)*1% - 13px)}
+.rar .rk.hi{inset-inline-start:calc(var(--hi)*1% - 13px)}
+.rar .rk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rar .rt.drag .rk{transform:scale(1.12)}
 
 /* ---------- one frame for the screens of a turn: handing over, the turn, the pause, the end of the turn ----------
    title · time band · two players · main area · one line of state · the main button, in the same places and

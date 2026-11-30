@@ -8,8 +8,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { checkEntry } from './lint-dict.mjs';
-import { cellIds, readCell, LANGS, NONE, META } from './dict-store.mjs';
-import { cmModel, cmColumn, cmJoin, cmSplit, uiPack, uiTexts } from '../src/pack.js';
+import { cellIds, readCell, LANGS, NONE, META, cellRarity, rarityCuts, rarityLevel } from './dict-store.mjs';
+import { cmModel, cmColumn, cmJoin, cmSplit, uiPack, uiTexts, rareModel, rareColumn, rareLevels } from '../src/pack.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
@@ -43,14 +43,23 @@ const order = themeOrder.flatMap(t => t.ages.map(a => `${t.id}.${a}`));
 const cells = [];
 const problems = [];
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+let rarityUnknown = 0;
 for (const id of order) {
   const rows = readCell(id), age = +id.split('.')[1];
   const ru = rows.filter(r => r.ru), ok = ru.filter(r => !checkEntry(r.ru, r.en, age).length);
   if (ok.length < ru.length) problems.push(`${id} (${ru.length - ok.length} invalid entries dropped)`);
   const words = ok.sort((a, b) => a.ru.localeCompare(b.ru, 'ru')).concat(rows.filter(r => !r.ru).sort((a, b) => cmp(a.en, b.en)));
+  rarityUnknown += words.filter(w => w.rarity === undefined).length;
+  cellRarity(words).forEach((v, i) => { words[i].rare = v; });
   if (words.length) cells.push({ id, words });
 }
+if (rarityUnknown) problems.push(`${rarityUnknown} concepts have no rarity yet and count as the middle of their decks (node tools/rarity.mjs)`);
 const all = cells.flatMap(c => c.words);
+// The rarity of a word (the last column of the files, 0 … 100) goes into the page as one of RARE bands of about the
+// same number of words, 0 the most common: what the rarity slider of the decks screen moves by
+const RARE = 20;
+const rareCuts = rarityCuts(all.map(w => w.rare), RARE);
+const rare = all.map(w => rarityLevel(rareCuts, w.rare));
 const columns = { ru: all.map(w => w.ru), en: all.map(w => w.en) };
 for (const lang of LANGS.slice().sort()) {
   const col = all.map(w => (w.t[lang] && w.t[lang] !== NONE ? w.t[lang] : ''));
@@ -75,7 +84,7 @@ const lean = Object.fromEntries(cols.map(l => [l, (LEAN[l] || ['en']).filter(p =
   const depth = (l, seen = []) => { if (seen.includes(l)) throw new Error('languages lean on each other in a circle: ' + [...seen, l].join(' → ')); return Math.max(0, ...lean[l].map(p => 1 + depth(p, [...seen, l]))); };
   cols.forEach(l => depth(l));
 }
-const DICT_INDEX = { cells: cells.map(c => [c.id, c.words.length]), langs, cols, lean: Object.fromEntries(Object.entries(lean).filter(([, p]) => p.length)), counts: Object.fromEntries(langs.map(l => [l, counts[l]])) };
+const DICT_INDEX = { cells: cells.map(c => [c.id, c.words.length]), langs, cols, lean: Object.fromEntries(Object.entries(lean).filter(([, p]) => p.length)), counts: Object.fromEntries(langs.map(l => [l, counts[l]])), rare: RARE };
 
 // ---------- UI texts of all languages ----------
 const TEXT = {};
@@ -87,13 +96,13 @@ for (const f of readdirSync(join(root, 'src', 'i18n')).filter(f => f.endsWith('.
 // words of the theme language by language (DICT_INDEX.cols), every language the same number of lines: the words of
 // its youngest age first. An empty line: the language has no such word (yet). Every language of a block is coded on
 // its own (a column), so the game unpacks only the languages it plays; a language keeps its model from block to
-// block, in the order of the page.
+// block, in the order of the page. After the languages comes one more column: the rarity band of every word.
 const themeBlocks = [];
 {
   let at = 0;
   for (const th of themeOrder) {
     const n = cells.filter(c => c.id.split('.')[0] === th.id).reduce((s, c) => s + c.words.length, 0);
-    if (n) themeBlocks.push({ id: 't-' + th.id, n, col: Object.fromEntries(cols.map(l => [l, Buffer.from(columns[l].slice(at, at + n).join('\n') + '\n', 'utf8')])) });
+    if (n) themeBlocks.push({ id: 't-' + th.id, n, col: Object.fromEntries(cols.map(l => [l, Buffer.from(columns[l].slice(at, at + n).join('\n') + '\n', 'utf8')])), rare: rare.slice(at, at + n) });
     at += n;
   }
   if (at !== all.length) throw new Error('theme blocks do not cover the dictionaries');
@@ -117,6 +126,14 @@ function packLanguage(l) {
   return codes;
 }
 const cmCodes = cols.map(packLanguage); // [language][theme]
+// The rarity bands, theme by theme with one small model: packed, unpacked again and compared
+let rareCodes;
+{
+  let m = rareModel();
+  rareCodes = themeBlocks.map(b => cmColumn(m, b.n, [], rareColumn(b.rare), null));
+  m = rareModel();
+  themeBlocks.forEach((b, i) => { if (rareLevels(cmColumn(m, b.n, [], null, rareCodes[i]), b.n, RARE).join() !== b.rare.join()) throw new Error(`the rarity of ${b.id} does not survive packing`); });
+}
 // The texts of the UI: packed language by language with the same coder (uiPack in src/pack.js), English first
 const UI = { langs: ['en', ...Object.keys(TEXT).filter(l => l !== 'en')], keys: Object.keys(TEXT.en) };
 for (const l of UI.langs) { const extra = Object.keys(TEXT[l]).filter(k => !UI.keys.includes(k)); if (extra.length) throw new Error(`src/i18n/${l}.json has keys English has not: ${extra.join(', ')}`); }
@@ -126,7 +143,7 @@ const uiCodes = uiPack(TEXT, UI.langs, UI.keys);
   for (const l of UI.langs) if (JSON.stringify(back[l]) !== JSON.stringify(TEXT[l])) throw new Error(`the texts of ${l} do not survive packing`);
 }
 const blocks = { ui: Buffer.from(cmJoin(uiCodes)).toString('base64') };
-themeBlocks.forEach((b, i) => { blocks[b.id] = Buffer.from(cmJoin(cmCodes.map(c => c[i]))).toString('base64'); });
+themeBlocks.forEach((b, i) => { blocks[b.id] = Buffer.from(cmJoin([...cmCodes.map(c => c[i]), rareCodes[i]])).toString('base64'); });
 const dictText = themeBlocks.reduce((s, b) => s + cols.reduce((x, l) => x + b.col[l].length, 0), 0);
 const dictPacked = cmCodes.reduce((s, c) => s + c.reduce((x, y) => x + y.length, 0), 0);
 const blockHtml = id => `<script type="application/octet-stream" id="dz-${id}">${blocks[id]}</script>`;
@@ -181,6 +198,7 @@ console.log(`${out || 'index.html'}: ${kb(total)} (over the network with gzip �
 console.log(`  dictionaries: ${cells.length} cells, ${all.length} words; word languages: ${langs.join(', ')}`);
 console.log(`  card language coverage: ${Object.entries(coverage).filter(([l]) => l !== 'ru' && l !== 'en').map(([l, c]) => `${l} ${Math.round(c * 100)}%${langs.includes(l) ? '' : ' (not offered)'}`).join(', ')}`);
 console.log(`  dictionaries packed: ${kb(dictText)} of text → ${kb(dictPacked)}${cmCached ? ` (${cmCached} of ${cols.length} languages from build/zcache)` : ''}`);
+console.log(`  rarity: ${RARE} bands of ${Math.min(...Array.from({ length: RARE }, (_, k) => rare.filter(v => v === k).length))}–${Math.max(...Array.from({ length: RARE }, (_, k) => rare.filter(v => v === k).length))} words, packed into ${(rareCodes.reduce((s, c) => s + c.length, 0) / 1024).toFixed(1)} KB`);
 console.log(`  data: ${Object.entries(blocks).map(([l, b]) => `${l} ${kb(b.length)}`).join(', ')}`);
 console.log(`  UI languages: ${Object.keys(TEXT).join(', ')}`);
 console.log(`  code: ${kb(Buffer.byteLength(js))}, styles: ${kb(Buffer.byteLength(css))}${esbuild ? ' (minified)' : ''}`);

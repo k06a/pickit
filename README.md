@@ -50,6 +50,8 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 **Words**
 - 16,600 concepts in 34 topics and 5 groups, sorted by age: 7+, 10+, 13+, 16+ and 25+.
 - Pick single decks, a whole topic, an age, a group, or a group for one age.
+- A rarity slider over all the chosen decks: every word has a rarity, and two knobs leave out the rare words for an
+  easier game, the common ones for a harder one, or both.
 - Your own dictionaries from any text file, kept on the phone.
 - Words you saw recently come last, so games do not repeat each other.
 
@@ -86,13 +88,15 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 - `src/unpack.c` — the same unpacker for WebAssembly, about twice as fast; `src/unpack.wasm` is built from it by `tools/wasm.mjs` (clang) and kept here, so a build needs no compiler
 - `dicts/` — the dictionaries, described in [`dicts/README.md`](dicts/README.md):
   `dicts/<group>/<theme>/<age>.csv`, one concept per row and one column per language (`en,ru,es,fr,…`); a cell is
-  the word, `-` (the language has no word for it) or `?` (not translated yet). Groups, themes and ages are in
+  the word, `-` (the language has no word for it) or `?` (not translated yet). The last column is the rarity of
+  the concept, 0 to 100, from how often its words are met in texts. Groups, themes and ages are in
   `dicts/themes.json`, the words editors turned down in `dicts/rejected.txt`
   - ages follow developmental stages: 7+ early school age (reads, thinks concretely), 10+ preteens (end of primary
     school), 13+ teenagers (abstract thinking), 16+ older teens and adults, 25+ university and philosophy terms
 - `tools/` — the build and the dictionary tools:
   - `build.mjs` bundles everything into one `index.html`
   - `dict-store.mjs` reads and writes the dictionaries; `lint-dict.mjs` checks them
+  - `rarity.mjs` counts the rarity of the concepts that have none yet (with `rarity.py`: python3 and `wordfreq`)
   - `export-dicts.mjs` packs them with an index and the format for people who bring words
   - `dict-pipeline.mjs`, `dict-vote.mjs` — new words and translations: candidates are merged,
     reviewed and added; every translation is made twice independently and accepted when the two agree, a third one
@@ -134,8 +138,8 @@ Only the first visit over a slow network gains: later visits come from the brows
 
 **Data blocks.** Texts and dictionaries sit in the page as `<script type="application/octet-stream" id="dz-…">`
 blocks, which the browser does not run: `dz-ui` with the UI texts of all languages, before the code, and one
-`dz-t-<theme>` per theme after it. A block is a row of *columns*, one per language, each packed on its own and
-all written in base64. base64 adds a third, and gzip on the way to the browser takes it off again: 64 equally
+`dz-t-<theme>` per theme after it. A block is a row of *columns*, one per language and one more with the rarity
+of the words, each packed on its own and all written in base64. base64 adds a third, and gzip on the way to the browser takes it off again: 64 equally
 likely characters cost it exactly 6 bits each. (A denser alphabet such as base122 makes the file 14% smaller on
 disk and 4% *larger* over the network, because gzip cannot do the same with 7-bit characters and their two-byte
 escapes. Measured, not shipped.)
@@ -145,6 +149,15 @@ same number of lines, the youngest age first. Line N of every language is the sa
 repeated: a card is line N of each chosen language. An empty line means the language has no word for the concept
 or it is not translated yet; the game draws a concept only when every chosen card language has it. Ages are a list
 of "`theme.age` → how many lines in a row" (`DICT_INDEX.cells`).
+
+**Rarity.** The last column of a block has a line per word too, with one letter on it: which of twenty bands of
+rarity the word falls into, `a` the most common (`DICT_INDEX.rare` is the number of bands). The bands are cut by the
+build from the `rarity` column of the dictionaries so that each holds about the same number of words, and the
+slider of the decks screen moves band by band. The column is packed by the same coder with a small model of its
+own, 8.4 KB for 16,657 words: 4 bits a word, about what twenty equally likely bands can be written in. With the
+slider and its texts in 27 languages the page grew by 11 KB over the network, under 1%. (Sorting the words of a
+deck by rarity instead, so that the order itself says it, costs as much: Russian then packs 7 KB worse without its
+alphabetical order.)
 
 **Packing** (`cmColumn` in `src/pack.js`). A column is coded bit by bit with an arithmetic coder. The chance of
 every bit is mixed from the predictions of 7 to 14 counters, each found by a context: the 1, 2, 3, 4 and 6 bytes

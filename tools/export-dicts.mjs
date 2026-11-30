@@ -6,7 +6,7 @@
 //   README.md                   the format, the rules for a word, ages, themes, languages
 import { writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { ROOT, DICTS, META, COLUMNS, NONE, TODO, readAll, cellFile, formatCsv } from './dict-store.mjs';
+import { ROOT, DICTS, META, COLUMNS, HEADER, RARITY, NONE, TODO, readAll, cellFile, formatCsv } from './dict-store.mjs';
 
 const OUT = process.argv[2] || join(ROOT, 'build', 'export', 'pickit-dictionaries');
 const NAMES = { ru: 'Russian', en: 'English', es: 'Spanish', fr: 'French', pt: 'Portuguese (Brazil)', it: 'Italian', de: 'German', uk: 'Ukrainian', be: 'Belarusian', tr: 'Turkish', id: 'Indonesian', fil: 'Filipino (Tagalog)', zh: 'Chinese (Simplified)', ja: 'Japanese', ko: 'Korean', vi: 'Vietnamese', th: 'Thai', ar: 'Arabic (Modern Standard)', fa: 'Persian', ur: 'Urdu', sw: 'Swahili', bn: 'Bengali', hi: 'Hindi', mr: 'Marathi', pa: 'Punjabi (Gurmukhi)', ta: 'Tamil', te: 'Telugu' };
@@ -50,9 +50,9 @@ ${concepts} concepts in ${index.length - 1} files, ${COLUMNS.length} languages. 
 
 CSV with a header; fields with a comma or a quote are quoted the usual way ("" for a quote). Columns:
 
-\`${COLUMNS.join(',')}\`
+\`${HEADER.join(',')}\`
 
-One row is one concept, the same thing named in every language. A cell holds:
+One row is one concept, the same thing named in every language. A cell of a language holds:
 
 - the word — a noun in its dictionary form, lowercase unless the language needs a capital (German nouns);
 - \`${NONE}\` — the language has no word or usual short name for this concept (untranslatable). Final: do not translate;
@@ -62,6 +62,10 @@ The game draws a concept only when it has a word in every card language the play
 are both skipped. Rows are sorted by the English word. \`en\`, the first column, is always filled and identifies the
 concept inside a file; \`ru\` may be \`${TODO}\` (a concept that came without a Russian word) or \`${NONE}\`
 (Russian has no short name for it).
+
+The last column, \`${RARITY}\`, is a number and not a word: how rare the concept is, from 0 (the most common words
+of a language) to 100 (a word no corpus knows), counted from how often the word is met in texts. Leave \`${TODO}\`
+there for a new concept: it is counted when the words are taken in.
 
 ## Rules for a word
 
@@ -90,6 +94,6 @@ ${COLUMNS.map(l => `| ${l} | ${NAMES[l]} | ${total[l]} |`).join('\n')}
 ## Bringing new words
 
 Send files in the same layout and format: new rows for new concepts, or filled \`${TODO}\` cells in the existing rows.
-A new concept needs at least \`en\`; put \`${TODO}\` in the languages you do not have.
+A new concept needs at least \`en\`; put \`${TODO}\` in the languages you do not have and in \`${RARITY}\`.
 `);
 console.log(JSON.stringify({ out: OUT, files: index.length - 1, concepts, untranslatable: none, words: total }));

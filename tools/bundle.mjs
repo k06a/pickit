@@ -1,8 +1,8 @@
 // Reads a built index.html back the way the game does: finds the data blocks and the two indexes the code carries
-// (DICT_INDEX and UI) and unpacks every language with src/pack.js. For the checks of the build: test/bundle.test.mjs
+// (DICT_INDEX and UI) and unpacks every language and the rarity of the words with src/pack.js. For the checks of the build: test/bundle.test.mjs
 // compares what comes out with dicts/ and src/i18n/, the "unpack" part of tools/e2e.mjs with what the page itself
 // unpacks in a browser.
-import { base64ToBytes, cmModel, cmColumn, cmSplit, uiTexts } from '../src/pack.js';
+import { base64ToBytes, cmModel, cmColumn, cmSplit, uiTexts, rareModel, rareLevels } from '../src/pack.js';
 
 // the object literal of the code that starts at "at": JSON in a build without minification, bare keys in a minified one
 function literal(code, at) {
@@ -51,13 +51,18 @@ export function readBundle(html) {
 // The words of the languages asked for (all of them by default): { <language>: [the words of a theme, …] }, themes
 // in the order of the page. A language is unpacked as in the game: after the languages it leans on, one model from
 // the first theme to the last. Throws on a block that is damaged: not UTF-8, or not a line per word.
-export function unpackWords(bundle, langs = bundle.index.cols) {
-  const { cols, lean = {} } = bundle.index, { themes } = bundle;
-  const codes = themes.map(th => {
+// the packed columns of every theme: one per language of the index, then the rarity when the page has it
+function themeCodes(bundle) {
+  const { cols, rare } = bundle.index;
+  return bundle.themes.map(th => {
     const b = bundle.blocks.get('t-' + th.id);
     if (b === undefined) throw new Error(`the page has no block of the theme ${th.id}`);
-    return cmSplit(base64ToBytes(b), cols.length);
+    return cmSplit(base64ToBytes(b), cols.length + (rare ? 1 : 0));
   });
+}
+export function unpackWords(bundle, langs = bundle.index.cols) {
+  const { cols, lean = {} } = bundle.index, { themes } = bundle;
+  const codes = themeCodes(bundle);
   const bytes = {}, words = {};
   const unpack = l => {
     if (bytes[l]) return;
@@ -74,6 +79,15 @@ export function unpackWords(bundle, langs = bundle.index.cols) {
   };
   langs.forEach(unpack);
   return Object.fromEntries(langs.map(l => [l, words[l]]));
+}
+
+// The rarity band of every word, theme by theme in the order of the page: [Uint8Array of a theme, …], a band is
+// 0 … index.rare − 1. Unpacked as in the game: one model from the first theme to the last. Throws on a damaged block.
+export function unpackRarity(bundle) {
+  const { cols, rare } = bundle.index;
+  if (!rare) throw new Error('the page has no rarity of the words');
+  const codes = themeCodes(bundle), m = rareModel();
+  return bundle.themes.map((th, i) => rareLevels(cmColumn(m, th.n, [], null, codes[i][cols.length]), th.n, rare));
 }
 
 // The UI texts of every language: { <language>: { <key>: text } }

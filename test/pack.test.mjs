@@ -2,12 +2,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { deflateRawSync } from 'node:zlib';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readAll, parseCsv, formatCsv, cellFile, COLUMNS } from '../tools/dict-store.mjs';
+import { readAll, parseCsv, formatCsv, cellFile, HEADER, rarityCuts, rarityLevel, cellRarity } from '../tools/dict-store.mjs';
 import { lintFile } from '../tools/lint-dict.mjs';
-import { base64ToBytes, cmModel, cmColumn, cmStart, cmRun, cmJoin, cmSplit, uiPack, uiTexts } from '../src/pack.js';
+import { base64ToBytes, cmModel, cmColumn, cmStart, cmRun, cmJoin, cmSplit, uiPack, uiTexts, rareModel, rareColumn, rareLevels } from '../src/pack.js';
+import { rarityScore } from '../tools/rarity.mjs';
 import { readCell } from '../tools/dict-store.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,11 +30,80 @@ test('dictionary files: every cell is <group>/<theme>/<age>.csv with the full he
   let concepts = 0;
   for (const [id, rows] of cells) {
     const f = cellFile(id);
-    assert.equal(readFileSync(f, 'utf8').split('\n')[0], COLUMNS.join(','), id);
+    assert.equal(readFileSync(f, 'utf8').split('\n')[0], HEADER.join(','), id);
     assert.deepEqual(lintFile(f).errors, [], id);
-    for (const r of rows) { assert.ok(r.en, id); assert.ok(!Object.values(r.t).includes('?'), id); concepts++; }
+    for (const r of rows) { assert.ok(r.en, id); assert.ok(!Object.values(r.t).includes('?'), id); assert.ok(r.rarity === undefined || (Number.isInteger(r.rarity) && r.rarity >= 0 && r.rarity <= 100), id); concepts++; }
   }
   assert.ok(concepts > 10000);
+});
+
+test('dictionary files: the rarity column holds a whole number from 0 to 100 or "?", and the checker says so', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pickit-lint-'));
+  try {
+    mkdirSync(join(dir, 'animals'));
+    const f = join(dir, 'animals', '7.csv'), row = (en, ru, rarity) => [en, ru, ...HEADER.slice(2, -1).map(() => '?'), rarity];
+    const lint = rarities => { writeFileSync(f, formatCsv([HEADER, ...rarities.map((v, i) => row(['cat', 'dog', 'fox', 'owl'][i], ['кот', 'пёс', 'лиса', 'сова'][i], v))])); return lintFile(f).errors; };
+    assert.deepEqual(lint(['0', '57', '100', '?']), []);
+    for (const bad of ['101', '-1', '5.5', 'rare', '007']) assert.equal(lint(['12', bad]).filter(e => e.startsWith('3:') && e.includes('rarity')).length, 1, bad);
+    writeFileSync(f, formatCsv([HEADER.slice(0, -1), row('cat', 'кот', '5').slice(0, -1)]));
+    assert.ok(lintFile(f).errors.some(e => e.includes('header')), 'a file without the column is not a dictionary');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+// ---------- the rarity of the words ----------
+test('rarity: a number from how often the word is met, Russian lowering it freely and raising it a little', () => {
+  const every = z => ({ en: z, ru: z - 0.67, es: z, fr: z, de: z - 0.5, it: z, pt: z });
+  // the same place in every language: 6.5 on the scale of English is 0, 1.0 is 100 (the rarest words of the lists
+  // stop a little short of it: the list of a language that counts every word form ends higher on that scale)
+  assert.ok(rarityScore(every(6.5)) <= 3);
+  assert.ok(Math.abs(rarityScore(every(3.75)) - 50) <= 3);
+  assert.ok(rarityScore(every(1)) >= 90);
+  assert.ok(rarityScore(every(5)) < rarityScore(every(4)) && rarityScore(every(4)) < rarityScore(every(3)));
+  // a word no list knows is as rare as the rarest ones, not rarer than the scale
+  assert.equal(rarityScore({ en: 0, ru: 0, es: 0, fr: 0, de: 0 }), rarityScore({ en: 1, ru: 1, es: 1, fr: 1, de: 1 }));
+  // one language where the word is also something else does not decide
+  assert.equal(rarityScore({ ...every(3), fr: 6 }), rarityScore({ ...every(3), fr: 3.2 }));
+  // a rare Russian word of a common concept is rarer; a common Russian word of a rare concept is only a little more common
+  const common = rarityScore(every(4.5)), rare = rarityScore(every(2.5));
+  assert.ok(rarityScore({ ...every(4.5), ru: 0 }) > common + 15);
+  const up = rarityScore({ ...every(2.5), ru: 6 });
+  assert.ok(up < rare && up >= rare - 15);
+  // no Russian word: the other languages alone; nothing known: no number
+  assert.equal(rarityScore({ en: 4, es: 4 }), rarityScore({ en: 4, es: 4, ru: 4 - 0.67 }));
+  assert.equal(rarityScore({}), undefined);
+});
+
+test('rarity bands: about the same number of concepts in each, one rarity never split, new words in the middle', () => {
+  const r = rand(3), values = Array.from({ length: 5000 }, () => Math.round(20 + 60 * (r() + r() + r()) / 3));
+  const cuts = rarityCuts(values, 20), sizes = new Array(20).fill(0);
+  assert.equal(cuts.length, 19);
+  for (let i = 1; i < cuts.length; i++) assert.ok(cuts[i] >= cuts[i - 1]);
+  for (const v of values) sizes[rarityLevel(cuts, v)]++;
+  for (const n of sizes) assert.ok(n > 100 && n < 500, sizes.join());
+  assert.equal(rarityLevel(cuts, 0), 0);
+  assert.equal(rarityLevel(cuts, 100), 19);
+  for (let v = 1; v <= 100; v++) assert.ok(rarityLevel(cuts, v) >= rarityLevel(cuts, v - 1));
+  assert.deepEqual(rarityCuts([5, 5, 5, 5], 2), [5]); // all the same: one band holds them all
+  assert.equal(rarityLevel([5], 5), 1);
+  assert.deepEqual(cellRarity([{ rarity: 10 }, {}, { rarity: 70 }, { rarity: 40 }, {}]), [10, 40, 70, 40, 40]);
+  assert.deepEqual(cellRarity([{}, {}]), [50, 50]);
+  assert.deepEqual(cellRarity([{ rarity: 0 }, { rarity: 100 }]), [0, 100]);
+});
+
+test('rarity bands survive packing theme after theme, and what is not a band a line is refused', () => {
+  const r = rand(11), themes = [300, 1, 0, 2500].map(n => Uint8Array.from({ length: n }, () => Math.floor(r() * 20)));
+  let m = rareModel();
+  const codes = themes.map(t => cmColumn(m, t.length, [], rareColumn(t), null));
+  m = rareModel();
+  themes.forEach((t, i) => assert.deepEqual(rareLevels(cmColumn(m, t.length, [], null, codes[i]), t.length, 20), t, `theme ${i}`));
+  assert.ok(codes[3].length < 2500 * 5 / 8, 'no more than the bits of a band a word');
+  const col = rareColumn(Uint8Array.of(0, 19, 7));
+  assert.deepEqual([...rareLevels(col, 3, 20)], [0, 19, 7]);
+  assert.throws(() => rareLevels(col, 2, 20), /damaged/); // more lines than words
+  assert.throws(() => rareLevels(col, 4, 20), /damaged/);
+  assert.throws(() => rareLevels(col, 3, 19), /damaged/); // a band the page has not
+  assert.throws(() => rareLevels(Uint8Array.of(97, 10, 98, 98, 99, 10), 3, 20), /damaged/); // two letters on a line
+  assert.throws(() => rareLevels(Uint8Array.of(96, 10), 1, 20), /damaged/);
 });
 
 // ---------- the coder of the dictionary columns ----------

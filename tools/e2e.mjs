@@ -8,7 +8,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readBundle, unpackWords, unpackTexts } from './bundle.mjs';
+import { readBundle, unpackWords, unpackTexts, unpackRarity } from './bundle.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ARGS = process.argv.slice(2);
@@ -480,6 +480,50 @@ try {
   await js(`(() => { const el = document.getElementById('rnd'); el.value = 'Наши'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); })()`);
   check('✏️ renames a custom dictionary', await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Наши')`));
 
+  console.log('The rarity slider of the decks screen');
+  await open(`${url}?r=rar#demo=dicts&lang=ru`);
+  {
+    const P = 'window.__pickit';
+    const range = () => js(`JSON.stringify(${P}.S.setup.rare)`);
+    const words = async () => +(await js(`[...document.querySelectorAll('#dsel .st')].pop().textContent`)).replace(/\D/g, '');
+    const track = () => js(`(() => { const b = document.getElementById('rart').getBoundingClientRect(); return { x: b.left, y: b.top + b.height / 2, w: b.width }; })()`);
+    const drag = async (from, to) => {
+      const t = await track(), x = f => t.x + t.w * f;
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: x(from), y: t.y, button: 'left', buttons: 1, clickCount: 1 });
+      for (let i = 1; i <= 8; i++) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x(from + (to - from) * i / 8), y: t.y, button: 'left', buttons: 1 });
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x(to), y: t.y, button: 'left', buttons: 0, clickCount: 1 });
+      await sleep(40);
+    };
+    // the words of the chosen decks in a part of the scale, as the game would draw them
+    const inRange = r => js(`${P}.pool(${P}.S.setup.sel, null, ${JSON.stringify(r)}).map(w => ${P}.Dict.text('ru', w.i))`);
+    const all = await words();
+    check('the slider starts with every word: from the most common to the rarest', await range() === '[0,100]' && await count('#rar .rk') === 2 && all > 1000
+      && (await text('#rar')).includes('частые') && (await text('#rar')).includes('редкие'), `${await range()} ${all}`);
+    await drag(1, 0.7);
+    const easy = await words();
+    check('the right knob moved left leaves the rare words out: the summary counts fewer words at once', await range() === '[0,70]' && easy < all * 0.8 && easy > all * 0.5, `${await range()} ${easy} of ${all}`);
+    await drag(0, 0.5);
+    const mid = await words();
+    check('the left knob moved right leaves the common words out as well', await range() === '[50,70]' && mid < easy * 0.5 && mid > 0, `${await range()} ${mid}`);
+    await drag(0.5, 0.95);
+    check('a knob pushes the other one: they stay a step apart', await range() === '[95,100]', await range());
+    const rare = await inRange([95, 100]), common = await inRange([0, 5]);
+    check('the two ends of the scale hold different words: everyday ones and rare ones', rare.length > 20 && common.length > 20 && !rare.some(w => common.includes(w))
+      && (await inRange([0, 100])).length === all, `${common.slice(0, 5).join()} | ${rare.slice(0, 5).join()}`);
+    await js(`(() => { const k = document.querySelector('#rar .rk.lo'); k.focus(); for (const key of ['Home', 'ArrowRight', 'ArrowRight']) k.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); })()`);
+    check('the arrows of the keyboard move a knob step by step', await range() === '[10,100]' && await js(`document.querySelector('#rar .rk.lo').getAttribute('aria-valuenow')`) === '10', await range());
+    const hard = await words();
+    await click('[data-act="cell"]:not(.on)');
+    check('choosing a deck keeps the range', await range() === '[10,100]' && await js(`document.getElementById('rar').style.getPropertyValue('--lo')`) === '10' && await words() > hard);
+    await click('[data-act="go"][data-v="settings"]');
+    const shown = +(await text('.dsum')).replace(/\s/g, '').match(/\d+/g).pop(); // "35 словарей, 3 215 слов": the last number
+    check('the settings count the words of the range, and the game is made of them', shown === await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [10, 100]).length`) && shown < await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [0, 100]).length`), String(shown));
+    await click('[data-act="start-game"]');
+    const allowed = new Set(await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [10, 100]).map(w => w.k)`));
+    const played = await js(`${P}.S.game.words.map(w => w.k)`);
+    check('…no word of the game is from the part that was left out', await screen() === 'handoff' && played.length > 0 && played.every(k => allowed.has(k)) && await js(`JSON.stringify(${P}.S.game.setup.rare)`) === '[10,100]');
+  }
+
   console.log('Start screen: the list scrolls over the hat, not over the top row');
   await open(`${url}?r=st#demo=start&lang=ru`);
   const st = () => js(`(() => { const r = q => { const b = document.querySelector(q).getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; }; const s = document.getElementById('sscroll');
@@ -794,12 +838,12 @@ try {
   }
   if (PART === 'unpack') {
   // The unpackers of the page itself (minified, in a real browser) against the unpacker run here from src/pack.js:
-  // every language of every theme and the UI texts of every language, word for word. Twice: with the WebAssembly
+  // every language of every theme, the rarity of every word and the UI texts of every language, word for word. Twice: with the WebAssembly
   // unpacker the page prefers and with the JavaScript one it falls back to where there is no WebAssembly. What is
   // unpacked here is compared with dicts/ and src/i18n/ by test/bundle.test.mjs, so the two together say that the
   // page gives back its source.
   const bundle = readBundle(readFileSync(join(root, 'index.html'), 'utf8'));
-  const want = unpackWords(bundle), texts = unpackTexts(bundle);
+  const want = unpackWords(bundle), texts = unpackTexts(bundle), bands = unpackRarity(bundle).map(b => [...b]);
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (/nowasm/.test(location.search)) window.WebAssembly = undefined;` });
   for (const engine of ['WebAssembly', 'JavaScript']) {
     console.log(`The page unpacks its own data: ${engine}`);
@@ -822,6 +866,8 @@ try {
       });
     }
     check(`the words of all ${bundle.index.cols.length} languages in all ${bundle.themes.length} themes are unpacked by the page word for word (${words} words, ${(ms / 1000).toFixed(1)} s)`, !wrong.length && words > 100000, wrong.slice(0, 5).join('; '));
+    const rare = await js(`window.__pickit.Dict.order.map(th => { const b = window.__pickit.Dict.rare(th); return b && [...b]; })`);
+    check(`the rarity of the words of all ${bundle.themes.length} themes is unpacked by the page band for band (${bundle.index.rare} bands)`, JSON.stringify(rare) === JSON.stringify(bands) && bands.flat().length === bundle.themes.reduce((s, th) => s + th.n, 0));
     check('no theme is marked as damaged, no model is kept after a language is unpacked', await js(`window.__pickit.Dict.order.every(th => !th.bad) && [...window.__pickit.Dict.models.values()].every(st => !st.m && !st.job)`) === true);
     const bad = [];
     for (const lang of bundle.ui.langs) if (await js(`JSON.stringify(window.__pickit.TEXT[${JSON.stringify(lang)}])`) !== JSON.stringify(texts[lang])) bad.push(lang);

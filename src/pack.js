@@ -221,6 +221,27 @@ export function cmSplit(block, count) {
   return lens.map(n => block.subarray(at, at += n));
 }
 
+// The rarity of the words of a theme: one more column of its block, after the languages. A line per word, as in a
+// language, and one letter a line: "a" for the most common band of words, "b" for the next one and so on. It is
+// coded on its own, with a small model that goes from theme to theme in the order of the page.
+export const rareModel = () => cmModel(0, CM_UI_BITS);
+export function rareColumn(levels) {
+  const out = new Uint8Array(levels.length * 2);
+  for (let i = 0; i < levels.length; i++) { out[2 * i] = 97 + levels[i]; out[2 * i + 1] = 10; }
+  return out;
+}
+// the bands of the n words of a theme out of its unpacked column; count: how many bands there are
+export function rareLevels(col, n, count) {
+  if (col.length !== 2 * n) throw new Error('cm: a damaged column');
+  const out = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const v = col[2 * i] - 97;
+    if (v < 0 || v >= count || col[2 * i + 1] !== 10) throw new Error('cm: a damaged column');
+    out[i] = v;
+  }
+  return out;
+}
+
 // The texts of the UI: a column per language, a line per key (the value as JSON, an empty line where a language
 // has no such key), every language but English leaning on English. A language is unpacked when it is first asked
 // for, so the page starts with one or two of them and not with all.

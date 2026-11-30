@@ -1,14 +1,14 @@
-en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-anabolism,анаболизм,anabolismo,anabolisme,anabolismo,anabolismo,Anabolismus,анаболізм,анабалізм,anabolizma,anabolisme,anabolismo,同化作用,同化,동화작용,đồng hóa,แอนาบอลิซึม,بناء,آنابولیسم,?,?,?,उपचय,?,?,?,?
-bradycardia,брадикардия,bradicardia,bradycardie,bradicardia,bradicardia,Bradykardie,брадикардія,брадыкардыя,bradikardi,bradikardia,?,心动过缓,徐脈,서맥,nhịp tim chậm,ภาวะหัวใจเต้นช้า,بطء القلب,برادی‌کاردی,?,?,?,?,?,?,?,?
-competitiveness,состязательность,competitividad,compétitivité,competitividade,competitività,Wettbewerbsgeist,змагальність,спаборнасць,rekabetçilik,daya saing,?,竞争力,競争心,경쟁력,tính cạnh tranh,การแข่งขัน,تنافسية,?,?,?,?,?,?,?,?,?
-dysmorphia,дисморфия,dismorfia,dysmorphie,dismorfia,dismorfia,Dysmorphie,дисморфія,дысмарфія,dismorfi,dismorfia,?,体象障碍,?,신체이형증,?,?,?,?,?,?,?,?,?,?,?,?
-ectomorph,эктоморф,ectomorfo,ectomorphe,ectomorfo,ectomorfo,Ektomorph,ектоморф,эктамарф,ektomorf,ektomorf,?,外胚型,外胚葉型,외배엽형,ectomorph,เอ็กโทมอร์ฟ,?,?,?,?,?,?,?,?,?,?
-energy expenditure,энергозатраты,gasto energético,dépense énergétique,gasto energético,dispendio energetico,Energieverbrauch,енерговитрати,энергазатраты,enerji harcaması,pengeluaran energi,?,能量消耗,エネルギー消費量,에너지소비,tiêu hao năng lượng,การใช้พลังงาน,استهلاك الطاقة,مصرف انرژی,?,?,?,?,?,?,?,?
-erythropoietin,эритропоэтин,eritropoyetina,érythropoïétine,eritropoietina,eritropoietina,Erythropoetin,еритропоетин,эрытрапаэтын,eritropoietin,eritropoietin,?,红细胞生成素,エリスロポエチン,에리스로포이에틴,erythropoietin,อีริโทรโพอีติน,إريثروبويتين,اریتروپویتین,?,?,?,?,?,?,?,?
-functionary,функционер,dirigente,apparatchik,dirigente,dirigente,Funktionär,функціонер,функцыянер,yetkili,fungsionaris,?,官员,幹部,임원,quan chức,เจ้าหน้าที่,مسؤول,?,عہدیدار,afisa,?,पदाधिकारी,?,?,?,?
-kinesthesia,кинестезия,cinestesia,kinesthésie,cinestesia,cinestesia,Kinästhesie,кінестезія,кінестэзія,kinestezi,kinestesia,?,动觉,運動感覚,운동감각,cảm giác vận động,?,الحس الحركي,?,?,?,?,?,?,?,?,?
-microtrauma,микротравма,microtraumatismo,microtraumatisme,microtrauma,microtrauma,Mikrotrauma,мікротравма,мікратраўма,mikro travma,mikrotrauma,?,微创伤,微小外傷,미세외상,vi chấn thương,?,?,?,?,?,?,?,?,?,?,?
-optimum,оптимум,óptimo,optimum,ótimo,optimum,Optimum,оптимум,оптымум,optimum,optimum,?,最佳,最適,최적,tối ưu,ค่าเหมาะสม,?,بهینه,?,?,?,?,?,?,?,?
-percentile,процентиль,percentil,centile,percentil,percentile,Perzentil,перцентиль,працэнтыль,yüzdelik,persentil,?,百分位数,パーセンタイル,백분위수,phân vị,เปอร์เซ็นไทล์,المئين,صدک,?,?,?,?,?,?,?,?
-stratagem,стратагема,estratagema,stratagème,estratagema,stratagemma,Kriegslist,стратагема,стратагема,hile,siasat,taktika,计谋,計略,계략,mưu kế,กลอุบาย,حيلة,ترفند,?,hila,?,?,?,?,?,?
+en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te,rarity
+anabolism,анаболизм,anabolismo,anabolisme,anabolismo,anabolismo,Anabolismus,анаболізм,анабалізм,anabolizma,anabolisme,anabolismo,同化作用,同化,동화작용,đồng hóa,แอนาบอลิซึม,بناء,آنابولیسم,?,?,?,उपचय,?,?,?,?,88
+bradycardia,брадикардия,bradicardia,bradycardie,bradicardia,bradicardia,Bradykardie,брадикардія,брадыкардыя,bradikardi,bradikardia,?,心动过缓,徐脈,서맥,nhịp tim chậm,ภาวะหัวใจเต้นช้า,بطء القلب,برادی‌کاردی,?,?,?,?,?,?,?,?,67
+competitiveness,состязательность,competitividad,compétitivité,competitividade,competitività,Wettbewerbsgeist,змагальність,спаборнасць,rekabetçilik,daya saing,?,竞争力,競争心,경쟁력,tính cạnh tranh,การแข่งขัน,تنافسية,?,?,?,?,?,?,?,?,?,64
+dysmorphia,дисморфия,dismorfia,dysmorphie,dismorfia,dismorfia,Dysmorphie,дисморфія,дысмарфія,dismorfi,dismorfia,?,体象障碍,?,신체이형증,?,?,?,?,?,?,?,?,?,?,?,?,90
+ectomorph,эктоморф,ectomorfo,ectomorphe,ectomorfo,ectomorfo,Ektomorph,ектоморф,эктамарф,ektomorf,ektomorf,?,外胚型,外胚葉型,외배엽형,ectomorph,เอ็กโทมอร์ฟ,?,?,?,?,?,?,?,?,?,?,93
+energy expenditure,энергозатраты,gasto energético,dépense énergétique,gasto energético,dispendio energetico,Energieverbrauch,енерговитрати,энергазатраты,enerji harcaması,pengeluaran energi,?,能量消耗,エネルギー消費量,에너지소비,tiêu hao năng lượng,การใช้พลังงาน,استهلاك الطاقة,مصرف انرژی,?,?,?,?,?,?,?,?,62
+erythropoietin,эритропоэтин,eritropoyetina,érythropoïétine,eritropoietina,eritropoietina,Erythropoetin,еритропоетин,эрытрапаэтын,eritropoietin,eritropoietin,?,红细胞生成素,エリスロポエチン,에리스로포이에틴,erythropoietin,อีริโทรโพอีติน,إريثروبويتين,اریتروپویتین,?,?,?,?,?,?,?,?,76
+functionary,функционер,dirigente,apparatchik,dirigente,dirigente,Funktionär,функціонер,функцыянер,yetkili,fungsionaris,?,官员,幹部,임원,quan chức,เจ้าหน้าที่,مسؤول,?,عہدیدار,afisa,?,पदाधिकारी,?,?,?,?,50
+kinesthesia,кинестезия,cinestesia,kinesthésie,cinestesia,cinestesia,Kinästhesie,кінестезія,кінестэзія,kinestezi,kinestesia,?,动觉,運動感覚,운동감각,cảm giác vận động,?,الحس الحركي,?,?,?,?,?,?,?,?,?,92
+microtrauma,микротравма,microtraumatismo,microtraumatisme,microtrauma,microtrauma,Mikrotrauma,мікротравма,мікратраўма,mikro travma,mikrotrauma,?,微创伤,微小外傷,미세외상,vi chấn thương,?,?,?,?,?,?,?,?,?,?,?,90
+optimum,оптимум,óptimo,optimum,ótimo,optimum,Optimum,оптимум,оптымум,optimum,optimum,?,最佳,最適,최적,tối ưu,ค่าเหมาะสม,?,بهینه,?,?,?,?,?,?,?,?,57
+percentile,процентиль,percentil,centile,percentil,percentile,Perzentil,перцентиль,працэнтыль,yüzdelik,persentil,?,百分位数,パーセンタイル,백분위수,phân vị,เปอร์เซ็นไทล์,المئين,صدک,?,?,?,?,?,?,?,?,85
+stratagem,стратагема,estratagema,stratagème,estratagema,stratagemma,Kriegslist,стратагема,стратагема,hile,siasat,taktika,计谋,計略,계략,mưu kế,กลอุบาย,حيلة,ترفند,?,hila,?,?,?,?,?,?,73
