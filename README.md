@@ -48,7 +48,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 - A language may be played while its translation is still growing: a word appears only when every chosen language has it.
 
 **Words**
-- 14,000 concepts in 30 topics and 5 groups, sorted by age: 7+, 10+, 13+, 16+ and 25+.
+- 16,600 concepts in 34 topics and 5 groups, sorted by age: 7+, 10+, 13+, 16+ and 25+.
 - Pick single decks, a whole topic, an age, a group, or a group for one age.
 - Your own dictionaries from any text file, kept on the phone.
 - Words you saw recently come last, so games do not repeat each other.
@@ -72,7 +72,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 - Every finished game is kept in an append-only log on the phone; all numbers are recomputed from it, so new statistics apply to old games.
 
 **Made to be passed around**
-- One file, about 1.8 MB. It starts after the first 240 KB and loads the dictionaries while you type the names.
+- One file, about 2.7 MB. It starts after the first 250 KB and loads the dictionaries while you type the names.
 - Works offline and from a saved copy; nothing is sent anywhere.
 - Portrait and landscape, phones and tablets; no horizontal scrolling on any screen in any language.
 
@@ -100,26 +100,28 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 
 ### The bundle
 
-The whole game is one `index.html` (about 1.8 MB, 1.3 MB over the network with gzip). Nothing else is requested,
+The whole game is one `index.html` (about 2.7 MB, 1.9 MB over the network with gzip). Nothing else is requested,
 so the page works offline and from a saved copy. Its parts, in the order they sit in the file:
 
 | Part | Size | Share |
 |---|---|---|
 | Markup, meta tags, the icon | 4 KB | — |
-| Styles (minified, all sizes in rem) | 43 KB | 2% |
-| UI texts, 27 languages | 91 KB | 5% |
-| Code (minified) | 102 KB | 6% |
-| Dictionaries, 30 themes × 27 languages | 1,531 KB | 86% |
+| Styles (minified, all sizes in rem) | 45 KB | 2% |
+| UI texts, 27 languages | 93 KB | 4% |
+| Code (minified) | 110 KB | 4% |
+| Dictionaries, 34 themes × 27 languages | 2,401 KB | 91% |
 
 **The game runs while the page is still loading.** The code comes before the dictionaries, so the game is on the
-screen after the first 240 KB, 14% of the file; the dictionaries follow, one block per theme, in the order of the
+screen after the first 250 KB, 9% of the file; the dictionaries follow, one block per theme, in the order of the
 decks screen from top to bottom. The browser parses the page as it arrives, and a block is usable once the parser
 has moved past it (the next element exists, or the page has finished loading). On the decks screen the themes that
 have not arrived wait with their boxes off and wake up in place as their blocks come; a bar in the foot counts the
 themes. A game whose chosen decks are all in can start while the rest is loading; one that needs more waits with
 the same bar on the start button's screen. A saved game needs no dictionaries: its words are stored with it.
 
-Measured in Chrome over a throttled connection (gzip, 300 ms latency):
+Measured in Chrome over a throttled connection (gzip, 300 ms latency) on version 0.1.12, when the file was
+1.8 MB. The file is now half as large again, so "everything" takes about that much longer; the part before the
+dictionaries has hardly grown:
 
 | Network | Before: game on screen | Now: game on screen | Now: first theme | Now: everything |
 |---|---|---|---|---|
@@ -149,8 +151,8 @@ inside a block (Russian, Ukrainian, Belarusian; the Romance languages; Hindi and
 **Packing.** Ordinary builds use zlib at level 9. A release (`--release`, or `--zopfli` to try) packs every block
 with Zopfli, the dev dependency `@gfx/zopfli` (WebAssembly, installed by `npm install`): 1,000 iterations, a thread
 per block, the same format and the same unpacker, about 6% smaller. Every block is unpacked and compared with its
-source; packed blocks are cached in `build/zcache` by content, so a release takes half a minute the first time and
-a fraction of a second afterwards, and new words repack only their theme. Without the package a release falls back
+source; packed blocks are cached in `build/zcache` by content, so a release takes a few minutes the first time (five to six on
+four cores) and seconds afterwards, and new words repack only their theme. Without the package a release falls back
 to zlib.
 
 **Storage in the browser.** Everything stays on the phone (`localStorage`): the draft of the settings, saved games,
