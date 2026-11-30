@@ -1,0 +1,69 @@
+# Publishes a release after every push to main that changes the game: checks the dictionaries and the tests,
+# builds index.html with "--release" (the version in VERSION goes up by one), commits it to main and tags
+# v<version>. GitHub Pages serves main, so the commit is the rollout.
+# A release that was built and committed by hand (VERSION raised, no tag yet) is only tagged, not built again.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'design/**', 'test/**', 'LICENSE', '.gitignore']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # the newest main, not the pushed commit: a queued run sees the release of the run before it
+          fetch-depth: 0
+      - name: What is there to do
+        id: plan
+        run: |
+          version=$(cat VERSION)
+          if ! git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then echo "do=tag" >> "$GITHUB_OUTPUT"
+          elif [ "$(git rev-list -n 1 "v$version")" = "$(git rev-parse HEAD)" ]; then echo "do=nothing" >> "$GITHUB_OUTPUT"
+          else echo "do=build" >> "$GITHUB_OUTPUT"; fi
+      - name: Author of the release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Tag a release committed by hand
+        if: steps.plan.outputs.do == 'tag'
+        run: |
+          version=$(cat VERSION)
+          git tag -a "v$version" -m "PICKIT $version"
+          git push origin "v$version"
+      - uses: actions/setup-node@v4
+        if: steps.plan.outputs.do == 'build'
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/cache@v4
+        if: steps.plan.outputs.do == 'build'
+        with:
+          path: build/zcache # Zopfli-packed blocks by content: an unchanged theme costs nothing
+          key: zcache-${{ github.run_id }}
+          restore-keys: zcache-
+      - name: Check, build, commit, tag, push
+        if: steps.plan.outputs.do == 'build'
+        env:
+          SUBJECT: ${{ github.event.head_commit.message }}
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          node tools/build.mjs --release
+          version=$(cat VERSION)
+          git add index.html VERSION
+          git commit -m "$version: $(printf '%s' "$SUBJECT" | head -n 1)"
+          git tag -a "v$version" -m "PICKIT $version"
+          git push origin HEAD:main "v$version"
