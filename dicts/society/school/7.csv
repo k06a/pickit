@@ -1,47 +1,53 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-alphabet,алфавит,alfabeto,alphabet,alfabeto,alfabeto,Alphabet,абетка,азбука,alfabe,abjad,alpabeto,字母表,アルファベット,알파벳,bảng chữ cái,ตัวอักษร,أبجد,الفبا,?,?,বর্ণমালা,वर्णमाला,मुळाक्षरे,?,நெடுங்கணக்கு,అక్షరమాల
-backpack,рюкзак,mochila,sac à dos,mochila,zaino,Rucksack,рюкзак,заплечнік,sırt çantası,ransel,backpack,背包,リュック,배낭,ba lô,กระเป๋าเป้,حقيبة ظهر,کوله‌پشتی,بستہ,begi la mgongoni,ব্যাকপ্যাক,बस्ता,?,?,?,వీపు సంచి
+alphabet,алфавит,alfabeto,alphabet,alfabeto,alfabeto,Alphabet,абетка,азбука,alfabe,abjad,alpabeto,字母表,アルファベット,알파벳,bảng chữ cái,ตัวอักษร,أبجد,الفبا,حروف تہجی,alfabeti,বর্ণমালা,वर्णमाला,मुळाक्षरे,ਵਰਣਮਾਲਾ,நெடுங்கணக்கு,అక్షరమాల
+backpack,рюкзак,mochila,sac à dos,mochila,zaino,Rucksack,рюкзак,заплечнік,sırt çantası,ransel,backpack,背包,リュック,배낭,ba lô,กระเป๋าเป้,حقيبة ظهر,کوله‌پشتی,بستہ,begi la mgongoni,ব্যাকপ্যাক,बस्ता,बॅकपॅक,ਬੈਕਪੈਕ,முதுகுப்பை,వీపు సంచి
 bell,колокол,campana,cloche,sino,campana,Glocke,дзвін,звон,çan,lonceng,kampana,钟,鐘,종,chuông,ระฆัง,جرس,ناقوس,گھنٹا,kengele,বেল,घंटा,घंटा,ਘੰਟਾ,மணி,గంట
-book,книжка,libro,livre,livro,libro,Buch,книга,кніга,kitap,buku,libro,书,書籍,책,sách,หนังสือ,كتاب,کتاب,کتاب,kitabu,পুস্তক,किताब,पुस्तक,ਪੁਸਤਕ,புத்தகம்,?
-book cover,обложка,?,couverture,capa,copertina,?,обкладинка,вокладка,?,?,?,封面,表紙,표지,bìa sách,ปกหนังสือ,?,?,?,?,?,?,?,?,?,?
-bookmark,закладка,marcapáginas,marque-page,marcador de página,segnalibro,Lesezeichen,закладка,закладка,ayraç,pembatas buku,bookmark,书签,しおり,책갈피,thẻ đánh dấu sách,ที่คั่นหนังสือ,-,?,بک مارک,alamisho,বুকমার্ক,बुकमार्क,बुकमार्क,ਬੁੱੱਕਮਾਰਕ,புக்மார்க்,బుక్‌మార్క్
-chalk,мел,tiza,craie,giz,gesso,Kreide,крейда,мел,tebeşir,kapur,tisa,白垩,チョーク,분필,phấn,ชอล์ก,طباشير,گچ,چاک,chaki,চক,खड़िया,खडू,ਚਾਕ,?,సుద్ద
-class,?,clase,classe,aula,classe,Klasse,клас,?,sınıf,kelas,?,年级,クラス,계급,giai cấp,?,فصل,کلاس,مدار,?,শ্রেণী,कक्षा,इयत्ता,ਕਲਾਸ,வகுப்பு,?
-classroom,класс,aula,salle de classe,sala de aula,aula,Klassenzimmer,клас,клас,sınıf,?,silid-aralan,教室,教室,교실,lớp học,ห้องเรียน,صف,?,?,darasa,?,?,?,?,?,?
+book,книжка,libro,livre,livro,libro,Buch,книга,кніга,kitap,buku,libro,书,書籍,책,sách,หนังสือ,كتاب,کتاب,کتاب,kitabu,পুস্তক,किताब,पुस्तक,ਪੁਸਤਕ,புத்தகம்,పుస్తకం
+book cover,обложка,forro,couverture,capa,copertina,Buchumschlag,обкладинка,вокладка,kapak,sampul buku,pabalat,封面,表紙,표지,bìa sách,ปกหนังสือ,غلاف الكتاب,جلد,جلد,jalada,মলাট,कवर,कव्हर,ਜਿਲਦ,புத்தக அட்டை,అట్ట
+bookmark,закладка,marcapáginas,marque-page,marcador de página,segnalibro,Lesezeichen,закладка,закладка,ayraç,pembatas buku,bookmark,书签,しおり,책갈피,thẻ đánh dấu sách,ที่คั่นหนังสือ,-,نشانک,بک مارک,alamisho,বুকমার্ক,बुकमार्क,बुकमार्क,ਬੁੱੱਕਮਾਰਕ,புக்மார்க்,బుక్‌మార్క్
+chalk,мел,tiza,craie,giz,gesso,Kreide,крейда,мел,tebeşir,kapur,tisa,白垩,チョーク,분필,phấn,ชอล์ก,طباشير,گچ,چاک,chaki,চক,खड़िया,खडू,ਚਾਕ,சுண்ணக்கட்டி,సుద్ద
+check mark,галочка,visto,coche,visto,spunta,Häkchen,галочка,галачка,onay işareti,tanda centang,tsek,对勾,チェックマーク,체크,dấu tích,เครื่องหมายถูก,علامة صح,?,ٹک,?,টিক চিহ্ন,सही का निशान,?,?,சரி குறி,టిక్ మార్క్
+class,?,clase,classe,aula,classe,Klasse,клас,клас,sınıf,kelas,klase,年级,クラス,계급,giai cấp,ชั้นเรียน,فصل,کلاس,مدار,darasa,শ্রেণী,कक्षा,इयत्ता,ਕਲਾਸ,வகுப்பு,తరగతి
+classroom,класс,aula,salle de classe,sala de aula,aula,Klassenzimmer,клас,клас,sınıf,kelas,silid-aralan,教室,教室,교실,lớp học,ห้องเรียน,صف,کلاس,جماعت,darasa,শ্রেণিকক্ষ,कक्षा,वर्ग,ਜਮਾਤ,வகுப்பறை,తరగతి
 contest,конкурс,concurso,concours,concurso,concorso,Wettbewerb,конкурс,конкурс,yarışma,lomba,paligsahan,竞赛,コンテスト,대회,cuộc thi,การประกวด,مسابقة,مسابقه,مقابلہ,shindano,প্রতিযোগিতা,प्रतियोगिता,स्पर्धा,ਮੁਕਾਬਲਾ,போட்டி,పోటీ
-corridor,коридор,pasillo,couloir,corredor,corridoio,Gang,коридор,калідор,koridor,lorong,pasilyo,走廊,廊下,복도,hành lang,ทางเดิน,ممر,راهرو,راہداری,korido,করিডোর,गलियारा,?,ਗਲਿਆਰਾ,?,?
-crayon,мелок,crayón,?,pastel,gessetto,Wachsmalstift,пастель,пастэль,tebeşir,krayon,krayola,蜡笔,クレヨン,크레용,bút sáp,สีเทียน,-,مدادشمعی,کرے آن,penseli laini,ক্রেয়ন,क्रेयॉन,क्रेयॉन,?,கிரேயன்,క్రేయాన్
-crib,?,cuna,berceau,berço,lettino,?,?,?,?,?,?,?,?,?,nôi,?,?,?,?,?,?,?,?,?,?,?
-desk,?,escritorio,bureau,escrivaninha,scrivania,Schreibtisch,?,?,?,?,?,书桌,机,책상,?,?,مكتب,?,ڈیسک,dawati,ডেস্ক,डेस्क,?,ਡੈਸਕ,?,?
-diary,дневник,diario,journal intime,diário,diario,Tagebuch,щоденник,дзённік,günlük,buku harian,talaarawan,日记,日記,일기,nhật ký,ไดอารี่,?,دفتر خاطرات,?,shajara,?,डायरी,डायरी,ਡਾਇਰੀ,?,?
+corridor,коридор,pasillo,couloir,corredor,corridoio,Gang,коридор,калідор,koridor,lorong,pasilyo,走廊,廊下,복도,hành lang,ทางเดิน,ممر,راهرو,راہداری,korido,করিডোর,गलियारा,?,ਗਲਿਆਰਾ,தாழ்வாரம்,కారిడార్
+crayon,мелок,crayón,crayon de cire,pastel,gessetto,Wachsmalstift,пастель,пастэль,tebeşir,krayon,krayola,蜡笔,クレヨン,크레용,bút sáp,สีเทียน,-,مدادشمعی,کرے آن,penseli laini,ক্রেয়ন,क्रेयॉन,क्रेयॉन,ਕ੍ਰੇਯੋਨ,கிரேயன்,క్రేయాన్
+crib,кроватка,cuna,berceau,berço,lettino,Spickzettel,ліжечко,?,kopya,contekan,kuna,婴儿床,ベビーベッド,아기침대,nôi,เตียงเด็ก,مهد,?,جھولا,kitanda cha mtoto,?,पालना,पाळणा,ਪੰਘੂੜਾ,தொட்டில்,ఊయల
+desk,?,escritorio,bureau,escrivaninha,scrivania,Schreibtisch,парта,стол,sıra,meja,mesa,书桌,机,책상,bàn,โต๊ะเรียน,مكتب,میز,ڈیسک,dawati,ডেস্ক,डेस्क,डेस्क,ਡੈਸਕ,மேசை,డెస్క్
+diary,дневник,diario,journal intime,diário,diario,Tagebuch,щоденник,дзённік,günlük,buku harian,talaarawan,日记,日記,일기,nhật ký,ไดอารี่,يوميات,دفتر خاطرات,ڈائری,shajara,ডায়েরি,डायरी,डायरी,ਡਾਇਰੀ,நாட்குறிப்பு,డైరీ
 dictionary,словарь,diccionario,dictionnaire,dicionário,dizionario,Wörterbuch,словник,слоўнік,sözlük,kamus,diksiyonaryo,词典,辞書,사전,từ điển,พจนานุกรม,معجم,لغت‌نامه,لغت,kamusi,অভিধান,शब्दकोश,शब्दकोश,ਸ਼ਬਦਕੋਸ਼,அகராதி,పదకోశము
-eraser,ластик,goma de borrar,gomme,borracha,gomma,Radiergummi,гумка,гумка,silgi,penghapus,pambura,橡皮,消しゴム,지우개,cục tẩy,ยางลบ,مساحة,پاک‌کن,ربڑ,kifutio,রাবার,?,खोडरबर,ਰਬੜ,அழிப்பான்,రబ్బర్
-globe,глобус,globo terráqueo,globe,globo,mappamondo,Globus,глобус,глобус,küre,?,globo,地球仪,地球儀,지구의,quả địa cầu,ลูกโลก,?,?,?,?,?,ग्लोब,?,ਗਲੋਬ,?,గోళము
-glue,клей,pegamento,colle,cola,colla,Kleber,клей,клей,yapıştırıcı,lem,pandikit,胶水,のり,풀,keo,กาว,غراء,چسب,گوند,gundi,আঠা,गोंद,?,ਗੂੰਦ,பசை,జిగురు
-grade,отметка,nota,note,nota,voto,Note,відзначення,адзнака,?,?,?,?,?,?,?,เกรด,?,?,?,?,?,?,?,?,?,?
-homework,домашнее задание,?,devoirs,tarefa,?,Hausaufgaben,?,?,ödev,?,?,作业,宿題,숙제,?,การบ้าน,?,مشق,?,?,গৃহকার্য,गृहकार्य,गृहपाठ,?,வீட்டுப்பாடம்,ఇంటిపని
-kindergarten,детсад,parvulario,maternelle,-,asilo,Kindergarten,дитсадок,дзетсад,anaokulu,taman kanak-kanak,kindergarten,幼儿园,幼稚園,유치원,mẫu giáo,โรงเรียนอนุบาล,روضة,کودکستان,نرسری,?,নার্সারি,?,बालवाडी,ਨਰਸਰੀ,நர்சரி,బాలబడి
-lesson,урок,clase,leçon,aula,lezione,Schulstunde,урок,урок,ders,pelajaran,aralin,课业,課,수업,bài học,บทเรียน,درس,درس,سبق,funzo,?,पाठ,?,?,பாடம்,పాఠము
-lunchbox,?,?,?,marmita,?,?,?,?,?,?,baunan,?,お弁当箱,?,?,?,?,?,?,?,?,?,?,?,?,?
-notebook,тетрадь,cuaderno,cahier,caderno,quaderno,Heft,зошит,сшытак,defter,buku tulis,kuwaderno,笔记本,ノート,공책,vở,สมุด,دفتر,دفتر,کاپی,daftari,খাতা,कॉपी,वही,ਕਾਪੀ,நோட்டு,?
-pen,ручка,bolígrafo,stylo,caneta,penna,Kugelschreiber,ручка,ручка,kalem,pulpen,pluma,笔,ペン,펜,bút,ปากกา,قلم,خودکار,قلم,kalamu,কলম,पेन,लेखणी,ਪੈਨ,பேனா,?
-pencil,карандаш,lápiz,crayon,lápis,matita,Bleistift,олівець,аловак,kurşun kalem,pensil,lapis,铅笔,鉛筆,연필,bút chì,ดินสอ,قلم,مداد,پنسل,penseli,পেনসিল,पेंसिल,पेन्सिल,ਪੈਨਸਿਲ,பென்சில்,?
-pencil case,пенал,estuche,trousse,estojo,astuccio,Federmäppchen,пенал,пенал,kalemlik,kotak pensil,pencil case,文具盒,筆箱,필통,hộp bút,กล่องดินสอ,مقلمة,جامدادی,پنسل باکس,kasha la kalamu,পেনসিল বক্স,पेंसिल बॉक्स,?,ਪੈਨਸਿਲ ਬਾਕਸ,பென்சில் பெட்டி,పెన్సిల్ బాక్స్
-pointer,указка,puntero,baguette,ponteiro,bacchetta,Zeigestock,указка,указка,işaret çubuğu,penunjuk,pointer,?,?,지시봉,thước chỉ,?,?,?,?,?,?,?,?,?,?,?
-poster,плакат,cartel,affiche,cartaz,manifesto,Plakat,плакат,плакат,afiş,poster,poster,海报,ポスター,포스터,áp phích,โปสเตอร์,?,پوستر,اشتہار,?,?,?,?,?,?,?
-preschool,?,?,?,?,?,Vorschule,?,?,?,prasekolah,?,学前班,プレスクール,?,?,?,?,?,?,?,?,?,?,?,?,?
-reading,чтение,lectura,lecture,leitura,lettura,Lesen,читання,чытанне,okuma,membaca,pagbabasa,阅读,?,독서,đọc sách,การอ่าน,قراءة,خواندن,?,kusoma,পড়া,पढ़ना,वाचन,ਪੜ੍ਹਨਾ,வாசிப்பு,చదవడం
-recess,перемена,recreo,récréation,recreio,ricreazione,Pause,перерва,перапынак,teneffüs,istirahat,recess,?,?,쉬는 시간,giờ ra chơi,?,?,?,?,?,?,?,?,?,?,?
-ruler,линейка,regla,règle,régua,righello,Lineal,лінійка,лінейка,cetvel,penggaris,ruler,尺子,定規,자,thước kẻ,ไม้บรรทัด,مسطرة,خط‌کش,اسکیل,rula,স্কেল,स्केल,फूटपट्टी,ਸਕੇਲ,அளவுகோல்,?
+elementary school,начальная школа,escuela primaria,école primaire,escola primária,scuola elementare,Grundschule,початкова школа,пачатковая школа,ilkokul,sekolah dasar,elementarya,小学,小学校,초등학교,trường tiểu học,โรงเรียนประถม,مدرسة ابتدائية,دبستان,پرائمری اسکول,shule ya msingi,প্রাথমিক বিদ্যালয়,प्राथमिक विद्यालय,प्राथमिक शाळा,ਪ੍ਰਾਇਮਰੀ ਸਕੂਲ,தொடக்கப் பள்ளி,ప్రాథమిక పాఠశాల
+eraser,ластик,goma de borrar,gomme,borracha,gomma,Radiergummi,гумка,гумка,silgi,penghapus,pambura,橡皮,消しゴム,지우개,cục tẩy,ยางลบ,مساحة,پاک‌کن,ربڑ,kifutio,রাবার,रबड़,खोडरबर,ਰਬੜ,அழிப்பான்,రబ్బర్
+globe,глобус,globo terráqueo,globe,globo,mappamondo,Globus,глобус,глобус,küre,bola dunia,globo,地球仪,地球儀,지구의,quả địa cầu,ลูกโลก,كرة أرضية,گلوب,گلوب,globu,গ্লোব,ग्लोब,ग्लोब,ਗਲੋਬ,உலக உருண்டை,గోళము
+glue,клей,pegamento,colle,cola,colla,Kleber,клей,клей,yapıştırıcı,lem,pandikit,胶水,のり,풀,keo,กาว,غراء,چسب,گوند,gundi,আঠা,गोंद,डिंक,ਗੂੰਦ,பசை,జిగురు
+grade,отметка,nota,note,nota,voto,Note,відзначення,адзнака,not,nilai,grado,分数,成績,점수,điểm,เกรด,درجة,نمره,نمبر,alama,নম্বর,अंक,गुण,ਅੰਕ,மதிப்பெண்,మార్కులు
+homework,домашнее задание,tarea,devoirs,tarefa,compiti,Hausaufgaben,домашнє завдання,хатняе заданне,ödev,pekerjaan rumah,takdang-aralin,作业,宿題,숙제,bài tập về nhà,การบ้าน,واجب منزلي,مشق,ہوم ورک,kazi ya nyumbani,গৃহকার্য,गृहकार्य,गृहपाठ,ਘਰ ਦਾ ਕੰਮ,வீட்டுப்பாடம்,ఇంటిపని
+kindergarten,детсад,parvulario,maternelle,-,asilo,Kindergarten,дитсадок,дзетсад,anaokulu,taman kanak-kanak,kindergarten,幼儿园,幼稚園,유치원,mẫu giáo,โรงเรียนอนุบาล,روضة,کودکستان,نرسری,chekechea,নার্সারি,बालवाड़ी,बालवाडी,ਨਰਸਰੀ,நர்சரி,బాలబడి
+lesson,урок,clase,leçon,aula,lezione,Schulstunde,урок,урок,ders,pelajaran,aralin,课业,課,수업,bài học,บทเรียน,درس,درس,سبق,funzo,পাঠ,पाठ,धडा,ਸਬਕ,பாடம்,పాఠము
+lunchbox,?,fiambrera,boîte à lunch,marmita,portamerenda,Brotdose,ланчбокс,ланчбокс,beslenme çantası,kotak bekal,baunan,饭盒,お弁当箱,도시락,hộp cơm,กล่องข้าว,علبة غداء,جعبه ناهار,ٹفن,?,টিফিন বক্স,टिफ़िन,डबा,ਟਿਫ਼ਿਨ,டிபன் பாக்ஸ்,లంచ్ బాక్స్
+notebook,тетрадь,cuaderno,cahier,caderno,quaderno,Heft,зошит,сшытак,defter,buku tulis,kuwaderno,笔记本,ノート,공책,vở,สมุด,دفتر,دفتر,کاپی,daftari,খাতা,कॉपी,वही,ਕਾਪੀ,நோட்டு,నోట్ బుక్
+pen,ручка,bolígrafo,stylo,caneta,penna,Kugelschreiber,ручка,ручка,kalem,pulpen,pluma,笔,ペン,펜,bút,ปากกา,قلم,خودکار,قلم,kalamu,কলম,पेन,लेखणी,ਪੈਨ,பேனா,పెన్ను
+pencil,карандаш,lápiz,crayon,lápis,matita,Bleistift,олівець,аловак,kurşun kalem,pensil,lapis,铅笔,鉛筆,연필,bút chì,ดินสอ,قلم,مداد,پنسل,penseli,পেনসিল,पेंसिल,पेन्सिल,ਪੈਨਸਿਲ,பென்சில்,పెన్సిల్
+pencil case,пенал,estuche,trousse,estojo,astuccio,Federmäppchen,пенал,пенал,kalemlik,kotak pensil,pencil case,文具盒,筆箱,필통,hộp bút,กล่องดินสอ,مقلمة,جامدادی,پنسل باکس,kasha la kalamu,পেনসিল বক্স,पेंसिल बॉक्स,कंपासपेटी,ਪੈਨਸਿਲ ਬਾਕਸ,பென்சில் பெட்டி,పెన్సిల్ బాక్స్
+pointer,указка,puntero,baguette,ponteiro,bacchetta,Zeigestock,указка,указка,işaret çubuğu,penunjuk,pointer,教鞭,指示棒,지시봉,thước chỉ,ไม้ชี้,مؤشر,?,?,?,?,?,?,?,?,?
+poster,плакат,cartel,affiche,cartaz,manifesto,Plakat,плакат,плакат,afiş,poster,poster,海报,ポスター,포스터,áp phích,โปสเตอร์,ملصق,پوستر,اشتہار,bango,পোস্টার,पोस्टर,पोस्टर,ਪੋਸਟਰ,சுவரொட்டி,పోస్టర్
+preschool,детский сад,preescolar,maternelle,pré-escola,scuola materna,Vorschule,дитячий садок,дзіцячы сад,anaokulu,prasekolah,preschool,学前班,プレスクール,유치원,mẫu giáo,อนุบาล,روضة,پیش‌دبستانی,?,chekechea,?,प्री-स्कूल,बालवाडी,ਪ੍ਰੀ ਸਕੂਲ,மழலையர் பள்ளி,ప్రీస్కూల్
+reading,чтение,lectura,lecture,leitura,lettura,Lesen,читання,чытанне,okuma,membaca,pagbabasa,阅读,読み,독서,đọc sách,การอ่าน,قراءة,خواندن,مطالعہ,kusoma,পড়া,पढ़ना,वाचन,ਪੜ੍ਹਨਾ,வாசிப்பு,చదవడం
+recess,перемена,recreo,récréation,recreio,ricreazione,Pause,перерва,перапынак,teneffüs,istirahat,recess,课间休息,休み時間,쉬는 시간,giờ ra chơi,เวลาพัก,استراحة,زنگ تفریح,وقفہ,mapumziko,টিফিন,मध्यांतर,मधली सुट्टी,ਅੱਧੀ ਛੁੱਟੀ,இடைவேளை,విరామం
+ruler,линейка,regla,règle,régua,righello,Lineal,лінійка,лінейка,cetvel,penggaris,ruler,尺子,定規,자,thước kẻ,ไม้บรรทัด,مسطرة,خط‌کش,اسکیل,rula,স্কেল,स्केल,फूटपट्टी,ਸਕੇਲ,அளவுகோல்,స్కేలు
 school,школа,escuela,école,escola,scuola,Schule,школа,школа,okul,sekolah,paaralan,学校,学校,학교,trường,โรงเรียน,مدرسة,مدرسه,اسکول,shule,বিদ্যালয়,स्कूल,शाळा,ਸਕੂਲ,பள்ளி,బడి
-school break,каникулы,vacaciones escolares,vacances scolaires,férias escolares,vacanze,Ferien,канікули,канікулы,?,liburan sekolah,bakasyon,假期,長期休暇,방학,kỳ nghỉ,ปิดเทอม,عطلة مدرسية,تعطیلات مدرسه,?,?,ছুটি,छुट्टियाँ,?,ਛੁੱਟੀਆਂ,விடுமுறை,సెలవులు
+school break,каникулы,vacaciones escolares,vacances scolaires,férias escolares,vacanze,Ferien,канікули,канікулы,tatil,liburan sekolah,bakasyon,假期,長期休暇,방학,kỳ nghỉ,ปิดเทอม,عطلة مدرسية,تعطیلات مدرسه,چھٹیاں,likizo,ছুটি,छुट्टियाँ,सुट्टी,ਛੁੱਟੀਆਂ,விடுமுறை,సెలవులు
+school bus,школьный автобус,autobús escolar,bus scolaire,ônibus escolar,scuolabus,Schulbus,шкільний автобус,школьны аўтобус,okul servisi,bus sekolah,school bus,校车,スクールバス,통학버스,xe buýt trường học,รถโรงเรียน,حافلة مدرسية,سرویس مدرسه,اسکول بس,basi la shule,স্কুলবাস,स्कूल बस,स्कूल बस,ਸਕੂਲ ਬੱਸ,பள்ளிப் பேருந்து,స్కూల్ బస్సు
 school desk,парта,pupitre,pupitre,carteira escolar,banco,Schulbank,парта,парта,sıra,meja sekolah,desk,课桌,机,책상,bàn học,โต๊ะนักเรียน,مقعد دراسي,میز مدرسه,ڈیسک,dawati,বেঞ্চ,डेस्क,बाक,ਡੈਸਕ,?,డెస్క్
-schoolbag,?,?,?,sacola,?,Schulranzen,?,?,?,?,?,书包,スクールバッグ,?,?,?,?,?,?,?,স্কুলব্যাগ,?,दप्तर,ਬਸਤਾ,புத்தகப்பை,?
-schoolchild,школьник,escolar,écolier,aluno,scolaro,Schüler,школяр,школьнік,?,anak sekolah,mag-aaral,学生,男子生徒,학생,học sinh,นักเรียน,تلميذ,دانش‌آموز,طالب علم,mwanafunzi,?,स्कूली बच्चा,?,ਸਕੂਲੀ ਬੱਚਾ,பள்ளி மாணவன்,?
-schoolgirl,ученица,colegiala,élève,?,scolara,Schülerin,?,вучаніца,?,?,?,女生,?,여학생,?,?,?,?,?,?,?,?,?,?,?,?
-sharpener,точилка,sacapuntas,taille-crayon,apontador,temperamatite,Anspitzer,стругачка,тачылка,kalemtıraş,rautan,pantasa,卷笔刀,鉛筆削り,연필깎이,gọt bút chì,กบเหลาดินสอ,مبراة,تراش,شارپنر,kichongeo,শার্পনার,शार्पनर,?,ਸ਼ਾਰਪਨਰ,பென்சில் சீவி,షార్పనర్
-stapler,степлер,grapadora,agrafeuse,grampeador,spillatrice,Tacker,степлер,?,zımba,stapler,stapler,订书机,ホッチキス,스테이플러,dập ghim,?,?,منگنه,?,?,?,?,?,?,?,?
+school principal,директор школы,director,directeur d'école,diretor,preside,Schulleiter,директор школи,дырэктар школы,okul müdürü,kepala sekolah,punong-guro,校长,校長,교장,hiệu trưởng,ผู้อำนวยการโรงเรียน,مدير المدرسة,مدیر مدرسه,پرنسپل,mwalimu mkuu,প্রধান শিক্ষক,प्रधानाचार्य,मुख्याध्यापक,ਪ੍ਰਿੰਸੀਪਲ,தலைமையாசிரியர்,ప్రధానోపాధ్యాయుడు
+school year,учебный год,curso escolar,année scolaire,ano letivo,anno scolastico,Schuljahr,навчальний рік,навучальны год,eğitim yılı,tahun ajaran,taong panuruan,学年,学年,학년,năm học,ปีการศึกษา,عام دراسي,سال تحصیلی,تعلیمی سال,mwaka wa shule,শিক্ষাবর্ষ,शैक्षणिक वर्ष,शैक्षणिक वर्ष,ਸਕੂਲੀ ਸਾਲ,கல்வியாண்டு,విద్యా సంవత్సరం
+schoolbag,?,mochila,cartable,sacola,cartella,Schulranzen,ранець,ранец,okul çantası,tas sekolah,?,书包,スクールバッグ,책가방,cặp sách,กระเป๋านักเรียน,حقيبة مدرسية,کیف مدرسه,بستہ,begi la shule,স্কুলব্যাগ,बस्ता,दप्तर,ਬਸਤਾ,புத்தகப்பை,స్కూల్ బ్యాగ్
+schoolchild,школьник,escolar,écolier,aluno,scolaro,Schüler,школяр,школьнік,öğrenci,anak sekolah,mag-aaral,学生,男子生徒,학생,học sinh,นักเรียน,تلميذ,دانش‌آموز,طالب علم,mwanafunzi,স্কুলছাত্র,स्कूली बच्चा,विद्यार्थी,ਸਕੂਲੀ ਬੱਚਾ,பள்ளி மாணவன்,విద్యార్థి
+schoolgirl,ученица,colegiala,élève,aluna,scolara,Schülerin,школярка,вучаніца,kız öğrenci,siswi,estudyante,女生,女子生徒,여학생,nữ sinh,นักเรียนหญิง,تلميذة,دانش‌آموز,طالبہ,mwanafunzi,স্কুলছাত্রী,छात्रा,विद्यार्थिनी,ਵਿਦਿਆਰਥਣ,மாணவி,విద్యార్థిని
+schoolyard,школьный двор,patio,cour de récréation,pátio da escola,cortile della scuola,Schulhof,шкільне подвір'я,школьны двор,okul bahçesi,halaman sekolah,?,操场,校庭,운동장,sân trường,สนามโรงเรียน,ساحة المدرسة,حیاط مدرسه,?,?,স্কুলের মাঠ,स्कूल का आँगन,?,ਸਕੂਲ ਦਾ ਵਿਹੜਾ,பள்ளி முற்றம்,?
+sharpener,точилка,sacapuntas,taille-crayon,apontador,temperamatite,Anspitzer,стругачка,тачылка,kalemtıraş,rautan,pantasa,卷笔刀,鉛筆削り,연필깎이,gọt bút chì,กบเหลาดินสอ,مبراة,تراش,شارپنر,kichongeo,শার্পনার,शार्पनर,शार्पनर,ਸ਼ਾਰਪਨਰ,பென்சில் சீவி,షార్పనర్
+stapler,степлер,grapadora,agrafeuse,grampeador,spillatrice,Tacker,степлер,степлер,zımba,stapler,stapler,订书机,ホッチキス,스테이플러,dập ghim,ที่เย็บกระดาษ,دباسة,منگنه,سٹیپلر,stapla,স্টেপলার,स्टेपलर,स्टेपलर,ਸਟੈਪਲਰ,ஸ்டேப்ளர்,స్టెప్లర్
 teacher,учитель,maestro,professeur,professor,insegnante,Lehrer,учитель,выкладчык,öğretmen,guru,guro,教师,教師,교사,giáo viên,ครู,مدرس,معلم,استاد,mwalimu,অধ্যাপক,अध्यापक,शिक्षक,ਸਿੱਖਿਅਕ,ஆசிரியர்,ఉపాధ్యాయుడు
-top mark,пятёрка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-top student,отличник,alumno ejemplar,premier de la classe,aluno exemplar,primo della classe,Musterschüler,відмінник,выдатнік,çalışkan öğrenci,juara kelas,honor student,优等生,優等生,우등생,học sinh giỏi,นักเรียนดีเด่น,?,?,?,mwanafunzi bora,মেধাবী ছাত্র,टॉपर,हुशार विद्यार्थी,?,சிறந்த மாணவன்,?
-vacation,отпуск,vacaciones,vacances,férias,ferie,Urlaub,відпустка,адпачынак,tatil,cuti,leave,休假,休暇,휴가,nghỉ phép,?,إجازة,تعطیل,چھٹی,likizo,ছুটি,छुट्टी,?,ਛੁੱਟੀ,விடுப்பு,సెలవు
+top mark,пятёрка,sobresaliente,?,nota dez,dieci,Eins,п'ятірка,пяцёрка,tam not,nilai sempurna,?,满分,満点,만점,điểm mười,เกรดเอ,علامة كاملة,?,?,?,?,?,?,?,?,?
+top student,отличник,alumno ejemplar,premier de la classe,aluno exemplar,primo della classe,Musterschüler,відмінник,выдатнік,çalışkan öğrenci,juara kelas,honor student,优等生,優等生,우등생,học sinh giỏi,นักเรียนดีเด่น,متفوق,?,?,mwanafunzi bora,মেধাবী ছাত্র,टॉपर,हुशार विद्यार्थी,?,சிறந்த மாணவன்,?
+vacation,отпуск,vacaciones,vacances,férias,ferie,Urlaub,відпустка,адпачынак,tatil,cuti,leave,休假,休暇,휴가,nghỉ phép,การลาพักร้อน,إجازة,تعطیل,چھٹی,likizo,ছুটি,छुट्टी,सुट्टी,ਛੁੱਟੀ,விடுப்பு,సెలవు

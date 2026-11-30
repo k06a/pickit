@@ -1,57 +1,66 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-acceleration,ускорение,aceleración,accélération,aceleração,accelerazione,Beschleunigung,прискорення,паскарэнне,ivme,percepatan,?,加速度,加速度,?,gia tốc,ความเร่ง,تسارع,شتاب,اسراع,mchapuko,ত্বরণ,त्वरण,त्वरण,ਪ੍ਰਵੇਗ,முடுக்கம்,త్వరణం
-acid,кислота,ácido,acide,ácido,acido,Säure,кислота,кіслата,asit,asam,?,酸,酸,산,axit,กรด,حامض,اسید,تیزاب,?,?,अम्ल,?,?,அமிலம்,ఆమ్లము
+acceleration,ускорение,aceleración,accélération,aceleração,accelerazione,Beschleunigung,прискорення,паскарэнне,ivme,percepatan,akselerasyon,加速度,加速度,가속도,gia tốc,ความเร่ง,تسارع,شتاب,اسراع,mchapuko,ত্বরণ,त्वरण,त्वरण,ਪ੍ਰਵੇਗ,முடுக்கம்,త్వరణం
+acid,кислота,ácido,acide,ácido,acido,Säure,кислота,кіслата,asit,asam,asido,酸,酸,산,axit,กรด,حامض,اسید,تیزاب,asidi,অ্যাসিড,अम्ल,आम्ल,ਤੇਜ਼ਾਬ,அமிலம்,ఆమ్లము
 amber,янтарь,ámbar,ambre,âmbar,ambra,Bernstein,бурштин,бурштын,kehribar,ambar,amber,琥珀,琥珀,호박,hổ phách,อำพัน,كهرمان,کهربا,کہربا,kaharabu,তৃণমণি,तृणमणि,तृणमणी,?,அம்பர்,అంబర్
 astronomy,астрономия,astronomía,astronomie,astronomia,astronomia,Astronomie,астрономія,астраномія,astronomi,astronomi,astronomiya,天文学,天文学,천문학,thiên văn học,ดาราศาสตร์,علم الفلك,ستاره‌شناسی,فلکیات,falaki,জ্যোতির্বিজ্ঞান,खगोलशास्त्र,खगोलशास्त्र,ਖਗੋਲ ਵਿਗਿਆਨ,வானியல்,ఖగోళశాస్త్రం
 atom,атом,átomo,atome,átomo,atomo,Atom,атом,атам,atom,atom,atomo,原子,原子,원자,nguyên tử,อะตอม,ذرة,اتم,ایٹم,atomi,পরমাণু,परमाणु,अणू,ਪਰਮਾਣੂ,அணு,పరమాణువు
 bacterium,бактерия,bacteria,bactérie,bactéria,batterio,Bakterie,бактерія,бактэрыя,bakteri,bakteri,bakterya,细菌,細菌,세균,vi khuẩn,แบคทีเรีย,بكتيريا,باکتری,بیکٹیریا,bakteria,ব্যাকটেরিয়া,बैक्टीरिया,जीवाणू,ਬੈਕਟੀਰੀਆ,பாக்டீரியா,బ్యాక్టీరియా
-calcium,кальций,calcio,calcium,cálcio,calcio,Kalzium,кальцій,кальцый,kalsiyum,kalsium,?,钙,カルシウム,칼슘,canxi,แคลเซียม,كالسيوم,کلسیم,کیلشیم,kalsiamu,ক্যালসিয়াম,कैल्शियम,कॅल्शियम,ਕੈਲਸ਼ੀਅਮ,கால்சியம்,కాల్షియం
-candlelight,?,?,chandelle,?,?,Kerzenlicht,?,?,?,?,?,烛光,キャンドルライト,촛불,?,?,?,?,?,?,?,?,?,?,?,?
-cleanser,очиститель,?,?,?,detergente,?,?,ачышчальнік,?,?,?,清洁剂,洗剤,?,?,?,?,?,?,?,?,?,?,?,?,?
-clone,клон,clon,clone,clone,clone,Klon,клон,клон,klon,klon,clone,克隆人,クローン,클론,?,โคลน,مستنسخ,کلون,کلون,kloni,ক্লোন,क्लोन,क्लोन,ਕਲੋਨ,குளோன்,క్లోన్
-combustion,горение,combustión,combustion,combustão,combustione,Verbrennung,горіння,гарэнне,yanma,pembakaran,pagkasunog,燃烧,燃焼,연소,sự cháy,การเผาไหม้,احتراق,احتراق,احتراق,?,দহন,दहन,ज्वलन,?,எரிதல்,దహనం
+calcium,кальций,calcio,calcium,cálcio,calcio,Kalzium,кальцій,кальцый,kalsiyum,kalsium,kalsiyo,钙,カルシウム,칼슘,canxi,แคลเซียม,كالسيوم,کلسیم,کیلشیم,kalsiamu,ক্যালসিয়াম,कैल्शियम,कॅल्शियम,ਕੈਲਸ਼ੀਅਮ,கால்சியம்,కాల్షియం
+candlelight,свет свечи,luz de vela,chandelle,luz de velas,luce di candela,Kerzenlicht,світло свічки,?,mum ışığı,cahaya lilin,?,烛光,キャンドルライト,촛불,ánh nến,แสงเทียน,ضوء الشموع,?,?,mwanga wa mshumaa,মোমবাতির আলো,मोमबत्ती की रोशनी,?,ਮੋਮਬੱਤੀ ਦੀ ਰੌਸ਼ਨੀ,?,?
+chemical substance,химическое вещество,sustancia química,substance chimique,substância química,sostanza chimica,Chemikalie,хімічна речовина,хімічнае рэчыва,kimyasal madde,zat kimia,kemikal,化学物质,化学物質,화학물질,chất hóa học,สารเคมี,مادة كيميائية,ماده شیمیایی,کیمیائی مادہ,kemikali,রাসায়নিক পদার্থ,रासायनिक पदार्थ,रसायन,ਰਸਾਇਣਕ ਪਦਾਰਥ,வேதிப்பொருள்,రసాయన పదార్థం
+cleanser,очиститель,limpiador,nettoyant,limpador,detergente,Reiniger,очищувач,ачышчальнік,temizleyici,pembersih,panlinis,清洁剂,洗剤,세제,chất tẩy rửa,สารทำความสะอาด,منظف,پاک‌کننده,?,kisafishaji,ক্লিনজার,क्लीनर,?,?,?,?
+clone,клон,clon,clone,clone,clone,Klon,клон,клон,klon,klon,clone,克隆人,クローン,클론,clone,โคลน,مستنسخ,کلون,کلون,kloni,ক্লোন,क्लोन,क्लोन,ਕਲੋਨ,குளோன்,క్లోన్
+combustion,горение,combustión,combustion,combustão,combustione,Verbrennung,горіння,гарэнне,yanma,pembakaran,pagkasunog,燃烧,燃焼,연소,sự cháy,การเผาไหม้,احتراق,احتراق,احتراق,mwako,দহন,दहन,ज्वलन,ਬਲਨ,எரிதல்,దహనం
 copper,медь,cobre,cuivre,cobre,rame,Kupfer,мідь,медзь,bakır,tembaga,tanso,铜,銅,구리,đồng,ทองแดง,نحاس,مس,تانبا,shaba,তামা,ताँबा,तांबे,ਤਾਂਬਾ,செம்பு,రాగి
-crude oil,нефть,petróleo,pétrole,petróleo,petrolio,Erdöl,нафта,нафта,petrol,minyak bumi,krudo,石油,石油,석유,dầu mỏ,น้ำมันดิบ,نفط,نفت,خام تیل,mafuta ghafi,অপরিশোধিত তেল,कच्चा तेल,कच्चे तेल,ਕੱਚਾ ਤੇਲ,கச்சா எண்ணெய்,?
+crude oil,нефть,petróleo,pétrole,petróleo,petrolio,Erdöl,нафта,нафта,petrol,minyak bumi,krudo,石油,石油,석유,dầu mỏ,น้ำมันดิบ,نفط,نفت,خام تیل,mafuta ghafi,অপরিশোধিত তেল,कच्चा तेल,कच्चे तेल,ਕੱਚਾ ਤੇਲ,கச்சா எண்ணெய்,ముడి చమురు
 crystal,кристалл,cristal,cristal,cristal,cristallo,Kristall,кристал,крышталь,kristal,kristal,kristal,水晶,結晶,결정,tinh thể,ผลึก,بلورة,بلور,کرسٹل,fuwele,স্ফটিক,क्रिस्टल,स्फटिक,ਬਲੌਰ,படிகம்,స్ఫటికం
-discovery,открытие,descubrimiento,découverte,descoberta,scoperta,Entdeckung,відкриття,адкрыццё,keşif,?,?,发现,発見,발견,khám phá,การค้นพบ,اكتشاف,کشف,دریافت,ugunduzi,আবিষ্কার,खोज,शोध,?,?,?
-dishwater,?,?,?,?,broda,?,?,?,?,?,?,洗碗水,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-earwax,?,cerumen,cérumen,?,cerume,Ohrenschmalz,?,?,?,curek,tutuli,耳屎,耳垢,귀지,ráy,ขี้หู,صملاخ,?,?,?,কর্ণমল,कनमैल,मळ,?,காதுகுரும்பி,గుబిలి
-ecology,экология,ecología,écologie,ecologia,ecologia,Ökologie,екологія,экалогія,ekoloji,ekologi,ekolohiya,生态,生態学,생태학,sinh thái học,นิเวศวิทยา,علم البيئة,بوم‌شناسی,ماحولیات,ikolojia,বাস্তুবিদ্যা,पारिस्थितिकी,?,ਪਰਿਸਥਿਤੀ ਵਿਗਿਆਨ,சூழலியல்,జీవావరణ శాస్త్రం
-elasticity,упругость,elasticidad,élasticité,elasticidade,elasticità,Elastizität,?,пругкасць,esneklik,?,?,弹性,弾性,탄성,độ đàn hồi,ความยืดหยุ่น,?,?,لچک,?,?,लचक,?,?,?,?
-evaporation,испарение,evaporación,évaporation,evaporação,evaporazione,Verdunstung,випаровування,выпарэнне,buharlaşma,penguapan,pagsingaw,蒸发,蒸発,증발,?,การระเหย,تبخر,تبخیر,تبخیر,mvukizo,বাষ্পীভবন,वाष्पीकरण,बाष्पीभवन,ਵਾਸ਼ਪੀਕਰਨ,ஆவியாதல்,బాష్పీభవనం
+discovery,открытие,descubrimiento,découverte,descoberta,scoperta,Entdeckung,відкриття,адкрыццё,keşif,penemuan,tuklas,发现,発見,발견,khám phá,การค้นพบ,اكتشاف,کشف,دریافت,ugunduzi,আবিষ্কার,खोज,शोध,ਖੋਜ,கண்டுபிடிப்பு,ఆవిష్కరణ
+dishwater,?,?,eau de vaisselle,?,broda,Spülwasser,?,памыі,bulaşık suyu,air cucian piring,?,洗碗水,?,설거지물,nước rửa bát,น้ำล้างจาน,ماء الغسيل,?,?,?,?,?,?,?,?,?
+dry ice,сухой лёд,hielo seco,glace sèche,gelo seco,ghiaccio secco,Trockeneis,сухий лід,сухі лёд,kuru buz,es kering,dry ice,干冰,ドライアイス,드라이아이스,đá khô,น้ำแข็งแห้ง,ثلج جاف,یخ خشک,خشک برف,barafu kavu,ড্রাই আইস,सूखी बर्फ़,ड्राय आईस,ਸੁੱਕੀ ਬਰਫ਼,உலர் பனி,డ్రై ఐస్
+earwax,?,cerumen,cérumen,cerume,cerume,Ohrenschmalz,вушна сірка,вушная сера,kulak kiri,curek,tutuli,耳屎,耳垢,귀지,ráy,ขี้หู,صملاخ,جرم گوش,?,nta ya sikio,কর্ণমল,कनमैल,मळ,ਕੰਨ ਦੀ ਮੈਲ,காதுகுரும்பி,గుబిలి
+ecology,экология,ecología,écologie,ecologia,ecologia,Ökologie,екологія,экалогія,ekoloji,ekologi,ekolohiya,生态,生態学,생태학,sinh thái học,นิเวศวิทยา,علم البيئة,بوم‌شناسی,ماحولیات,ikolojia,বাস্তুবিদ্যা,पारिस्थितिकी,पर्यावरणशास्त्र,ਪਰਿਸਥਿਤੀ ਵਿਗਿਆਨ,சூழலியல்,జీవావరణ శాస్త్రం
+elasticity,упругость,elasticidad,élasticité,elasticidade,elasticità,Elastizität,пружність,пругкасць,esneklik,elastisitas,elastisidad,弹性,弾性,탄성,độ đàn hồi,ความยืดหยุ่น,مرونة,کشسانی,لچک,unyumbufu,স্থিতিস্থাপকতা,लचक,स्थितिस्थापकता,ਲਚਕ,மீள்தன்மை,స్థితిస్థాపకత
+electrical shock,удар током,descarga eléctrica,décharge électrique,choque elétrico,scossa elettrica,Stromschlag,удар струмом,удар токам,elektrik çarpması,sengatan listrik,?,触电,感電,감전,điện giật,ไฟดูด,صعقة كهربائية,برق‌گرفتگی,بجلی کا جھٹکا,mshtuko wa umeme,ইলেকট্রিক শক,बिजली का झटका,विजेचा झटका,ਬਿਜਲੀ ਦਾ ਝਟਕਾ,மின்சார அதிர்ச்சி,కరెంట్ షాక్
+evaporation,испарение,evaporación,évaporation,evaporação,evaporazione,Verdunstung,випаровування,выпарэнне,buharlaşma,penguapan,pagsingaw,蒸发,蒸発,증발,bay hơi,การระเหย,تبخر,تبخیر,تبخیر,mvukizo,বাষ্পীভবন,वाष्पीकरण,बाष्पीभवन,ਵਾਸ਼ਪੀਕਰਨ,ஆவியாதல்,బాష్పీభవనం
 experiment,эксперимент,experimento,expérience,experimento,esperimento,Experiment,експеримент,эксперымент,deney,percobaan,eksperimento,实验,実験,실험,thí nghiệm,การทดลอง,تجربة,آزمایش,تجربہ,jaribio,পরীক্ষা,प्रयोग,प्रयोग,ਪ੍ਰਯੋਗ,சோதனை,ప్రయోగం
 face,грань,cara,face,cara,faccia,Angesicht,обличчя,твар,yüz,muka,mukha,面,面,면,mặt,หน้า,وجه,صورت,چہرہ,uso,মুখ,चेहरा,चेहरा,ਮੂੰਹ,முகம்,ముఖము
-flask,колба,matraz,fiole,frasco,beuta,Kolben,колба,колба,?,labu,?,?,フラスコ,플라스크,bình cầu,?,قارورة,?,?,?,?,?,?,?,?,?
-freshwater,?,?,?,?,?,?,?,?,?,?,?,淡水,淡水,민물,?,?,?,?,?,?,?,?,?,?,?,?
-grease,?,grasa,graisse,?,grasso,Fett,?,?,?,?,grasa,润滑油,グリース,?,?,จาระบี,شحم,?,گریس,grisi,?,ग्रीस,?,ਗਰੀਸ,?,?
+flask,колба,matraz,fiole,frasco,beuta,Kolben,колба,колба,erlen,labu,prasko,烧瓶,フラスコ,플라스크,bình cầu,ขวดทดลอง,قارورة,بالن,فلاسک,chupa,ফ্লাস্ক,फ़्लास्क,?,ਫਲਾਸਕ,குடுவை,ఫ్లాస్క్
+freshwater,пресная вода,agua dulce,eau douce,água doce,acqua dolce,Süßwasser,прісна вода,прэсная вада,tatlı su,air tawar,tubig-tabang,淡水,淡水,민물,nước ngọt,น้ำจืด,مياه عذبة,آب شیرین,میٹھا پانی,maji matamu,মিঠা পানি,मीठा पानी,गोडे पाणी,ਮਿੱਠਾ ਪਾਣੀ,நன்னீர்,మంచినీరు
+grease,?,grasa,graisse,graxa,grasso,Fett,мастило,тлушч,yağ,lemak,grasa,润滑油,グリース,그리스,mỡ,จาระบี,شحم,گریس,گریس,grisi,গ্রিজ,ग्रीस,ग्रीस,ਗਰੀਸ,கிரீஸ்,గ్రీజు
 helium,гелий,helio,hélium,hélio,elio,Helium,гелій,гелій,helyum,helium,helyo,氦,ヘリウム,헬륨,heli,ฮีเลียม,هيليوم,هلیوم,ہیلیم,heliamu,হিলিয়াম,हीलियम,हेलियम,ਹੀਲੀਅਮ,ஹீலியம்,హీలియం
-lamplight,свет лампы,?,?,?,lume,?,?,?,?,?,?,灯光,?,등광,?,?,?,?,?,?,?,?,?,?,?,?
+lamplight,свет лампы,luz de lámpara,lumière de lampe,luz de lâmpada,lume,Lampenlicht,світло лампи,святло лямпы,lamba ışığı,cahaya lampu,?,灯光,灯火,등광,ánh đèn,แสงตะเกียง,ضوء المصباح,?,?,mwanga wa taa,?,लैंप की रोशनी,?,ਦੀਵੇ ਦੀ ਰੌਸ਼ਨੀ,?,?
 law,закон,ley,loi,lei,legge,Gesetz,закон,закон,yasa,hukum,batas,定律,法則,법칙,định luật,กฎ,قانون,قانون,قانون,sheria,আইন,नियम,नियम,ਨਿਯਮ,விதி,నియమం
-line segment,отрезок,segmento,segment,segmento,segmento,Strecke,відрізок,адрэзак,?,?,?,线段,線分,선분,đoạn thẳng,ส่วนของเส้นตรง,?,?,?,?,?,?,?,?,?,?
-maximum,максимум,máximo,maximum,máximo,massimo,Maximum,максимум,максімум,?,?,?,最大值,最大値,최댓값,giá trị lớn nhất,ค่าสูงสุด,?,?,?,?,?,?,?,?,?,?
-melting,плавление,fusión,fusion,fusão,fusione,Schmelzen,?,плаўленне,erime,?,?,熔化,融解,융해,nóng chảy,การหลอมเหลว,?,?,?,?,?,?,?,?,?,?
-minimum,минимум,mínimo,minimum,mínimo,minimo,Minimum,мінімум,мінімум,?,?,?,最小值,最小値,최솟값,giá trị nhỏ nhất,ค่าต่ำสุด,?,?,?,?,?,?,?,?,?,?
-mold,плесень,moho,moisissure,mofo,muffa,Schimmel,пліснява,цвіль,küf,kapang,amag,霉菌,カビ,곰팡이,nấm mốc,รา,عفن,کپک,پھپھوندی,ukungu,ছত্রাক,?,बुरशी,ਉੱਲੀ,பூஞ்சை,బూజు
+light source,источник света,fuente de luz,source de lumière,fonte de luz,fonte di luce,Lichtquelle,джерело світла,крыніца святла,ışık kaynağı,sumber cahaya,?,光源,光源,광원,nguồn sáng,แหล่งกำเนิดแสง,مصدر ضوء,منبع نور,روشنی کا منبع,chanzo cha mwanga,আলোর উৎস,प्रकाश स्रोत,प्रकाशस्रोत,ਰੌਸ਼ਨੀ ਦਾ ਸਰੋਤ,ஒளி மூலம்,కాంతి వనరు
+line segment,отрезок,segmento,segment,segmento,segmento,Strecke,відрізок,адрэзак,doğru parçası,ruas garis,?,线段,線分,선분,đoạn thẳng,ส่วนของเส้นตรง,قطعة مستقيمة,پاره‌خط,قطعہ,?,রেখাংশ,रेखाखंड,रेषाखंड,ਰੇਖਾਖੰਡ,கோட்டுத்துண்டு,రేఖాఖండం
+magnetic field,магнитное поле,campo magnético,champ magnétique,campo magnético,campo magnetico,Magnetfeld,магнітне поле,магнітнае поле,manyetik alan,medan magnet,magnetic field,磁场,磁場,자기장,từ trường,สนามแม่เหล็ก,مجال مغناطيسي,میدان مغناطیسی,مقناطیسی میدان,uga sumaku,চৌম্বকক্ষেত্র,चुंबकीय क्षेत्र,चुंबकीय क्षेत्र,ਚੁੰਬਕੀ ਖੇਤਰ,காந்தப் புலம்,అయస్కాంత క్షేత్రం
+maximum,максимум,máximo,maximum,máximo,massimo,Maximum,максимум,максімум,maksimum,maksimum,maksimum,最大值,最大値,최댓값,giá trị lớn nhất,ค่าสูงสุด,حد أقصى,بیشینه,?,kiwango cha juu,সর্বোচ্চ,अधिकतम,कमाल,ਅਧਿਕਤਮ,அதிகபட்சம்,గరిష్ఠం
+melting,плавление,fusión,fusion,fusão,fusione,Schmelzen,плавлення,плаўленне,erime,pencairan,pagkatunaw,熔化,融解,융해,nóng chảy,การหลอมเหลว,انصهار,ذوب,پگھلاؤ,kuyeyuka,গলন,गलन,वितळणे,ਪਿਘਲਾਅ,உருகுதல்,ద్రవీభవనం
+minimum,минимум,mínimo,minimum,mínimo,minimo,Minimum,мінімум,мінімум,minimum,minimum,minimum,最小值,最小値,최솟값,giá trị nhỏ nhất,ค่าต่ำสุด,حد أدنى,کمینه,?,kiwango cha chini,সর্বনিম্ন,न्यूनतम,किमान,ਨਿਊਨਤਮ,குறைந்தபட்சம்,కనిష్టం
+mirror image,зеркальное отражение,imagen especular,reflet,imagem especular,immagine speculare,Spiegelbild,дзеркальне відображення,люстэркавае адбіццё,ayna görüntüsü,bayangan cermin,?,镜像,鏡像,거울상,ảnh gương,ภาพสะท้อน,صورة معكوسة,تصویر آینه‌ای,عکس,?,প্রতিবিম্ব,दर्पण प्रतिबिंब,प्रतिबिंब,?,கண்ணாடிப் பிம்பம்,ప్రతిబింబం
+mold,плесень,moho,moisissure,mofo,muffa,Schimmel,пліснява,цвіль,küf,kapang,amag,霉菌,カビ,곰팡이,nấm mốc,รา,عفن,کپک,پھپھوندی,ukungu,ছত্রাক,फफूँद,बुरशी,ਉੱਲੀ,பூஞ்சை,బూజు
 molecule,молекула,molécula,molécule,molécula,molecola,Molekül,молекула,малекула,molekül,molekul,molekula,分子,分子,분자,phân tử,โมเลกุล,جزيء,مولکول,سالمہ,molekuli,অণু,अणु,रेणू,ਅਣੂ,மூலக்கூறு,అణువు
 organism,организм,organismo,organisme,organismo,organismo,Organismus,організм,арганізм,organizma,organisme,organismo,生物体,生物,생물,sinh vật,สิ่งมีชีวิต,كائن حي,موجود زنده,جاندار,kiumbe hai,জীব,जीव,सजीव,ਜੀਵ,உயிரினம்,జీవి
 oxygen,кислород,oxígeno,oxygène,oxigênio,ossigeno,Sauerstoff,кисень,кісларод,oksijen,oksigen,oksiheno,氧气,酸素,산소,oxy,ออกซิเจน,أكسجين,اکسیژن,آکسیجن,oksijeni,অক্সিজেন,ऑक्सीजन,ऑक्सिजन,ਆਕਸੀਜਨ,ஆக்ஸிஜன்,ఆక్సిజన్
 pressure,давление,presión,pression,pressão,pressione,Druck,тиск,ціск,basınç,tekanan,presyon,压力,圧力,압력,áp suất,ความดัน,ضغط,فشار,دباؤ,shinikizo,চাপ,दबाव,दाब,ਦਬਾਅ,அழுத்தம்,పీడనం
-rainwater,дождевая вода,?,?,?,?,Regenwasser,?,?,?,?,tubig-ulan,雨水,雨水,빗물,?,?,?,?,?,?,?,?,?,?,மழைநீர்,?
-reactor,реактор,reactor,réacteur,reator,reattore,Reaktor,реактор,рэактар,reaktör,reaktor,reaktor,反应堆,原子炉,원자로,lò phản ứng,เครื่องปฏิกรณ์,مفاعل,?,ری ایکٹر,kinu,চুল্লি,रिएक्टर,अणुभट्टी,ਰਿਐਕਟਰ,உலை,రియాక్టర్
+rainwater,дождевая вода,agua de lluvia,eau de pluie,água da chuva,acqua piovana,Regenwasser,дощова вода,дажджавая вада,yağmur suyu,air hujan,tubig-ulan,雨水,雨水,빗물,nước mưa,น้ำฝน,ماء المطر,آب باران,بارش کا پانی,maji ya mvua,বৃষ্টির জল,बारिश का पानी,पावसाचे पाणी,ਮੀਂਹ ਦਾ ਪਾਣੀ,மழைநீர்,వర్షపు నీరు
+reactor,реактор,reactor,réacteur,reator,reattore,Reaktor,реактор,рэактар,reaktör,reaktor,reaktor,反应堆,原子炉,원자로,lò phản ứng,เครื่องปฏิกรณ์,مفاعل,رآکتور,ری ایکٹر,kinu,চুল্লি,रिएक्टर,अणुभट्टी,ਰਿਐਕਟਰ,உலை,రియాక్టర్
 research,исследование,investigación,exploration,pesquisa,esplorazione,Forschung,дослідження,даследаванне,araştırma,penelitian,pananaliksik,研究,研究,연구,nghiên cứu,การวิจัย,بحث علمي,پژوهش,تحقیق,utafiti,গবেষণা,शोध,संशोधन,ਖੋਜ,ஆராய்ச்சி,పరిశోధన
 resin,смола,resina,résine,resina,resina,Harz,смола,смала,reçine,getah,dagta,树脂,樹脂,송진,nhựa cây,ยางไม้,راتنج,صمغ,رال,utomvu,রজন,राल,राळ,ਰਾਲ,பிசின்,?
-rounding,округление,redondeo,arrondi,arredondamento,arrotondamento,Rundung,?,акругленне,?,?,?,四舍五入,四捨五入,반올림,làm tròn,การปัดเศษ,?,?,?,?,?,?,?,?,?,?
-seawater,?,salmuera,?,salmoura,?,Meerwasser,?,?,?,?,tubig-alat,海水,海水,바닷물,?,น้ำเค็ม,مضاض,?,?,?,?,?,?,?,கடல்நீர்,?
-seaweed,водоросль,?,?,alga,alga,Tang,?,водарасць,?,?,damong-dagat,海带,海藻,해초,tảo biển,?,?,?,?,?,?,?,?,?,கடற்பாசி,?
-sector,сектор,sector,secteur,setor,settore,Sektor,сектор,сектар,?,?,?,扇形,扇形,부채꼴,hình quạt,เซกเตอร์,?,?,?,?,?,?,?,?,?,?
-slush,слякоть,aguanieve,gadoue,neve derretida,fanghiglia,Matsch,сльота,слота,sulu kar,salju becek,putik,泥泞,ぬかるみ,진창,bùn lầy,โคลนเลน,?,?,کیچڑ,?,কাদা,कीचड़,चिखल,ਚਿੱਕੜ,?,?
-solid,твёрдое тело,sólido,solide,sólido,solido,Festkörper,?,?,?,padat,siksin,固体,固体,고체,chất rắn,ของแข็ง,?,?,?,mango,কঠিন,ठोस,?,ਠੋਸ,திடம்,?
-solution,раствор,disolución,solution,solução,soluzione,Lösung,?,росчын,çözelti,larutan,?,溶液,溶液,용액,dung dịch,สารละลาย,?,?,?,?,?,घोल,?,?,?,?
+room temperature,комнатная температура,temperatura ambiente,température ambiante,temperatura ambiente,temperatura ambiente,Zimmertemperatur,кімнатна температура,пакаёвая тэмпература,oda sıcaklığı,suhu ruang,?,室温,常温,실온,nhiệt độ phòng,อุณหภูมิห้อง,درجة حرارة الغرفة,دمای اتاق,?,?,ঘরের তাপমাত্রা,कमरे का तापमान,खोलीचे तापमान,ਕਮਰੇ ਦਾ ਤਾਪਮਾਨ,அறை வெப்பநிலை,గది ఉష్ణోగ్రత
+rounding,округление,redondeo,arrondi,arredondamento,arrotondamento,Rundung,округлення,акругленне,yuvarlama,pembulatan,?,四舍五入,四捨五入,반올림,làm tròn,การปัดเศษ,تقريب,?,?,?,?,पूर्णांकन,?,?,?,?
+seawater,морская вода,salmuera,eau de mer,salmoura,acqua di mare,Meerwasser,морська вода,марская вада,deniz suyu,air laut,tubig-alat,海水,海水,바닷물,nước biển,น้ำเค็ม,مضاض,آب دریا,سمندری پانی,maji ya bahari,সমুদ্রের জল,समुद्री जल,समुद्राचे पाणी,ਸਮੁੰਦਰੀ ਪਾਣੀ,கடல்நீர்,సముద్రపు నీరు
+seaweed,водоросль,alga,algue,alga,alga,Tang,водорість,водарасць,deniz yosunu,rumput laut,damong-dagat,海带,海藻,해초,tảo biển,สาหร่าย,طحلب,جلبک,سمندری گھاس,mwani,শৈবাল,शैवाल,शैवाल,ਸਮੁੰਦਰੀ ਕਾਈ,கடற்பாசி,శైవలం
+sector,сектор,sector,secteur,setor,settore,Sektor,сектор,сектар,sektör,sektor,sektor,扇形,扇形,부채꼴,hình quạt,เซกเตอร์,قطاع,قطاع,?,sekta,?,खंड,?,?,?,?
+slush,слякоть,aguanieve,gadoue,neve derretida,fanghiglia,Matsch,сльота,слота,sulu kar,salju becek,putik,泥泞,ぬかるみ,진창,bùn lầy,โคลนเลน,وحل,?,کیچڑ,?,কাদা,कीचड़,चिखल,ਚਿੱਕੜ,?,?
+solar energy,солнечная энергия,energía solar,énergie solaire,energia solar,energia solare,Sonnenenergie,сонячна енергія,сонечная энергія,güneş enerjisi,energi surya,enerhiyang solar,太阳能,太陽エネルギー,태양에너지,năng lượng mặt trời,พลังงานแสงอาทิตย์,طاقة شمسية,انرژی خورشیدی,شمسی توانائی,nishati ya jua,সৌরশক্তি,सौर ऊर्जा,सौर ऊर्जा,ਸੂਰਜੀ ਊਰਜਾ,சூரிய ஆற்றல்,సౌర శక్తి
+solid,твёрдое тело,sólido,solide,sólido,solido,Festkörper,тверде тіло,цвёрдае цела,katı,padat,siksin,固体,固体,고체,chất rắn,ของแข็ง,جسم صلب,جامد,ٹھوس,mango,কঠিন,ठोस,घन,ਠੋਸ,திடம்,ఘనపదార్థం
+solution,раствор,disolución,solution,solução,soluzione,Lösung,розчин,росчын,çözelti,larutan,solusyon,溶液,溶液,용액,dung dịch,สารละลาย,محلول,محلول,محلول,myeyusho,দ্রবণ,घोल,द्रावण,ਘੋਲ,கரைசல்,ద్రావణం
 speed,скорость,velocidad,vitesse,velocidade,velocità,Geschwindigkeit,швидкість,хуткасць,hız,kecepatan,bilis,速度,速度,속도,tốc độ,ความเร็ว,سرعة,سرعت,رفتار,kasi,গতি,गति,वेग,ਰਫ਼ਤਾਰ,வேகம்,వేగం
 stamen,тычинка,estambre,étamine,estame,stame,Staubblatt,тичинка,тычынка,ercik,benang sari,?,雄蕊,雄しべ,수술,nhị hoa,เกสรตัวผู้,سداة,پرچم,?,?,পুংকেশর,पुंकेसर,पुंकेसर,ਪੁੰਕੇਸਰ,மகரந்தத்தாள்,కేసరం
-surgery,хирургия,cirugía,chirurgie,cirurgia,chirurgia,Chirurgie,хірургія,хірургія,cerrahi,?,?,外科学,外科,외과,?,?,جراحة,?,?,?,?,?,?,?,?,?
-temperature,температура,temperatura,température,temperatura,temperatura,Temperatur,температура,тэмпература,sıcaklık,suhu,temperatura,温度,温度,온도,nhiệt độ,อุณหภูมิ,درجة الحرارة,دما,درجہ حرارت,?,তাপমাত্রা,तापमान,तापमान,ਤਾਪਮਾਨ,வெப்பநிலை,ఉష్ణోగ్రత
-test tube,пробирка,tubo de ensayo,éprouvette,tubo de ensaio,provetta,Reagenzglas,пробірка,прабірка,deney tüpü,tabung reaksi,test tube,试管,試験管,시험관,ống nghiệm,หลอดทดลอง,أنبوب اختبار,لوله آزمایشگاه,ٹیسٹ ٹیوب,-,?,?,?,?,?,?
+surgery,хирургия,cirugía,chirurgie,cirurgia,chirurgia,Chirurgie,хірургія,хірургія,cerrahi,bedah,kirurhiya,外科学,外科,외과,phẫu thuật,ศัลยศาสตร์,جراحة,جراحی,جراحی,upasuaji,শল্যচিকিৎসা,शल्य चिकित्सा,शस्त्रक्रिया,ਸਰਜਰੀ,அறுவை சிகிச்சை,శస్త్రచికిత్స
+temperature,температура,temperatura,température,temperatura,temperatura,Temperatur,температура,тэмпература,sıcaklık,suhu,temperatura,温度,温度,온도,nhiệt độ,อุณหภูมิ,درجة الحرارة,دما,درجہ حرارت,joto,তাপমাত্রা,तापमान,तापमान,ਤਾਪਮਾਨ,வெப்பநிலை,ఉష్ణోగ్రత
+test tube,пробирка,tubo de ensayo,éprouvette,tubo de ensaio,provetta,Reagenzglas,пробірка,прабірка,deney tüpü,tabung reaksi,test tube,试管,試験管,시험관,ống nghiệm,หลอดทดลอง,أنبوب اختبار,لوله آزمایشگاه,ٹیسٹ ٹیوب,-,টেস্টটিউব,परखनली,परीक्षानळी,ਟੈਸਟ ਟਿਊਬ,சோதனைக் குழாய்,టెస్ట్ ట్యూబ్
 ultraviolet,ультрафиолет,ultravioleta,ultraviolet,ultravioleta,ultravioletto,Ultraviolett,ультрафіолет,ультрафіялет,morötesi,ultraviolet,ultraviolet,紫外线,紫外線,자외선,tia cực tím,อัลตราไวโอเลต,أشعة فوق بنفسجية,فرابنفش,بالائے بنفشی,urujuanimno,অতিবেগুনি রশ্মি,पराबैंगनी,अतिनील,ਪਰਾਬੈਂਗਣੀ,புற ஊதா,అతినీలలోహితం
-vapor,?,vapor,vapeur,vapor,gas,?,?,папар,?,?,?,蒸气,蒸気,?,?,ไอ,?,?,?,?,?,?,?,?,?,?
-virus,вирус,virus,virus,vírus,virus,Virus,вірус,вірус,virüs,virus,virus,病毒,ウイルス,바이러스,?,ไวรัส,فيروس,ویروس,وائرس,virusi,ভাইরাস,वायरस,विषाणू,ਵਾਇਰਸ,வைரஸ்,వైరస్
+vapor,?,vapor,vapeur,vapor,gas,Dampf,пара,папар,buhar,uap,singaw,蒸气,蒸気,증기,hơi,ไอ,بخار,بخار,بخارات,mvuke,বাষ্প,वाष्प,बाष्प,ਭਾਫ਼,நீராவி,ఆవిరి
+virus,вирус,virus,virus,vírus,virus,Virus,вірус,вірус,virüs,virus,virus,病毒,ウイルス,바이러스,virus,ไวรัส,فيروس,ویروس,وائرس,virusi,ভাইরাস,वायरस,विषाणू,ਵਾਇਰਸ,வைரஸ்,వైరస్
+water vapor,водяной пар,vapor de agua,vapeur d'eau,?,vapore acqueo,Wasserdampf,водяна пара,вадзяны пар,su buharı,uap air,singaw ng tubig,水蒸气,水蒸気,수증기,hơi nước,ไอน้ำ,بخار الماء,بخار آب,بھاپ,mvuke,জলীয় বাষ্প,जलवाष्प,बाष्प,?,நீராவி,నీటి ఆవిరి

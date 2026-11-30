@@ -1,62 +1,96 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 accordion,аккордеон,acordeón,accordéon,acordeão,fisarmonica,Akkordeon,акордеон,акардэон,akordiyon,akordeon,accordion,手风琴,アコーディオン,아코디언,phong cầm,แอคคอร์เดียน,أكورديون,آکوردئون,ارگن باجا,kodiani,একর্ডিয়ন,अकॉर्डियन,एकॉर्डियन,ਅਕਾਰਡੀਅਨ,அக்கார்டியன்,అకార్డియాన్
-aria,ария,aria,aria,ária,aria,Arie,арія,арыя,arya,?,?,唱段,アリア,?,?,?,نغم,?,?,?,?,?,?,?,?,?
-bagpipe,волынка,gaita,cornemuse,gaita de foles,cornamusa,Dudelsack,волинка,валынка,gayda,?,?,风笛,バグパイプ,백파이프,kèn túi,ปี่สก็อต,?,?,?,?,?,?,?,?,?,?
-bagpiper,?,gaitero,?,gaiteiro,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-ballad,баллада,balada,ballade,balada,ballata,Ballade,балада,балада,balad,balada,balada,叙事诗,バラード,발라드,?,บัลลาด,?,?,?,?,?,बैलेड,बॅलड,ਬੈਲਡ,?,?
+accordionist,баянист,acordeonista,accordéoniste,acordeonista,fisarmonicista,Akkordeonspieler,баяніст,баяніст,akordeoncu,pemain akordeon,?,手风琴手,アコーディオン奏者,?,người chơi accordion,นักเล่นหีบเพลง,عازف باين,?,?,?,?,अकॉर्डियन वादक,?,ਅਕਾਰਡੀਅਨ ਵਾਦਕ,?,?
+aria,ария,aria,aria,ária,aria,Arie,арія,арыя,arya,aria,arya,唱段,アリア,아리아,aria,อารีอา,نغم,آریا,?,?,?,?,?,?,?,?
+bagpipe,волынка,gaita,cornemuse,gaita de foles,cornamusa,Dudelsack,волинка,валынка,gayda,bagpipe,bagpipe,风笛,バグパイプ,백파이프,kèn túi,ปี่สก็อต,مزمار القربة,نی‌انبان,بیگ پائپ,?,?,बैगपाइप,?,ਬੀਨ,பேக்பைப்,బ్యాగ్ పైప్
+bagpiper,?,gaitero,cornemuseur,gaiteiro,pifferaio,Dudelsackspieler,волинщик,дудар,gaydacı,peniup bagpipe,?,风笛手,バグパイプ奏者,백파이프연주자,người thổi kèn túi,นักเป่าแบกไปป์,عازف مزمار القربة,?,?,?,?,?,?,ਬੀਨ ਵਾਦਕ,?,?
+balalaika player,балалаечник,?,joueur de balalaïka,balalaiquista,suonatore di balalaika,Balalaikaspieler,балалаєчник,балалечнік,?,pemain balalaika,?,?,?,?,người chơi balalaika,?,عازف بالاليكا,?,?,?,?,बालालाइका वादक,?,?,?,?
+ballad,баллада,balada,ballade,balada,ballata,Ballade,балада,балада,balad,balada,balada,叙事诗,バラード,발라드,ballad,บัลลาด,بالاد,بالاد,?,balada,গাথা,बैलेड,बॅलड,ਬੈਲਡ,?,బల్లాడ్
 banjo,банджо,banjo,banjo,banjo,banjo,Banjo,банджо,банджа,banjo,banjo,banjo,班卓琴,バンジョー,밴조,đàn banjo,แบนโจ,بانجو,بانجو,بینجو,gambusi,ব্যাঞ্জো,बैंजो,बँजो,ਬੈਂਜੋ,பாஞ்சோ,బాంజో
-bass guitar,бас,bajo,basse,baixo,basso,Bassgitarre,?,бас,?,?,lagong,电贝斯,低音,?,?,กีตาร์เบส,?,?,?,?,?,?,?,?,?,?
-boogie,?,?,?,?,?,?,?,казюлька,?,?,?,?,ブギウギ,?,?,?,?,?,?,?,?,?,?,?,?,?
-bow,смычок,arco,archet,arco,archetto,Bogen,лук,смычок,yay,busur,?,?,?,활,?,?,قوس,کمان,کمان,?,?,कमान,?,?,வில்,?
-bugle,?,clarín,clairon,clarim,?,?,?,?,?,?,?,军号,?,?,?,?,?,?,بگل,?,বিউগল,बिगुल,रणशिंग,ਬਿਗੁਲ,பிகில்,బిగుల్
-carol,колядка,villancico,chant de Noël,canção de Natal,canto natalizio,Weihnachtslied,колядка,калядка,Noel ilahisi,lagu Natal,?,圣诞颂歌,キャロル,캐럴,bài hát mừng Giáng sinh,?,ترنيمة,سرود کریسمس,?,wimbo wa Krismasi,বড়দিনের গান,?,?,ਕੈਰਲ,?,?
-choirmaster,хормейстер,director de coro,chef de chœur,regente de coral,maestro del coro,Chorleiter,хормейстер,хормайстар,koro şefi,dirigen paduan suara,direktor ng koro,合唱指挥,合唱指揮者,?,?,?,?,?,?,?,?,?,?,?,?,?
-clarinet,кларнет,clarinete,clarinette,clarinete,clarinetto,Klarinette,кларнет,кларнет,klarnet,klarinet,klarinete,?,クラリネット,클라리넷,kèn clarinet,คลาริเน็ต,كلارينيت,?,?,?,?,?,?,?,?,?
-clog,сабо,zuecos,sabots,tamanco,zoccoli,Clogs,сабо,сабо,?,bakiak,bakya,木屐,サボ,나막신,guốc,รองเท้าไม้,قبقاب,کفش چوبی,کھڑاؤں,viatu vya mbao,খড়ম,खड़ाऊँ,खडावा,?,?,?
-country music,кантри,country,country,country,country,Country,?,?,?,?,?,乡村音乐,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cymbal,?,címbalo,cymbales,prato,cembalo,Becken,?,?,?,?,?,钹,シンバル,제금,chũm choẹ,?,?,سنج,منجیرا,?,ঝাঁঝ,झाँझ,झांज,ਛੈਣਾ,சலங்கை,చేతాళము
-dancer,танцовщик,bailarín,danseur,bailarino,ballerino,Tänzer,танцюрист,танцоўшчык,dansçı,penari,?,舞蹈家,ダンサー,춤꾼,?,หางเครื่อง,راقص,?,?,?,নর্তকী,नर्तकी,?,?,?,నర్తకి
-deejay,диджей,DJ,DJ,DJ,DJ,DJ,діджей,дыджэй,DJ,DJ,DJ,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-disco,диско,disco,disco,disco,disco,Disco,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-diva,дива,diva,diva,diva,diva,Diva,?,?,?,?,?,?,歌姫,?,?,?,?,?,?,?,?,?,?,?,?,?
-domra,домра,?,?,?,?,?,?,домра,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-electric guitar,электрогитара,guitarra eléctrica,guitare électrique,guitarra,?,?,?,электрагітара,?,?,?,电吉他,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-fanfare,фанфара,fanfarria,fanfare,fanfarra,fanfara,Fanfare,?,фанфара,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-flashback,флешбэк,flashback,flashback,flashback,flashback,Rückblende,флешбек,?,?,?,flashback,闪回,フラッシュバック,플래시백,hồi tưởng,?,?,?,?,?,?,?,?,?,?,?
-foreword,введение,introducción,introduction,introdução,introduzione,Einleitung,запровадження,уступ,?,prakata,?,序言,序文,?,?,?,مقدمة,?,?,?,?,?,?,?,?,?
-hiss,шипение,siseo,siffler,silvo,soffio,Zischen,шипіння,шыпенне,tıslama,desis,?,嘶嘶声,?,?,tiếng rít,เสียงฟ่อ,فحيح,فش‌فش,پھنکار,mzomeo,হিসহিস,फुफकार,फुत्कार,ਫੁੰਕਾਰ,சீறல்,బుస
-hula,хула,hula,hula,hula,hula,Hula,хула,знеслаўленне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-impromptu,экспромт,improvisación,impromptu,improviso,improvvisazione,Improvisation,експромт,экспромт,doğaçlama,improvisasi,improbisasyon,?,即興,즉흥,ứng tác,?,?,?,?,?,?,?,?,?,?,?
-jive,?,?,swing,?,?,?,?,?,?,?,?,?,ジャイブ,?,?,?,?,?,سونگ,?,?,स्विंग,स्विंग,ਸਿੰਵਗ,?,?
-kazoo,казу,kazoo,mirliton,kazoo,kazoo,Kazoo,казу,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-keyboardist,?,tecladista,claviériste,tecladista,?,Keyboarder,?,?,?,?,?,?,キーボーディスト,?,?,?,?,?,?,?,?,?,?,?,?,?
-light show,светомузыка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-octave,октава,octava,octave,oitava,ottava,Oktave,октава,актава,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-performer,исполнитель,intérprete,interprète,intérprete,esecutore,Interpret,виконувач,выканаўца,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-pipe,свирель,zampoña,cornemuse,flauta,cornamusa,Flöte,сопілка,жалейка,kaval,?,?,芦笛,葦笛,?,?,?,مزمار,?,شہنائی,filimbi ya mwanzi,?,अलगोज़ा,अलगुज,ਅਲਗੋਜ਼ਾ,?,?
-piper,?,gaitero,?,gaiteiro,pifferaio,Pfeifer,?,?,?,?,?,?,?,?,?,?,زمار,?,?,?,বাঁশিবাদক,बाँसुरीवादक,बासरीवादक,ਬੰਸਰੀਵਾਦਕ,?,వేణువిధ్వాంసుడు
-playlist,плейлист,playlist,playlist,playlist,playlist,Playlist,плейлист,плэйліст,çalma listesi,daftar putar,playlist,歌单,プレイリスト,플레이리스트,danh sách phát,เพลย์ลิสต์,قائمة تشغيل,?,پلے لسٹ,orodha ya nyimbo,প্লেলিস্ট,प्लेलिस्ट,प्लेलिस्ट,ਪਲੇਲਿਸਟ,?,ప్లేలిస్ట్
-polka,полька,polca,polka,polca,polka,Polka,полька,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-prologue,пролог,prólogo,prologue,prólogo,prologo,Prolog,пролог,пралог,?,prolog,prologo,序幕,プロローグ,?,lời mở đầu,?,مقدمة,پیش‌درآمد,دیباچہ,utangulizi,?,प्रस्तावना,प्रस्तावना,?,முன்னுரை,?
-punk,панк,punk,punk,punk,punk,Punk,панк,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-saxophonist,саксофонист,saxofonista,saxophoniste,saxofonista,sassofonista,Saxophonist,саксофоніст,саксафаніст,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-serenade,серенада,serenata,sérénade,serenata,serenata,Ständchen,серенада,серэнада,serenat,serenade,harana,小夜曲,セレナーデ,세레나데,?,?,سيرينادا,?,?,wimbo wa mapenzi,?,?,सेरेनेड,ਸੇਰੇਨੇਡ,?,సెరెనేడ్
-sharp,шулер,tramposo,tricheur,vigarista,baro,Falschspieler,шулер,шулер,hilebaz,penipu kartu,?,老千,イカサマ師,사기꾼,?,?,?,شیاد,?,?,?,?,?,?,?,?
-sheet music,партитура,partitura,partition,partitura,partitura,Partitur,?,партытура,?,?,?,乐谱,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-single,сингл,sencillo,single,single,singolo,Single,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-solfege,сольфеджио,solfeo,solfège,solfejo,solfeggio,Solfeggio,?,сальфеджыа,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-songwriter,песенник,compositor,auteur-compositeur,compositor,cantautore,Liedermacher,?,спеўнік,?,?,?,?,?,?,?,นักแต่งเพลง,?,ترانه‌سرا,?,?,?,?,?,?,?,?
-soprano,сопрано,soprano,soprano,soprano,soprano,Sopran,?,сапрана,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-symphony,симфония,sinfonía,symphonie,sinfonia,sinfonia,Sinfonie,симфонія,сімфонія,?,?,?,交响曲,交響曲,교향곡,giao hưởng,ซิมโฟนี,سيمفونية,سمفونی,?,?,?,?,?,?,?,?
-tap dance,степ,claqué,claquettes,sapateado,tip tap,Stepptanz,степ,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-techno,техно,techno,techno,techno,techno,Techno,?,?,?,?,?,?,テクノ,테크노,?,?,تكنو,?,?,?,?,?,?,?,?,?
-tempo,?,?,?,andamento,?,?,?,?,?,tempo,?,拍子,テンポ,?,?,?,?,?,?,?,?,?,?,?,?,?
-tenor,тенор,tenor,ténor,tenor,tenore,Tenor,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-track,трек,pista,piste,pista,pista,Rennbahn,трек,трэк,pist,lintasan,karerahan,赛道,?,트랙,đường đua,สนามแข่ง,?,پیست,ٹریک,?,ট্র্যাক,ट्रैक,ट्रॅक,?,?,ట్రాక్
+bass guitar,бас,bajo,basse,baixo,basso,Bassgitarre,бас-гітара,бас,bas gitar,gitar bas,lagong,电贝斯,低音,베이스기타,bass,กีตาร์เบส,غيتار باس,باس,بیس گٹار,gitaa ya besi,বেস গিটার,बास गिटार,बास गिटार,ਬਾਸ,பேஸ் கிதார்,బాస్ గిటార్
+belly dancing,танец живота,danza del vientre,danse du ventre,dança do ventre,danza del ventre,Bauchtanz,танець живота,танец жывата,oryantal,tari perut,belly dancing,肚皮舞,ベリーダンス,벨리댄스,múa bụng,ระบำหน้าท้อง,رقص شرقي,?,?,?,বেলি ডান্স,बेली डांस,?,ਬੈਲੀ ਡਾਂਸ,?,?
+boogie,?,?,boogie-woogie,boogie,boogie,Boogie,буґі,казюлька,boogie,boogie,?,布吉伍吉,ブギウギ,부기,boogie,บูกี้,بوجي,?,?,?,?,?,?,?,?,?
+bow,смычок,arco,archet,arco,archetto,Bogen,лук,смычок,yay,busur,?,琴弓,弓,활,vĩ,คันชัก,قوس,کمان,کمان,upinde,ছড়,कमान,?,ਗਜ਼,வில்,?
+brass instrument,?,metal,cuivres,instrumento de metal,ottoni,Blechblasinstrument,?,?,nefesli çalgı,?,?,铜管乐器,金管楽器,금관악기,kèn đồng,เครื่องทองเหลือง,آلة نحاسية,سازهای برنجی,?,?,?,पीतल वाद्य,?,ਬਰਾਸ ਸਾਜ਼,?,?
+bugle,?,clarín,clairon,clarim,tromba,Signalhorn,горн,горн,borazan,bugle,?,军号,ラッパ,나팔,kèn hiệu,แตรทหาร,بوق,شیپور,بگل,baragumu,বিউগল,बिगुल,रणशिंग,ਬਿਗੁਲ,பிகில்,బిగుల్
+carol,колядка,villancico,chant de Noël,canção de Natal,canto natalizio,Weihnachtslied,колядка,калядка,Noel ilahisi,lagu Natal,?,圣诞颂歌,キャロル,캐럴,bài hát mừng Giáng sinh,เพลงคริสต์มาส,ترنيمة,سرود کریسمس,?,wimbo wa Krismasi,বড়দিনের গান,?,?,ਕੈਰਲ,கரோல்,?
+choirmaster,хормейстер,director de coro,chef de chœur,regente de coral,maestro del coro,Chorleiter,хормейстер,хормайстар,koro şefi,dirigen paduan suara,direktor ng koro,合唱指挥,合唱指揮者,합창지휘자,chỉ huy hợp xướng,ผู้ควบคุมวงประสานเสียง,قائد جوقة,?,?,mwalimu wa kwaya,?,?,?,?,?,?
+clarinet,кларнет,clarinete,clarinette,clarinete,clarinetto,Klarinette,кларнет,кларнет,klarnet,klarinet,klarinete,单簧管,クラリネット,클라리넷,kèn clarinet,คลาริเน็ต,كلارينيت,کلارینت,کلارنیٹ,klarineti,ক্ল্যারিনেট,क्लैरिनेट,क्लॅरिनेट,ਕਲੈਰੀਨੇਟ,கிளாரினெட்,క్లారినెట్
+clarinetist,кларнетист,clarinetista,clarinettiste,clarinetista,clarinettista,Klarinettist,кларнетист,кларнетыст,klarnetçi,pemain klarinet,?,?,クラリネット奏者,?,người chơi clarinet,นักคลาริเน็ต,عازف كلارينيت,کلارینت‌نواز,?,?,?,क्लैरिनेट वादक,?,ਕਲੈਰੀਨੈੱਟ ਵਾਦਕ,?,?
+clog,сабо,zuecos,sabots,tamanco,zoccoli,Clogs,сабо,сабо,takunya,bakiak,bakya,木屐,サボ,나막신,guốc,รองเท้าไม้,قبقاب,کفش چوبی,کھڑاؤں,viatu vya mbao,খড়ম,खड़ाऊँ,खडावा,?,மரச்செருப்பு,?
+country music,кантри,country,country,country,country,Country,кантрі,кантры,country,musik country,country,乡村音乐,カントリー,컨트리음악,nhạc đồng quê,เพลงคันทรี,كانتري,کانتری,?,muziki wa kantri,?,कंट्री म्यूज़िक,?,ਕੰਟਰੀ,?,కంట్రీ మ్యూజిక్
+cymbal,?,címbalo,cymbales,prato,cembalo,Becken,тарілки,тарэлка,zil,simbal,simbalo,钹,シンバル,제금,chũm choẹ,ฉาบ,صنج,سنج,منجیرا,simbali,ঝাঁঝ,झाँझ,झांज,ਛੈਣਾ,சலங்கை,చేతాళము
+dance floor,танцплощадка,pista de baile,piste de danse,pista de dança,pista da ballo,Tanzfläche,танцмайданчик,танцпляцоўка,dans pisti,lantai dansa,dance floor,舞池,ダンスフロア,?,sàn nhảy,ฟลอร์เต้นรำ,حلبة رقص,?,ڈانس فلور,?,ডান্স ফ্লোর,डांस फ़्लोर,?,ਡਾਂਸ ਫਲੋਰ,?,?
+dancer,танцовщик,bailarín,danseur,bailarino,ballerino,Tänzer,танцюрист,танцоўшчык,dansçı,penari,mananayaw,舞蹈家,ダンサー,춤꾼,vũ công,หางเครื่อง,راقص,رقاص,رقاص,mcheza ngoma,নর্তকী,नर्तकी,नर्तक,ਨਚਾਰ,நடனக்கலைஞர்,నర్తకి
+deejay,диджей,DJ,DJ,DJ,DJ,DJ,діджей,дыджэй,DJ,DJ,DJ,?,?,디제이,DJ,ดีเจ,دي جي,دی‌جی,ڈی جے,dj,ডিজে,डीजे,डीजे,ਡੀਜੇ,டிஜே,డీజే
+disco,диско,disco,disco,disco,disco,Disco,диско,дыска,disko,disko,disko,迪斯科,ディスコ,디스코,disco,ดิสโก้,ديسكو,دیسکو,ڈسکو,disko,ডিস্কো,डिस्को,डिस्को,ਡਿਸਕੋ,டிஸ்கோ,డిస్కో
+diva,дива,diva,diva,diva,diva,Diva,діва,дыва,diva,diva,diva,天后,歌姫,디바,diva,ดีวา,ديفا,دیوا,?,?,?,?,?,?,?,?
+domra,домра,?,?,domra,domra,Domra,домра,домра,?,?,?,多姆拉,ドムラ,돔라,?,?,دومرا,?,?,?,?,?,?,?,?,?
+eighth note,восьмая нота,corchea,croche,colcheia,croma,Achtelnote,восьма нота,васьмая нота,sekizlik nota,not seperdelapan,?,八分音符,八分音符,팔분음표,nốt móc đơn,โน้ตตัวเขบ็ต,نوتة ثمنية,?,?,?,?,एथ नोट,?,ਅੱਠਵਾਂ ਨੋਟ,?,?
+electric guitar,электрогитара,guitarra eléctrica,guitare électrique,guitarra,chitarra elettrica,E-Gitarre,електрогітара,электрагітара,elektro gitar,gitar listrik,electric guitar,电吉他,エレキギター,일렉기타,guitar điện,กีตาร์ไฟฟ้า,غيتار كهربائي,گیتار برقی,الیکٹرک گٹار,gitaa ya umeme,ইলেকট্রিক গিটার,इलेक्ट्रिक गिटार,इलेक्ट्रिक गिटार,ਇਲੈਕਟ੍ਰਿਕ ਗਿਟਾਰ,மின்கிதார்,ఎలక్ట్రిక్ గిటార్
+ethnic music,этническая музыка,música étnica,musique ethnique,música étnica,musica etnica,Weltmusik,етнічна музика,этнічная музыка,etnik müzik,musik etnik,?,民族音乐,民族音楽,?,nhạc dân tộc,ดนตรีพื้นเมือง,موسيقى عرقية,موسیقی قومی,?,?,?,जातीय संगीत,?,ਲੋਕ ਸੰਗੀਤ,?,?
+fanfare,фанфара,fanfarria,fanfare,fanfarra,fanfara,Fanfare,фанфара,фанфара,fanfar,fanfare,?,号角,ファンファーレ,팡파르,kèn lệnh,แตรประกาศ,بوق احتفالي,?,?,?,?,?,?,?,?,?
+flashback,флешбэк,flashback,flashback,flashback,flashback,Rückblende,флешбек,флэшбэк,geri dönüş,kilas balik,flashback,闪回,フラッシュバック,플래시백,hồi tưởng,ฟลัชแบ็ก,استرجاع,فلش‌بک,?,?,ফ্ল্যাশব্যাক,फ़्लैशबैक,?,?,ஃபிளாஷ்பேக்,ఫ్లాష్ బ్యాక్
+foreword,введение,introducción,introduction,introdução,introduzione,Einleitung,запровадження,уступ,önsöz,prakata,?,序言,序文,서문,lời nói đầu,คำนำ,مقدمة,مقدمه,تمہید,dibaji,মুখবন্ধ,प्रस्तावना,प्रस्तावना,ਮੁਖਬੰਧ,முன்னுரை,ముందుమాట
+gusli player,гусляр,?,?,tocador de gusli,?,?,гусляр,гусляр,?,?,?,?,?,?,?,?,عازف الغوسلي,?,?,?,?,?,?,?,?,?
+half note,половинная нота,blanca,blanche,mínima,minima,halbe Note,половинна нота,паловая нота,ikilik nota,not setengah,?,二分音符,二分音符,이분음표,nốt trắng,ตัวขาว,نوتة نصفية,?,?,?,?,हाफ़ नोट,?,ਹਾਫ਼ ਨੋਟ,?,?
+heavy metal,?,heavy metal,heavy metal,heavy metal,heavy metal,Heavy Metal,хеві-метал,хэві-метал,heavy metal,heavy metal,heavy metal,重金属,ヘヴィメタル,헤비메탈,heavy metal,เฮฟวี่เมทัล,هيفي ميتال,هوی‌متال,ہیوی میٹل,?,হেভি মেটাল,हेवी मेटल,हेवी मेटल,ਹੈਵੀ ਮੈਟਲ,?,?
+hiss,шипение,siseo,siffler,silvo,soffio,Zischen,шипіння,шыпенне,tıslama,desis,?,嘶嘶声,?,잡음,tiếng rít,เสียงฟ่อ,فحيح,فش‌فش,پھنکار,mzomeo,হিসহিস,फुफकार,फुत्कार,ਫੁੰਕਾਰ,சீறல்,బుస
+hopak,гопак,?,hopak,hopak,hopak,?,гопак,гапак,?,?,?,?,?,?,?,?,هوباك,هوپاک,?,?,?,?,?,?,?,?
+hula,хула,hula,hula,hula,hula,Hula,хула,знеслаўленне,hula,hula,hula,草裙舞,フラ,훌라,hula,ฮูลา,هولا,هولا,?,?,?,?,?,ਹੂਲਾ,ஹுலா,?
+impromptu,экспромт,improvisación,impromptu,improviso,improvvisazione,Improvisation,експромт,экспромт,doğaçlama,improvisasi,improbisasyon,即兴曲,即興,즉흥,ứng tác,การด้นสด,ارتجال,?,?,?,?,?,?,?,?,?
+jazz player,джазмен,jazzista,jazzman,jazzista,jazzista,Jazzmusiker,джазмен,джазмен,caz müzisyeni,pemain jaz,?,爵士乐手,ジャズマン,?,nhạc công jazz,นักดนตรีแจ๊ส,عازف جاز,جازمن,?,?,?,जैज़ संगीतकार,?,ਜੈਜ਼ ਵਾਦਕ,?,?
+jive,джайв,?,swing,jive,jive,Jive,джайв,джайв,jive,jive,?,吉特巴,ジャイブ,자이브,jive,ไจฟ์,جايف,?,سونگ,?,?,स्विंग,स्विंग,ਸਿੰਵਗ,?,?
+kazoo,казу,kazoo,mirliton,kazoo,kazoo,Kazoo,казу,казу,kazoo,kazoo,?,卡祖笛,カズー,카주,kazoo,คาซู,كازو,?,?,?,?,?,?,?,?,?
+keyboardist,?,tecladista,claviériste,tecladista,tastierista,Keyboarder,клавішник,клавішнік,klavyeci,pemain keyboard,?,键盘手,キーボーディスト,키보디스트,tay keyboard,มือคีย์บอร์ด,عازف لوحة مفاتيح,کیبوردیست,?,mpiga kinanda,?,कीबोर्डवादक,?,?,?,?
+light show,светомузыка,espectáculo de luces,?,show de luzes,giochi di luce,Lichtorgel,світломузика,святломузыка,ışık gösterisi,pertunjukan cahaya,?,灯光秀,?,라이트쇼,show ánh sáng,ไลท์โชว์,موسيقى ضوئية,?,?,?,?,?,?,?,?,?
+moonwalk,лунная походка,moonwalk,moonwalk,moonwalk,moonwalk,Moonwalk,місячна хода,?,moonwalk,moonwalk,moonwalk,太空步,ムーンウォーク,문워크,moonwalk,มูนวอล์ก,مشية القمر,?,?,?,মুনওয়াক,मूनवॉक,मूनवॉक,ਮੂਨਵਾਕ,?,?
+music video,видеоклип,videoclip,clip,videoclipe,videoclip,Musikvideo,відеокліп,відэакліп,klip,video musik,music video,?,ミュージックビデオ,뮤직비디오,video ca nhạc,มิวสิกวิดีโอ,فيديو كليب,موزیک ویدیو,میوزک ویڈیو,?,মিউজিক ভিডিও,म्यूज़िक वीडियो,म्युझिक व्हिडिओ,ਮਿਊਜ਼ਿਕ ਵੀਡੀਓ,?,మ్యూజిక్ వీడియో
+musical composition,музыкальное произведение,composición musical,composition,composição musical,composizione musicale,Musikstück,музичний твір,музычны твор,beste,komposisi musik,komposisyon,乐曲,楽曲,악곡,tác phẩm âm nhạc,บทเพลง,مقطوعة موسيقية,قطعه موسیقی,?,?,?,संगीत रचना,रचना,ਸੰਗੀਤ ਰਚਨਾ,இசைப் படைப்பு,?
+musical notation,нотная запись,notación musical,notation musicale,partitura,notazione musicale,Notenschrift,нотний запис,нотны запіс,nota yazısı,notasi musik,?,乐谱,楽譜,악보,ký hiệu âm nhạc,โน้ตเพลง,تدوين موسيقي,نت‌نویسی,?,?,স্বরলিপি,स्वरलिपि,स्वरलिपी,ਸੰਗੀਤ ਲਿਪੀ,?,?
+octave,октава,octava,octave,oitava,ottava,Oktave,октава,актава,oktav,oktaf,oktabo,八度,オクターブ,옥타브,quãng tám,ออกเทฟ,أوكتاف,اکتاو,?,oktava,সপ্তক,सप्तक,सप्तक,ਸਪਤਕ,ஆக்டேவ்,?
+organ pipe,органная труба,tubo de órgano,tuyau d'orgue,tubo de órgão,canna d'organo,Orgelpfeife,органна труба,арганная труба,org borusu,pipa organ,?,?,オルガンパイプ,파이프,ống organ,ท่อออร์แกน,أنبوب أرغن,?,?,?,?,ऑर्गन पाइप,?,ਆਰਗਨ ਪਾਈਪ,?,?
+percussion,ударные,percusión,percussions,percussão,percussioni,Schlagzeug,ударні,ударныя,vurmalılar,perkusi,?,打击乐,打楽器,타악기,bộ gõ,เครื่องตี,إيقاع,سازهای ضربی,?,?,?,ताल वाद्य,तालवाद्य,ਤਾਲ ਵਾਦ,தாள வாத்தியம்,?
+performer,исполнитель,intérprete,interprète,intérprete,esecutore,Interpret,виконувач,выканаўца,sanatçı,penampil,tagapagtanghal,表演者,演奏者,연주자,người biểu diễn,ศิลปิน,مؤدٍ,اجراکننده,فنکار,mtumbuizaji,শিল্পী,कलाकार,कलाकार,ਕਲਾਕਾਰ,கலைஞர்,కళాకారుడు
+piano stool,банкетка,taburete,tabouret de piano,banco de piano,sgabello da pianoforte,Klavierbank,банкетка,банкетка,piyano tabure,kursi piano,?,琴凳,ピアノ椅子,피아노의자,ghế piano,เก้าอี้เปียโน,مقعد البيانو,?,?,?,?,पियानो स्टूल,?,?,?,?
+pipe,свирель,zampoña,cornemuse,flauta,cornamusa,Flöte,сопілка,жалейка,kaval,seruling,?,芦笛,葦笛,피리,sáo,ขลุ่ย,مزمار,نی,شہنائی,filimbi ya mwanzi,?,अलगोज़ा,अलगुज,ਅਲਗੋਜ਼ਾ,குழல்,పిల్లనగ్రోవి
+piper,дудочник,gaitero,?,gaiteiro,pifferaio,Pfeifer,дудар,дудар,kavalcı,peniup seruling,?,吹笛手,笛吹き,피리꾼,người thổi sáo,คนเป่าปี่,زمار,نی‌زن,?,mpiga filimbi,বাঁশিবাদক,बाँसुरीवादक,बासरीवादक,ਬੰਸਰੀਵਾਦਕ,?,వేణువిధ్వాంసుడు
+playlist,плейлист,playlist,playlist,playlist,playlist,Playlist,плейлист,плэйліст,çalma listesi,daftar putar,playlist,歌单,プレイリスト,플레이리스트,danh sách phát,เพลย์ลิสต์,قائمة تشغيل,پلی‌لیست,پلے لسٹ,orodha ya nyimbo,প্লেলিস্ট,प्लेलिस्ट,प्लेलिस्ट,ਪਲੇਲਿਸਟ,பிளேலிஸ்ட்,ప్లేలిస్ట్
+polka,полька,polca,polka,polca,polka,Polka,полька,полька,polka,polka,polka,波尔卡,ポルカ,폴카,polka,โพลกา,بولكا,پولکا,?,polka,?,पोल्का,?,ਪੋਲਕਾ,போல்கா,పోల్కా
+prologue,пролог,prólogo,prologue,prólogo,prologo,Prolog,пролог,пралог,prolog,prolog,prologo,序幕,プロローグ,프롤로그,lời mở đầu,บทนำ,مقدمة,پیش‌درآمد,دیباچہ,utangulizi,প্রস্তাবনা,प्रस्तावना,प्रस्तावना,?,முன்னுரை,?
+punk,панк,punk,punk,punk,punk,Punk,панк,панк,punk,punk,punk,朋克,パンク,펑크,punk,พังก์,بانك,پانک,پنک,pank,পাঙ্ক,पंक,पंक,ਪੰਕ,பங்க்,పంక్
+quarter note,четвертная нота,negra,noire,semínima,semiminima,Viertelnote,четвертна нота,чвэрцёвая нота,dörtlük nota,not seperempat,?,四分音符,四分音符,사분음표,nốt đen,ตัวดำ,نوتة ربعية,?,?,?,?,क्वार्टर नोट,?,ਕੁਆਰਟਰ ਨੋਟ,?,?
+recording,аудиозапись,grabación,enregistrement,gravação,registrazione,Aufnahme,аудіозапис,аўдыязапіс,kayıt,rekaman,?,录音,録音,녹음,bản ghi âm,การบันทึกเสียง,تسجيل صوتي,ضبط صدا,ریکارڈنگ,rekodi,রেকর্ডিং,रिकॉर्डिंग,रेकॉर्डिंग,ਰਿਕਾਰਡਿੰਗ,ஒலிப்பதிவு,రికార్డింగ్
+rocker,рокер,rockero,rockeur,roqueiro,rocker,Rocker,рокер,рокер,rockçı,?,?,摇滚歌手,ロッカー,?,rocker,ร็อกเกอร์,روكر,راکر,?,?,?,रॉकर,?,?,?,?
+rumble,рокот,rumor,grondement,rumor,rombo,Grollen,гуркіт,рокат,gümbürtü,gemuruh,dagundong,?,?,?,tiếng rền,?,دمدمة,?,گڑگڑاہٹ,ngurumo,?,गड़गड़ाहट,गडगडाट,?,?,?
+saxophonist,саксофонист,saxofonista,saxophoniste,saxofonista,sassofonista,Saxophonist,саксофоніст,саксафаніст,saksofoncu,pemain saksofon,?,萨克斯手,サックス奏者,색소포니스트,nghệ sĩ saxophone,นักแซกโซโฟน,عازف ساكسفون,ساکسیفونیست,?,mpiga saksafoni,?,सैक्सोफ़ोनवादक,?,?,?,?
+screech,скрежет,chirrido,grincement,rangido,stridore,Kreischen,скрегіт,скрыгат,gıcırtı,derit,?,?,きしみ,?,tiếng rít,?,صرير,?,?,?,?,चरमराहट,?,?,?,?
+serenade,серенада,serenata,sérénade,serenata,serenata,Ständchen,серенада,серэнада,serenat,serenade,harana,小夜曲,セレナーデ,세레나데,dạ khúc,เซเรเนด,سيرينادا,سرناد,?,wimbo wa mapenzi,?,?,सेरेनेड,ਸੇਰੇਨੇਡ,?,సెరెనేడ్
+sharp,шулер,tramposo,tricheur,vigarista,baro,Falschspieler,шулер,шулер,hilebaz,penipu kartu,?,老千,イカサマ師,사기꾼,tay bịp,คนโกงไพ่,محتال,شیاد,?,?,জুয়াচোর,?,?,ਜੁਆਰੀ,?,?
+sheet music,партитура,partitura,partition,partitura,partitura,Partitur,ноти,партытура,partisyon,partitur,partitura,乐谱,楽譜,악보,bản nhạc,สกอร์เพลง,سكور,پارتیتور,?,noti,স্বরলিপি,?,?,?,?,స్వరలిపి
+side drum,малый барабан,caja,caisse claire,caixa,rullante,kleine Trommel,малий барабан,малы барабан,trampet,snare drum,?,小鼓,スネアドラム,스네어드럼,trống nhỏ,กลองสแนร์,طبل صغير,طبل کوچک,?,?,?,साइड ड्रम,?,ਡਰੱਮ,?,?
+single,сингл,sencillo,single,single,singolo,Single,сингл,сінгл,single,single,single,单曲,シングル,싱글,đĩa đơn,ซิงเกิล,أغنية منفردة,سینگل,سنگل,?,?,सिंगल,?,ਸਿੰਗਲ,சிங்கிள்,?
+solfege,сольфеджио,solfeo,solfège,solfejo,solfeggio,Solfeggio,сольфеджіо,сальфеджыа,solfej,solfeggio,?,视唱练耳,ソルフェージュ,솔페지오,xướng âm,โซลเฟจ,سولفيج,سولفژ,?,?,সরগম,?,?,?,?,?
+songwriter,песенник,compositor,auteur-compositeur,compositor,cantautore,Liedermacher,пісняр,спеўнік,söz yazarı,penulis lagu,kompositor,词曲作者,ソングライター,작곡가,nhạc sĩ,นักแต่งเพลง,مؤلف أغاني,ترانه‌سرا,گیت کار,mtunzi wa nyimbo,গীতিকার,गीतकार,गीतकार,?,பாடலாசிரியர்,గేయరచయిత
+soprano,сопрано,soprano,soprano,soprano,soprano,Sopran,сопрано,сапрана,soprano,sopran,soprano,女高音,ソプラノ,소프라노,soprano,โซปราโน,سوبرانو,سوپرانو,?,soprano,সোপ্রানো,सोप्रानो,?,?,சோப்ரானோ,సోప్రానో
+stage,эстрада,escenario,scène,palco,palco,Bühne,естрада,эстрада,sahne,panggung,entablado,舞台,ステージ,무대,sân khấu,เวที,منصة,?,اسٹیج,jukwaa,মঞ্চ,मंच,मंच,ਮੰਚ,மேடை,వేదిక
+stereo system,стереосистема,equipo de música,chaîne hi-fi,aparelho de som,impianto stereo,Stereoanlage,стереосистема,стэрэасістэма,müzik seti,sistem stereo,stereo,音响,ステレオ,오디오,dàn âm thanh,เครื่องเสียง,جهاز ستيريو,سیستم استریو,اسٹیریو,?,স্টেরিও,स्टीरियो सिस्टम,?,ਸਟੀਰੀਓ ਸਿਸਟਮ,?,?
+symphony,симфония,sinfonía,symphonie,sinfonia,sinfonia,Sinfonie,симфонія,сімфонія,senfoni,simfoni,simponya,交响曲,交響曲,교향곡,giao hưởng,ซิมโฟนี,سيمفونية,سمفونی,سمفنی,simfoni,সিম্ফনি,सिम्फ़नी,सिम्फनी,?,சிம்பொனி,సింఫనీ
+symphony orchestra,симфонический оркестр,orquesta sinfónica,orchestre symphonique,orquestra sinfônica,orchestra sinfonica,Sinfonieorchester,симфонічний оркестр,сімфанічны аркестр,senfoni orkestrası,orkestra simfoni,orkestra,交响乐团,交響楽団,교향악단,dàn nhạc giao hưởng,วงซิมโฟนีออร์เคสตรา,أوركسترا سمفونية,ارکستر سمفونیک,آرکسٹرا,?,সিম্ফনি অর্কেস্ট্রা,सिम्फ़नी ऑर्केस्ट्रा,सिम्फनी ऑर्केस्ट्रा,ਸਿੰਫਨੀ ਆਰਕੈਸਟਰਾ,?,?
+tap dance,степ,claqué,claquettes,sapateado,tip tap,Stepptanz,степ,степ,step,tap dance,?,踢踏舞,タップダンス,탭댄스,tap dance,แทปแดนซ์,رقص النقر,?,?,?,?,टैप डांस,?,?,?,ట్యాప్ డ్యాన్స్
+techno,техно,techno,techno,techno,techno,Techno,техно,тэхна,tekno,techno,techno,科技舞曲,テクノ,테크노,techno,เทคโน,تكنو,تکنو,ٹیکنو,tekno,টেকনো,टेक्नो,?,ਟੈਕਨੋ,டெக்னோ,టెక్నో
+tempo,?,tempo,tempo,andamento,tempo,Tempo,темп,тэмп,tempo,tempo,tempo,拍子,テンポ,템포,nhịp độ,จังหวะ,إيقاع,تمپو,?,tempo,লয়,लय,लय,ਤਾਲ,?,లయ
+tenor,тенор,tenor,ténor,tenor,tenore,Tenor,тенор,тэнар,tenor,tenor,tenor,男高音,テノール,테너,tenor,เทเนอร์,تينور,تنور,?,tenori,টেনর,टेनर,?,?,டெனர்,?
+theme song,?,tema musical,générique,tema musical,sigla,Titelsong,?,?,tema müziği,lagu tema,theme song,主题曲,主題歌,주제가,nhạc chủ đề,เพลงประกอบ,موسيقى تصويرية,?,?,?,থিম সং,थीम गीत,?,ਥੀਮ ਗੀਤ,?,?
+tom-tom,тамтам,tam-tam,tam-tam,tantã,tom-tom,Tamtam,тамтам,тамтам,tam tam,tom-tom,?,?,タムタム,탐탐,trống tom,ทอมทอม,طبل,تام‌تام,?,?,?,टॉम-टॉम,?,ਟੌਮ-ਟੌਮ,?,?
+track,трек,pista,piste,pista,pista,Rennbahn,трек,трэк,pist,lintasan,karerahan,赛道,トラック,트랙,đường đua,สนามแข่ง,مقطوعة,پیست,ٹریک,wimbo,ট্র্যাক,ट्रैक,ट्रॅक,ਟਰੈਕ,?,ట్రాక్
 trombone,тромбон,trombón,trombone,trombone,trombone,Posaune,тромбон,трамбон,trombon,trombon,trombone,长号,トロンボーン,트롬본,kèn trombone,ทรอมโบน,ترومبون,شیپور,ٹرومبون,tromboni,ট্রম্বন,ट्रॉमबोन,ट्रॉंबोन,ਟ੍ਰੋਂਬੋਨ,டிராம்போன்,ట్రాంబోన్
-trumpeter,трубач,trompetista,trompettiste,trompetista,trombettista,Trompeter,трубач,трубач,trompetçi,?,?,?,?,트럼펫 연주자,?,?,?,?,?,?,?,?,?,?,?,?
-tuba,туба,tuba,tuba,tuba,tuba,Tuba,туба,туба,?,?,?,大号,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-tuning fork,камертон,diapasón,diapason,diapasão,diapason,Stimmgabel,камертон,камертон,diyapazon,garpu tala,tuning fork,音叉,音叉,?,?,?,?,?,?,?,?,?,?,?,?,?
-vibes,?,?,vibraphone,vibrafone,vibrafono,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-virtuoso,виртуоз,virtuoso,virtuose,virtuoso,virtuoso,Virtuose,віртуоз,віртуоз,virtüöz,virtuoso,?,大师,名手,거장,?,?,?,?,?,?,?,?,?,?,?,?
-woodwind,?,?,bois,?,?,?,?,?,?,?,?,木管,木管,?,?,?,?,?,?,?,?,?,सुषिरकाष्ठवाद्य,?,?,?
+trombonist,тромбонист,trombonista,tromboniste,trombonista,trombonista,Posaunist,тромбоніст,трамбаніст,trombonist,pemain trombon,?,长号手,トロンボーン奏者,?,nghệ sĩ trombone,นักทรอมโบน,عازف ترومبون,ترومبون‌نواز,?,?,?,ट्रॉम्बोन वादक,?,ਟ੍ਰੋਂਬੋਨ ਵਾਦਕ,?,?
+trumpeter,трубач,trompetista,trompettiste,trompetista,trombettista,Trompeter,трубач,трубач,trompetçi,peniup trompet,?,小号手,トランペット奏者,트럼펫 연주자,nghệ sĩ trumpet,นักเป่าทรัมเป็ต,عازف بوق,ترومپت‌نواز,?,mpiga tarumbeta,?,तुरहीवादक,?,?,?,?
+tuba,туба,tuba,tuba,tuba,tuba,Tuba,туба,туба,tuba,tuba,tuba,大号,チューバ,튜바,tuba,ทูบา,توبا,توبا,ٹیوبا,tuba,?,ट्यूबा,?,?,ட்யூபா,ట్యూబా
+tuning fork,камертон,diapasón,diapason,diapasão,diapason,Stimmgabel,камертон,камертон,diyapazon,garpu tala,tuning fork,音叉,音叉,소리굽쇠,âm thoa,ส้อมเสียง,شوكة رنانة,دیاپازون,?,?,সুরশলাকা,स्वरित्र,?,?,இசைக்கவை,?
+uproar,гвалт,griterío,vacarme,algazarra,baccano,Krawall,гамір,гвалт,gürültü,kegaduhan,?,喧哗,騒ぎ,?,tiếng ồn ào,เสียงอึกทึก,ضجيج,?,ہنگامہ,kelele,কোলাহল,शोर,?,ਸ਼ੋਰ,?,?
+vibes,?,vibráfono,vibraphone,vibrafone,vibrafono,Vibraphon,вібрафон,вібрафон,vibrafon,vibrafon,?,颤音琴,ヴィブラフォン,비브라폰,vibraphone,ไวบราโฟน,فيبرافون,ویبرافون,?,?,?,?,?,?,?,?
+virtuoso,виртуоз,virtuoso,virtuose,virtuoso,virtuoso,Virtuose,віртуоз,віртуоз,virtüöz,virtuoso,birtuoso,大师,名手,거장,virtuoso,เวอร์ทูโอโซ,بارع,?,?,?,?,उस्ताद,?,?,?,?
+vocals,вокал,canto,chant,vocal,voce,Gesang,вокал,вакал,vokal,vokal,?,声乐,ボーカル,보컬,giọng hát,การร้องเพลง,غناء,آواز,?,?,কণ্ঠ,गायन,गायन,?,?,?
+woodwind,деревянные духовые,viento madera,bois,instrumento de sopro,legni,Holzblasinstrument,дерев'яні духові,?,nefesli çalgı,tiup kayu,?,木管,木管,목관악기,kèn gỗ,เครื่องเป่าไม้,آلات النفخ الخشبية,?,?,?,?,?,सुषिरकाष्ठवाद्य,?,?,?

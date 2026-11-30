@@ -1,42 +1,44 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
 age,возраст,edad,âge,idade,età,Alter,вік,узрост,yaş,usia,edad,年龄,年齢,나이,tuổi,อายุ,عمر,سن,عمر,umri,বয়স,उम्र,वय,ਉਮਰ,வயது,వయస్సు
-aging,старение,envejecimiento,vieillissement,envelhecimento,invecchiamento,Altern,старіння,старэнне,yaşlanma,penuaan,pagtanda,衰老,老化,노화,lão hóa,ความชรา,شيخوخة,پیری,بڑھاپا,?,বার্ধক্য,बुढ़ापा,वृद्धत्व,ਬੁਢਾਪਾ,முதுமை,వృద్ధాప్యం
+aging,старение,envejecimiento,vieillissement,envelhecimento,invecchiamento,Altern,старіння,старэнне,yaşlanma,penuaan,pagtanda,衰老,老化,노화,lão hóa,ความชรา,شيخوخة,پیری,بڑھاپا,kuzeeka,বার্ধক্য,बुढ़ापा,वृद्धत्व,ਬੁਢਾਪਾ,முதுமை,వృద్ధాప్యం
 answer,ответ,respuesta,réponse,resposta,risposta,Antwort,відповідь,адказ,cevap,jawaban,sagot,答案,答え,답,câu trả lời,คำตอบ,جواب,پاسخ,جواب,jibu,উত্তর,जवाब,उत्तर,ਜਵਾਬ,பதில்,జవాబు
-asteroid,астероид,asteroide,astéroïde,asteroide,asteroide,Asteroid,астероїд,астэроід,asteroit,asteroid,?,小行星,小惑星,소행성,tiểu hành tinh,ดาวเคราะห์น้อย,كويكب,سیارک,سیارچہ,asteroidi,গ্রহাণু,क्षुद्रग्रह,लघुग्रह,ਐਸਟਰਾਇਡ,சிறுகோள்,గ్రహశకలం
-astronaut,астронавт,astronauta,astronaute,astronauta,astronauta,Astronaut,астронавт,астранаўт,astronot,astronaut,astronaut,宇航员,宇宙飛行士,우주비행사,phi hành gia,นักบินอวกาศ,رائد فضاء,فضانورد,?,mwanaanga,নভোচারী,अंतरिक्ष यात्री,अंतराळवीर,ਪੁਲਾੜ ਯਾਤਰੀ,விண்வெளி வீரர்,వ్యోమగామి
-atmosphere,атмосфера,atmósfera,atmosphère,atmosfera,atmosfera,Atmosphäre,атмосфера,атмасфера,atmosfer,atmosfer,atmospera,大气层,大気,대기,khí quyển,?,غلاف جوي,جو,کرہ ہوائی,angahewa,বায়ুমণ্ডল,वायुमंडल,वातावरण,ਵਾਯੂਮੰਡਲ,வளிமண்டலம்,వాతావరణం
-attraction,притяжение,atracción,attraction,atração,attrazione,Anziehung,притягання,прыцягненне,çekim,gaya tarik,hila,引力,引力,인력,?,แรงดึงดูด,تجاذب,جاذبه,کشش,kuvutana,আকর্ষণ,आकर्षण,आकर्षण,ਖਿੱਚ,ஈர்ப்பு,ఆకర్షణ
-base,база,base,base,base,base,Basis,база,база,üs,pangkalan,?,基地,基地,기지,căn cứ,ฐาน,قاعدة,پایگاه,اڈا,?,ঘাঁটি,अड्डा,तळ,ਅੱਡਾ,தளம்,స్థావరం
+asteroid,астероид,asteroide,astéroïde,asteroide,asteroide,Asteroid,астероїд,астэроід,asteroit,asteroid,asteroid,小行星,小惑星,소행성,tiểu hành tinh,ดาวเคราะห์น้อย,كويكب,سیارک,سیارچہ,asteroidi,গ্রহাণু,क्षुद्रग्रह,लघुग्रह,ਐਸਟਰਾਇਡ,சிறுகோள்,గ్రహశకలం
+astronaut,астронавт,astronauta,astronaute,astronauta,astronauta,Astronaut,астронавт,астранаўт,astronot,astronaut,astronaut,宇航员,宇宙飛行士,우주비행사,phi hành gia,นักบินอวกาศ,رائد فضاء,فضانورد,خلا باز,mwanaanga,নভোচারী,अंतरिक्ष यात्री,अंतराळवीर,ਪੁਲਾੜ ਯਾਤਰੀ,விண்வெளி வீரர்,వ్యోమగామి
+atmosphere,атмосфера,atmósfera,atmosphère,atmosfera,atmosfera,Atmosphäre,атмосфера,атмасфера,atmosfer,atmosfer,atmospera,大气层,大気,대기,khí quyển,บรรยากาศ,غلاف جوي,جو,کرہ ہوائی,angahewa,বায়ুমণ্ডল,वायुमंडल,वातावरण,ਵਾਯੂਮੰਡਲ,வளிமண்டலம்,వాతావరణం
+attraction,притяжение,atracción,attraction,atração,attrazione,Anziehung,притягання,прыцягненне,çekim,gaya tarik,hila,引力,引力,인력,lực hút,แรงดึงดูด,تجاذب,جاذبه,کشش,kuvutana,আকর্ষণ,आकर्षण,आकर्षण,ਖਿੱਚ,ஈர்ப்பு,ఆకర్షణ
+base,база,base,base,base,base,Basis,база,база,üs,pangkalan,base,基地,基地,기지,căn cứ,ฐาน,قاعدة,پایگاه,اڈا,kambi,ঘাঁটি,अड्डा,तळ,ਅੱਡਾ,தளம்,స్థావరం
 beauty,красота,belleza,beauté,beleza,bellezza,Schönheit,краса,прыгажосць,güzellik,keindahan,kagandahan,美,美しさ,아름다움,vẻ đẹp,ความงาม,جمال,زیبایی,خوبصورتی,uzuri,সৌন্দর্য,सुंदरता,सौंदर्य,ਸੁੰਦਰਤਾ,அழகு,అందం
 beginning,начало,comienzo,début,começo,inizio,Anfang,початок,пачатак,başlangıç,awal,simula,开始,始まり,시작,khởi đầu,จุดเริ่มต้น,بداية,آغاز,آغاز,mwanzo,শুরু,शुरुआत,सुरुवात,ਸ਼ੁਰੂਆਤ,தொடக்கம்,ప్రారంభం
-boiling,кипение,ebullición,ébullition,fervura,ebollizione,Sieden,кипіння,кіпенне,kaynama,pendidihan,pagkulo,沸腾,沸騰,끓음,sự sôi,การเดือด,غليان,جوشش,ابال,kuchemka,?,उबाल,उकळणे,ਉਬਾਲ,கொதித்தல்,మరగడం
-bottom,низ,abajo,bas,fundo,fondo,Unterseite,низ,ніз,alt,bawah,ibaba,底部,下,아래,phía dưới,ด้านล่าง,أسفل,پایین,نیچے,chini,নিচ,तल,खालचा भाग,?,?,?
+black hole,чёрная дыра,agujero negro,trou noir,buraco negro,buco nero,Schwarzes Loch,чорна діра,чорная дзірка,kara delik,lubang hitam,black hole,黑洞,ブラックホール,블랙홀,hố đen,หลุมดำ,ثقب أسود,سیاه‌چاله,بلیک ہول,shimo jeusi,কৃষ্ণগহ্বর,ब्लैक होल,कृष्णविवर,ਬਲੈਕ ਹੋਲ,கருந்துளை,కృష్ణ బిలం
+boiling,кипение,ebullición,ébullition,fervura,ebollizione,Sieden,кипіння,кіпенне,kaynama,pendidihan,pagkulo,沸腾,沸騰,끓음,sự sôi,การเดือด,غليان,جوشش,ابال,kuchemka,ফুটন,उबाल,उकळणे,ਉਬਾਲ,கொதித்தல்,మరగడం
+bottom,низ,abajo,bas,fundo,fondo,Unterseite,низ,ніз,alt,bawah,ibaba,底部,下,아래,phía dưới,ด้านล่าง,أسفل,پایین,نیچے,chini,নিচ,तल,खालचा भाग,ਤਲ,அடி,అడుగు
 breach,пробоина,boquete,brèche,rombo,falla,Leck,пробоїна,прабоіна,bosluk,kebocoran,biyak,破洞,裂け目,균열,lỗ thủng,รูรั่ว,خرق,شکاف,شگاف,?,?,दरार,भगदाड,?,ஓட்டை,?
-brightness,яркость,luminosidad,luminosité,luminosidade,luminosità,Helligkeit,яскравість,яркасць,parlaklık,kecerahan,liwanag,亮度,明るさ,밝기,độ sáng,ความสว่าง,سطوع,روشنایی,روشنی,mwangaza,উজ্জ্বলতা,चमक,?,?,பிரகாசம்,ప్రకాశం
+brightness,яркость,luminosidad,luminosité,luminosidade,luminosità,Helligkeit,яскравість,яркасць,parlaklık,kecerahan,liwanag,亮度,明るさ,밝기,độ sáng,ความสว่าง,سطوع,روشنایی,روشنی,mwangaza,উজ্জ্বলতা,चमक,तेजस्विता,ਚਮਕ,பிரகாசம்,ప్రకాశం
 calculation,расчёт,cálculo,calcul,cálculo,calcolo,Berechnung,розрахунок,разлік,hesap,perhitungan,kalkulasyon,计算,計算,계산,phép tính,การคำนวณ,حساب,محاسبه,حساب,hesabu,হিসাব,गणना,गणना,ਹਿਸਾਬ,கணக்கீடு,లెక్క
-call sign,позывной,indicativo,indicatif,indicativo,nominativo,Rufzeichen,позивний,пазыўны,çağrı işareti,tanda panggil,call sign,呼号,コールサイン,호출 부호,hô hiệu,สัญญาณเรียกขาน,?,?,کال سائن,jina la mwito,কল সাইন,कॉल साइन,कॉल साइन,ਕਾਲ ਸਾਈਨ,?,కాల్ సైన్
-catastrophe,катастрофа,catástrofe,catastrophe,catástrofe,catastrofe,Katastrophe,катастрофа,катастрофа,felaket,bencana,sakuna,灾难,大惨事,재앙,thảm họa,หายนะ,كارثة,فاجعه,?,maafa,বিপর্যয়,तबाही,आपत्ती,ਤਬਾਹੀ,பேரழிவு,విపత్తు
+call sign,позывной,indicativo,indicatif,indicativo,nominativo,Rufzeichen,позивний,пазыўны,çağrı işareti,tanda panggil,call sign,呼号,コールサイン,호출 부호,hô hiệu,สัญญาณเรียกขาน,رمز نداء,?,کال سائن,jina la mwito,কল সাইন,कॉल साइन,कॉल साइन,ਕਾਲ ਸਾਈਨ,?,కాల్ సైన్
+catastrophe,катастрофа,catástrofe,catastrophe,catástrofe,catastrofe,Katastrophe,катастрофа,катастрофа,felaket,bencana,sakuna,灾难,大惨事,재앙,thảm họa,หายนะ,كارثة,فاجعه,آفت,maafa,বিপর্যয়,तबाही,आपत्ती,ਤਬਾਹੀ,பேரழிவு,విపత్తు
 center,центр,centro,centre,centro,centro,Zentrum,центр,цэнтр,merkez,pusat,sentro,中心,中心,중심,trung tâm,ศูนย์กลาง,مركز,مرکز,مرکز,kitovu,কেন্দ্র,केंद्र,केंद्र,ਕੇਂਦਰ,மையம்,కేంద్రం
-centrifuge,центрифуга,centrifugadora,centrifugeuse,centrífuga,centrifuga,Zentrifuge,центрифуга,цэнтрыфуга,santrifüj,?,centrifuge,离心机,遠心分離機,원심분리기,máy ly tâm,เครื่องหมุนเหวี่ยง,جهاز طرد مركزي,سانتریفیوژ,سینٹری فیوج,sentrifuji,সেন্ট্রিফিউজ,?,?,ਸੈਂਟਰੀਫਿਊਜ,மையவிலக்கி,?
-change,изменение,cambio,changement,mudança,cambiamento,Veränderung,зміна,змена,değişim,perubahan,pagbabago,变化,変化,변화,?,การเปลี่ยนแปลง,تغيير,تغییر,تبدیلی,mabadiliko,পরিবর্তন,बदलाव,बदल,?,மாற்றம்,మార్పు
+centrifuge,центрифуга,centrifugadora,centrifugeuse,centrífuga,centrifuga,Zentrifuge,центрифуга,цэнтрыфуга,santrifüj,sentrifus,centrifuge,离心机,遠心分離機,원심분리기,máy ly tâm,เครื่องหมุนเหวี่ยง,جهاز طرد مركزي,سانتریفیوژ,سینٹری فیوج,sentrifuji,সেন্ট্রিফিউজ,सेंट्रीफ्यूज,?,ਸੈਂਟਰੀਫਿਊਜ,மையவிலக்கி,?
+change,изменение,cambio,changement,mudança,cambiamento,Veränderung,зміна,змена,değişim,perubahan,pagbabago,变化,変化,변화,thay đổi,การเปลี่ยนแปลง,تغيير,تغییر,تبدیلی,mabadiliko,পরিবর্তন,बदलाव,बदल,ਤਬਦੀਲੀ,மாற்றம்,మార్పు
 code,код,código,code,código,codice,Code,код,код,kod,kode,kodigo,代码,コード,코드,mã,รหัส,رمز,کد,کوڈ,msimbo,কোড,कोड,कोड,ਕੋਡ,குறியீடு,కోడ్
-coincidence,совпадение,coincidencia,coïncidence,coincidência,coincidenza,Übereinstimmung,збіг,супадзенне,tesadüf,kebetulan,koinsidensiya,巧合,偶然の一致,우연의 일치,?,เรื่องบังเอิญ,مصادفة,تصادف,حسن اتفاق,sadfa,কাকতালীয় ঘটনা,संयोग,योगायोग,ਸੰਜੋਗ,தற்செயல் நிகழ்வு,కాకతాళీయం
-collision,столкновение,choque,collision,colisão,collisione,Zusammenstoß,зіткнення,сутыкненне,çarpışma,tabrakan,banggaan,碰撞,衝突,충돌,va chạm,การชน,تصادم,برخورد,تصادم,mgongano,সংঘর্ষ,टक्कर,टक्कर,ਟੱਕਰ,மோதல்,?
-compartment,отсек,compartimento,compartiment,compartimento,compartimento,Abteil,відсік,адсек,bölme,kompartemen,kompartimento,舱室,区画,?,khoang,ช่อง,حجرة,محفظه,خانہ,chumba,?,कक्ष,कक्ष,?,அறை,?
-contact,контакт,contacto,contact,contato,contatto,Kontakt,контакт,кантакт,temas,kontak,kontak,接触,接触,접촉,tiếp xúc,การติดต่อ,?,تماس,رابطہ,mawasiliano,যোগাযোগ,संपर्क,संपर्क,ਸੰਪਰਕ,தொடர்பு,?
+coincidence,совпадение,coincidencia,coïncidence,coincidência,coincidenza,Übereinstimmung,збіг,супадзенне,tesadüf,kebetulan,koinsidensiya,巧合,偶然の一致,우연의 일치,sự trùng hợp,เรื่องบังเอิญ,مصادفة,تصادف,حسن اتفاق,sadfa,কাকতালীয় ঘটনা,संयोग,योगायोग,ਸੰਜੋਗ,தற்செயல் நிகழ்வு,కాకతాళీయం
+collision,столкновение,choque,collision,colisão,collisione,Zusammenstoß,зіткнення,сутыкненне,çarpışma,tabrakan,banggaan,碰撞,衝突,충돌,va chạm,การชน,تصادم,برخورد,تصادم,mgongano,সংঘর্ষ,टक्कर,टक्कर,ਟੱਕਰ,மோதல்,ఢీకొనడం
+compartment,отсек,compartimento,compartiment,compartimento,compartimento,Abteil,відсік,адсек,bölme,kompartemen,kompartimento,舱室,区画,구획,khoang,ช่อง,حجرة,محفظه,خانہ,chumba,কামরা,कक्ष,कक्ष,?,அறை,?
+contact,контакт,contacto,contact,contato,contatto,Kontakt,контакт,кантакт,temas,kontak,kontak,接触,接触,접촉,tiếp xúc,การติดต่อ,اتصال,تماس,رابطہ,mawasiliano,যোগাযোগ,संपर्क,संपर्क,ਸੰਪਰਕ,தொடர்பு,?
 core,ядро,núcleo,noyau,núcleo,nucleo,Kern,ядро,ядро,çekirdek,inti,ubod,核心,核,핵,lõi,แกนกลาง,نواة,هسته,مرکزہ,kiini,শাঁস,क्रोड,गाभा,ਕੋਰ,பருப்பு,కేంద్రకం
-cosmos,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+cosmos,?,cosmos,cosmos,cosmos,cosmo,Kosmos,космос,космас,kozmos,kosmos,kosmos,宇宙,宇宙,우주,vũ trụ,จักรวาล,كون,کیهان,کائنات,ulimwengu,মহাজগৎ,ब्रह्मांड,विश्व,ਬ੍ਰਹਿਮੰਡ,பிரபஞ்சம்,విశ్వం
 countdown,отсчёт,cuenta atrás,compte à rebours,contagem regressiva,conto alla rovescia,Countdown,відлік,адлік,geri sayım,hitung mundur,countdown,倒计时,カウントダウン,카운트다운,đếm ngược,การนับถอยหลัง,عد تنازلي,شمارش معکوس,الٹی گنتی,?,উল্টো গণনা,उलटी गिनती,उलटगणती,ਉਲਟੀ ਗਿਣਤੀ,கவுண்ட்டவுன்,కౌంట్‌డౌన్
-crew,экипаж,tripulación,équipage,tripulação,equipaggio,Besatzung,екіпаж,экіпаж,mürettebat,awak,tripulante,?,乗組員,승무원,phi hành đoàn,ลูกเรือ,طاقم,خدمه,عملہ,wafanyakazi,ক্রু,चालक दल,चालक दल,ਅਮਲਾ,?,సిబ్బంది
+crew,экипаж,tripulación,équipage,tripulação,equipaggio,Besatzung,екіпаж,экіпаж,mürettebat,awak,tripulante,船员,乗組員,승무원,phi hành đoàn,ลูกเรือ,طاقم,خدمه,عملہ,wafanyakazi,ক্রু,चालक दल,चालक दल,ਅਮਲਾ,குழுவினர்,సిబ్బంది
 darkness,тьма,oscuridad,obscurité,escuridão,buio,Dunkelheit,темрява,цемра,karanlık,kegelapan,dilim,黑暗,闇,어둠,bóng tối,ความมืด,ظلام,تاریکی,اندھیرا,giza,অন্ধকার,अंधकार,अंधार,ਹਨੇਰਾ,இருள்,చీకటి
 date,дата,fecha,date,data,data,Datum,дата,дата,tarih,tanggal,petsa,日期,日付,날짜,ngày tháng,วันที่,تاريخ,تاریخ,تاریخ,tarehe,তারিখ,तारीख़,तारीख,ਤਾਰੀਖ਼,தேதி,తేదీ
 day,сутки,día,jour,dia,giorno,Tag,доба,суткі,gün,hari,araw,昼夜,一日,하루,ngày đêm,วัน,يوم,شبانه‌روز,دن رات,siku,দিনরাত,दिन,दिवस,ਦਿਨ,நாள்,రోజు
-debris,обломок,fragmento,débris,destroço,detrito,Bruchstück,уламок,абломак,enkaz,puing,?,碎片,破片,파편,mảnh vỡ,เศษซาก,حطام,تکه,ملبہ,?,?,मलबा,?,ਮਲਬਾ,சிதைவு,శిథిలం
+debris,обломок,fragmento,débris,destroço,detrito,Bruchstück,уламок,абломак,enkaz,puing,labi,碎片,破片,파편,mảnh vỡ,เศษซาก,حطام,تکه,ملبہ,kifusi,ধ্বংসাবশেষ,मलबा,?,ਮਲਬਾ,சிதைவு,శిథిలం
 decade,десятилетие,década,décennie,década,decennio,Jahrzehnt,десятиліття,дзесяцігоддзе,on yıl,dekade,dekada,十年,十年,십 년,thập kỷ,ทศวรรษ,عقد,دهه,دہائی,muongo,দশক,दशक,दशक,ਦਹਾਕਾ,பத்தாண்டு,దశాబ్దం
-descendant,потомок,descendiente,descendant,descendente,discendente,Nachkomme,нащадок,нашчадак,torun,keturunan,inapo,后代,子孫,후손,hậu duệ,ลูกหลาน,سليل,نواده,اولاد,mzao,বংশধর,वंशज,वंशज,ਵੰਸ਼ਜ,?,వారసుడు
-descent,снижение,descenso,descente,descida,discesa,Sinkflug,зниження,зніжэнне,?,penurunan,pagbaba,下降,降下,하강,hạ độ cao,การลดระดับ,هبوط,فرود,نزول,kushuka,?,?,अवतरण,ਉਤਰਾਈ,இறக்கம்,అవరోహణ
-dinnertime,?,?,?,?,?,?,?,?,?,?,?,晚餐时间,夕食時,?,?,?,?,?,?,?,?,?,?,?,?,?
-docking,стыковка,acoplamiento,amarrage,acoplamento,attracco,Andocken,стикування,стыкоўка,kenetlenme,penambatan,pagdaong,对接,ドッキング,도킹,?,การเทียบท่า,التحام,پهلوگیری,ڈاکنگ,?,ডকিং,डॉकिंग,डॉकिंग,ਡੌਕਿੰਗ,?,డాకింగ్
+descendant,потомок,descendiente,descendant,descendente,discendente,Nachkomme,нащадок,нашчадак,torun,keturunan,inapo,后代,子孫,후손,hậu duệ,ลูกหลาน,سليل,نواده,اولاد,mzao,বংশধর,वंशज,वंशज,ਵੰਸ਼ਜ,வழித்தோன்றல்,వారసుడు
+descent,снижение,descenso,descente,descida,discesa,Sinkflug,зниження,зніжэнне,iniş,penurunan,pagbaba,下降,降下,하강,hạ độ cao,การลดระดับ,هبوط,فرود,نزول,kushuka,অবতরণ,उतराई,अवतरण,ਉਤਰਾਈ,இறக்கம்,అవరోహణ
+dinnertime,время ужина,?,heure du dîner,hora do jantar,ora di cena,Essenszeit,час вечері,вячэра,akşam yemeği,waktu makan malam,hapunan,晚餐时间,夕食時,저녁때,giờ ăn tối,เวลาอาหารเย็น,وقت العشاء,وقت شام,?,chajio,?,?,?,?,?,?
+docking,стыковка,acoplamiento,amarrage,acoplamento,attracco,Andocken,стикування,стыкоўка,kenetlenme,penambatan,pagdaong,对接,ドッキング,도킹,ghép nối,การเทียบท่า,التحام,پهلوگیری,ڈاکنگ,?,ডকিং,डॉकिंग,डॉकिंग,ਡੌਕਿੰਗ,?,డాకింగ్
+double star,двойная звезда,estrella doble,étoile double,estrela dupla,stella doppia,Doppelstern,подвійна зірка,падвойная зорка,çift yıldız,bintang ganda,?,双星,連星,쌍성,sao đôi,ดาวคู่,نجم ثنائي,ستاره دوگانه,دوہرا ستارہ,?,যুগ্ম তারা,युग्म तारा,?,ਦੋਹਰਾ ਤਾਰਾ,?,?
 dream,мечта,sueño,rêve,sonho,sogno,Traum,мрія,мара,hayal,impian,pangarap,梦想,夢,꿈,ước mơ,ความฝัน,حلم,آرزو,خواب,ndoto,স্বপ্ন,सपना,स्वप्न,ਸੁਪਨਾ,கனவு,కల
 edge,край,borde,bord,borda,bordo,Rand,край,край,kenar,tepi,gilid,边缘,端,가장자리,rìa,ขอบ,حافة,لبه,کنارہ,ukingo,কিনারা,किनारा,कडा,ਕਿਨਾਰਾ,விளிம்பு,అంచు
 end,конец,fin,fin,fim,fine,Ende,кінець,канец,son,akhir,wakas,尽头,終わり,끝,kết thúc,จุดจบ,نهاية,پایان,اختتام,mwisho,শেষ,अंत,शेवट,ਅੰਤ,முடிவு,గోల్
@@ -46,110 +48,122 @@ event,событие,acontecimiento,événement,evento,evento,Ereignis,поді�
 expedition,экспедиция,expedición,expédition,expedição,spedizione,Expedition,експедиція,экспедыцыя,keşif gezisi,ekspedisi,ekspedisyon,探险,探検,탐험,cuộc thám hiểm,การสำรวจ,بعثة,سفر اکتشافی,مہم,msafara,অভিযান,अभियान,मोहीम,ਮੁਹਿੰਮ,ஆய்வுப்பயணம்,యాత్ర
 explosion,взрыв,explosión,explosion,explosão,esplosione,Explosion,вибух,выбух,patlama,ledakan,pagsabog,爆炸,爆発,폭발,vụ nổ,การระเบิด,انفجار,انفجار,دھماکا,mlipuko,বিস্ফোরণ,धमाका,स्फोट,ਧਮਾਕਾ,வெடிப்பு,పేలుడు
 eyepiece,окуляр,ocular,oculaire,ocular,oculare,Okular,окуляр,акуляр,göz merceği,lensa okuler,?,目镜,接眼レンズ,접안렌즈,thị kính,เลนส์ใกล้ตา,عدسة عينية,چشمی,?,lenzi ya jicho,অভিনেত্র,नेत्रिका,नेत्रिका,ਆਈਪੀਸ,?,నేత్రకటకం
-fall,падение,caída,chute,queda,caduta,Sturz,падіння,падзенне,düşüş,?,pagbagsak,坠落,落下,?,sự rơi,การตก,سقوط,سقوط,گراوٹ,anguko,পতন,?,पतन,?,வீழ்ச்சி,పతనం
-focus,фокус,foco,foyer,foco,fuoco,Brennpunkt,фокус,фокус,odak,fokus,pokus,焦点,焦点,초점,tiêu điểm,จุดโฟกัส,بؤرة,کانون,فوکس,fokasi,ফোকাস,फ़ोकस,फोकस,ਫੋਕਸ,குவியம்,?
-force,сила,fuerza,force,força,forza,Kraft,сила,сіла,kuvvet,?,puwersa,力量,力,힘,lực,แรง,قوة,نیرو,قوت,nguvu,বল,बल,बल,ਬਲ,விசை,బలం
-forever,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,ਸਦਾ,?,?
-freezing,замерзание,congelación,congélation,congelamento,congelamento,Gefrieren,замерзання,замярзанне,donma,pembekuan,pagyeyelo,结冰,凍結,결빙,đóng băng,การแข็งตัว,تجمد,یخ‌زدگی,?,kuganda,জমাট বাঁধা,जमाव,गोठणे,ਜਮਾਅ,உறைதல்,?
+fall,падение,caída,chute,queda,caduta,Sturz,падіння,падзенне,düşüş,jatuh,pagbagsak,坠落,落下,추락,sự rơi,การตก,سقوط,سقوط,گراوٹ,anguko,পতন,पतन,पतन,ਗਿਰਾਵਟ,வீழ்ச்சி,పతనం
+flying saucer,летающая тарелка,platillo volante,soucoupe volante,disco voador,disco volante,fliegende Untertasse,літаюча тарілка,лятаючая талерка,uçan daire,piring terbang,?,飞碟,空飛ぶ円盤,비행접시,đĩa bay,จานบิน,صحن طائر,بشقاب‌پرنده,اڑن طشتری,?,উড়ন্ত চাকতি,उड़न तश्तरी,उडती तबकडी,ਉੱਡਣ ਤਸ਼ਤਰੀ,பறக்கும் தட்டு,ఫ్లయింగ్ సాసర్
+focus,фокус,foco,foyer,foco,fuoco,Brennpunkt,фокус,фокус,odak,fokus,pokus,焦点,焦点,초점,tiêu điểm,จุดโฟกัส,بؤرة,کانون,فوکس,fokasi,ফোকাস,फ़ोकस,फोकस,ਫੋਕਸ,குவியம்,ఫోకస్
+force,сила,fuerza,force,força,forza,Kraft,сила,сіла,kuvvet,gaya,puwersa,力量,力,힘,lực,แรง,قوة,نیرو,قوت,nguvu,বল,बल,बल,ਬਲ,விசை,బలం
+forever,?,eternidad,toujours,eternidade,per sempre,Ewigkeit,вічність,вечнасць,sonsuzluk,selamanya,?,永恒,永遠,영원,mãi mãi,ตลอดกาล,الأبد,ابدیت,ابد,milele,?,?,?,ਸਦਾ,?,?
+freezing,замерзание,congelación,congélation,congelamento,congelamento,Gefrieren,замерзання,замярзанне,donma,pembekuan,pagyeyelo,结冰,凍結,결빙,đóng băng,การแข็งตัว,تجمد,یخ‌زدگی,انجماد,kuganda,জমাট বাঁধা,जमाव,गोठणे,ਜਮਾਅ,உறைதல்,?
 friction,трение,fricción,frottement,atrito,attrito,Reibung,тертя,трэнне,sürtünme,gesekan,pagkiskis,摩擦,摩擦,마찰,ma sát,แรงเสียดทาน,احتكاك,اصطکاک,رگڑ,msuguano,ঘর্ষণ,घर्षण,घर्षण,ਰਗੜ,உராய்வு,ఘర్షణ
 fuel,топливо,combustible,carburant,combustível,carburante,Treibstoff,паливо,паліва,yakıt,bahan bakar,panggatong,燃料,燃料,연료,nhiên liệu,เชื้อเพลิง,وقود,سوخت,ایندھن,mafuta,জ্বালানি,ईंधन,इंधन,ਈਂਧਣ,எரிபொருள்,ఇంధనం
-future,будущее,futuro,avenir,futuro,futuro,Zukunft,майбутнє,будучыня,gelecek,masa depan,hinaharap,未来,未来,미래,tương lai,อนาคต,مستقبل,آینده,مستقبل,?,ভবিষ্যৎ,भविष्य,भविष्य,ਭਵਿੱਖ,எதிர்காலம்,భవిష్యత్తు
+future,будущее,futuro,avenir,futuro,futuro,Zukunft,майбутнє,будучыня,gelecek,masa depan,hinaharap,未来,未来,미래,tương lai,อนาคต,مستقبل,آینده,مستقبل,mustakabali,ভবিষ্যৎ,भविष्य,भविष्य,ਭਵਿੱਖ,எதிர்காலம்,భవిష్యత్తు
 g-force,перегрузка,fuerza G,force G,força G,forza G,G-Kraft,перевантаження,перагрузка,g kuvveti,gaya g,g-force,过载,Gフォース,중력가속도,quá tải,แรงจี,?,?,جی فورس,?,?,?,अतिभार,?,மிகைச்சுமை,?
 gas,газ,gas,gaz,gás,gas,Gas,газ,газ,gaz,gas,gas,气体,ガス,가스,khí,ก๊าซ,غاز,گاز,گیس,gesi,গ্যাস,गैस,वायू,ਗੈਸ,வாயு,వాయువు
-gas cylinder,баллон,bombona,bonbonne,cilindro,bombola,Gasflasche,балон,балон,tüp,?,tangke,气瓶,ボンベ,가스통,bình khí,ถังแก๊ส,أسطوانة,کپسول,سلنڈر,mtungi,সিলিন্ডার,सिलेंडर,?,ਸਿਲੰਡਰ,சிலிண்டர்,సిలిండర్
+gas cylinder,баллон,bombona,bonbonne,cilindro,bombola,Gasflasche,балон,балон,tüp,tabung gas,tangke,气瓶,ボンベ,가스통,bình khí,ถังแก๊ส,أسطوانة,کپسول,سلنڈر,mtungi,সিলিন্ডার,सिलेंडर,सिलेंडर,ਸਿਲੰਡਰ,சிலிண்டர்,సిలిండర్
 generation,поколение,generación,génération,geração,generazione,Generation,покоління,пакаленне,nesil,generasi,henerasyon,代,世代,세대,thế hệ,รุ่น,جيل,نسل,نسل,kizazi,প্রজন্ম,पीढ़ी,पिढी,ਪੀੜ੍ਹੀ,தலைமுறை,తరం
-glow,свечение,brillo,lueur,brilho,bagliore,Leuchten,світіння,свячэнне,ışıma,pendaran,ningning,光芒,輝き,?,?,?,توهج,درخشش,چمک,mng'ao,আভা,?,?,?,ஒளிர்வு,?
-greenhouse,оранжерея,invernadero,serre,estufa,serra,Gewächshaus,оранжерея,аранжарэя,sera,rumah kaca,greenhouse,温室,温室,온실,nhà kính,เรือนกระจก,?,گلخانه,گرین ہاؤس,?,গ্রিনহাউস,ग्रीनहाउस,हरितगृह,?,?,హరితగృహం
-half hour,полчаса,media hora,demi-heure,meia hora,mezz'ora,halbe Stunde,півгодини,паўгадзіны,yarım saat,setengah jam,kalahating oras,半小时,三十分,?,nửa tiếng,ครึ่งชั่วโมง,نصف ساعة,?,?,nusu saa,আধঘণ্টা,आधा घंटा,अर्धा तास,ਅੱਧਾ ਘੰਟਾ,?,అరగంట
+glow,свечение,brillo,lueur,brilho,bagliore,Leuchten,світіння,свячэнне,ışıma,pendaran,ningning,光芒,輝き,빛,phát sáng,การเรืองแสง,توهج,درخشش,چمک,mng'ao,আভা,चमक,?,ਲਿਸ਼ਕ,ஒளிர்வு,?
+greenhouse,оранжерея,invernadero,serre,estufa,serra,Gewächshaus,оранжерея,аранжарэя,sera,rumah kaca,greenhouse,温室,温室,온실,nhà kính,เรือนกระจก,بيت زجاجي,گلخانه,گرین ہاؤس,?,গ্রিনহাউস,ग्रीनहाउस,हरितगृह,ਗ੍ਰੀਨਹਾਊਸ,பசுமைக்குடில்,హరితగృహం
+half hour,полчаса,media hora,demi-heure,meia hora,mezz'ora,halbe Stunde,півгодини,паўгадзіны,yarım saat,setengah jam,kalahating oras,半小时,三十分,반시간,nửa tiếng,ครึ่งชั่วโมง,نصف ساعة,نیم‌ساعت,آدھا گھنٹہ,nusu saa,আধঘণ্টা,आधा घंटा,अर्धा तास,ਅੱਧਾ ਘੰਟਾ,அரைமணி,అరగంట
 ignition,зажигание,encendido,allumage,ignição,accensione,Zündung,запалювання,запальванне,ateşleme,pengapian,?,点火,点火,점화,đánh lửa,การจุดระเบิด,إشعال,اشتعال,اگنیشن,uwashaji,প্রজ্বলন,प्रज्वलन,प्रज्वलन,ਇਗਨੀਸ਼ਨ,பற்றவைப்பு,జ్వలనం
-illusion,иллюзия,ilusión,illusion,ilusão,illusione,Illusion,ілюзія,ілюзія,yanılsama,ilusi,ilusyon,幻觉,錯覚,착각,ảo giác,ภาพลวงตา,وهم,توهم,?,kiinimacho,বিভ্রম,भ्रम,भ्रम,ਭਰਮ,மாயை,భ్రమ
-impact,удар,impacto,impact,impacto,impatto,Aufprall,удар,удар,darbe,benturan,pagtama,撞击,衝撃,충격,cú va đập,?,?,ضربه,ٹکر,pigo,আঘাত,आघात,आघात,?,தாக்கம்,?
-instant,мгновение,instante,instant,instante,istante,Augenblick,мить,імгненне,an,sekejap,saglit,瞬间,一瞬,찰나,khoảnh khắc,ชั่วพริบตา,لحظة,?,پل,kufumba na kufumbua,?,पल,क्षण,ਪਲ,கணம்,క్షణం
-invention,изобретение,invento,invention,invenção,invenzione,Erfindung,винахід,вынаходства,icat,penemuan,imbensiyon,发明,発明,발명,phát minh,สิ่งประดิษฐ์,اختراع,اختراع,ایجاد,uvumbuzi,উদ্ভাবন,आविष्कार,?,ਕਾਢ,கண்டுபிடிப்பு,ఆవిష్కరణ
-jupiter,?,Júpiter,Jupiter,Júpiter,Giove,Jupiter,?,?,Jüpiter,Jupiter,Hupiter,木星,木星,목성,sao Mộc,?,مشتري,مشتری,مشتری,Mshtarii,বৃহস্পতি,बृहस्पति,गुरू,ਬ੍ਰਹਸਪਤੀ,குரு,గురుడు
-land,суша,tierra firme,terre ferme,terra firme,terraferma,Festland,суходіл,суша,kara,daratan,?,陆地,陸,육지,đất liền,แผ่นดิน,يابسة,خشکی,خشکی,nchi kavu,স্থল,ज़मीन,जमीन,ਜ਼ਮੀਨ,நிலம்,నేల
+illusion,иллюзия,ilusión,illusion,ilusão,illusione,Illusion,ілюзія,ілюзія,yanılsama,ilusi,ilusyon,幻觉,錯覚,착각,ảo giác,ภาพลวงตา,وهم,توهم,فریب,kiinimacho,বিভ্রম,भ्रम,भ्रम,ਭਰਮ,மாயை,భ్రమ
+impact,удар,impacto,impact,impacto,impatto,Aufprall,удар,удар,darbe,benturan,pagtama,撞击,衝撃,충격,cú va đập,การกระแทก,ارتطام,ضربه,ٹکر,pigo,আঘাত,आघात,आघात,ਟੱਕਰ,தாக்கம்,దెబ్బ
+instant,мгновение,instante,instant,instante,istante,Augenblick,мить,імгненне,an,sekejap,saglit,瞬间,一瞬,찰나,khoảnh khắc,ชั่วพริบตา,لحظة,لحظه,پل,kufumba na kufumbua,মুহূর্ত,पल,क्षण,ਪਲ,கணம்,క్షణం
+invention,изобретение,invento,invention,invenção,invenzione,Erfindung,винахід,вынаходства,icat,penemuan,imbensiyon,发明,発明,발명,phát minh,สิ่งประดิษฐ์,اختراع,اختراع,ایجاد,uvumbuzi,উদ্ভাবন,आविष्कार,आविष्कार,ਕਾਢ,கண்டுபிடிப்பு,ఆవిష్కరణ
+jupiter,юпитер,Júpiter,Jupiter,Júpiter,Giove,Jupiter,Юпітер,Юпітэр,Jüpiter,Jupiter,Hupiter,木星,木星,목성,sao Mộc,ดาวพฤหัสบดี,مشتري,مشتری,مشتری,Mshtarii,বৃহস্পতি,बृहस्पति,गुरू,ਬ੍ਰਹਸਪਤੀ,குரு,గురుడు
+land,суша,tierra firme,terre ferme,terra firme,terraferma,Festland,суходіл,суша,kara,daratan,lupa,陆地,陸,육지,đất liền,แผ่นดิน,يابسة,خشکی,خشکی,nchi kavu,স্থল,ज़मीन,जमीन,ਜ਼ਮੀਨ,நிலம்,నేల
 latitude,широта,latitud,latitude,latitude,latitudine,Breitengrad,широта,шырата,enlem,lintang,latitud,纬度,緯度,위도,vĩ độ,ละติจูด,خط العرض,عرض جغرافیایی,عرض البلد,latitudo,অক্ষাংশ,अक्षांश,अक्षांश,ਅਕਸ਼ਾਂਸ਼,அட்சரேகை,అక్షాంశం
-lens,линза,lente,lentille,lente,lente,Linse,лінза,лінза,mercek,lensa,lente,透镜,レンズ,렌즈,thấu kính,เลนส์,عدسة,عدسی,عدسہ,lenzi,লেন্স,लेंस,भिंग,ਲੈਂਜ਼,லென்ஸ்,?
+leap year,високосный год,año bisiesto,année bissextile,ano bissexto,anno bisestile,Schaltjahr,високосний рік,высакосны год,artık yıl,tahun kabisat,bisyesto,闰年,閏年,윤년,năm nhuận,ปีอธิกสุรทิน,سنة كبيسة,سال کبیسه,لیپ ایئر,?,অধিবর্ষ,अधिवर्ष,लीप वर्ष,ਲੀਪ ਸਾਲ,லீப் ஆண்டு,లీపు సంవత్సరం
+lens,линза,lente,lentille,lente,lente,Linse,лінза,лінза,mercek,lensa,lente,透镜,レンズ,렌즈,thấu kính,เลนส์,عدسة,عدسی,عدسہ,lenzi,লেন্স,लेंस,भिंग,ਲੈਂਜ਼,லென்ஸ்,కటకం
 life,жизнь,vida,vie,vida,vita,Leben,життя,жыццё,yaşam,kehidupan,buhay,生命,生命,생명,sự sống,ชีวิต,حياة,زندگی,زندگی,maisha,জীবন,जीवन,जीवन,ਜ਼ਿੰਦਗੀ,வாழ்க்கை,జీవితం
+light year,световой год,año luz,année-lumière,ano-luz,anno luce,Lichtjahr,світловий рік,светлавы год,ışık yılı,tahun cahaya,light-year,光年,光年,광년,năm ánh sáng,ปีแสง,سنة ضوئية,سال نوری,نوری سال,mwaka wa mwanga,আলোকবর্ষ,प्रकाश वर्ष,प्रकाशवर्ष,ਪ੍ਰਕਾਸ਼ ਸਾਲ,ஒளியாண்டு,కాంతి సంవత్సరం
 liquid,жидкость,líquido,liquide,líquido,liquido,Flüssigkeit,рідина,вадкасць,sıvı,cairan,likido,液体,液体,액체,chất lỏng,ของเหลว,سائل,مایع,مائع,kimiminika,তরল,तरल,द्रव,ਤਰਲ,திரவம்,ద్రవం
-logbook,бортжурнал,bitácora,journal de bord,diário de bordo,diario di bordo,Logbuch,бортжурнал,бортжурнал,seyir defteri,buku log,?,航行日志,航海日誌,항해일지,nhật ký hành trình,?,سجل الرحلة,دفتر پرواز,لاگ بک,daftari la safari,লগবুক,लॉगबुक,लॉगबुक,ਲੌਗਬੁੱਕ,பதிவேடு,లాగ్‌బుక్
-magnification,увеличение,aumento,grossissement,ampliação,ingrandimento,Vergrößerung,збільшення,павелічэнне,büyütme,?,pagpapalaki,放大,拡大,확대,?,การขยาย,تكبير,بزرگ‌نمایی,زوم,ukuzaji,বিবর্ধন,आवर्धन,?,?,உருப்பெருக்கம்,ఆవర్ధనం
-maneuver,манёвр,maniobra,manœuvre,manobra,manovra,Manöver,маневр,манеўр,manevra,manuver,maniobra,机动,機動,기동,?,?,مناورة,مانور,چال,?,কৌশল,पैंतरा,डावपेच,ਪੈਂਤੜਾ,?,విన్యాసం
-mars,?,Marte,Mars,Marte,Marte,Mars,?,?,Mars,Mars,Marte,火星,火星,화성,sao Hoả,ดาวอังคาร,المريخ,مریخ,مریخ,Mirihi,?,मंगल,मंगळ,?,?,అంగారకుడు
+logbook,бортжурнал,bitácora,journal de bord,diário de bordo,diario di bordo,Logbuch,бортжурнал,бортжурнал,seyir defteri,buku log,?,航行日志,航海日誌,항해일지,nhật ký hành trình,สมุดบันทึกประจำเรือ,سجل الرحلة,دفتر پرواز,لاگ بک,daftari la safari,লগবুক,लॉगबुक,लॉगबुक,ਲੌਗਬੁੱਕ,பதிவேடு,లాగ్‌బుక్
+lunar eclipse,лунное затмение,eclipse lunar,éclipse lunaire,eclipse lunar,eclissi lunare,Mondfinsternis,місячне затемнення,месяцовае зацьменне,ay tutulması,gerhana bulan,eklipse ng buwan,月食,月食,월식,nguyệt thực,จันทรุปราคา,خسوف القمر,ماه‌گرفتگی,چاند گرہن,kupatwa kwa mwezi,চন্দ্রগ্রহণ,चंद्रग्रहण,चंद्रग्रहण,ਚੰਦਰ ਗ੍ਰਹਿਣ,சந்திர கிரகணம்,చంద్రగ్రహణం
+magnification,увеличение,aumento,grossissement,ampliação,ingrandimento,Vergrößerung,збільшення,павелічэнне,büyütme,pembesaran,pagpapalaki,放大,拡大,확대,độ phóng đại,การขยาย,تكبير,بزرگ‌نمایی,زوم,ukuzaji,বিবর্ধন,आवर्धन,?,?,உருப்பெருக்கம்,ఆవర్ధనం
+maneuver,манёвр,maniobra,manœuvre,manobra,manovra,Manöver,маневр,манеўр,manevra,manuver,maniobra,机动,機動,기동,cơ động,การปรับวิถี,مناورة,مانور,چال,?,কৌশল,पैंतरा,डावपेच,ਪੈਂਤੜਾ,?,విన్యాసం
+mars,марс,Marte,Mars,Marte,Marte,Mars,Марс,Марс,Mars,Mars,Marte,火星,火星,화성,sao Hoả,ดาวอังคาร,المريخ,مریخ,مریخ,Mirihi,মঙ্গল,मंगल,मंगळ,ਮੰਗਲ,செவ்வாய்,అంగారకుడు
 mars rover,марсоход,róver,rover,rover,rover,Marsrover,марсохід,марсаход,Mars aracı,penjelajah Mars,Mars rover,火星车,火星探査車,화성 탐사차,xe tự hành sao Hỏa,รถสำรวจดาวอังคาร,مركبة المريخ,مریخ‌نورد,مریخ گاڑی,gari la Mirihi,রোভার,मंगल रोवर,मंगळ रोव्हर,ਮੰਗਲ ਰੋਵਰ,செவ்வாய் ஊர்தி,అంగారక రోవర్
+martian,марсианин,marciano,martien,marciano,marziano,Marsmensch,марсіанин,марсіянін,marslı,?,martian,火星人,火星人,화성인,người sao Hỏa,มนุษย์ดาวอังคาร,مريخي,مریخی,?,?,মঙ্গলবাসী,मंगलवासी,?,ਮੰਗਲ ਵਾਸੀ,செவ்வாய்வாசி,?
 mass,масса,masa,masse,massa,massa,Masse,маса,маса,kütle,massa,masa,质量,質量,질량,khối lượng,มวล,كتلة,جرم,کمیت,masi,ভর,द्रव्यमान,वस्तुमान,ਪੁੰਜ,நிறை,ద్రవ్యరాశి
 meaning,смысл,sentido,sens,sentido,senso,Sinn,сенс,сэнс,anlam,makna,kahulugan,意义,意味,의미,ý nghĩa,ความหมาย,معنى,معنا,معنی,maana,অর্থ,अर्थ,अर्थ,ਅਰਥ,அர்த்தம்,అర్థం
 melting,таяние,deshielo,fonte,derretimento,scioglimento,Schmelzen,танення,таянне,erime,pencairan,pagkatunaw,融化,融解,해빙,tan chảy,การละลาย,ذوبان,ذوب,پگھلاؤ,kuyeyuka,গলন,पिघलाव,वितळणे,ਪਿਘਲਾਅ,உருகுதல்,కరగడం
 message,послание,mensaje,message,mensagem,messaggio,Botschaft,послання,пасланне,mesaj,pesan,mensahe,讯息,メッセージ,메시지,thông điệp,ข้อความ,رسالة,پیام,پیغام,ujumbe,বার্তা,संदेश,संदेश,ਸੁਨੇਹਾ,செய்தி,సందేశం
 meteor,метеор,meteoro,météore,meteoro,meteora,Meteor,метеор,метэор,meteor,meteor,bulalakaw,流星,流れ星,유성,sao băng,ดาวตก,شهاب,شهاب,شہابیہ,kimondo,উল্কা,उल्का,उल्का,ਉਲਕਾ,எரிகல்,ఉల్క
-middle,середина,medio,milieu,meio,mezzo,Mitte,середина,сярэдзіна,orta,tengah,gitna,中间,真ん中,가운데,chính giữa,ตรงกลาง,منتصف,وسط,درمیان,katikati,মাঝখান,बीच,मध्य,ਵਿਚਕਾਰ,?,మధ్య
-mind,разум,mente,esprit,mente,mente,Verstand,розум,розум,akıl,akal,isip,理智,理性,이성,lý trí,?,عقل,عقل,عقل,akili,বুদ্ধি,मन,बुद्धी,ਬੁੱਧੀ,மனம்,బుద్ధి
+middle,середина,medio,milieu,meio,mezzo,Mitte,середина,сярэдзіна,orta,tengah,gitna,中间,真ん中,가운데,chính giữa,ตรงกลาง,منتصف,وسط,درمیان,katikati,মাঝখান,बीच,मध्य,ਵਿਚਕਾਰ,நடு,మధ్య
+mind,разум,mente,esprit,mente,mente,Verstand,розум,розум,akıl,akal,isip,理智,理性,이성,lý trí,จิตใจ,عقل,عقل,عقل,akili,বুদ্ধি,मन,बुद्धी,ਬੁੱਧੀ,மனம்,బుద్ధి
 miracle,чудо,milagro,miracle,milagre,miracolo,Wunder,диво,цуд,mucize,keajaiban,himala,奇迹,奇跡,기적,phép màu,ปาฏิหาริย์,معجزة,معجزه,معجزہ,muujiza,অলৌকিক ঘটনা,चमत्कार,चमत्कार,ਚਮਤਕਾਰ,அதிசயம்,అద్భుతం
-module,модуль,módulo,module,módulo,modulo,Modul,модуль,модуль,modül,modul,modyul,舱段,モジュール,모듈,mô-đun,โมดูล,وحدة,ماژول,ماڈیول,moduli,মডিউল,मॉड्यूल,मॉड्यूल,?,தொகுதி,మాడ్యూల్
-moonbeam,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,চন্দ্রকিরণ,?,चंद्रकिरण,ਚੰਦਕਿਰਣ,சந்திரவொலி,చంద్రకిరణాలు
-mystery,тайна,misterio,mystère,mistério,mistero,Geheimnis,таємниця,таямніца,sır,misteri,misteryo,?,謎,신비,bí ẩn,ความลี้ลับ,سر,راز,راز,siri,রহস্য,रहस्य,रहस्य,ਭੇਤ,மர்மம்,రహస్యం
-navigator,навигатор,navegante,navigateur,navegador,navigatore,Navigator,навігатор,навігатар,navigatör,navigator,nabigador,领航员,?,항법사,hoa tiêu,ต้นหน,ملاح,ناوبر,?,?,নেভিগেটর,नेविगेटर,दिशादर्शक,ਨੈਵੀਗੇਟਰ,வழிகாட்டி,నావిగేటర్
-neptune,?,Neptuno,Neptune,Neptuno,Nettuno,Neptun,?,?,Neptün,?,?,海王星,海王星,해왕성,?,?,نبتون,نپتون,?,Kausi,নেপচুন,वरुण,नेपच्यून,ਵਰੁਣ,நெப்டியூன்கிரகம்,వరుణుడు
+module,модуль,módulo,module,módulo,modulo,Modul,модуль,модуль,modül,modul,modyul,舱段,モジュール,모듈,mô-đun,โมดูล,وحدة,ماژول,ماڈیول,moduli,মডিউল,मॉड्यूल,मॉड्यूल,ਮੌਡਿਊਲ,தொகுதி,మాడ్యూల్
+monday,понедельник,lunes,lundi,segunda-feira,lunedì,Montag,понеділок,панядзелак,pazartesi,senin,lunes,星期一,月曜日,월요일,thứ hai,วันจันทร์,الاثنين,دوشنبه,پیر,jumatatu,সোমবার,सोमवार,सोमवार,ਸੋਮਵਾਰ,திங்கள்கிழமை,సోమవారం
+moonbeam,лунный луч,rayo de luna,rayon de lune,luar,raggio di luna,Mondstrahl,місячний промінь,месяцовы прамень,ay ışığı,sinar bulan,sinag ng buwan,月光,月光,달빛,ánh trăng,แสงจันทร์,شعاع القمر,نور ماه,?,mwale wa mwezi,চন্দ্রকিরণ,चाँदनी,चंद्रकिरण,ਚੰਦਕਿਰਣ,சந்திரவொலி,చంద్రకిరణాలు
+mystery,тайна,misterio,mystère,mistério,mistero,Geheimnis,таємниця,таямніца,sır,misteri,misteryo,谜,謎,신비,bí ẩn,ความลี้ลับ,سر,راز,راز,siri,রহস্য,रहस्य,रहस्य,ਭੇਤ,மர்மம்,రహస్యం
+navigator,навигатор,navegante,navigateur,navegador,navigatore,Navigator,навігатор,навігатар,navigatör,navigator,nabigador,领航员,ナビゲーター,항법사,hoa tiêu,ต้นหน,ملاح,ناوبر,نیویگیٹر,?,নেভিগেটর,नेविगेटर,दिशादर्शक,ਨੈਵੀਗੇਟਰ,வழிகாட்டி,నావిగేటర్
+neptune,нептун,Neptuno,Neptune,Neptuno,Nettuno,Neptun,Нептун,Нептун,Neptün,Neptunus,Neptuno,海王星,海王星,해왕성,sao Hải Vương,ดาวเนปจูน,نبتون,نپتون,نیپچون,Kausi,নেপচুন,वरुण,नेपच्यून,ਵਰੁਣ,நெப்டியூன்கிரகம்,వరుణుడు
 new moon,новолуние,luna nueva,nouvelle lune,lua nova,luna nuova,Neumond,молодик,маладзік,yeni ay,bulan baru,bagong buwan,新月,新月,삭,trăng non,จันทร์ดับ,محاق,ماه نو,نیا چاند,mwezi mchanga,অমাবস্যা,अमावस्या,अमावस्या,ਮੱਸਿਆ,அமாவாசை,అమావాస్య
-noise,шум,ruido,bruit,barulho,rumore,Lärm,шум,шум,gürültü,kebisingan,ingay,噪音,騒音,소음,tiếng ồn,เสียงรบกวน,ضجيج,سروصدا,شور,kelele,?,शोर,आवाज,ਰੌਲਾ,சத்தம்,?
+noise,шум,ruido,bruit,barulho,rumore,Lärm,шум,шум,gürültü,kebisingan,ingay,噪音,騒音,소음,tiếng ồn,เสียงรบกวน,ضجيج,سروصدا,شور,kelele,গোলমাল,शोर,आवाज,ਰੌਲਾ,சத்தம்,శబ్దం
 nozzle,сопло,tobera,tuyère,bocal,ugello,Düse,сопло,сапло,nozul,nosel,nozzle,喷嘴,ノズル,노즐,vòi phun,หัวฉีด,فوهة,نازل,نوزل,nozeli,নজল,नोज़ल,नोझल,ਨੋਜ਼ਲ,?,నాజిల్
 observatory,обсерватория,observatorio,observatoire,observatório,osservatorio,Sternwarte,обсерваторія,абсерваторыя,gözlemevi,observatorium,obserbatoryo,天文台,天文台,천문대,đài thiên văn,หอดูดาว,مرصد,رصدخانه,رصد گاہ,?,মানমন্দির,वेधशाला,वेधशाळा,ਵੇਧਸ਼ਾਲਾ,வானாய்வகம்,వేధశాల
-observer,наблюдатель,observador,observateur,observador,osservatore,Beobachter,спостерігач,назіральнік,gözlemci,pengamat,tagamasid,观察者,観測者,관찰자,người quan sát,ผู้สังเกตการณ์,مراقب,ناظر,مبصر,mtazamaji,পর্যবেক্ষক,?,निरीक्षक,ਨਿਰੀਖਕ,பார்வையாளர்,పరిశీలకుడు
+observer,наблюдатель,observador,observateur,observador,osservatore,Beobachter,спостерігач,назіральнік,gözlemci,pengamat,tagamasid,观察者,観測者,관찰자,người quan sát,ผู้สังเกตการณ์,مراقب,ناظر,مبصر,mtazamaji,পর্যবেক্ষক,पर्यवेक्षक,निरीक्षक,ਨਿਰੀਖਕ,பார்வையாளர்,పరిశీలకుడు
 order,порядок,orden,ordre,ordem,ordine,Ordnung,порядок,парадак,düzen,aturan,kaayusan,秩序,秩序,질서,trật tự,ระเบียบ,ترتيب,نظم,ترتیب,mpangilio,শৃঙ্খলা,क्रम,क्रम,ਤਰਤੀਬ,ஒழுங்கு,క్రమం
-panel,панель,panel,panneau,painel,pannello,Schalttafel,панель,панэль,panel,panel,panel,面板,パネル,패널,bảng điều khiển,?,لوحة,پنل,پینل,paneli,প্যানেল,पैनल,पॅनेल,ਪੈਨਲ,பலகை,ప్యానెల్
-particle,частица,partícula,particule,partícula,particella,Teilchen,частинка,часціца,parçacık,partikel,?,粒子,粒子,입자,hạt,อนุภาค,جسيم,ذره,ذرہ,chembe,কণা,कण,कण,ਕਣ,துகள்,కణం
-path,путь,camino,chemin,caminho,cammino,Weg,шлях,шлях,yol,jalan,landas,道路,道,길,con đường,เส้นทาง,طريق,راه,راستہ,njia,পথ,रास्ता,?,ਰਾਹ,பாதை,?
-period,период,período,période,período,periodo,Periode,період,перыяд,dönem,periode,panahon,周期,周期,주기,chu kỳ,?,فترة,دوره,مدت,kipindi,পর্যায়,काल,काळ,?,காலகட்டம்,కాలం
-pioneer,первопроходец,pionero,pionnier,pioneiro,pioniere,Pionier,?,першапраходзец,öncü,perintis,?,开拓者,開拓者,개척자,người tiên phong,ผู้บุกเบิก,رائد,پیشگام,پیش رو,mwanzilishi,পথিকৃৎ,अग्रदूत,अग्रदूत,ਮੋਢੀ,முன்னோடி,మార్గదర్శి
+panel,панель,panel,panneau,painel,pannello,Schalttafel,панель,панэль,panel,panel,panel,面板,パネル,패널,bảng điều khiển,แผง,لوحة,پنل,پینل,paneli,প্যানেল,पैनल,पॅनेल,ਪੈਨਲ,பலகை,ప్యానెల్
+particle,частица,partícula,particule,partícula,particella,Teilchen,частинка,часціца,parçacık,partikel,partikulo,粒子,粒子,입자,hạt,อนุภาค,جسيم,ذره,ذرہ,chembe,কণা,कण,कण,ਕਣ,துகள்,కణం
+path,путь,camino,chemin,caminho,cammino,Weg,шлях,шлях,yol,jalan,landas,道路,道,길,con đường,เส้นทาง,طريق,راه,راستہ,njia,পথ,रास्ता,मार्ग,ਰਾਹ,பாதை,దారి
+period,период,período,période,período,periodo,Periode,період,перыяд,dönem,periode,panahon,周期,周期,주기,chu kỳ,ช่วงเวลา,فترة,دوره,مدت,kipindi,পর্যায়,काल,काळ,ਮਿਆਦ,காலகட்டம்,కాలం
+pioneer,первопроходец,pionero,pionnier,pioneiro,pioniere,Pionier,першопроходець,першапраходзец,öncü,perintis,tagapanguna,开拓者,開拓者,개척자,người tiên phong,ผู้บุกเบิก,رائد,پیشگام,پیش رو,mwanzilishi,পথিকৃৎ,अग्रदूत,अग्रदूत,ਮੋਢੀ,முன்னோடி,మార్గదర్శి
 plasma,плазма,plasma,plasma,plasma,plasma,Plasma,плазма,плазма,plazma,plasma,plasma,等离子体,プラズマ,플라스마,plasma,พลาสมา,بلازما,پلاسما,پلازما,plasma,প্লাজমা,प्लाज़्मा,प्लाझ्मा,ਪਲਾਜ਼ਮਾ,பிளாஸ்மா,ప్లాస్మా
-pluto,?,Plutón,Pluton,Plutão,Plutone,Pluto,?,?,Plüton,?,?,?,冥王星,명왕성,?,?,بلوتو,?,?,Utaridi,প্লুটো,प्लूटो,प्लूटो,ਯਮ,புளூட்டோ,ప్లూటో
+pluto,плутон,Plutón,Pluton,Plutão,Plutone,Pluto,Плутон,Плутон,Plüton,Pluto,Pluto,冥王星,冥王星,명왕성,sao Diêm Vương,ดาวพลูโต,بلوتو,پلوتو,پلوٹو,Utaridi,প্লুটো,प्लूटो,प्लूटो,ਯਮ,புளூட்டோ,ప్లూటో
 point,точка,punto,point,ponto,punto,Punkt,точка,кропка,nokta,titik,tuldok,点,点,점,điểm,จุด,نقطة,نقطه,نقطہ,nukta,বিন্দু,बिंदु,बिंदू,ਬਿੰਦੂ,புள்ளி,బిందువు
-porthole,иллюминатор,ojo de buey,hublot,escotilha,oblò,Bullauge,ілюмінатор,ілюмінатар,?,?,?,舷窗,?,?,?,หน้าต่างกลม,كوة,دریچه,?,?,গোল জানালা,झरोखा,?,ਝਰੋਖਾ,?,?
-prediction,предсказание,predicción,prédiction,previsão,previsione,Vorhersage,передбачення,прадказанне,kehanet,ramalan,prediksiyon,预言,予言,예언,?,คำทำนาย,تنبؤ,?,?,utabiri,ভবিষ্যদ্বাণী,भविष्यवाणी,भाकीत,ਭਵਿੱਖਬਾਣੀ,கணிப்பு,జోస్యం
-present,настоящее,presente,présent,presente,presente,Gegenwart,теперішнє,сучаснасць,?,masa kini,kasalukuyan,现在,現在,현재,hiện tại,ปัจจุบัน,حاضر,?,حال,?,বর্তমান,वर्तमान,वर्तमान,ਵਰਤਮਾਨ,நிகழ்காலம்,వర్తమానం
+porthole,иллюминатор,ojo de buey,hublot,escotilha,oblò,Bullauge,ілюмінатор,ілюмінатар,lumbuz,jendela kapal,?,舷窗,舷窓,현창,cửa sổ tròn,หน้าต่างกลม,كوة,دریچه,?,?,গোল জানালা,झरोखा,?,ਝਰੋਖਾ,?,?
+prediction,предсказание,predicción,prédiction,previsão,previsione,Vorhersage,передбачення,прадказанне,kehanet,ramalan,prediksiyon,预言,予言,예언,dự đoán,คำทำนาย,تنبؤ,پیش‌بینی,پیش گوئی,utabiri,ভবিষ্যদ্বাণী,भविष्यवाणी,भाकीत,ਭਵਿੱਖਬਾਣੀ,கணிப்பு,జోస్యం
+present,настоящее,presente,présent,presente,presente,Gegenwart,теперішнє,сучаснасць,şimdi,masa kini,kasalukuyan,现在,現在,현재,hiện tại,ปัจจุบัน,حاضر,حال,حال,sasa,বর্তমান,वर्तमान,वर्तमान,ਵਰਤਮਾਨ,நிகழ்காலம்,వర్తమానం
 probe,зонд,sonda,sonde,sonda,sonda,Sonde,зонд,зонд,sonda,wahana,probe,探测器,探査機,탐사선,tàu thăm dò,ยานสำรวจ,مسبار,کاوشگر,پروب,chombo cha uchunguzi,অনুসন্ধানী যান,प्रोब,प्रोब,ਪ੍ਰੋਬ,ஆய்வுக்கலம்,ప్రోబ్
 progress,прогресс,progreso,progrès,progresso,progresso,Fortschritt,прогрес,прагрэс,ilerleme,kemajuan,progreso,进步,進歩,진보,tiến bộ,ความก้าวหน้า,تقدم,پیشرفت,ترقی,maendeleo,অগ্রগতি,प्रगति,प्रगती,ਤਰੱਕੀ,முன்னேற்றம்,పురోగతి
 question,вопрос,pregunta,question,pergunta,domanda,Frage,питання,пытанне,soru,pertanyaan,tanong,问题,質問,질문,câu hỏi,คำถาม,سؤال,سؤال,سوال,swali,প্রশ্ন,सवाल,प्रश्न,ਸਵਾਲ,கேள்வி,ప్రశ్న
-reality,реальность,realidad,réalité,realidade,realtà,Wirklichkeit,реальність,рэальнасць,gerçeklik,kenyataan,realidad,现实,現実,현실,?,?,واقع,واقعیت,حقیقت,uhalisia,বাস্তবতা,वास्तविकता,वास्तव,?,?,?
+reality,реальность,realidad,réalité,realidade,realtà,Wirklichkeit,реальність,рэальнасць,gerçeklik,kenyataan,realidad,现实,現実,현실,thực tại,ความเป็นจริง,واقع,واقعیت,حقیقت,uhalisia,বাস্তবতা,वास्तविकता,वास्तव,ਹਕੀਕਤ,யதார்த்தம்,వాస్తవం
 record,рекорд,récord,record,recorde,record,Rekord,рекорд,рэкорд,rekor,rekor,rekord,纪录,記録,기록,kỷ lục,สถิติ,رقم قياسي,رکورد,ریکارڈ,rekodi,রেকর্ড,रिकॉर्ड,विक्रम,ਰਿਕਾਰਡ,சாதனை,రికార్డు
 return,возвращение,regreso,retour,retorno,ritorno,Rückkehr,повернення,вяртанне,dönüş,kepulangan,pagbabalik,返回,帰還,귀환,sự trở về,การกลับมา,عودة,بازگشت,واپسی,kurudi,পুনরাবৃত্তি,वापसी,पुनरागमन,ਵਾਪਸੀ,திரும்புதல்,పునరావృత్తము
-sample,образец,muestra,échantillon,amostra,campione,Probe,зразок,узор,numune,sampel,sampol,样本,サンプル,표본,?,ตัวอย่าง,عينة,نمونه,نمونہ,sampuli,নমুনা,नमूना,नमुना,ਨਮੂਨਾ,மாதிரி,నమూనా
-saturn,?,Saturno,Saturne,Saturno,Saturno,Saturn,?,?,Satürn,?,Saturno,土星,土星,토성,sao Thổ,ดาวเสาร์,زحل,زحل,زحل,Zohali,শনি,शनि,शनी,ਸ਼ਨੀ,கொம்பி,శని
+sample,образец,muestra,échantillon,amostra,campione,Probe,зразок,узор,numune,sampel,sampol,样本,サンプル,표본,mẫu,ตัวอย่าง,عينة,نمونه,نمونہ,sampuli,নমুনা,नमूना,नमुना,ਨਮੂਨਾ,மாதிரி,నమూనా
+saturn,сатурн,Saturno,Saturne,Saturno,Saturno,Saturn,Сатурн,Сатурн,Satürn,Saturnus,Saturno,土星,土星,토성,sao Thổ,ดาวเสาร์,زحل,زحل,زحل,Zohali,শনি,शनि,शनी,ਸ਼ਨੀ,கொம்பி,శని
 science fiction,фантастика,ciencia ficción,science-fiction,ficção científica,fantascienza,Science-Fiction,фантастика,фантастыка,bilimkurgu,fiksi ilmiah,science fiction,科幻,?,공상과학,khoa học viễn tưởng,นิยายวิทยาศาสตร์,خيال علمي,علمی‌تخیلی,سائنس فکشن,?,কল্পবিজ্ঞান,विज्ञान कथा,विज्ञानकथा,ਵਿਗਿਆਨ ਗਲਪ,அறிவியல் புனைவு,వైజ్ఞానిక కల్పన
 season,сезон,estación,saison,estação,stagione,Jahreszeit,сезон,сезон,mevsim,musim,panahon,季节,季節,계절,mùa,ฤดู,موسم,فصل,موسم,msimu,ঋতু,मौसम,ऋतू,ਰੁੱਤ,பருவம்,ఋతువు
-shuttle,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-size,размер,tamaño,taille,tamanho,grandezza,Größe,розмір,памер,?,ukuran,?,规模,大きさ,크기,kích thước,ขนาด,حجم,اندازه,سائز,ukubwa,আকার,आकार,आकार,ਆਕਾਰ,அளவு,పరిమాణం
-space,пространство,espacio,espace,espaço,spazio,Raum,простір,прастора,uzay,ruang,?,空间,空間,공간,không gian,อวกาศ,فضاء,فضا,?,anga,?,अंतरिक्ष,अवकाश,ਪੁਲਾੜ,?,అంతరిక్షం
+shuttle,?,transbordador,navette,ônibus espacial,navetta spaziale,Raumfähre,шатл,шатл,mekik,pesawat ulang-alik,shuttle,航天飞机,シャトル,셔틀,tàu con thoi,กระสวยอวกาศ,مكوك,شاتل,شٹل,?,?,शटल,?,?,?,?
+size,размер,tamaño,taille,tamanho,grandezza,Größe,розмір,памер,büyüklük,ukuran,laki,规模,大きさ,크기,kích thước,ขนาด,حجم,اندازه,سائز,ukubwa,আকার,आकार,आकार,ਆਕਾਰ,அளவு,పరిమాణం
+solar eclipse,солнечное затмение,eclipse solar,éclipse solaire,eclipse solar,eclissi solare,Sonnenfinsternis,сонячне затемнення,сонечнае зацьменне,güneş tutulması,gerhana matahari,eklipse ng araw,日食,日食,일식,nhật thực,สุริยุปราคา,كسوف الشمس,خورشیدگرفتگی,سورج گرہن,kupatwa kwa jua,সূর্যগ্রহণ,सूर्यग्रहण,सूर्यग्रहण,ਸੂਰਜ ਗ੍ਰਹਿਣ,சூரிய கிரகணம்,సూర్యగ్రహణం
+space,пространство,espacio,espace,espaço,spazio,Raum,простір,прастора,uzay,ruang,kalawakan,空间,空間,공간,không gian,อวกาศ,فضاء,فضا,جگہ,anga,স্থান,अंतरिक्ष,अवकाश,ਪੁਲਾੜ,வெளி,అంతరిక్షం
 space shuttle,шаттл,transbordador,navette,ônibus espacial,navetta,Raumfähre,шатл,шатл,mekik,pesawat ulang-alik,space shuttle,航天飞机,スペースシャトル,우주왕복선,tàu con thoi,กระสวยอวกาศ,مكوك فضائي,شاتل,خلائی شٹل,chombo cha anga,স্পেস শাটল,शटल,शटल,ਸ਼ਟਲ,விண்ணோடம்,షటిల్
-spacecraft,космический корабль,astronave,?,astronave,astronave,Raumfahrzeug,?,?,?,?,?,?,スペースクラフト,?,?,ยานอวกาศ,?,سفینه,?,?,মহাকাশযান,अंतरिक्षयान,अवकाशयान,?,?,?
+space station,космическая станция,estación espacial,station spatiale,estação espacial,stazione spaziale,Raumstation,космічна станція,касмічная станцыя,uzay istasyonu,stasiun luar angkasa,space station,空间站,宇宙ステーション,우주정거장,trạm vũ trụ,สถานีอวกาศ,محطة فضائية,ایستگاه فضایی,خلائی اسٹیشن,kituo cha anga,মহাকাশ স্টেশন,अंतरिक्ष स्टेशन,अंतराळ स्थानक,ਪੁਲਾੜ ਸਟੇਸ਼ਨ,விண்வெளி நிலையம்,అంతరిక్ష కేంద్రం
+space travel,космический полёт,viaje espacial,voyage spatial,viagem espacial,viaggio spaziale,Raumfahrt,космічний політ,касмічны палёт,uzay yolculuğu,penerbangan antariksa,?,太空旅行,宇宙旅行,우주여행,du hành vũ trụ,การเดินทางในอวกาศ,رحلة فضائية,سفر فضایی,خلائی سفر,?,মহাকাশ ভ্রমণ,अंतरिक्ष यात्रा,अंतराळप्रवास,ਪੁਲਾੜ ਯਾਤਰਾ,விண்வெளிப் பயணம்,అంతరిక్ష యాత్ర
+spacecraft,космический корабль,astronave,vaisseau spatial,astronave,astronave,Raumfahrzeug,космічний корабель,касмічны карабель,uzay aracı,pesawat antariksa,spacecraft,宇宙飞船,スペースクラフト,우주선,tàu vũ trụ,ยานอวกาศ,مركبة فضائية,سفینه,خلائی جہاز,chombo cha anga,মহাকাশযান,अंतरिक्षयान,अवकाशयान,ਪੁਲਾੜ ਯਾਨ,விண்கலம்,అంతరిక్ష నౌక
 spaceport,космодром,cosmódromo,cosmodrome,cosmódromo,cosmodromo,Weltraumbahnhof,космодром,касмадром,uzay üssü,bandar antariksa,spaceport,发射场,宇宙センター,우주센터,sân bay vũ trụ,ฐานปล่อยจรวด,قاعدة إطلاق,پایگاه فضایی,خلائی اڈہ,kituo cha kurushia roketi,উৎক্ষেপণ কেন্দ্র,प्रक्षेपण केंद्र,प्रक्षेपण केंद्र,ਪੁਲਾੜ ਅੱਡਾ,ஏவுதளம்,ప్రయోగ కేంద్రం
-splashdown,приводнение,amerizaje,amerrissage,amerissagem,ammaraggio,Wasserung,приводнення,?,suya iniş,pendaratan di air,paglapag sa tubig,溅落,着水,착수,?,?,?,?,?,kutua majini,জলে অবতরণ,जल अवतरण,?,?,நீரில் இறங்குதல்,?
-stage,ступень,etapa,étage,estágio,stadio,Stufe,ступінь,ступень,kademe,babak,baitang,级,段,단,?,?,مرحلة,طبقه,مرحلہ,hatua,ধাপ,चरण,टप्पा,ਪੜਾਅ,நிலை,దశ
-starlight,?,?,?,?,?,Sternenlicht,?,?,?,?,?,星光,星彩,별빛,?,?,?,?,?,?,?,?,?,?,?,?
-sunray,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+splashdown,приводнение,amerizaje,amerrissage,amerissagem,ammaraggio,Wasserung,приводнення,прыводненне,suya iniş,pendaratan di air,paglapag sa tubig,溅落,着水,착수,?,?,هبوط مائي,?,?,kutua majini,জলে অবতরণ,जल अवतरण,?,?,நீரில் இறங்குதல்,?
+stage,ступень,etapa,étage,estágio,stadio,Stufe,ступінь,ступень,kademe,babak,baitang,级,段,단,tầng,ขั้นจรวด,مرحلة,طبقه,مرحلہ,hatua,ধাপ,चरण,टप्पा,ਪੜਾਅ,நிலை,దశ
+star sign,знак зодиака,signo zodiacal,signe du zodiaque,signo,segno zodiacale,Sternzeichen,знак зодіаку,знак задыяку,burç,zodiak,zodiac,星座,星座,별자리,cung hoàng đạo,ราศี,برج,برج,برج,?,রাশি,राशि,राशी,ਰਾਸ਼ੀ,ராசி,రాశి
+stardust,звёздная пыль,polvo estelar,poussière d'étoiles,poeira estelar,polvere di stelle,Sternenstaub,зоряний пил,зорны пыл,yıldız tozu,debu bintang,?,星尘,星屑,별먼지,bụi sao,ฝุ่นดาว,غبار النجوم,غبار ستاره‌ای,?,?,তারার ধুলো,तारों की धूल,?,ਤਾਰਿਆਂ ਦੀ ਧੂੜ,?,?
+starlight,звёздный свет,luz estelar,lumière des étoiles,luz das estrelas,luce delle stelle,Sternenlicht,зоряне світло,зорнае святло,yıldız ışığı,cahaya bintang,liwanag ng bituin,星光,星彩,별빛,ánh sao,แสงดาว,ضوء النجوم,نور ستاره,?,mwanga wa nyota,তারার আলো,तारों की रोशनी,?,ਤਾਰਿਆਂ ਦੀ ਰੌਸ਼ਨੀ,?,?
+sunray,?,rayo de sol,rayon solaire,raio solar,raggio di sole,Sonnenstrahl,сонячний промінь,сонечны прамень,güneş ışını,sinar matahari,sinag,光线,日の光,햇살,tia nắng,รังสีอาทิตย์,شعاع,پرتو خورشید,کرن,mwale wa jua,সূর্যরশ্মি,सूर्यकिरण,सूर्यकिरण,ਕਿਰਨ,சூரியக்கதிர்,సూర్యకిరణం
 surface,поверхность,superficie,surface,superfície,superficie,Oberfläche,поверхня,паверхня,yüzey,permukaan,ibabaw,表面,表面,표면,bề mặt,พื้นผิว,سطح,سطح,سطح,uso,পৃষ্ঠ,सतह,पृष्ठभाग,ਸਤ੍ਹਾ,மேற்பரப்பு,ఉపరితలం
 surprise,удивление,sorpresa,surprise,surpresa,sorpresa,Überraschung,подив,здзіўленне,şaşkınlık,keheranan,pagkagulat,惊讶,驚き,놀람,sự ngạc nhiên,ความประหลาดใจ,دهشة,تعجب,حیرت,mshangao,বিস্ময়,हैरानी,आश्चर्य,ਹੈਰਾਨੀ,ஆச்சரியம்,ఆశ్చర్యం
-survival,выживание,supervivencia,survie,sobrevivência,sopravvivenza,Überleben,виживання,выжыванне,hayatta kalma,?,?,生存,サバイバル,생존,sinh tồn,การเอาชีวิตรอด,بقاء,بقا,بقا,kunusurika,?,उत्तरजीविता,?,ਬਚਾਅ,உயிர்வாழ்தல்,మనుగడ
+survival,выживание,supervivencia,survie,sobrevivência,sopravvivenza,Überleben,виживання,выжыванне,hayatta kalma,kelangsungan hidup,kaligtasan,生存,サバイバル,생존,sinh tồn,การเอาชีวิตรอด,بقاء,بقا,بقا,kunusurika,বেঁচে থাকা,उत्तरजीविता,?,ਬਚਾਅ,உயிர்வாழ்தல்,మనుగడ
 teleportation,телепортация,teletransporte,téléportation,teletransporte,teletrasporto,Teleportation,телепортація,тэлепартацыя,ışınlanma,teleportasi,teleportasyon,瞬间移动,瞬間移動,순간이동,dịch chuyển tức thời,การเทเลพอร์ต,?,تله‌پورت,ٹیلی پورٹیشن,?,টেলিপোর্টেশন,टेलीपोर्टेशन,टेलिपोर्टेशन,ਟੈਲੀਪੋਰਟੇਸ਼ਨ,டெலிபோர்ட்டேஷன்,టెలిపోర్టేషన్
-tether,трос,cable,câble,cabo,cavo,Seil,трос,трос,halat,tali,lubid,缆绳,?,밧줄,dây cáp,?,حبل,طناب,رسا,kamba,দড়ি,?,दोर,ਰੱਸਾ,கயிறு,తాడు
+tether,трос,cable,câble,cabo,cavo,Seil,трос,трос,halat,tali,lubid,缆绳,テザー,밧줄,dây cáp,เชือก,حبل,طناب,رسا,kamba,দড়ি,रस्सा,दोर,ਰੱਸਾ,கயிறு,తాడు
 thought,мысль,pensamiento,pensée,pensamento,pensiero,Gedanke,думка,думка,düşünce,pikiran,kaisipan,想法,考え,생각,ý nghĩ,ความคิด,فكر,فکر,سوچ,fikra,চিন্তা,ख़याल,विचार,ਖ਼ਿਆਲ,எண்ணம்,తలంపు
-tick,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+tick,?,tictac,tic-tac,tique-taque,tic tac,Ticken,цокання,?,tik,detak,tiktak,滴答,?,째깍,tích tắc,เสียงติ๊ก,دقة,تیک‌تاک,ٹک,?,?,टिक,?,?,?,?
 tilt,наклон,inclinación,inclinaison,inclinação,inclinazione,Neigung,нахил,нахіл,eğim,kemiringan,pagkiling,倾斜,傾き,기울기,độ nghiêng,ความเอียง,ميل,شیب,جھکاؤ,mwinamo,ঢাল,झुकाव,कल,ਝੁਕਾਅ,சாய்வு,?
 time,время,tiempo,temps,tempo,tempo,Zeit,час,час,zaman,waktu,oras,时间,時間,시간,thời gian,เวลา,وقت,زمان,وقت,wakati,সময়,समय,वेळ,ਸਮਾਂ,நேரம்,సమయం
-today,сегодняшний день,hoy,?,hoje,oggi,Heute,?,?,bugün,?,?,今天,今日,오늘,?,วันนี้,?,?,?,?,আজ,आज,आज,ਅੱਜ,இன்று,?
-tomorrow,?,mañana,demain,amanhã,domani,?,?,?,yarın,esok,?,明天,明日,내일,?,พรุ่งนี้,غد,فردا,?,?,কাল,कल,उद्या,ਕਲ,நாளை,రేపు
-top,верх,arriba,haut,topo,cima,Oberseite,верх,верх,üst,atas,itaas,顶部,上,위,phía trên,ด้านบน,أعلى,بالا,اوپر,juu,উপরিভাগ,शीर्ष,वरचा भाग,ਸਿਖਰ,?,పైభాగం
-trajectory,траектория,trayectoria,trajectoire,trajetória,traiettoria,Flugbahn,траєкторія,траекторыя,yörünge,lintasan,trayektorya,轨迹,軌跡,궤적,quỹ đạo,วิถีโคจร,مسار,?,خط پرواز,njia ya mwendo,গতিপথ,प्रक्षेपपथ,प्रक्षेपमार्ग,?,எறிபாதை,?
-transmitter,передатчик,transmisor,émetteur,transmissor,trasmettitore,Sender,передавач,перадатчык,verici,pemancar,transmiter,发射器,送信機,송신기,máy phát,?,جهاز إرسال,فرستنده,ٹرانسمیٹر,kisambazaji,ট্রান্সমিটার,ट्रांसमीटर,?,ਟ੍ਰਾਂਸਮੀਟਰ,அனுப்பி,ట్రాన్స్‌మిటర్
+today,сегодняшний день,hoy,aujourd'hui,hoje,oggi,Heute,сьогодні,сённяшні дзень,bugün,hari ini,ngayon,今天,今日,오늘,hôm nay,วันนี้,اليوم,امروز,آج,leo,আজ,आज,आज,ਅੱਜ,இன்று,ఈ రోజు
+tomorrow,завтра,mañana,demain,amanhã,domani,Morgen,завтра,заўтра,yarın,esok,bukas,明天,明日,내일,ngày mai,พรุ่งนี้,غد,فردا,آنے والا کل,kesho,কাল,कल,उद्या,ਕਲ,நாளை,రేపు
+top,верх,arriba,haut,topo,cima,Oberseite,верх,верх,üst,atas,itaas,顶部,上,위,phía trên,ด้านบน,أعلى,بالا,اوپر,juu,উপরিভাগ,शीर्ष,वरचा भाग,ਸਿਖਰ,உச்சி,పైభాగం
+total eclipse,полное затмение,eclipse total,éclipse totale,eclipse total,eclissi totale,Totalfinsternis,повне затемнення,поўнае зацьменне,tam tutulma,gerhana total,?,全食,皆既食,개기식,nhật thực toàn phần,สุริยุปราคาเต็มดวง,كسوف كلي,گرفتگی کامل,مکمل گرہن,?,পূর্ণগ্রহণ,पूर्ण ग्रहण,खग्रास,ਪੂਰਨ ਗ੍ਰਹਿਣ,முழு கிரகணம்,సంపూర్ణ గ్రహణం
+trajectory,траектория,trayectoria,trajectoire,trajetória,traiettoria,Flugbahn,траєкторія,траекторыя,yörünge,lintasan,trayektorya,轨迹,軌跡,궤적,quỹ đạo,วิถีโคจร,مسار,مسیر,خط پرواز,njia ya mwendo,গতিপথ,प्रक्षेपपथ,प्रक्षेपमार्ग,?,எறிபாதை,?
+transmitter,передатчик,transmisor,émetteur,transmissor,trasmettitore,Sender,передавач,перадатчык,verici,pemancar,transmiter,发射器,送信機,송신기,máy phát,เครื่องส่ง,جهاز إرسال,فرستنده,ٹرانسمیٹر,kisambazaji,ট্রান্সমিটার,ट्रांसमीटर,ट्रान्समीटर,ਟ੍ਰਾਂਸਮੀਟਰ,அனுப்பி,ట్రాన్స్‌మిటర్
 transparency,прозрачность,transparencia,transparence,transparência,trasparenza,Transparenz,прозорість,празрыстасць,şeffaflık,transparansi,linaw,透明度,透明度,투명도,độ trong suốt,ความโปร่งใส,شفافية,شفافیت,شفافیت,uwazi,স্বচ্ছতা,पारदर्शिता,पारदर्शकता,ਪਾਰਦਰਸ਼ਤਾ,ஒளிபுகுதன்மை,పారదర్శకత
-twinkling,мерцание,centelleo,scintillement,cintilação,scintillio,Funkeln,мерехтіння,мігаценне,pırıltı,?,kislap,闪烁,またたき,반짝임,ánh lấp lánh,?,وميض,سوسو,ٹمٹماہٹ,kumetameta,ঝিকিমিকি,टिमटिमाहट,लुकलुकणे,ਟਿਮਟਿਮਾਹਟ,?,మిణుకు
+twinkling,мерцание,centelleo,scintillement,cintilação,scintillio,Funkeln,мерехтіння,мігаценне,pırıltı,kerlipan,kislap,闪烁,またたき,반짝임,ánh lấp lánh,การระยิบระยับ,وميض,سوسو,ٹمٹماہٹ,kumetameta,ঝিকিমিকি,टिमटिमाहट,लुकलुकणे,ਟਿਮਟਿਮਾਹਟ,மினுமினுப்பு,మిణుకు
 universe,вселенная,universo,univers,universo,universo,Universum,всесвіт,сусвет,evren,alam semesta,sansinukob,宇宙,宇宙,우주,vũ trụ,จักรวาล,كون,کیهان,کائنات,ulimwengu,মহাবিশ্ব,ब्रह्मांड,विश्व,ਬ੍ਰਹਿਮੰਡ,பிரபஞ்சம்,విశ్వం
-uranus,?,Urano,Uranus,Urano,Urano,Uranus,?,?,Uranüs,?,Urano,天王星,天王星,천왕성,?,?,أورانوس,اورانوس,یورینس,?,য়ুরেনাস,अरुण,युरेनस,ਯੂਰੇਨਸ,யுரேனஸ்,యురేనస్
-vacuum,вакуум,vacío,vide,vácuo,vuoto,Vakuum,вакуум,вакуум,vakum,vakum,bakyum,真空,真空,진공,chân không,สุญญากาศ,فراغ,خلأ,?,ombwe,শূন্যস্থান,निर्वात,निर्वात,?,வெற்றிடம்,శూన్యం
-venus,?,Venus,Vénus,Vénus,Venere,Venus,?,?,Venüs,?,?,金星,金星,금성,Sao Kim,?,الزهرة,زهره,شکر,Zuhura,শুক্র,शुक्र,शुक्र,ਸ਼ੁੱਕਰ,?,శుక్రుడు
-vibration,вибрация,vibración,vibration,vibração,vibrazione,Vibration,вібрація,вібрацыя,titreşim,getaran,?,振动,振動,진동,rung động,การสั่นสะเทือน,اهتزاز,لرزش,?,mtetemo,কম্পন,कंपन,कंपन,ਕੰਬਣੀ,அதிர்வு,కంపనం
-visibility,видимость,visibilidad,visibilité,visibilidade,visibilità,Sicht,видимість,бачнасць,?,jarak pandang,?,能见度,視界,가시거리,tầm nhìn,ทัศนวิสัย,مدى الرؤية,دید,حد نگاہ,?,দৃশ্যমানতা,दृश्यता,दृश्यमानता,ਦਿੱਖ,?,దృశ్యత
-void,пустота,vacío,vide,vazio,vuoto,Leere,порожнеча,пустэча,boşluk,kehampaan,kahungkagan,虚空,?,?,hư không,?,خواء,پوچی,خالی پن,utupu,শূন্যতা,?,पोकळी,?,வெறுமை,ఖాళీ
-weightlessness,невесомость,ingravidez,apesanteur,gravidade zero,assenza di gravità,Schwerelosigkeit,невагомість,бязважкасць,?,tanpa bobot,kawalan ng bigat,失重,無重力,무중력,không trọng lực,?,انعدام الوزن,بی‌وزنی,بے وزنی,?,?,भारहीनता,?,ਭਾਰਹੀਣਤਾ,எடையின்மை,?
-while,?,rato,moment,quando,?,Weile,?,?,?,?,?,一下,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-zodiac,зодиак,zodiaco,zodiaque,zodíaco,zodiaco,Tierkreis,зодіак,задыяк,zodyak,zodiak,sodyak,黄道十二宫,黄道帯,황도십이궁,cung hoàng đạo,จักรราศี,?,منطقه‌البروج,منطقۃ البروج,?,রাশিচক্র,राशिचक्र,राशिचक्र,ਰਾਸ਼ੀ ਚੱਕਰ,ராசிச்சக்கரம்,రాశిచక్రం
+uranus,?,Urano,Uranus,Urano,Urano,Uranus,Уран,Уран,Uranüs,Uranus,Urano,天王星,天王星,천왕성,sao Thiên Vương,ดาวยูเรนัส,أورانوس,اورانوس,یورینس,?,য়ুরেনাস,अरुण,युरेनस,ਯੂਰੇਨਸ,யுரேனஸ்,యురేనస్
+vacuum,вакуум,vacío,vide,vácuo,vuoto,Vakuum,вакуум,вакуум,vakum,vakum,bakyum,真空,真空,진공,chân không,สุญญากาศ,فراغ,خلأ,ویکیوم,ombwe,শূন্যস্থান,निर्वात,निर्वात,ਵੈਕਿਊਮ,வெற்றிடம்,శూన్యం
+venus,венера,Venus,Vénus,Vénus,Venere,Venus,Венера,Венера,Venüs,Venus,Benus,金星,金星,금성,Sao Kim,ดาวศุกร์,الزهرة,زهره,شکر,Zuhura,শুক্র,शुक्र,शुक्र,ਸ਼ੁੱਕਰ,வெள்ளி,శుక్రుడు
+vibration,вибрация,vibración,vibration,vibração,vibrazione,Vibration,вібрація,вібрацыя,titreşim,getaran,panginginig,振动,振動,진동,rung động,การสั่นสะเทือน,اهتزاز,لرزش,ارتعاش,mtetemo,কম্পন,कंपन,कंपन,ਕੰਬਣੀ,அதிர்வு,కంపనం
+visibility,видимость,visibilidad,visibilité,visibilidade,visibilità,Sicht,видимість,бачнасць,görünürlük,jarak pandang,?,能见度,視界,가시거리,tầm nhìn,ทัศนวิสัย,مدى الرؤية,دید,حد نگاہ,mwonekano,দৃশ্যমানতা,दृश्यता,दृश्यमानता,ਦਿੱਖ,தெரிவுநிலை,దృశ్యత
+void,пустота,vacío,vide,vazio,vuoto,Leere,порожнеча,пустэча,boşluk,kehampaan,kahungkagan,虚空,虚空,공허,hư không,ความว่างเปล่า,خواء,پوچی,خالی پن,utupu,শূন্যতা,शून्य,पोकळी,ਖ਼ਲਾਅ,வெறுமை,ఖాళీ
+weightlessness,невесомость,ingravidez,apesanteur,gravidade zero,assenza di gravità,Schwerelosigkeit,невагомість,бязважкасць,ağırlıksızlık,tanpa bobot,kawalan ng bigat,失重,無重力,무중력,không trọng lực,ภาวะไร้น้ำหนัก,انعدام الوزن,بی‌وزنی,بے وزنی,?,ভারহীনতা,भारहीनता,भारहीनता,ਭਾਰਹੀਣਤਾ,எடையின்மை,?
+while,?,rato,moment,quando,momento,Weile,?,хвіліна,süre,sesaat,sandali,一下,間,한참,một lúc,ชั่วครู่,برهة,مدتی,?,muda,?,?,?,?,?,?
+zodiac,зодиак,zodiaco,zodiaque,zodíaco,zodiaco,Tierkreis,зодіак,задыяк,zodyak,zodiak,sodyak,黄道十二宫,黄道帯,황도십이궁,cung hoàng đạo,จักรราศี,برج,منطقه‌البروج,منطقۃ البروج,?,রাশিচক্র,राशिचक्र,राशिचक्र,ਰਾਸ਼ੀ ਚੱਕਰ,ராசிச்சக்கரம்,రాశిచక్రం

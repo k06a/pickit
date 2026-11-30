@@ -1,33 +1,46 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-agriculture,земледелие,agricultura,agriculture,agricultura,agricoltura,Ackerbau,землеробство,земляробства,tarım,pertanian,agrikultura,农业,耕作,농업,nông,เกษตรกรรม,زراعة,کشاورزی,زراعت,kilimo,?,कृषि,?,?,?,?
-ancestor,предок,antepasado,ancêtre,antepassado,antenato,Vorfahr,предок,продак,ata,leluhur,ninuno,祖先,祖先,조상,tổ tiên,บรรพบุรุษ,سلف,نیا,?,mhenga,পূর্বপুরুষ,पूर्वज,पूर्वज,?,மூதாதையர்,పూర్వీకుడు
-antiquity,древность,antigüedad,antiquité,antiguidade,antichità,Altertum,давнина,старажытнасць,antik çağ,zaman kuno,sinaunang panahon,古代,古代,고대,thời cổ đại,สมัยโบราณ,عصور قديمة,?,قدیم زمانہ,?,প্রাচীনকাল,?,प्राचीन काळ,?,பழங்காலம்,?
-barber,цирюльник,barbero,barbier,barbeiro,barbiere,Barbier,цирульник,цырульнік,berber,tukang cukur,barbero,理发师,床屋,이발사,?,กัลบก,حلاق,آرایشگر,حجام,kinyozi,?,नाई,न्हावी,ਨਾਈ,?,?
-bonnet,чепец,cofia,bonnet,touca,cuffia,Haube,?,каптур,?,?,?,软帽,ボンネット,보닛,mũ trùm đầu,หมวกบอนเน็ต,?,?,?,boneti,?,?,?,?,?,?
-cabman,извозчик,cochero,cocher,cocheiro,vetturino,Kutscher,?,вазак,?,?,?,马车夫,御者,마부,xà ích,คนขับรถม้า,?,?,?,?,?,?,?,?,?,?
-cardinal,кардинал,cardenal,cardinal,cardeal,cardinale,Kardinal,кардинал,кардынал,?,kardinal,?,红衣主教,枢機卿,추기경,hồng y,พระคาร์ดินัล,?,?,?,?,?,?,?,?,?,?
-cavalry,конница,caballería,cavalerie,cavalaria,cavalleria,Reiterei,?,конніца,?,?,?,骑兵,騎兵,기병대,kỵ binh,ทหารม้า,?,?,?,?,?,?,?,?,?,?
+agriculture,земледелие,agricultura,agriculture,agricultura,agricoltura,Ackerbau,землеробство,земляробства,tarım,pertanian,agrikultura,农业,耕作,농업,nông,เกษตรกรรม,زراعة,کشاورزی,زراعت,kilimo,কৃষি,कृषि,शेती,ਖੇਤੀਬਾੜੀ,வேளாண்மை,వ్యవసాయం
+ancestor,предок,antepasado,ancêtre,antepassado,antenato,Vorfahr,предок,продак,ata,leluhur,ninuno,祖先,祖先,조상,tổ tiên,บรรพบุรุษ,سلف,نیا,جد,mhenga,পূর্বপুরুষ,पूर्वज,पूर्वज,ਪੁਰਖਾ,மூதாதையர்,పూర్వీకుడు
+antiquity,древность,antigüedad,antiquité,antiguidade,antichità,Altertum,давнина,старажытнасць,antik çağ,zaman kuno,sinaunang panahon,古代,古代,고대,thời cổ đại,สมัยโบราณ,عصور قديمة,باستان,قدیم زمانہ,zamani,প্রাচীনকাল,प्राचीनता,प्राचीन काळ,ਪ੍ਰਾਚੀਨਤਾ,பழங்காலம்,ప్రాచీనత
+barber,цирюльник,barbero,barbier,barbeiro,barbiere,Barbier,цирульник,цырульнік,berber,tukang cukur,barbero,理发师,床屋,이발사,thợ cắt tóc,กัลบก,حلاق,آرایشگر,حجام,kinyozi,নাপিত,नाई,न्हावी,ਨਾਈ,முடிதிருத்துநர்,మంగలి
+bonnet,чепец,cofia,bonnet,touca,cuffia,Haube,чепець,каптур,bone,?,?,软帽,ボンネット,보닛,mũ trùm đầu,หมวกบอนเน็ต,قبعة,?,?,boneti,?,टोपी,?,?,?,?
+cabman,извозчик,cochero,cocher,cocheiro,vetturino,Kutscher,візник,вазак,faytoncu,kusir,kutsero,马车夫,御者,마부,xà ích,คนขับรถม้า,عربجي,درشکه‌چی,کوچوان,?,কোচোয়ান,तांगेवाला,?,?,?,?
+cardinal,кардинал,cardenal,cardinal,cardeal,cardinale,Kardinal,кардинал,кардынал,kardinal,kardinal,kardinal,红衣主教,枢機卿,추기경,hồng y,พระคาร์ดินัล,كاردينال,کاردینال,کارڈینل,kardinali,কার্ডিনাল,कार्डिनल,?,ਕਾਰਡੀਨਲ,கர்தினால்,?
+cavalry,конница,caballería,cavalerie,cavalaria,cavalleria,Reiterei,кіннота,конніца,süvari,kavaleri,kabalyeriya,骑兵,騎兵,기병대,kỵ binh,ทหารม้า,فرسان,سواره‌نظام,رسالہ,wapanda farasi,অশ্বারোহী,घुड़सवार सेना,घोडदळ,ਘੋੜਸਵਾਰ ਫ਼ੌਜ,குதிரைப்படை,అశ్వదళం
 century,столетие,siglo,siècle,século,secolo,Jahrhundert,століття,стагоддзе,yüzyıl,abad,siglo,世纪,世紀,세기,thế kỷ,ศตวรรษ,قرن,قرن,صدی,karne,শতাব্দী,सदी,शतक,ਸਦੀ,நூற்றாண்டு,శతాబ్దం
-chronicle,летопись,crónica,chronique,crônica,cronaca,Chronik,літопис,летапіс,?,kronik,kronika,编年史,年代記,연대기,biên niên sử,พงศาวดาร,سجل تاريخي,وقایع‌نامه,تاریخ,tarihi,ইতিবৃত্ত,इतिवृत्त,बखर,ਤਵਾਰੀਖ਼,நாளாகமம்,వృత్తాంతం
+chronicle,летопись,crónica,chronique,crônica,cronaca,Chronik,літопис,летапіс,vakayiname,kronik,kronika,编年史,年代記,연대기,biên niên sử,พงศาวดาร,سجل تاريخي,وقایع‌نامه,تاریخ,tarihi,ইতিবৃত্ত,इतिवृत्त,बखर,ਤਵਾਰੀਖ਼,நாளாகமம்,వృత్తాంతం
+church bell,церковный колокол,campana,cloche d'église,sino de igreja,campana della chiesa,Kirchenglocke,церковний дзвін,царкоўны звон,kilise çanı,lonceng gereja,kampana,教堂钟,教会の鐘,교회종,chuông nhà thờ,ระฆังโบสถ์,جرس الكنيسة,ناقوس کلیسا,گرجا کی گھنٹی,kengele ya kanisa,গির্জার ঘণ্টা,गिरजाघर की घंटी,?,ਗਿਰਜੇ ਦੀ ਘੰਟੀ,தேவாலய மணி,చర్చి గంట
 civilization,цивилизация,civilización,civilisation,civilização,civiltà,Zivilisation,цивілізація,цывілізацыя,uygarlık,peradaban,sibilisasyon,文明,文明,문명,nền văn minh,อารยธรรม,حضارة,تمدن,تہذیب,ustaarabu,সভ্যতা,सभ्यता,संस्कृती,ਸੱਭਿਅਤਾ,நாகரிகம்,నాగరికత
-commander,полководец,comandante,commandant,comandante,condottiero,Feldherr,полководець,палкаводзец,?,komendur,?,统帅,指揮官,장군,thống soái,แม่ทัพ,آمر,?,?,?,?,?,?,?,?,?
-emir,эмир,emir,émir,emir,emiro,Emir,?,эмір,?,?,?,埃米尔,アミール,에미르,tiểu vương,เอมีร์,?,امیر,?,?,?,?,?,?,?,?
-epoch,эпоха,época,époque,época,epoca,Epoche,епоха,эпоха,çağ,zaman,kapanahunan,时代,時代,시대,thời đại,ยุค,عصر,?,?,enzi,যুগ,युग,युग,?,?,యుగం
-era,эра,era,ère,era,era,Ära,ера,эра,devir,era,era,纪元,紀元,연대,kỷ nguyên,ศักราช,حقبة,?,?,zama,কাল,युग,कालखंड,ਯੁੱਗ,யுகம்,శకం
-film projector,кинопроектор,proyector de cine,projecteur,projetor de cinema,proiettore,Filmprojektor,кінопроектор,кінапраектар,film projektörü,proyektor film,film projector,电影放映机,映写機,영사기,máy chiếu phim,เครื่องฉายภาพยนตร์,-,پروژکتور,فلم پروجیکٹر,-,?,?,?,?,?,?
-gatherer,собиратель,recolector,cueilleur,coletor,raccoglitore,Sammler,?,збіральнік,?,?,?,采集者,採集者,채집인,người hái lượm,ผู้เก็บของป่า,?,?,?,?,?,?,?,?,?,?
-hand axe,рубило,hacha de mano,biface,machado de mão,bifacciale,Faustkeil,?,рубіла,?,?,?,手斧,握斧,주먹도끼,rìu tay,ขวานกำปั้น,?,?,?,?,?,?,?,?,?,?
-herder,скотовод,ganadero,éleveur,pecuarista,allevatore,Viehzüchter,?,жывёлавод,?,?,?,牧民,牧畜民,목축민,người chăn nuôi,คนเลี้ยงสัตว์,?,?,?,?,?,?,?,?,?,?
+commander,полководец,comandante,commandant,comandante,condottiero,Feldherr,полководець,палкаводзец,komutan,komendur,kumander,统帅,指揮官,장군,thống soái,แม่ทัพ,آمر,سردار,سپہ سالار,jemadari,সেনাপতি,सेनापति,सेनापती,ਸੈਨਾਪਤੀ,தளபதி,సేనాని
+cross,крест,cruz,croix,cruz,croce,Kreuz,хрест,крыж,haç,salib,krus,十字架,十字架,십자가,thập tự giá,ไม้กางเขน,صليب,صلیب,صلیب,msalaba,ক্রুশ,क्रॉस,क्रूस,ਸਲੀਬ,சிலுவை,శిలువ
+crown prince,наследный принц,príncipe heredero,prince héritier,príncipe herdeiro,principe ereditario,Kronprinz,спадкоємний принц,спадчынны прынц,veliaht,putra mahkota,?,太子,皇太子,왕세자,hoàng thái tử,มกุฎราชกุมาร,ولي العهد,ولیعهد,ولی عہد,?,যুবরাজ,युवराज,युवराज,ਯੁਵਰਾਜ,பட்டத்து இளவரசன்,యువరాజు
+emir,эмир,emir,émir,emir,emiro,Emir,емір,эмір,emir,emir,emir,埃米尔,アミール,에미르,tiểu vương,เอมีร์,أمير,امیر,امیر,amiri,আমির,अमीर,?,ਅਮੀਰ,அமீர்,ఎమిర్
+epoch,эпоха,época,époque,época,epoca,Epoche,епоха,эпоха,çağ,zaman,kapanahunan,时代,時代,시대,thời đại,ยุค,عصر,دوران,عہد,enzi,যুগ,युग,युग,ਯੁੱਗ,யுகம்,యుగం
+era,эра,era,ère,era,era,Ära,ера,эра,devir,era,era,纪元,紀元,연대,kỷ nguyên,ศักราช,حقبة,عصر,دور,zama,কাল,युग,कालखंड,ਯੁੱਗ,யுகம்,శకం
+film projector,кинопроектор,proyector de cine,projecteur,projetor de cinema,proiettore,Filmprojektor,кінопроектор,кінапраектар,film projektörü,proyektor film,film projector,电影放映机,映写機,영사기,máy chiếu phim,เครื่องฉายภาพยนตร์,-,پروژکتور,فلم پروجیکٹر,-,প্রজেক্টর,फ़िल्म प्रोजेक्टर,?,ਪ੍ਰੋਜੈਕਟਰ,?,ప్రొజెక్టర్
+gatherer,собиратель,recolector,cueilleur,coletor,raccoglitore,Sammler,збирач,збіральнік,toplayıcı,pengumpul,?,采集者,採集者,채집인,người hái lượm,ผู้เก็บของป่า,جامع,?,?,?,?,संग्राहक,?,?,?,?
+hand axe,рубило,hacha de mano,biface,machado de mão,bifacciale,Faustkeil,рубило,рубіла,el baltası,kapak genggam,?,手斧,握斧,주먹도끼,rìu tay,ขวานกำปั้น,فأس يدوية,?,?,?,?,हस्तकुठार,?,?,?,?
+herder,скотовод,ganadero,éleveur,pecuarista,allevatore,Viehzüchter,скотар,жывёлавод,hayvancı,penggembala,pastol,牧民,牧畜民,목축민,người chăn nuôi,คนเลี้ยงสัตว์,مربي ماشية,دامدار,چرواہا,mfugaji,রাখাল,पशुपालक,?,?,?,?
 history,история,historia,histoire,história,storia,Geschichte,історія,гісторыя,tarih,sejarah,kasaysayan,历史,歴史,역사,lịch sử,ประวัติศาสตร์,تاريخ,تاریخ,تاریخ,historia,ইতিহাস,इतिहास,इतिहास,ਇਤਿਹਾਸ,வரலாறு,చరిత్ర
-khan,хан,kan,khan,cã,khan,Khan,хан,хан,?,?,?,可汗,ハン,칸,hãn,ข่าน,?,?,?,?,?,?,?,?,?,?
-kremlin,кремль,kremlin,kremlin,kremlin,cremlino,Kreml,кремль,крэмль,?,?,?,克里姆林宫,クレムリン,크렘린,điện Kremlin,เครมลิน,?,?,?,?,?,?,?,?,?,?
-lord,владыка,señor,seigneur,senhor,signore,Herrscher,владика,уладыка,ağa,?,?,君主,君主,군주,chúa tể,เจ้าผู้ครอง,رب,آقا,مالک,?,?,मालिक,मालक,ਮਾਲਕ,தலைவன்,?
+khan,хан,kan,khan,cã,khan,Khan,хан,хан,han,khan,?,可汗,ハン,칸,hãn,ข่าน,خان,خان,خان,?,খান,ख़ान,खान,ਖ਼ਾਨ,?,ఖాన్
+kremlin,кремль,kremlin,kremlin,kremlin,cremlino,Kreml,кремль,крэмль,kremlin,kremlin,?,克里姆林宫,クレムリン,크렘린,điện Kremlin,เครมลิน,كرملين,کرملین,?,?,ক্রেমলিন,क्रेमलिन,?,ਕ੍ਰੈਮਲਿਨ,?,?
+laurel wreath,лавровый венок,corona de laurel,couronne de laurier,coroa de louros,corona d'alloro,Lorbeerkranz,лавровий вінок,лаўровы вянок,defne çelengi,?,?,桂冠,月桂冠,월계관,vòng nguyệt quế,?,إكليل الغار,?,?,?,লরেল মুকুট,लॉरेल की माला,?,?,?,?
+lord,владыка,señor,seigneur,senhor,signore,Herrscher,владика,уладыка,ağa,penguasa,panginoon,君主,君主,군주,chúa tể,เจ้าผู้ครอง,رب,آقا,مالک,bwana,প্রভু,मालिक,मालक,ਮਾਲਕ,தலைவன்,?
 mammoth,мамонт,mamut,mammouth,mamute,mammut,Mammut,мамонт,мамант,mamut,mamut,mammoth,猛犸,マンモス,매머드,voi ma mút,ช้างแมมมอธ,ماموث,ماموت,میمتھ,-,ম্যামথ,मैमथ,मॅमथ,ਮੈਮਥ,மாமத்,శరభము
-millennium,тысячелетие,milenio,millénaire,milênio,millennio,Jahrtausend,тисячоліття,тысячагоддзе,binyıl,milenium,milenyo,千年,千年,천 년,thiên niên kỷ,สหัสวรรษ,ألفية,هزاره,ہزاریہ,milenia,সহস্রাব্দ,सहस्राब्दी,सहस्रक,?,ஆயிரமாண்டு,సహస్రాబ్ది
-past,прошлое,pasado,passé,passado,passato,Vergangenheit,минуле,мінулае,geçmiş,masa lalu,nakaraan,过去,過去,과거,quá khứ,อดีต,ماض,گذشته,ماضی,?,অতীত,अतीत,भूतकाळ,ਅਤੀਤ,?,గతం
-peasant,мужик,bárbaro,?,rústico,barbaro,?,мужик,мужык,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-raja,раджа,rajá,radjah,rajá,rajah,Radscha,раджа,раджа,?,?,?,拉贾,ラージャ,라자,raja,ราชา,?,?,?,?,?,?,?,?,?,?
-regiment,полк,regimiento,régiment,regimento,reggimento,Regiment,полк,полк,?,resimen,?,团,連隊,연대,trung đoàn,กรมทหาร,?,?,?,?,?,पलटन,?,?,?,?
-ruin,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-saint,?,santo,saint,santo,santo,Heiliger,?,?,?,santo,santo,圣人,聖,?,?,นักบุญ,قديس,?,مقدس,?,মহাত্মা,महात्मा,?,ਮਹਾਤਾਮਾ,மாத்மா,మహాపురుషుడు
-warrior,боец,guerrero,guerrier,guerreiro,guerriero,Krieger,боєць,баец,savaşçı,pendekar,?,战士,戦士,전사,chiến binh,นักรบ,محارب,ارتشدار,جنگجو,?,?,योद्धा,?,?,?,?
+millennium,тысячелетие,milenio,millénaire,milênio,millennio,Jahrtausend,тисячоліття,тысячагоддзе,binyıl,milenium,milenyo,千年,千年,천 년,thiên niên kỷ,สหัสวรรษ,ألفية,هزاره,ہزاریہ,milenia,সহস্রাব্দ,सहस्राब्दी,सहस्रक,ਹਜ਼ਾਰ ਸਾਲ,ஆயிரமாண்டு,సహస్రాబ్ది
+nun,монахиня,monja,religieuse,freira,suora,Nonne,черниця,манахіня,rahibe,biarawati,madre,修女,修道女,수녀,nữ tu,แม่ชี,راهبة,راهبه,راہبہ,mtawa,সন্ন্যাসিনী,नन,?,ਨਨ,கன்னியாஸ்திரி,సన్యాసిని
+past,прошлое,pasado,passé,passado,passato,Vergangenheit,минуле,мінулае,geçmiş,masa lalu,nakaraan,过去,過去,과거,quá khứ,อดีต,ماض,گذشته,ماضی,zamani,অতীত,अतीत,भूतकाळ,ਅਤੀਤ,இறந்தகாலம்,గతం
+peasant,мужик,bárbaro,paysan,rústico,barbaro,Bauer,мужик,мужык,köylü,petani,magsasaka,农民,農民,농민,nông dân,ชาวนา,فلاح,دهقان,کسان,mkulima,কৃষক,किसान,शेतकरी,ਕਿਸਾਨ,விவசாயி,రైతు
+quill pen,гусиное перо,pluma,plume d'oie,pena,penna d'oca,Gänsekiel,гусяче перо,гусінае пяро,tüy kalem,pena bulu,?,羽毛笔,羽ペン,깃펜,bút lông ngỗng,ปากกาขนนก,ريشة كتابة,قلم پر,?,?,পালকের কলম,पंख की कलम,?,?,இறகுப் பேனா,?
+raja,раджа,rajá,radjah,rajá,rajah,Radscha,раджа,раджа,raca,raja,raha,拉贾,ラージャ,라자,raja,ราชา,راجا,راجه,راجہ,raja,রাজা,राजा,राजा,ਰਾਜਾ,ராஜா,రాజా
+regiment,полк,regimiento,régiment,regimento,reggimento,Regiment,полк,полк,alay,resimen,rehimyento,团,連隊,연대,trung đoàn,กรมทหาร,فوج,هنگ,رجمنٹ,kikosi,রেজিমেন্ট,पलटन,?,ਰੈਜੀਮੈਂਟ,ரெஜிமெண்ட்,రెజిమెంట్
+royal court,королевский двор,corte real,cour royale,corte real,corte reale,Königshof,королівський двір,каралеўскі двор,saray,istana,?,宫廷,宮廷,궁정,triều đình,ราชสำนัก,بلاط ملكي,دربار سلطنتی,شاہی دربار,?,রাজসভা,राजदरबार,दरबार,ਸ਼ਾਹੀ ਦਰਬਾਰ,அரசவை,రాజసభ
+ruin,?,ruina,ruine,ruína,rovina,Ruine,руїна,руіна,harabe,reruntuhan,guho,废墟,廃墟,폐허,phế tích,ซากปรักหักพัง,خرابة,ویرانه,کھنڈر,magofu,ধ্বংসাবশেষ,खंडहर,?,ਖੰਡਰ,இடிபாடு,శిథిలం
+ruins,развалины,ruinas,ruines,ruínas,rovine,Ruinen,руїни,руіны,harabe,reruntuhan,guho,废墟,廃墟,폐허,tàn tích,ซากปรักหักพัง,أطلال,ویرانه,کھنڈر,magofu,ধ্বংসাবশেষ,खंडहर,अवशेष,ਖੰਡਰ,இடிபாடுகள்,శిథిలాలు
+saint,святой,santo,saint,santo,santo,Heiliger,святий,святы,aziz,santo,santo,圣人,聖,성인,thánh,นักบุญ,قديس,قدیس,مقدس,mtakatifu,মহাত্মা,महात्मा,संत,ਮਹਾਤਾਮਾ,மாத்மா,మహాపురుషుడు
+slave,раб,esclavo,esclave,escravo,schiavo,Sklave,раб,раб,köle,budak,alipin,奴隶,奴隷,노예,nô lệ,ทาส,عبد,برده,غلام,mtumwa,দাস,दास,गुलाम,ਗ਼ੁਲਾਮ,அடிமை,బానిస
+warrior,боец,guerrero,guerrier,guerreiro,guerriero,Krieger,боєць,баец,savaşçı,pendekar,mandirigma,战士,戦士,전사,chiến binh,นักรบ,محارب,ارتشدار,جنگجو,mpiganaji,যোদ্ধা,योद्धा,योद्धा,ਯੋਧਾ,போர்வீரர்,యోధుడు
+watchtower,сторожевая башня,atalaya,tour de guet,torre de vigia,torre di guardia,Wachturm,сторожова вежа,вартаўнічая вежа,gözcü kulesi,menara pengawas,?,瞭望塔,見張り台,망루,tháp canh,หอสังเกตการณ์,برج مراقبة,برج دیده‌بانی,برج,mnara wa ulinzi,ওয়াচটাওয়ার,प्रहरी मीनार,?,ਬੁਰਜ,காவல் கோபுரம்,?
+water clock,водяные часы,clepsidra,clepsydre,relógio de água,clessidra ad acqua,Wasseruhr,водяний годинник,вадзяныя гадзіннікі,su saati,jam air,?,漏壶,水時計,물시계,đồng hồ nước,นาฬิกาน้ำ,ساعة مائية,?,?,?,জলঘড়ি,जलघड़ी,?,ਪਾਣੀ ਘੜੀ,நீர்க் கடிகாரம்,నీటిగడియారం
+water mill,водяная мельница,molino de agua,moulin à eau,moinho de água,mulino ad acqua,Wassermühle,водяний млин,вадзяны млын,su değirmeni,kincir air,?,水磨坊,水車,물레방아,cối xay nước,กังหันน้ำ,طاحونة مائية,آسیاب آبی,پن چکی,?,জলকল,पनचक्की,पाणचक्की,ਪਣਚੱਕੀ,நீர் ஆலை,నీటి మిల్లు
+white flag,белый флаг,bandera blanca,drapeau blanc,bandeira branca,bandiera bianca,weiße Flagge,білий прапор,белы сцяг,beyaz bayrak,bendera putih,puting bandila,白旗,白旗,백기,cờ trắng,ธงขาว,راية بيضاء,پرچم سفید,سفید جھنڈا,bendera nyeupe,সাদা পতাকা,सफ़ेद झंडा,पांढरे निशाण,ਚਿੱਟਾ ਝੰਡਾ,வெள்ளைக் கொடி,తెల్ల జెండా
