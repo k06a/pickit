@@ -793,33 +793,41 @@ try {
   }
   }
   if (PART === 'unpack') {
-  // The unpacker of the page itself (minified, in a real browser) against the same unpacker run here from
-  // src/pack.js: every language of every theme and the UI texts of every language, word for word. What is unpacked
-  // here is compared with dicts/ and src/i18n/ by test/bundle.test.mjs, so the two together say that the page gives
-  // back its source.
-  console.log('The page unpacks its own data');
+  // The unpackers of the page itself (minified, in a real browser) against the unpacker run here from src/pack.js:
+  // every language of every theme and the UI texts of every language, word for word. Twice: with the WebAssembly
+  // unpacker the page prefers and with the JavaScript one it falls back to where there is no WebAssembly. What is
+  // unpacked here is compared with dicts/ and src/i18n/ by test/bundle.test.mjs, so the two together say that the
+  // page gives back its source.
   const bundle = readBundle(readFileSync(join(root, 'index.html'), 'utf8'));
   const want = unpackWords(bundle), texts = unpackTexts(bundle);
-  await open(`${url}?r=unpack#demo=start&lang=en`);
-  const order = await js(`window.__pickit.Dict.order.map(th => [th.id, th.n])`);
-  check('the page counts the themes as the index does', JSON.stringify(order) === JSON.stringify(bundle.themes.map(th => [th.id, th.n])));
-  check('every block has arrived', await js(`window.__pickit.Dict.done()`) === true);
-  const wrong = [];
-  let words = 0;
-  for (const lang of bundle.index.cols) {
-    const got = await js(`window.__pickit.Dict.order.map(th => window.__pickit.Dict.col(th, ${JSON.stringify(lang)}))`);
-    want[lang].forEach((w, ti) => {
-      const g = got[ti] || [], at = w.findIndex((x, i) => x !== g[i]);
-      if (g.length !== w.length || at >= 0) wrong.push(`${lang} in ${bundle.themes[ti].id}: ${got[ti] ? `line ${at + 1} is ${JSON.stringify(g[at])}, not ${JSON.stringify(w[at])}` : 'not unpacked'}`);
-      words += w.filter(Boolean).length;
-    });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (/nowasm/.test(location.search)) window.WebAssembly = undefined;` });
+  for (const engine of ['WebAssembly', 'JavaScript']) {
+    console.log(`The page unpacks its own data: ${engine}`);
+    const errs = errors.length;
+    await open(`${url}?r=unpack-${engine === 'JavaScript' ? 'nowasm' : 'wasm'}#demo=start&lang=en`);
+    check(`the page unpacks with ${engine}`, await js(`window.__pickit.wasm`) === (engine === 'WebAssembly'));
+    const order = await js(`window.__pickit.Dict.order.map(th => [th.id, th.n])`);
+    check('the page counts the themes as the index does', JSON.stringify(order) === JSON.stringify(bundle.themes.map(th => [th.id, th.n])));
+    check('every block has arrived', await js(`window.__pickit.Dict.done()`) === true);
+    const wrong = [];
+    let words = 0, ms = 0;
+    for (const lang of bundle.index.cols) {
+      const t0 = Date.now();
+      const got = await js(`window.__pickit.Dict.order.map(th => window.__pickit.Dict.col(th, ${JSON.stringify(lang)}))`);
+      ms += Date.now() - t0;
+      want[lang].forEach((w, ti) => {
+        const g = got[ti] || [], at = w.findIndex((x, i) => x !== g[i]);
+        if (g.length !== w.length || at >= 0) wrong.push(`${lang} in ${bundle.themes[ti].id}: ${got[ti] ? `line ${at + 1} is ${JSON.stringify(g[at])}, not ${JSON.stringify(w[at])}` : 'not unpacked'}`);
+        words += w.filter(Boolean).length;
+      });
+    }
+    check(`the words of all ${bundle.index.cols.length} languages in all ${bundle.themes.length} themes are unpacked by the page word for word (${words} words, ${(ms / 1000).toFixed(1)} s)`, !wrong.length && words > 100000, wrong.slice(0, 5).join('; '));
+    check('no theme is marked as damaged, no model is kept after a language is unpacked', await js(`window.__pickit.Dict.order.every(th => !th.bad) && [...window.__pickit.Dict.models.values()].every(st => !st.m && !st.job)`) === true);
+    const bad = [];
+    for (const lang of bundle.ui.langs) if (await js(`JSON.stringify(window.__pickit.TEXT[${JSON.stringify(lang)}])`) !== JSON.stringify(texts[lang])) bad.push(lang);
+    check(`the UI texts of all ${bundle.ui.langs.length} languages are unpacked by the page word for word`, !bad.length && bundle.ui.langs.length > 20, bad.join());
+    check('no JavaScript errors while unpacking', errors.length === errs, errors.slice(errs).join(' | '));
   }
-  check(`the words of all ${bundle.index.cols.length} languages in all ${bundle.themes.length} themes are unpacked by the page word for word (${words} words)`, !wrong.length && words > 100000, wrong.slice(0, 5).join('; '));
-  check('no theme is marked as damaged, no model is kept after a language is unpacked', await js(`window.__pickit.Dict.order.every(th => !th.bad) && [...window.__pickit.Dict.models.values()].every(st => !st.m && !st.job)`) === true);
-  const bad = [];
-  for (const lang of bundle.ui.langs) if (await js(`JSON.stringify(window.__pickit.TEXT[${JSON.stringify(lang)}])`) !== JSON.stringify(texts[lang])) bad.push(lang);
-  check(`the UI texts of all ${bundle.ui.langs.length} languages are unpacked by the page word for word`, !bad.length && bundle.ui.langs.length > 20, bad.join());
-  check('no JavaScript errors while unpacking', errors.length === 0, errors.join(' | '));
   }
 } catch (e) {
   failed++;

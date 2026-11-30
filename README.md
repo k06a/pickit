@@ -83,6 +83,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 - `src/core.js` — game rules without UI: pair schedule, hat, timer, scoring, statistics, the analytics log
 - `src/app.js`, `src/style.css`, `src/template.html`, `src/flip.js`, `src/i18n.js` — the UI; `src/i18n/<lang>.json` — its texts in 27 languages
 - `src/pack.js` — the coder of the data blocks: a context-mixing packer and unpacker of the dictionaries and of the UI texts (no dependency on what the browser offers)
+- `src/unpack.c` — the same unpacker for WebAssembly, about twice as fast; `src/unpack.wasm` is built from it by `tools/wasm.mjs` (clang) and kept here, so a build needs no compiler
 - `dicts/` — the dictionaries, described in [`dicts/README.md`](dicts/README.md):
   `dicts/<group>/<theme>/<age>.csv`, one concept per row and one column per language (`en,ru,es,fr,…`); a cell is
   the word, `-` (the language has no word for it) or `?` (not translated yet). Groups, themes and ages are in
@@ -109,7 +110,7 @@ so the page works offline and from a saved copy. Its parts, in the order they si
 | Markup, meta tags, the icon | 4 KB | — |
 | Styles (minified, all sizes in rem) | 45 KB | 3% |
 | UI texts, 27 languages | 74 KB | 5% |
-| Code (minified) | 115 KB | 7% |
+| Code (minified), the WebAssembly unpacker inside | 122 KB | 7% |
 | Dictionaries, 34 themes × 27 languages | 1,396 KB | 85% |
 
 **The game runs while the page is still loading.** The code comes before the dictionaries, so the game is on the
@@ -169,14 +170,30 @@ letter, and a related language predicts it best. Tried on top and not kept, each
 table after the mixer, bit histories instead of chances, counters inherited from shorter contexts, contexts of the
 word between spaces, of the endings of the leaned-on word, of words that repeat across themes.
 
-The price is time: the unpacker does about 1 MB of text a second on a laptop and a quarter of that on a slow
-phone, some thirty times slower than DEFLATE was. So the game unpacks only what it plays: the languages of the cards,
-with Russian and English, by which a word is known (two languages of 27 are 430 KB of text, half a second), a
+The price is time: in JavaScript the unpacker does about 1 MB of text a second on a laptop and a quarter of that
+on a slow phone, some thirty times slower than DEFLATE was. So the game unpacks only what it plays: the languages of
+the cards, with Russian and English, by which a word is known (two languages of 27 are 430 KB of text), a
 few milliseconds at a time while the players type their names (`Dict.warm`); whatever is needed earlier is
 unpacked on the spot. A model takes 8 MB while its language is being unpacked. Everything is done in integers,
 so every browser predicts exactly the bits the build did; the build unpacks every column again and compares it
 with the source, and keeps packed languages in `build/zcache` by content (20 seconds from scratch, under a second
 afterwards).
+
+**The unpacker in WebAssembly.** The page carries the unpacking half of the coder a second time: `src/unpack.c`
+compiled to WebAssembly, 4 KB (the page is 3 KB larger over the network), the same integers bit for bit. A model
+of a language is then an instance of it with its own memory. Measured in Chromium, Russian + English:
+
+| | JavaScript | WebAssembly |
+|---|---|---|
+| A laptop | 0.56 s | 0.31 s |
+| The processor slowed down 4× | 2.6 s | 1.8 s |
+| The processor slowed down 6× | 4.5 s | 2.6 s |
+
+Languages that lean on others gain more (2 to 2.8 times). It is kept under 4,096 bytes on purpose: Chrome before
+115 compiles nothing larger without a promise, and here everything is synchronous. Where there is no WebAssembly
+(lockdown modes, no memory for an instance), the JavaScript unpacker does the work as before; packing is always
+JavaScript. Both unpackers are checked against each other and against the source on every pull request, in Node
+and in Chrome. A smaller table of counters would be faster still (4 MB instead of 8: 10 to 15%) but packs 1% worse.
 
 **Storage in the browser.** Everything stays on the phone (`localStorage`): the draft of the settings, saved games,
 remembered names, and the analytics log — an append-only list of finished games, renames and deletions whose format

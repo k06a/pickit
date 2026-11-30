@@ -31,9 +31,31 @@ const cmHash = (a, b) => Math.imul(Math.imul(a, 0x2F0B3A55) + b + 0x1234567 | 0,
 // A model of a language that leans on np other languages (0 to 2). Two sets of mixing weights are added up: one
 // chosen by the place in the word, by how far the leaned-on word has been followed, by the bits of the byte so far
 // and by whether the longest contexts have been seen before; the other by the byte before.
+// The model takes its memory with its first column: that column decides who unpacks, WebAssembly or this file.
 export function cmModel(np, bits = CM_BITS) {
-  const n = np ? 6 + 4 * np : 7;
-  return { n, np, shift: 36 - bits, t: new Uint16Array(1 << bits), w: new Int32Array(4 * 16 * 256 * (n + 1)).fill(1 << 14), w2: new Int32Array(256 * 8 * (n + 1)), h: new Int32Array(n), st: new Int32Array(n + 1), bs: new Int32Array(n) };
+  return { n: np ? 6 + 4 * np : 7, np, bits, shift: 36 - bits, x: null, t: null };
+}
+
+// ---------- the same unpacking by WebAssembly ----------
+// src/unpack.c (built into src/unpack.wasm, which the page carries) does what cmRun does when it unpacks, with the
+// same integers, two to three times faster. cmWasmUse takes the file once; after that a model that starts by
+// unpacking is an instance of it (8 MB of its own memory, as here). Wherever the browser refuses (no WebAssembly,
+// no memory), the model unpacks in JavaScript as before. Packing is always done here.
+let cmWasm = null;
+export function cmWasmUse(bytes) {
+  cmWasm = null;
+  try { if (bytes) cmWasm = new WebAssembly.Module(bytes); } catch (e) { /* JavaScript unpacks */ }
+  return !!cmWasm;
+}
+export const cmWasmOn = () => !!cmWasm;
+function cmWasmModel(np, bits) {
+  try {
+    const x = new WebAssembly.Instance(cmWasm, {}).exports, at = x.tables(), buf = x.memory.buffer;
+    new Int16Array(buf, at, 4096).set(cmSquash);
+    new Int16Array(buf, at + 8192, 4096).set(cmStretch);
+    new Int32Array(buf, at + 16384, 16).set(cmRate);
+    return x.model(np, bits) ? { x, io: at + 16448 } : null;
+  } catch (e) { return null; }
 }
 
 // Codes one column of n lines with the model m. par: the same column of the languages it leans on (bytes).
@@ -48,11 +70,33 @@ export function cmColumn(m, n, par, own, code) {
 export function cmStart(m, n, par, own, code) {
   const dec = !own;
   if (!dec && own.length > CM_LINE * n + 65536) throw new Error('cm: a column too long');
+  if (!m.x && !m.t) {
+    if (dec && cmWasm) m.x = cmWasmModel(m.np, m.bits);
+    if (!m.x) Object.assign(m, { t: new Uint16Array(1 << m.bits), w: new Int32Array(4 * 16 * 256 * (m.n + 1)).fill(1 << 14), w2: new Int32Array(256 * 8 * (m.n + 1)), h: new Int32Array(m.n), st: new Int32Array(m.n + 1), bs: new Int32Array(m.n) });
+  }
+  if (m.x) {
+    if (!dec) throw new Error('cm: a model that unpacks cannot pack');
+    // the code and the leaned-on columns go into the memory of the instance, one after another
+    const { x } = m.x, all = [code, ...par.slice(0, m.np)], at = x.column(n, code.length, m.np > 0 ? par[0].length : 0, m.np > 1 ? par[1].length : 0);
+    if (!at) throw new Error('cm: no memory');
+    const mem = new Uint8Array(x.memory.buffer);
+    let to = at;
+    for (const b of all) { mem.set(b, to); to += b.length; }
+    return { m, n, dec, out: null };
+  }
   const job = { m, n, par, own, code, dec, out: dec ? new Uint8Array(n * 24 + 64) : [], op: 0, x1: 0, x2: 0xffffffff, x: 0, ip: 0, pp: [0, 0], pos: 0, prev: -1, prevLen: 1, lo: 10, hi: 0, line: 0 };
   if (dec) for (let k = 0; k < 4; k++) job.x = ((job.x << 8) | (job.ip < code.length ? code[job.ip++] : 0)) >>> 0;
   return job;
 }
 export function cmRun(job, lines) {
+  if (job.m.x) {
+    const { x, io } = job.m.x, r = x.run(Math.min(lines, job.n));
+    if (r < 0) throw new Error(r === -1 ? 'cm: a short column' : r === -2 ? 'cm: a damaged column' : 'cm: no memory');
+    if (!r) return false;
+    const [at, size] = new Uint32Array(x.memory.buffer, io, 2);
+    job.out = new Uint8Array(x.memory.buffer, at, size).slice();
+    return true;
+  }
   const { m, n, par, code, dec, pp } = job, { t, w, w2, h, st, bs, np, shift } = m, nc = m.n, nw = nc + 1;
   let { out, op, x1, x2, x, ip, pos, prev, prevLen, lo, hi } = job; // lo: the last four bytes, hi: the four before them
   let own = dec ? out : job.own;
@@ -125,10 +169,8 @@ export function cmRun(job, lines) {
       }
       b = c0 & 255;
       if (dec) {
-        if (op >= out.length) {
-          if (op > CM_LINE * n + 65536) throw new Error('cm: a damaged column'); // noise never ends its lines
-          const o = new Uint8Array(out.length * 2); o.set(out); own = out = o;
-        }
+        if (op > CM_LINE * n + 65536) throw new Error('cm: a damaged column'); // noise never ends its lines
+        if (op >= out.length) { const o = new Uint8Array(out.length * 2); o.set(out); own = out = o; }
         out[op++] = b;
       }
       // where the word of a leaned-on language goes on: its next byte if this one was the same, else look a little ahead

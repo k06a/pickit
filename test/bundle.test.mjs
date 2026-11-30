@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { readBundle, unpackWords, unpackTexts } from '../tools/bundle.mjs';
 import { cellIds, readCell, LANGS, NONE } from '../tools/dict-store.mjs';
 import { checkEntry } from '../tools/lint-dict.mjs';
-import { base64ToBytes, cmSplit, cmJoin } from '../src/pack.js';
+import { base64ToBytes, cmSplit, cmJoin, cmWasmUse } from '../src/pack.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 let html;
@@ -73,6 +73,18 @@ test('the built page: the UI texts of every language are unpacked exactly as the
   const files = readdirSync(join(root, 'src', 'i18n')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', ''));
   assert.deepEqual(Object.keys(texts).sort(), files.sort());
   for (const l of files) assert.deepEqual(texts[l], JSON.parse(readFileSync(join(root, 'src', 'i18n', l + '.json'), 'utf8')), l);
+});
+
+test('the built page: the WebAssembly unpacker it carries is src/unpack.wasm and unpacks the same words and texts', () => {
+  assert.ok(bundle.wasm, 'the page carries a WebAssembly unpacker');
+  assert.deepEqual(Buffer.from(bundle.wasm), readFileSync(join(root, 'src', 'unpack.wasm')));
+  const words = allWords(), texts = unpackTexts(bundle); // by JavaScript: compared with the source above
+  assert.ok(cmWasmUse(bundle.wasm));
+  try {
+    const fast = unpackWords(bundle);
+    for (const l of index.cols) assert.deepEqual(fast[l], words[l], l);
+    assert.deepEqual(unpackTexts(bundle), texts);
+  } finally { cmWasmUse(null); }
 });
 
 test('the built page: a single damaged bit of a block does not pass for the words', () => {

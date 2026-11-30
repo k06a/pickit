@@ -18,7 +18,10 @@ function literal(code, at) {
 }
 
 // { index: DICT_INDEX, ui: UI, blocks: id → base64 as it is in the page (ui, t-<theme>…, in the order of the page),
-//   themes: [{ id, n, cells: [[id, n]] }] as the game counts them, whole: the page has its end mark after the blocks }
+//   themes: [{ id, n, cells: [[id, n]] }] as the game counts them, whole: the page has its end mark after the blocks,
+//   wasm: the WebAssembly unpacker the code carries (bytes; null when it has none) }
+// The words and the texts are unpacked by whatever src/pack.js has been told to use: JavaScript, or WebAssembly
+// after cmWasmUse(bundle.wasm).
 export function readBundle(html) {
   const blocks = new Map();
   for (const m of html.matchAll(/<script type="application\/octet-stream" id="dz-([^"]+)">([^<]*)<\/script>/g)) {
@@ -41,7 +44,8 @@ export function readBundle(html) {
     th.n += n;
   }
   const end = html.indexOf('<i id="dz-end" hidden></i>');
-  return { index, ui, blocks, themes, whole: end > html.lastIndexOf('<script type="application/octet-stream"') };
+  const wasm = /"(AGFzbQEAAAA[A-Za-z0-9+/]*=*)"/.exec(html); // "\0asm" and the version 1, in base64
+  return { index, ui, blocks, themes, whole: end > html.lastIndexOf('<script type="application/octet-stream"'), wasm: wasm && base64ToBytes(wasm[1]) };
 }
 
 // The words of the languages asked for (all of them by default): { <language>: [the words of a theme, …] }, themes
