@@ -188,6 +188,8 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .bx{width:40px;height:38px;display:flex;align-items:center;justify-content:center;margin:0 auto;transition:transform .08s}
 .bx::before{content:"";width:28px;height:28px;border-radius:8px;border:2px solid #CDBF9F;background:#fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
 .bx.on::before{content:"✓";background:var(--gold);border-color:var(--ink)}
+/* the box of a group when only some of its topics are chosen: half a mark */
+.bx.part::before{background:linear-gradient(135deg,var(--gold) 50%,#fff 50%);border-color:var(--ink)}
 .bx.na{pointer-events:none}
 .bx.na::before{content:"—";border:0;background:none;color:#CDBF9F}
 .sum{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;flex:none;padding:0 4px;gap:8px}
@@ -620,24 +622,29 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .dload b{font-weight:800;white-space:nowrap}
 .dload .e{font-size:14px}
 
-/* the choice of decks above "next": topics, ages, words in a framed row, "clear" at its end */
+/* the choice of decks above "next": topics, the oldest age and words on one line of a framed row (fitSummary keeps
+   it on one line), "clear" at its end */
 .dsel{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:5px 5px 5px 12px;min-height:46px;flex:none}
-.dsel .stats{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:14.5px;font-weight:700;line-height:1.25}
+.dsel .stats{flex:1;min-width:0;display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:700;line-height:1.25;overflow:hidden}
 .dsel .st{white-space:nowrap}
-.dsel .st .e{font-size:15px;margin-inline-end:5px}
-.dsel .ages{color:var(--muted);white-space:normal}
-.dsel .clr{flex:none;height:32px;padding:0 12px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:13.5px;font-weight:700;white-space:nowrap;transition:transform .08s}
+.dsel .st .e{font-size:1.03em;margin-inline-end:.3em}
+.dsel .clr{flex:none;width:32px;height:32px;padding:0;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:13.5px;font-weight:700;transition:transform .08s}
 .dsel.none{justify-content:center;padding:5px 12px;color:var(--muted);font-size:14.5px}
-/* the rarity slider above it: from the most common words to the rarest, what lies between the two knobs is played */
+/* the difficulty slider above it: "Difficulty:" and, at the other end, the names of the levels that are played; under
+   them a track of five coloured segments, as long as their levels have words; what lies between the two knobs is played */
 .dfoot{display:contents}
-.rar{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:0 12px;min-height:46px;flex:none;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.15}
-.rar .re{flex:0 1 auto;min-width:0;max-width:28%;overflow-wrap:anywhere;text-align:center}
-.rar .rt{flex:1 1 0;min-width:90px;position:relative;height:42px;margin:0 13px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.rar .rt::before{content:"";position:absolute;left:-13px;right:-13px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--line)}
-.rar .rf{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--gold-d);inset-inline-start:calc(var(--lo)*1%);inset-inline-end:calc(100% - var(--hi)*1%)}
-.rar .rk{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);box-shadow:0 2px 0 rgba(20,18,26,.25);transition:transform .08s}
-.rar .rk.lo{inset-inline-start:calc(var(--lo)*1% - 13px)}
-.rar .rk.hi{inset-inline-start:calc(var(--hi)*1% - 13px)}
+.rar{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:7px 12px 0;flex:none}
+.rar .rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:14.5px;line-height:1.25;color:var(--muted);font-weight:700}
+.rar .rh b{color:var(--ink);font-weight:800;text-align:end;min-width:0;margin-inline-start:auto}
+.rar .rt{position:relative;height:38px;margin:0 6px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rar .rb{position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;display:flex;border-radius:6px;overflow:hidden;background:var(--card)}
+.rar .sg{flex:none;height:100%;box-sizing:border-box;border-inline-start:2px solid var(--card);opacity:.22;transition:width .25s,opacity .15s}
+.rar .sg:first-child{border-inline-start:0}
+.rar .sg.in{opacity:1}
+.rar .s0{background:#3F9E5A} .rar .s1{background:#9DBE3C} .rar .s2{background:var(--gold)} .rar .s3{background:#EC8A2F} .rar .s4{background:#D4453B}
+.rar .rk{position:absolute;top:50%;width:16px;height:30px;margin-top:-15px;border-radius:8px;background:#fff;border:2.5px solid var(--ink);box-sizing:border-box;box-shadow:0 2px 0 rgba(20,18,26,.25);transition:transform .08s,inset-inline-start .15s}
+.rar .rk.lo{inset-inline-start:calc(var(--lo)*1% - 8px)}
+.rar .rk.hi{inset-inline-start:calc(var(--hi)*1% - 8px)}
 .rar .rk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .rar .rt.drag .rk{transform:scale(1.12)}
 

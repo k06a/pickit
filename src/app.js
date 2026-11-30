@@ -8,7 +8,7 @@ const E = {
   SPEAK: '\u{1F5E3}️', ZIP: '\u{1F910}', HAND: '\u{1F64B}', BELL: '\u{1F514}',
   PAUSE: '⏸️', PHONE: '\u{1F4F1}', NO: '\u{1F6AB}', DONE: '✅', TROPHY: '\u{1F3C6}',
   BOOKS: '\u{1F4DA}', HAT: '\u{1F3A9}', HANDS: '\u{1F91D}', TRASH: '\u{1F5D1}️', LOOP: '\u{1F501}',
-  SCROLL: '\u{1F4DC}', SEARCH: '\u{1F50D}',
+  SCROLL: '\u{1F4DC}', SEARCH: '\u{1F50D}', PEOPLE: '\u{1F465}',
 };
 // Ways to explain. The first game explains in words; another round with the same words may go another way
 const MODES = {
@@ -165,11 +165,23 @@ const newSeed = () => Math.floor(RNG() * 4294967296) >>> 0;
 
 // ---------- state ----------
 // rare: which words of the chosen decks are played, by how rare they are, as a part of the scale in percent:
-// [0, 100] all of them, [0, 70] without the rarest 30%, [80, 100] only the rarest 20%
-const DEFAULT_SETUP = { names: [''], sel: null, wordLangs: null, words: 40, explain: 60, extra: 10, skips: false, rare: [0, 100] };
-// one step of the rarity slider, in percent: a band of the page
+// [0, 100] all of them, [0, 90] without the rarest tenth, [75, 100] only the rarest quarter
+// The scale is cut into five levels of difficulty, from the everyday words to the exotic ones (RARE_NAMES: the keys
+// of their names); RARE_STOPS is where a level ends, in percent of all the words, the commonest first. The levels
+// get narrower towards the rare end: a quarter, a quarter, a quarter, 15% and the rarest 10%. A game takes
+// neighbouring levels, from one stop to another; by default every level but the last: the rarest tenth is where
+// the words nobody at the table knows are, and a game that wants them asks for them.
+const RARE_STOPS = [0, 25, 50, 75, 90, 100];
+const RARE_NAMES = ['rarEveryday', 'rarFamiliar', 'rarUncommon', 'rarRare', 'rarExotic'];
+const DEFAULT_RARE = [0, 90];
+const DEFAULT_SETUP = { names: [''], sel: null, wordLangs: null, words: 40, explain: 60, extra: 10, skips: false, rare: DEFAULT_RARE };
+// a band of the page, in percent
 const RARE_STEP = DICT_INDEX.rare ? 100 / DICT_INDEX.rare : 100;
 const allRare = r => !r || (r[0] <= 0 && r[1] >= 100);
+// the level of a band: 0 (everyday) … 4 (exotic)
+const rareLevel = band => RARE_STOPS.findIndex((x, i) => i > 0 && band * RARE_STEP < x) - 1;
+// the stop nearest to a place of the scale: its number, 0 … RARE_STOPS.length − 1
+const rareStop = v => RARE_STOPS.reduce((best, x, i) => (Math.abs(x - v) < Math.abs(RARE_STOPS[best] - v) ? i : best), 0);
 const PRESETS = { words: [20, 30, 40, 60, 100], explain: [20, 30, 45, 60, 90], extra: [0, 5, 7, 10, 15] };
 const RANGE = { words: [5, 300, 5], explain: [5, 300, 5], extra: [0, 60, 1] };
 const MAX_GAMES = 5, MAX_SETUPS = 10, MAX_WORD_LANGS = 3;
@@ -222,10 +234,10 @@ function normalizeSetup(src) {
   delete s.wordLang;
   s.skips = !!s.skips;
   {
-    // the ends of the rarity range on the steps of this page, at least one step apart
-    const r = Array.isArray(s.rare) && s.rare.length === 2 && s.rare.every(Number.isFinite) ? s.rare : [0, 100];
-    const lo = Math.min(100 - RARE_STEP, Math.max(0, Math.round(r[0] / RARE_STEP) * RARE_STEP));
-    s.rare = [lo, Math.min(100, Math.max(lo + RARE_STEP, Math.round(r[1] / RARE_STEP) * RARE_STEP))];
+    // the ends of the rarity range stand on the stops of the scale, at least one level apart
+    const r = Array.isArray(s.rare) && s.rare.length === 2 && s.rare.every(Number.isFinite) ? s.rare : DEFAULT_RARE;
+    const lo = Math.min(rareStop(r[0]), RARE_STOPS.length - 2), hi = Math.max(rareStop(r[1]), lo + 1);
+    s.rare = [RARE_STOPS[lo], RARE_STOPS[hi]];
   }
   for (const k of ['words', 'explain', 'extra']) {
     const [lo, hi] = RANGE[k];
@@ -252,8 +264,8 @@ function nameMemory() {
 const filledNames = names => names.map(n => n.trim().slice(0, LIMITS.maxName)).filter(Boolean);
 
 // ---------- saves: several unfinished games and previous setups ----------
-// (the rarity range is a part of it only when it is narrowed: the setups saved before it existed keep their names)
-const setupSig = s => JSON.stringify([filledNames(s.names), s.sel.slice().sort(), s.wordLangs, s.words, s.explain, s.extra, !!s.skips].concat(allRare(s.rare) ? [] : [s.rare]));
+// (the rarity range is a part of it only when it is not the usual one: the setups saved before it existed keep their names)
+const setupSig = s => JSON.stringify([filledNames(s.names), s.sel.slice().sort(), s.wordLangs, s.words, s.explain, s.extra, !!s.skips].concat(!s.rare || String(s.rare) === String(DEFAULT_RARE) ? [] : [s.rare]));
 // A saved game must be complete enough to show, otherwise it is dropped
 const validGame = g => !!(g && g.v === 1 && Array.isArray(g.players) && g.players.length >= 2
   && g.players.every(p => p && typeof p.name === 'string') && Array.isArray(g.words) && Array.isArray(g.hat) && g.hat.every(i => g.words[i])
@@ -331,12 +343,13 @@ function dupIndexes(names) {
 // (yet, or at all) is simply left out, so a language can be played while its translation is still growing
 // range: the part of the rarity scale that is played ([from, to] in percent); a word is in when its band lies
 // inside. The words of a custom dictionary have no rarity and are always in.
+// tally: an array that gets the number of the words of every level (the words of the dictionaries of the page only)
 const cardLangs = () => (S.setup && S.setup.wordLangs) || [];
-const rareRange = () => (S.setup && S.setup.rare) || [0, 100];
-function pool(sel, langs, range) {
+const rareRange = () => (S.setup && S.setup.rare) || DEFAULT_RARE;
+function pool(sel, langs, range, tally) {
   const seen = new Set(), out = [];
   const need = (langs || cardLangs()).filter(l => Dict.langs.includes(l)); // Russian too: some concepts have no Russian word
-  const [lo, hi] = range || rareRange(), any = allRare([lo, hi]) || !DICT_INDEX.rare;
+  const [lo, hi] = range || rareRange(), any = allRare([lo, hi]) || !DICT_INDEX.rare, banded = !!DICT_INDEX.rare && (!any || !!tally);
   for (const id of sel) {
     if (String(id).startsWith(MY)) {
       const d = customOf(id);
@@ -345,12 +358,12 @@ function pool(sel, langs, range) {
     }
     const c = Dict.cells.get(id), ru = c && Dict.col(c.theme, 'ru'), en = ru && Dict.col(c.theme, 'en');
     const cols = en ? need.map(l => Dict.col(c.theme, l)) : [];
-    const band = en && !any ? Dict.rare(c.theme) : null;
-    if (!en || cols.some(col => !col) || (!any && !band)) continue; // no such deck, or its theme is still on the way
+    const band = en && banded ? Dict.rare(c.theme) : null;
+    if (!en || cols.some(col => !col) || (banded && !band)) continue; // no such deck, or its theme is still on the way
     for (let i = c.start, j = c.start - c.theme.start; i < c.start + c.n; i++, j++) {
-      if (band && (band[j] * RARE_STEP < lo || (band[j] + 1) * RARE_STEP > hi)) continue; // too common or too rare for this game
+      if (band && !any && (band[j] * RARE_STEP < lo || (band[j] + 1) * RARE_STEP > hi)) continue; // too common or too rare for this game
       const k = wordKey(ru[j] || '') || (en[j] ? '=' + en[j].toLowerCase() : ''); // a concept without Russian: keyed by its English
-      if (k && !seen.has(k) && cols.every(col => col[j])) { seen.add(k); out.push({ i, k, c: id }); }
+      if (k && !seen.has(k) && cols.every(col => col[j])) { seen.add(k); out.push({ i, k, c: id }); if (tally && band) tally[rareLevel(band[j])]++; }
     }
   }
   return out;
@@ -360,6 +373,18 @@ function poolSize(sel, langs, range) {
   const key = sel.slice().sort().join(',') + '|' + (langs || cardLangs()).join(',') + '|' + (range || rareRange()).join('-') + '|' + Dict.progress().n;
   if (poolCache.key !== key) poolCache = { key, size: pool(sel, langs, range).length };
   return poolCache.size;
+}
+// How many words of the chosen decks every level of difficulty has, wherever the knobs of the slider stand: the
+// lengths of the segments of its track
+let levelCache = { key: '', sizes: null };
+function levelSizes(sel, langs) {
+  const key = sel.slice().sort().join(',') + '|' + (langs || cardLangs()).join(',') + '|' + Dict.progress().n;
+  if (levelCache.key !== key) {
+    const sizes = RARE_NAMES.map(() => 0);
+    pool(sel, langs, [0, 100], sizes);
+    levelCache = { key, sizes };
+  }
+  return levelCache.sizes;
 }
 // Texts of a game word in a card language; older saves keep ru/en directly on the word
 const gameLangs = g => (Array.isArray(g.wordLangs) && g.wordLangs.length ? g.wordLangs : g.wordLang === 'both' ? ['ru', 'en'] : [g.wordLang || 'ru']);
@@ -905,7 +930,9 @@ const SCREENS = {
       const boxes = cols.map(a => {
         const ids = themes.map(th => th.id + '.' + a).filter(hasCell);
         if (!ids.length) return '<span class="bx none"></span>';
-        return `<button class="bx ${ids.every(id => sel.has(id)) ? 'on' : ''}" data-act="gcol" data-group="${gr.id}" data-age="${a}" aria-label="${esc(groupName(gr))} ${a}+"${ids.some(id => Dict.ready(id)) ? '' : ' disabled'}></button>`;
+        // all the topics of the group in this column are chosen, some of them (half a mark), or none
+        const on = ids.filter(id => sel.has(id)).length;
+        return `<button class="bx ${on === ids.length ? 'on' : on ? 'part' : ''}" data-act="gcol" data-group="${gr.id}" data-age="${a}" aria-label="${esc(groupName(gr))} ${a}+" aria-pressed="${on === ids.length ? 'true' : on ? 'mixed' : 'false'}"${ids.some(id => Dict.ready(id)) ? '' : ' disabled'}></button>`;
       }).join('');
       return `<div class="grp"><div class="gr gh"><button class="th" data-act="group" data-group="${gr.id}"${themes.some(th => themeHere(th.id)) ? '' : ' disabled'}>${emo(gr.emoji)}<span class="tn">${esc(groupName(gr))}</span></button>${boxes}</div>${rows}</div>`;
     }).join('');
@@ -1187,44 +1214,93 @@ function loadBar() {
   if (p.n === p.of) return '';
   return `<div class="dload" id="dload" role="progressbar" aria-valuemin="0" aria-valuemax="${p.of}" aria-valuenow="${p.n}"><span class="bar"><i style="width:${Math.round(p.n / p.of * 100)}%"></i></span><b>${emo(E.HAT)} ${p.n} / ${p.of}</b></div>`;
 }
-// The rarity slider of the decks screen: one track from the most common words to the rarest, two knobs. What lies
-// between the knobs is played: the right knob moved left leaves the rare words out, the left knob moved right
-// leaves the common ones out. It stays out of the part of the foot that is redrawn when a theme arrives, so a
-// redraw never takes a knob from under the finger.
+// The difficulty slider of the decks screen: a track of five coloured segments, one for a level, from the everyday
+// words (green) to the exotic ones (red). A segment is as long as its level has words in the chosen decks, so the
+// track shows what the choice is made of: children's decks are mostly green, the decks for adults mostly red. Two
+// knobs stand where segments meet and at the ends; the levels between them are played, the others fade. The right
+// knob moved left leaves the rare words out, the left knob moved right leaves the common ones out. Above the track:
+// "Difficulty:" and the names of the levels that are in.
+// The slider stays out of the part of the foot that is redrawn when a theme arrives, so a redraw never takes a
+// knob from under the finger: it is changed in place (rarityDraw).
+const RARE_MIN = 6; // the shortest segment, in percent of the track: an empty level can still be seen and taken
+const rareStops = () => S.setup.rare.map(rareStop); // where the two knobs stand: the numbers of their stops
+const rareNames = () => RARE_NAMES.map(k => t(k));
+function rarityName(lo, hi) {
+  const names = rareNames();
+  return hi - lo === 1 ? names[lo] : `${names[lo]} – ${names[hi - 1]}`;
+}
+// where the stops stand on the track, in percent: every level gets RARE_MIN and its share of the rest
+function rarePlaces() {
+  const sizes = levelSizes(S.setup.sel.filter(hasCell)), total = sizes.reduce((a, b) => a + b, 0), n = sizes.length;
+  // nothing is chosen (or nothing has arrived yet): the shares of the levels among all the words
+  const share = sizes.map((x, i) => (total ? x / total : (RARE_STOPS[i + 1] - RARE_STOPS[i]) / 100));
+  const at = [0];
+  share.forEach((x, i) => at.push(Math.round((at[i] + RARE_MIN + (100 - n * RARE_MIN) * x) * 100) / 100));
+  at[n] = 100;
+  return at;
+}
+let rarAt = null; // where the stops are drawn now
 function rarityRow() {
   if (!DICT_INDEX.rare) return '';
-  const [lo, hi] = S.setup.rare;
-  const knob = (end, v) => `<b class="rk ${end ? 'hi' : 'lo'}" role="slider" tabindex="0" data-end="${end}" aria-label="${esc(t('rarity'))}: ${esc(t(end ? 'rarRare' : 'rarCommon'))}" aria-valuemin="${end ? RARE_STEP : 0}" aria-valuemax="${end ? 100 : 100 - RARE_STEP}" aria-valuenow="${v}" aria-valuetext="${v}%"></b>`;
-  return `<div class="rar" id="rar" role="group" aria-label="${esc(t('rarity'))}" style="--lo:${lo};--hi:${hi}"><span class="re">${t('rarCommon')}</span><div class="rt" id="rart"><i class="rf"></i>${knob(0, lo)}${knob(1, hi)}</div><span class="re">${t('rarRare')}</span></div>`;
+  const [lo, hi] = rareStops(), n = RARE_STOPS.length - 1, names = rareNames(), title = t('difficulty'), label = esc(title.replace(/\s*[:：]\s*$/, ''));
+  const at = rarAt || (rarAt = rarePlaces()); // as it was drawn before: rarityDraw moves it to where it belongs now
+  const knob = (end, i) => `<b class="rk ${end ? 'hi' : 'lo'}" role="slider" tabindex="0" data-end="${end}" aria-label="${label}" aria-valuemin="${end ? 1 : 0}" aria-valuemax="${end ? n : n - 1}" aria-valuenow="${i}" aria-valuetext="${esc(names[end ? i - 1 : i])}"></b>`;
+  const segs = names.map((nm, i) => `<i class="sg s${i}${i >= lo && i < hi ? ' in' : ''}" style="width:${Math.round((at[i + 1] - at[i]) * 100) / 100}%"></i>`).join('');
+  return `<div class="rar" id="rar" role="group" aria-label="${label}" style="--lo:${at[lo]};--hi:${at[hi]}"><div class="rh"><span>${title}</span><b id="rarv">${esc(rarityName(lo, hi))}</b></div><div class="rt" id="rart"><div class="rb">${segs}</div>${knob(0, lo)}${knob(1, hi)}</div></div>`;
 }
-// Moves an end of the range (0: from, 1: to) to v percent. A knob pushes the other one in front of it: the two
-// stay a step apart. The slider and the summary under it are changed in place.
-function setRarity(end, v) {
-  const r = S.setup.rare.slice();
-  v = Math.round(v / RARE_STEP) * RARE_STEP;
-  if (end) { r[1] = Math.min(100, Math.max(RARE_STEP, v)); r[0] = Math.min(r[0], r[1] - RARE_STEP); }
-  else { r[0] = Math.max(0, Math.min(100 - RARE_STEP, v)); r[1] = Math.max(r[1], r[0] + RARE_STEP); }
-  if (r[0] === S.setup.rare[0] && r[1] === S.setup.rare[1]) return;
-  S.setup.rare = r;
+// Brings the slider that is on the screen to the choice of decks and to the range: the lengths of the segments, the
+// places of the knobs, the levels that are in and their names
+function rarityDraw() {
   const el = root.querySelector('#rar');
-  if (el) {
-    el.style.setProperty('--lo', r[0]);
-    el.style.setProperty('--hi', r[1]);
-    el.querySelectorAll('.rk').forEach(k => { const x = r[+k.dataset.end]; k.setAttribute('aria-valuenow', x); k.setAttribute('aria-valuetext', x + '%'); });
-  }
-  const foot = root.querySelector('#dfoot');
-  if (foot) foot.innerHTML = dictsFoot();
+  if (!el) return;
+  void el.offsetWidth; // drawn where it was: from there the segments and the knobs slide to their places
+  const at = rarAt = rarePlaces(), [lo, hi] = rareStops(), names = rareNames();
+  el.style.setProperty('--lo', at[lo]);
+  el.style.setProperty('--hi', at[hi]);
+  el.querySelectorAll('.sg').forEach((sg, i) => { sg.style.width = Math.round((at[i + 1] - at[i]) * 100) / 100 + '%'; sg.classList.toggle('in', i >= lo && i < hi); });
+  el.querySelector('#rarv').textContent = rarityName(lo, hi);
+  el.querySelectorAll('.rk').forEach(k => { const e = +k.dataset.end; k.setAttribute('aria-valuenow', e ? hi : lo); k.setAttribute('aria-valuetext', names[e ? hi - 1 : lo]); });
+}
+// Moves an end of the range (0: from, 1: to) to a stop of the scale. A knob pushes the other one in front of it:
+// the two stay a level apart. The slider and the summary under it are changed in place.
+function setRarity(end, at) {
+  const n = RARE_STOPS.length - 1, r = rareStops();
+  if (end) { r[1] = Math.min(n, Math.max(1, at)); r[0] = Math.min(r[0], r[1] - 1); }
+  else { r[0] = Math.max(0, Math.min(n - 1, at)); r[1] = Math.max(r[1], r[0] + 1); }
+  const next = r.map(i => RARE_STOPS[i]);
+  if (String(next) === String(S.setup.rare)) return;
+  S.setup.rare = next;
+  rarityDraw();
+  redrawFoot();
   saveDraft();
 }
-// the foot of the decks screen: the loading bar, the summary of the choice (topics, ages, words; a custom
-// dictionary counts as 25+) and "next"
+// The summary of the chosen decks stays on one line: where it is too long for the screen (a narrow phone, a language
+// of long words) its pieces come closer and then its letters get smaller
+function fitSummary() {
+  const el = root.querySelector('#dsel .stats');
+  if (!el) return;
+  el.style.fontSize = el.style.gap = '';
+  let fs = parseFloat(getComputedStyle(el).fontSize), gap = 12;
+  while (el.scrollWidth > el.clientWidth && (gap > 6 || fs > 10)) {
+    if (gap > 6) el.style.gap = (gap -= 2) + 'px'; else el.style.fontSize = (fs -= 0.5) + 'px';
+  }
+}
+function redrawFoot() {
+  const foot = root.querySelector('#dfoot');
+  if (!foot) return;
+  foot.innerHTML = dictsFoot();
+  fitSummary();
+}
+// the foot of the decks screen: the loading bar, the summary of the choice (topics, the oldest age, the words that
+// the difficulty slider leaves in) and "next"
 function dictsFoot() {
   const ids = S.setup.sel.filter(hasCell);
   const topics = new Set(ids.map(id => id.split('.')[0])).size;
-  const ages = [...new Set(ids.map(id => (String(id).startsWith(MY) ? 25 : +id.split('.')[1])))].sort((a, b) => a - b).map(a => a + '+').join(' ');
-  // what is chosen, piece by piece, and the way to drop it all, in one framed row
+  // the oldest age among the chosen decks: who the game is for (a custom dictionary has no age)
+  const age = Math.max(0, ...ids.filter(id => !String(id).startsWith(MY)).map(id => +id.split('.')[1]));
+  // what is chosen, piece by piece, on one line, and the way to drop it all, in one framed row
   const chosen = ids.length
-    ? `<div class="dsel" id="dsel"><div class="stats"><span class="st">${emo(E.BOOKS)}${pl(topics, 'topicForms')}</span><span class="st ages">${ages}</span><span class="st">${emo(E.HAT)}${pl(poolSize(ids), 'wordForms')}</span></div><button class="clr" data-act="clear">✕ ${t('clear')}</button></div>`
+    ? `<div class="dsel" id="dsel"><div class="stats"><span class="st">${emo(E.BOOKS)}${pl(topics, 'topicForms')}</span>${age ? `<span class="st ages">${emo(E.PEOPLE)}${age}+</span>` : ''}<span class="st">${emo(E.HAT)}${pl(poolSize(ids), 'wordForms')}</span></div><button class="clr" data-act="clear" aria-label="${esc(t('clear'))}" title="${esc(t('clear'))}">✕</button></div>`
     : `<div class="dsel none" id="dsel">${t('noneSelected')}</div>`;
   return `${loadBar()}${chosen}
         <button class="btn ink" data-act="go" data-v="settings" ${ids.length ? '' : 'disabled'}>${ids.length ? t('nextSettings') : t('needDict')}</button>`;
@@ -1249,8 +1325,8 @@ function dictsArrived() {
     const themes = THEMES.themes.filter(th => th.group === b.dataset.group);
     if (themes.some(th => themeHere(th.id))) b.disabled = false;
   }
-  const foot = root.querySelector('#dfoot');
-  if (foot) foot.innerHTML = dictsFoot();
+  redrawFoot();
+  rarityDraw();
 }
 if (document.readyState === 'loading') {
   const seen = new MutationObserver(dictsArrived);
@@ -1418,6 +1494,8 @@ function render() {
   if (rn && S.renaming.focus) { S.renaming.focus = false; rn.focus(); rn.setSelectionRange(rn.value.length, rn.value.length); }
   fitWords();
   fitName();
+  fitSummary();
+  rarityDraw();
   if (flip) Flip.play(flip);
   Confetti.sync(S.screen === 'results' && !S.sheet);
   hintSwipe();
@@ -1507,10 +1585,10 @@ window.addEventListener('resize', () => {
     const typing = document.activeElement && document.activeElement.tagName === 'INPUT';
     if (!(typing && window.innerWidth === lastW)) applyScale();
     lastW = window.innerWidth;
-    fitWords(); fitName();
+    fitWords(); fitName(); fitSummary();
   }, 80);
 });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitWords(); fitName(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitWords(); fitName(); fitSummary(); });
 
 // ---------- turn timer ----------
 const hurryMs = g => Math.min(5000, mainMs(g) / 3);
@@ -2006,25 +2084,27 @@ function toggleMany(ids) {
   render();
 }
 
-// ---------- the rarity slider: a finger anywhere on the track takes the nearer knob ----------
+// ---------- the difficulty slider: a finger anywhere on the track takes the nearer knob ----------
 let rarDrag = null; // { end, id }: the knob that is being moved and the pointer that moves it
+// the place of the track under the finger, in percent, and the stop nearest to a place
 function rarityAt(track, x) {
   const b = track.getBoundingClientRect(), p = Math.min(1, Math.max(0, (x - b.left) / Math.max(1, b.width)));
   return (rtl() ? 1 - p : p) * 100;
 }
+const rarityStop = v => (rarAt || rarePlaces()).reduce((best, x, i, at) => (Math.abs(x - v) < Math.abs(at[best] - v) ? i : best), 0);
 root.addEventListener('pointerdown', e => {
   const track = e.target.closest('#rart');
   if (!track || (e.pointerType === 'mouse' && e.button !== 0)) return;
-  const v = rarityAt(track, e.clientX), [lo, hi] = S.setup.rare;
-  rarDrag = { end: Math.abs(v - lo) < Math.abs(v - hi) ? 0 : 1, id: e.pointerId };
+  const v = rarityAt(track, e.clientX), at = rarAt || rarePlaces(), [lo, hi] = rareStops();
+  rarDrag = { end: Math.abs(v - at[lo]) < Math.abs(v - at[hi]) ? 0 : 1, id: e.pointerId };
   try { track.setPointerCapture(e.pointerId); } catch (err) { }
   track.classList.add('drag');
-  setRarity(rarDrag.end, v);
+  setRarity(rarDrag.end, rarityStop(v));
 });
 root.addEventListener('pointermove', e => {
   if (!rarDrag || e.pointerId !== rarDrag.id) return;
   const track = root.querySelector('#rart');
-  if (track) setRarity(rarDrag.end, rarityAt(track, e.clientX));
+  if (track) setRarity(rarDrag.end, rarityStop(rarityAt(track, e.clientX)));
 });
 ['pointerup', 'pointercancel'].forEach(ev => root.addEventListener(ev, e => {
   if (!rarDrag || e.pointerId !== rarDrag.id) return;
@@ -2039,7 +2119,7 @@ root.addEventListener('keydown', e => {
   const d = e.key === fwd || e.key === 'ArrowUp' ? 1 : e.key === back || e.key === 'ArrowDown' ? -1 : 0;
   if (!d && e.key !== 'Home' && e.key !== 'End') return;
   e.preventDefault();
-  setRarity(end, d ? S.setup.rare[end] + d * RARE_STEP : e.key === 'Home' ? 0 : 100);
+  setRarity(end, d ? rareStops()[end] + d : e.key === 'Home' ? 0 : RARE_STOPS.length - 1);
 });
 
 // ---------- events ----------
@@ -2279,4 +2359,4 @@ function Demo(which) {
   render();
 }
 // for the end-to-end tests (demo pages only): the word pool as the game computes it
-if (/demo=/.test(location.hash)) window.__pickit = { pool, Dict, Snd, S, render, TEXT, wasm: cmWasmOn() };
+if (/demo=/.test(location.hash)) window.__pickit = { pool, levelSizes, Dict, Snd, S, render, TEXT, wasm: cmWasmOn() };

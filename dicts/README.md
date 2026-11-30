@@ -32,8 +32,10 @@ name for it).
 The last column, `rarity`, is a number of the concept, not a word: from 0 (the most common words of a language:
 "time", "year", "house") to 100 (a word no corpus knows), or `?` until it is counted. «мама» is 15, «кошка» 30,
 «вилка» 49, «катакомбы» 58, «эпистемология» 69, «спагеттификация» 95. The game cuts the concepts into twenty bands
-of about the same size by this number, and the rarity slider of the decks screen leaves out the bands the players do
-not want: the rare words for an easier game, the common ones for a harder one.
+of about the same size by this number and groups them into five levels of difficulty: everyday (up to 45), familiar
+(46–56), uncommon (57–66), rare (67–74) and exotic (75 and more). The difficulty slider of the decks screen leaves
+out the levels the players do not want: the rare words for an easier game, the common ones for a harder one. By
+default the exotic words are out: 1% of the words for 7+, 7% for 13+, 15% for 16+ and half of the words for 25+.
 
 `node tools/rarity.mjs` counts it for the rows that have `?` (`--all` for every row; it needs python3 with
 `wordfreq`). The number comes from how often the word is met in texts in eleven languages (en, ru, es, fr, pt, it, de,

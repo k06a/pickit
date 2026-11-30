@@ -148,6 +148,8 @@ try {
   const firstCell = await js(`document.querySelector('[data-act="cell"]').dataset.id`);
   await click(`[data-act="cell"][data-id="${firstCell}"]`);
   check('deck cell gets selected', await count('.bx.on') === 1);
+  check('…and the box of its group is half filled: some of the column, not all of it', await count('[data-act="gcol"].part') === 1
+    && await js(`document.querySelector('[data-act="gcol"].part').getAttribute('aria-pressed')`) === 'mixed' && await count('[data-act="gcol"].on') === 0);
   await click('.agecol[data-age="7"]');
   const col6 = await count('.bx.on');
   check('tapping an age selects its column', col6 >= 1);
@@ -165,7 +167,8 @@ try {
   await click(`[data-act="gcol"][data-group="${grp}"][data-age="10"]`);
   check('group rows stick under the ages row while scrolling', await js(`(() => { const b = document.querySelector('.dbody'), g = document.querySelectorAll('.gr.gh')[1], h = document.getElementById('agehead'); b.scrollTop = g.getBoundingClientRect().top - h.getBoundingClientRect().bottom + 60; const r = g.getBoundingClientRect(), a = h.getBoundingClientRect(); const ok = Math.abs(r.top - a.bottom) <= 2; b.scrollTop = 0; return ok; })()`));
   check('the table keeps its round top corners', await js(`parseFloat(getComputedStyle(document.querySelector('.gr.gh')).borderTopLeftRadius) >= 12`));
-  check('the summary next to "Next" names topics, ages and words', /\d/.test(await text('#dsel')) && (await text('#dsel')).includes('+'));
+  check('the summary next to "Next" names topics, the oldest age and words, on one line', await count('#dsel .st') === 3 && (await text('#dsel .st:nth-child(2)')).trim().endsWith('10+')
+    && await js(`(() => { const el = document.querySelector('#dsel .stats'); return new Set([...el.children].map(c => c.offsetTop)).size === 1 && el.scrollWidth <= el.clientWidth; })()`), await text('#dsel'));
   check('the age header stays on top of the grid', await js(`getComputedStyle(document.getElementById('agehead')).position`) === 'sticky');
   await click('[data-act="go"][data-v="settings"]');
   check('settings screen', await screen() === 'settings');
@@ -482,48 +485,63 @@ try {
   await js(`(() => { const el = document.getElementById('rnd'); el.value = 'Наши'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); })()`);
   check('✏️ renames a custom dictionary', await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Наши')`));
 
-  console.log('The rarity slider of the decks screen');
+  console.log('The difficulty slider of the decks screen');
   await open(`${url}?r=rar#demo=dicts&lang=ru`);
   {
     const P = 'window.__pickit';
     const range = () => js(`JSON.stringify(${P}.S.setup.rare)`);
+    const label = () => js(`document.getElementById('rarv').textContent`);
     const words = async () => +(await js(`[...document.querySelectorAll('#dsel .st')].pop().textContent`)).replace(/\D/g, '');
-    const track = () => js(`(() => { const b = document.getElementById('rart').getBoundingClientRect(); return { x: b.left, y: b.top + b.height / 2, w: b.width }; })()`);
+    // the track and where its stops are, in percent: the ends of the segments
+    const track = () => js(`(() => { const t = document.getElementById('rart'), b = t.getBoundingClientRect(), at = [0]; for (const sg of t.querySelectorAll('.sg')) at.push(at[at.length - 1] + parseFloat(sg.style.width)); return { x: b.left, y: b.top + b.height / 2, w: b.width, at }; })()`);
+    // takes the knob that stands on a stop and brings it to another stop
     const drag = async (from, to) => {
-      const t = await track(), x = f => t.x + t.w * f;
-      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: x(from), y: t.y, button: 'left', buttons: 1, clickCount: 1 });
-      for (let i = 1; i <= 8; i++) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x(from + (to - from) * i / 8), y: t.y, button: 'left', buttons: 1 });
-      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x(to), y: t.y, button: 'left', buttons: 0, clickCount: 1 });
+      const t = await track(), x = i => t.x + t.w * t.at[i] / 100, a = x(from), b = x(to);
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: a, y: t.y, button: 'left', buttons: 1, clickCount: 1 });
+      for (let i = 1; i <= 8; i++) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: a + (b - a) * i / 8, y: t.y, button: 'left', buttons: 1 });
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: b, y: t.y, button: 'left', buttons: 0, clickCount: 1 });
       await sleep(40);
+    };
+    // the segments are as long as their levels have words in the chosen decks: 6% each and a share of the other 70%
+    const fits = async () => {
+      const sizes = await js(`${P}.levelSizes(${P}.S.setup.sel)`), total = sizes.reduce((a, b) => a + b, 0), { at } = await track();
+      return sizes.length === 5 && total > 0 && Math.abs(at[5] - 100) < 0.05 && sizes.every((n, i) => Math.abs(at[i + 1] - at[i] - 6 - 70 * n / total) < 0.05);
     };
     // the words of the chosen decks in a part of the scale, as the game would draw them
     const inRange = r => js(`${P}.pool(${P}.S.setup.sel, null, ${JSON.stringify(r)}).map(w => ${P}.Dict.text('ru', w.i))`);
+    const usual = await words();
+    check('the slider starts without the last level: the rarest tenth of the words stays out', await range() === '[0,90]' && await count('#rar .rk') === 2 && await count('#rar .sg') === 5 && await count('#rar .sg.in') === 4
+      && usual > 1000 && (await text('#rar .rh span')) === 'Сложность:' && await label() === 'простые – редкие', `${await range()} ${usual} ${await label()}`);
+    const first = (await track()).at;
+    check('a segment is as long as its level has words in the chosen decks', await fits() && first[1] > 12 && first[5] - first[4] < first[1], first.join());
+    await drag(4, 5);
     const all = await words();
-    check('the slider starts with every word: from the most common to the rarest', await range() === '[0,100]' && await count('#rar .rk') === 2 && all > 1000
-      && (await text('#rar')).includes('частые') && (await text('#rar')).includes('редкие'), `${await range()} ${all}`);
-    await drag(1, 0.7);
+    check('the right knob at the end takes every word in', await range() === '[0,100]' && all > usual && await label() === 'простые – диковинные' && await count('#rar .sg.in') === 5, `${await range()} ${all} ${await label()}`);
+    await drag(5, 3);
     const easy = await words();
-    check('the right knob moved left leaves the rare words out: the summary counts fewer words at once', await range() === '[0,70]' && easy < all * 0.8 && easy > all * 0.5, `${await range()} ${easy} of ${all}`);
-    await drag(0, 0.5);
+    check('the right knob moved left leaves the rare words out: the summary counts fewer words at once', await range() === '[0,75]' && easy < usual && easy > all * 0.5 && await label() === 'простые – нечастые', `${await range()} ${easy} of ${all}`);
+    await drag(0, 2);
     const mid = await words();
-    check('the left knob moved right leaves the common words out as well', await range() === '[50,70]' && mid < easy * 0.5 && mid > 0, `${await range()} ${mid}`);
-    await drag(0.5, 0.95);
-    check('a knob pushes the other one: they stay a step apart', await range() === '[95,100]', await range());
-    const rare = await inRange([95, 100]), common = await inRange([0, 5]);
-    check('the two ends of the scale hold different words: everyday ones and rare ones', rare.length > 20 && common.length > 20 && !rare.some(w => common.includes(w))
-      && (await inRange([0, 100])).length === all, `${common.slice(0, 5).join()} | ${rare.slice(0, 5).join()}`);
-    await js(`(() => { const k = document.querySelector('#rar .rk.lo'); k.focus(); for (const key of ['Home', 'ArrowRight', 'ArrowRight']) k.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); })()`);
-    check('the arrows of the keyboard move a knob step by step', await range() === '[10,100]' && await js(`document.querySelector('#rar .rk.lo').getAttribute('aria-valuenow')`) === '10', await range());
+    check('the left knob moved right leaves the common words out as well: one level is named alone', await range() === '[50,75]' && mid < easy * 0.6 && mid > 0 && await label() === 'нечастые' && await count('#rar .sg.in') === 1, `${await range()} ${mid} ${await label()}`);
+    await drag(2, 5);
+    check('a knob pushes the other one: they stay a level apart', await range() === '[90,100]' && await label() === 'диковинные', await range());
+    const rare = await inRange([90, 100]), common = await inRange([0, 25]);
+    check('the two ends of the scale hold different words: everyday ones and exotic ones', rare.length > 20 && common.length > 20 && !rare.some(w => common.includes(w))
+      && (await inRange([0, 100])).length === all && await words() === rare.length, `${common.slice(0, 5).join()} | ${rare.slice(0, 5).join()}`);
+    await js(`(() => { const k = document.querySelector('#rar .rk.lo'); k.focus(); for (const key of ['Home', 'ArrowRight']) k.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); })()`);
+    check('the arrows of the keyboard move a knob level by level', await range() === '[25,100]' && await js(`document.querySelector('#rar .rk.lo').getAttribute('aria-valuenow') + document.querySelector('#rar .rk.lo').getAttribute('aria-valuetext')`) === '1знакомые', await range());
     const hard = await words();
-    await click('[data-act="cell"]:not(.on)');
-    check('choosing a deck keeps the range', await range() === '[10,100]' && await js(`document.getElementById('rar').style.getPropertyValue('--lo')`) === '10' && await words() > hard);
+    await click('[data-act="cell"][data-id$=".25"]:not(.on)');
+    const then = (await track()).at;
+    check('choosing a deck keeps the range and redraws the segments: a deck for adults makes the rare end longer', await range() === '[25,100]' && await words() > hard && await fits()
+      && then[5] - then[4] > first[5] - first[4] && await count('#rar .sg.in') === 4, then.join());
     await click('[data-act="go"][data-v="settings"]');
     const shown = +(await text('.dsum')).replace(/\s/g, '').match(/\d+/g).pop(); // "35 словарей, 3 215 слов": the last number
-    check('the settings count the words of the range, and the game is made of them', shown === await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [10, 100]).length`) && shown < await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [0, 100]).length`), String(shown));
+    check('the settings count the words of the range, and the game is made of them', shown === await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [25, 100]).length`) && shown < await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [0, 100]).length`), String(shown));
     await click('[data-act="start-game"]');
-    const allowed = new Set(await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [10, 100]).map(w => w.k)`));
+    const allowed = new Set(await js(`${P}.pool(${P}.S.setup.sel, ${P}.S.setup.wordLangs, [25, 100]).map(w => w.k)`));
     const played = await js(`${P}.S.game.words.map(w => w.k)`);
-    check('…no word of the game is from the part that was left out', await screen() === 'handoff' && played.length > 0 && played.every(k => allowed.has(k)) && await js(`JSON.stringify(${P}.S.game.setup.rare)`) === '[10,100]');
+    check('…no word of the game is from the part that was left out', await screen() === 'handoff' && played.length > 0 && played.every(k => allowed.has(k)) && await js(`JSON.stringify(${P}.S.game.setup.rare)`) === '[25,100]');
   }
 
   console.log('Start screen: the list scrolls over the hat, not over the top row');

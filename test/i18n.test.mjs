@@ -26,6 +26,17 @@ test('every UI text key exists in English and Russian', () => {
   for (const lang of ['en', 'ru']) assert.deepEqual(keys.filter(k => TEXT[lang][k] === undefined), [], `missing in ${lang}`);
 });
 
+test('the five levels of difficulty have a name in every language', () => {
+  const keys = JSON.parse(app.match(/const RARE_NAMES = (\[[^\]]+\]);/)[1].replace(/'/g, '"'));
+  assert.equal(keys.length, 5);
+  for (const [lang, T] of Object.entries(TEXT)) {
+    const names = keys.map(k => T[k]);
+    assert.ok(names.every(n => typeof n === 'string' && n.trim()), `the names of the levels in ${lang}`);
+    assert.equal(new Set(names).size, 5, `five different names in ${lang}: ${names.join(', ')}`);
+    assert.match(String(T.difficulty), /[:：]$/, `"difficulty" of ${lang} ends with a colon`);
+  }
+});
+
 test('every language names all themes and groups', () => {
   for (const [lang, T] of Object.entries(TEXT)) {
     assert.deepEqual(themes.themes.map(t => t.id).filter(id => !T.themes || !T.themes[id]), [], `themes missing in ${lang}`);

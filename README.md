@@ -50,8 +50,9 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 **Words**
 - 16,600 concepts in 34 topics and 5 groups, sorted by age: 7+, 10+, 13+, 16+ and 25+.
 - Pick single decks, a whole topic, an age, a group, or a group for one age.
-- A rarity slider over all the chosen decks: every word has a rarity, and two knobs leave out the rare words for an
-  easier game, the common ones for a harder one, or both.
+- A difficulty slider over all the chosen decks: every word has a rarity, and the words fall into five levels, from
+  everyday to exotic. The track shows how many words of each level the chosen decks have; two knobs leave out the
+  rare words for an easier game, the common ones for a harder one, or both. The rarest tenth is out by default.
 - Your own dictionaries from any text file, kept on the phone.
 - Words you saw recently come last, so games do not repeat each other.
 
@@ -152,10 +153,12 @@ of "`theme.age` → how many lines in a row" (`DICT_INDEX.cells`).
 
 **Rarity.** The last column of a block has a line per word too, with one letter on it: which of twenty bands of
 rarity the word falls into, `a` the most common (`DICT_INDEX.rare` is the number of bands). The bands are cut by the
-build from the `rarity` column of the dictionaries so that each holds about the same number of words, and the
-slider of the decks screen moves band by band. The column is packed by the same coder with a small model of its
+build from the `rarity` column of the dictionaries so that each holds about the same number of words. The
+difficulty slider of the decks screen groups them into five levels (`RARE_STOPS` in `src/app.js`): three quarters
+of the words, then 15% and the rarest 10%; a segment of its track is as long as its level has words in the chosen
+decks. The column is packed by the same coder with a small model of its
 own, 8.5 KB for 16,657 words: 4 bits a word, about what twenty equally likely bands can be written in. With the
-slider and its texts in 27 languages the page grew by 11 KB over the network, under 1%. (Sorting the words of a
+slider and its texts in 27 languages the page grew by 13 KB over the network, about 1%. (Sorting the words of a
 deck by rarity instead, so that the order itself says it, costs as much: Russian then packs 7 KB worse without its
 alphabetical order.)
 
