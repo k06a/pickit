@@ -1,122 +1,177 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-amplifier,усилитель,amplificador,amplificateur,amplificador,amplificatore,Verstärker,?,узмацняльнік,amplifikatör,?,?,放大器,アンプ,?,?,?,?,?,?,?,?,?,?,?,?,?
-attachment,вложение,apego,pièce jointe,anexo,allegato,Anhang,вкладення,укладанне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-audio,аудио,audio,audio,áudio,audio,Audio,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-authorization,авторизация,autorización,autorisation,autorização,autorizzazione,Autorisierung,авторизація,аўтарызацыя,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-autosave,автосохранение,autoguardado,sauvegarde automatique,salvamento automático,salvataggio automatico,Autospeicherung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-backup,бэкап,copia de seguridad,sauvegarde,backup,backup,Backup,?,?,?,?,?,?,バックアップ,백업,?,?,?,پشتیبان,?,?,?,?,?,?,?,?
-ball bearing,подшипник,rodamiento,roulement,rolamento,cuscinetto,Kugellager,підшипник,падшыпнік,rulman,laher,bearing,轴承,ベアリング,베어링,vòng bi,ลูกปืน,محمل,بلبرینگ,بیئرنگ,beringi,বল বিয়ারিং,?,बेअरिंग,?,?,?
-ban,бан,prohibición,interdiction,proibição,divieto,Bann,?,?,?,larangan,?,?,?,금지,?,?,?,?,?,?,?,?,?,?,?,?
-barometer,барометр,barómetro,baromètre,barômetro,barometro,Barometer,барометр,барометр,barometre,barometer,barometro,气压计,気圧計,기압계,khí áp kế,บารอมิเตอร์,بارومتر,فشارسنج,بیرومیٹر,?,ব্যারোমিটার,बैरोमीटर,बॅरोमीटर,ਬੈਰੋਮੀਟਰ,காற்றழுத்தமானி,?
-biometrics,биометрия,biometría,biométrie,biometria,biometria,Biometrie,біометрія,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-blocking,блокировка,bloqueo,blocage,bloqueio,blocco,Sperre,блокування,блакіроўка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-buffer,буфер,búfer,tampon,buffer,buffer,Puffer,буфер,буфер,arabellek,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-bug,баг,?,bug,?,bug,Bug,комаха,?,böcek,?,insekto,?,毛虫,송충이,?,แมลง,?,حشره,?,mdudu,?,इल्ली,?,?,?,?
-byte,байт,byte,octet,byte,byte,Byte,байт,байт,byte,?,?,字节,バイト,바이트,?,ไบต์,بايت,?,?,?,বাইট,?,?,?,?,?
-cache,кэш,caché,cache,cache,cache,Cache,?,?,?,?,?,缓存,?,캐시,?,?,?,?,?,?,?,?,?,?,?,?
-camera film,фотоплёнка,película,pellicule,filme,pellicola,Film,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-capacitor,конденсатор,condensador,condensateur,capacitor,condensatore,Kondensator,конденсатор,кандэнсатар,kondansatör,kapasitor,?,电容器,コンデンサ,?,?,?,?,?,?,?,?,?,?,?,?,?
-chatbot,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-circuit board,плата,pago,paiement,pagamento,pagamento,Bezahlung,плата,плата,ücret,bayaran,bayad,报酬,報酬,보수,?,ค่าจ้าง,أجر,?,معاوضہ,malipo,?,भुगतान,मोबदला,?,?,?
-clickbait,кликбейт,clickbait,putaclic,clickbait,clickbait,Clickbait,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-clockwork,?,?,rouage,corda,orologeria,Uhrwerk,?,?,?,?,?,钟表机械,時計仕掛け,?,?,?,?,?,?,?,?,?,?,?,?,?
-coil,?,bobina,bobine,bobina,bobina,Spule,?,?,?,?,?,线圈,コイル,?,?,?,?,?,?,?,?,?,?,?,?,?
-compressor,компрессор,compresor,compresseur,compressor,compressore,Kompressor,компресор,кампрэсар,kompresör,kompresor,compressor,压缩机,コンプレッサー,압축기,?,คอมเพรสเซอร์,ضاغط,کمپرسور,کمپریسر,kompresa,কম্প্রেসার,कंप्रेसर,कॉम्प्रेसर,ਕੰਪ੍ਰੈਸਰ,?,కంప్రెసర్
-computer science,информатика,informática,informatique,informática,informatica,Informatik,інформатика,?,bilişim,?,?,?,?,?,?,?,?,انفورماتیک,?,?,?,?,?,?,?,?
-connector,разъём,conector,connecteur,conector,connettore,Stecker,?,?,?,?,?,连接器,?,?,?,?,?,رابط,?,?,?,?,?,?,?,?
-controller,контроллер,controlador,contrôleur,controlador,controller,Controller,?,кантролер,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+adjustment,регулировка,ajuste,réglage,regulagem,regolazione,Einstellung,регулювання,рэгуліроўка,ayar,penyesuaian,pagsasaayos,调节,調整,조절,điều chỉnh,การปรับแต่ง,ضبط,?,?,?,সমন্বয়,समायोजन,समायोजन,?,சரிசெய்தல்,?
+amplifier,усилитель,amplificador,amplificateur,amplificador,amplificatore,Verstärker,підсилювач,узмацняльнік,amplifikatör,penguat,amplifier,放大器,アンプ,앰프,ampli,เครื่องขยายเสียง,مضخم,تقویت‌کننده,ایمپلیفائر,kikuza sauti,অ্যামপ্লিফায়ার,एम्पलीफ़ायर,अॅम्प्लिफायर,ਐਂਪਲੀਫਾਇਰ,பெருக்கி,యాంప్లిఫైయర్
+artificial intelligence,искусственный интеллект,inteligencia artificial,intelligence artificielle,inteligência artificial,intelligenza artificiale,künstliche Intelligenz,штучний інтелект,штучны інтэлект,yapay zeka,kecerdasan buatan,artificial intelligence,人工智能,人工知能,인공지능,trí tuệ nhân tạo,ปัญญาประดิษฐ์,ذكاء اصطناعي,هوش مصنوعی,مصنوعی ذہانت,akili bandia,কৃত্রিম বুদ্ধিমত্তা,कृत्रिम बुद्धिमत्ता,कृत्रिम बुद्धिमत्ता,ਨਕਲੀ ਬੁੱਧੀ,செயற்கை நுண்ணறிவு,కృత్రిమ మేధ
+attachment,вложение,apego,pièce jointe,anexo,allegato,Anhang,вкладення,укладанне,ek,lampiran,attachment,附件,添付ファイル,첨부파일,tệp đính kèm,ไฟล์แนบ,مرفق,پیوست,اٹیچمنٹ,kiambatisho,সংযুক্তি,अटैचमेंट,अटॅचमेंट,ਅਟੈਚਮੈਂਟ,இணைப்பு,?
+audio,аудио,audio,audio,áudio,audio,Audio,аудіо,аўдыё,ses,audio,audio,音频,オーディオ,오디오,âm thanh,เสียง,صوت,صوت,آڈیو,sauti,অডিও,ऑडियो,ऑडिओ,ਆਡੀਓ,ஒலி,ఆడియో
+audio file,аудиофайл,archivo de audio,fichier audio,arquivo de áudio,file audio,Audiodatei,аудіофайл,аўдыяфайл,ses dosyası,berkas audio,audio file,音频文件,音声ファイル,오디오파일,tệp âm thanh,ไฟล์เสียง,ملف صوتي,فایل صوتی,آڈیو فائل,faili la sauti,অডিও ফাইল,ऑडियो फ़ाइल,ऑडिओ फाइल,ਆਡੀਓ ਫ਼ਾਈਲ,ஒலிக் கோப்பு,ఆడియో ఫైల్
+authorization,авторизация,autorización,autorisation,autorização,autorizzazione,Autorisierung,авторизація,аўтарызацыя,yetkilendirme,otorisasi,awtorisasyon,授权,認証,인가,cấp quyền,การยืนยันตัวตน,تفويض,?,?,?,?,प्रमाणीकरण,?,?,?,అనుమతి
+autosave,автосохранение,autoguardado,sauvegarde automatique,salvamento automático,salvataggio automatico,Autospeicherung,автозбереження,аўтазахаванне,otomatik kaydetme,simpan otomatis,?,自动保存,自動保存,자동저장,tự động lưu,การบันทึกอัตโนมัติ,حفظ تلقائي,?,?,?,অটোসেভ,ऑटोसेव,?,ਆਟੋਸੇਵ,?,?
+backup,бэкап,copia de seguridad,sauvegarde,backup,backup,Backup,бекап,бэкап,yedek,cadangan,backup,备份,バックアップ,백업,sao lưu,การสำรองข้อมูล,نسخة احتياطية,پشتیبان,بیک اپ,?,ব্যাকআপ,बैकअप,बॅकअप,ਬੈਕਅੱਪ,காப்புப்பிரதி,బ్యాకప్
+ball bearing,подшипник,rodamiento,roulement,rolamento,cuscinetto,Kugellager,підшипник,падшыпнік,rulman,laher,bearing,轴承,ベアリング,베어링,vòng bi,ลูกปืน,محمل,بلبرینگ,بیئرنگ,beringi,বল বিয়ারিং,बॉल बेयरिंग,बेअरिंग,ਬਾਲ ਬੇਅਰਿੰਗ,?,బాల్ బేరింగ్
+ban,бан,prohibición,interdiction,proibição,divieto,Bann,бан,бан,yasaklama,larangan,?,封禁,利用停止,금지,cấm,การแบน,حظر,?,پابندی,?,ব্যান,बैन,बंदी,ਬੈਨ,தடை,బ్యాన్
+barometer,барометр,barómetro,baromètre,barômetro,barometro,Barometer,барометр,барометр,barometre,barometer,barometro,气压计,気圧計,기압계,khí áp kế,บารอมิเตอร์,بارومتر,فشارسنج,بیرومیٹر,barometa,ব্যারোমিটার,बैरोमीटर,बॅरोमीटर,ਬੈਰੋਮੀਟਰ,காற்றழுத்தமானி,బారోమీటర్
+biometrics,биометрия,biometría,biométrie,biometria,biometria,Biometrie,біометрія,біяметрыя,biyometri,biometrik,?,生物识别,生体認証,생체인식,sinh trắc học,ไบโอเมตริกซ์,قياسات حيوية,زیست‌سنجی,?,?,বায়োমেট্রিক্স,बायोमेट्रिक्स,?,ਬਾਇਓਮੈਟ੍ਰਿਕਸ,?,బయోమెట్రిక్స్
+black box,чёрный ящик,caja negra,boîte noire,caixa-preta,scatola nera,Flugschreiber,чорна скринька,чорная скрыня,kara kutu,kotak hitam,black box,黑箱,ブラックボックス,블랙박스,hộp đen,กล่องดำ,صندوق أسود,جعبه سیاه,بلیک باکس,sanduku jeusi,ব্ল্যাক বক্স,ब्लैक बॉक्स,ब्लॅक बॉक्स,ਬਲੈਕ ਬਾਕਸ,கருப்புப் பெட்டி,బ్లాక్ బాక్స్
+blocking,блокировка,bloqueo,blocage,bloqueio,blocco,Sperre,блокування,блакіроўка,engelleme,pemblokiran,?,屏蔽,ブロック,차단,chặn,การบล็อก,حظر,مسدودسازی,?,?,ব্লক,ब्लॉकिंग,?,ਬਲਾਕ,?,?
+buffer,буфер,búfer,tampon,buffer,buffer,Puffer,буфер,буфер,arabellek,penyangga,?,缓冲区,バッファ,버퍼,bộ đệm,บัฟเฟอร์,ذاكرة مؤقتة,بافر,بفر,?,বাফার,बफ़र,?,ਬਫ਼ਰ,?,బఫర్
+bug,баг,error,bug,bug,bug,Bug,комаха,баг,böcek,bug,insekto,程序错误,毛虫,송충이,lỗi,แมลง,خطأ برمجي,حشره,بگ,mdudu,বাগ,इल्ली,बग,ਬੱਗ,பிழை,బగ్
+buzzer,зуммер,zumbador,buzzer,cigarra,cicalino,Summer,зумер,зумер,zil,buzzer,buzzer,蜂鸣器,ブザー,버저,còi báo,ออด,صفارة,?,بزر,?,বাজার,बज़र,बजर,?,?,బజర్
+byte,байт,byte,octet,byte,byte,Byte,байт,байт,byte,bita,byte,字节,バイト,바이트,byte,ไบต์,بايت,بایت,بائٹ,baiti,বাইট,बाइट,बाइट,ਬਾਈਟ,பைட்,బైట్
+cache,кэш,caché,cache,cache,cache,Cache,кеш,кэш,önbellek,cache,cache,缓存,キャッシュ,캐시,bộ nhớ đệm,แคช,ذاكرة مخبئية,حافظه نهان,کیش,?,ক্যাশ,कैश,?,ਕੈਸ਼,கேஷ்,క్యాష్
+camera film,фотоплёнка,película,pellicule,filme,pellicola,Film,фотоплівка,фотаплёнка,film,rol film,pelikula,胶卷,フィルム,필름,cuộn phim,ฟิล์มถ่ายรูป,فيلم تصوير,فیلم,?,filamu,ফিল্ম,कैमरा रील,फिल्म,ਫਿਲਮ,படச்சுருள்,?
+camera flash,фотовспышка,flash,flash,flash,flash,Blitzgerät,фотоспалах,фотаўспышка,flaş,lampu kilat,flash,闪光灯,フラッシュ,플래시,đèn flash,แฟลช,فلاش الكاميرا,فلاش دوربین,فلیش,?,ক্যামেরা ফ্ল্যাশ,कैमरा फ़्लैश,फ्लॅश,ਕੈਮਰਾ ਫਲੈਸ਼,கேமரா ஃப்ளாஷ்,ఫ్లాష్
+capacitor,конденсатор,condensador,condensateur,capacitor,condensatore,Kondensator,конденсатор,кандэнсатар,kondansatör,kapasitor,kapasitor,电容器,コンデンサ,콘덴서,tụ điện,ตัวเก็บประจุ,مكثف,خازن,کپیسیٹر,?,ধারক,संधारित्र,?,ਕੈਪੇਸੀਟਰ,மின்தேக்கி,కెపాసిటర్
+car factory,автозавод,fábrica de automóviles,usine automobile,fábrica de automóveis,fabbrica di automobili,Autofabrik,автозавод,аўтазавод,otomobil fabrikası,pabrik mobil,?,汽车厂,自動車工場,자동차공장,nhà máy ô tô,โรงงานรถยนต์,مصنع سيارات,?,?,?,গাড়ির কারখানা,कार फ़ैक्ट्री,?,ਕਾਰ ਫ਼ੈਕਟਰੀ,கார் தொழிற்சாலை,?
+chatbot,?,chatbot,chatbot,chatbot,chatbot,Chatbot,чат-бот,чат-бот,sohbet botu,chatbot,chatbot,聊天机器人,チャットボット,챗봇,chatbot,แชตบอต,روبوت دردشة,چت‌بات,چیٹ بوٹ,?,চ্যাটবট,चैटबॉट,चॅटबॉट,ਚੈਟਬੋਟ,சாட்பாட்,చాట్ బాట్
+circuit board,плата,pago,paiement,pagamento,pagamento,Bezahlung,плата,плата,ücret,bayaran,bayad,报酬,報酬,보수,bảng mạch,ค่าจ้าง,أجر,برد,معاوضہ,malipo,সার্কিট বোর্ড,भुगतान,मोबदला,ਸਰਕਟ ਬੋਰਡ,?,సర్క్యూట్ బోర్డ్
+clickbait,кликбейт,clickbait,putaclic,clickbait,clickbait,Clickbait,клікбейт,клікбейт,tık tuzağı,clickbait,clickbait,标题党,クリックベイト,클릭베이트,clickbait,คลิกเบต,طعم نقرات,?,?,?,ক্লিকবেইট,क्लिकबेट,?,ਕਲਿੱਕਬੇਟ,?,?
+clockwork,часовой механизм,mecanismo,rouage,corda,orologeria,Uhrwerk,годинниковий механізм,гадзіннікавы механізм,saat mekanizması,mekanisme jam,?,钟表机械,時計仕掛け,태엽장치,bộ máy,กลไกนาฬิกา,آلية الساعة,?,?,?,?,घड़ी का तंत्र,?,?,?,?
+coded message,шифровка,mensaje cifrado,message codé,mensagem cifrada,messaggio cifrato,Chiffre,шифровка,шыфроўка,şifreli mesaj,pesan sandi,?,密电,暗号文,암호문,điện mật,รหัสลับ,رسالة مشفرة,?,?,?,?,कोडित संदेश,?,ਕੋਡ ਸੁਨੇਹਾ,குறியீட்டுச் செய்தி,?
+coil,?,bobina,bobine,bobina,bobina,Spule,котушка,кацушка,bobin,kumparan,?,线圈,コイル,코일,cuộn dây,ขดลวด,ملف,سیم‌پیچ,کنڈلی,?,কয়েল,कुंडली,?,ਕੁੰਡਲੀ,சுருள்,కాయిల్
+compressor,компрессор,compresor,compresseur,compressor,compressore,Kompressor,компресор,кампрэсар,kompresör,kompresor,compressor,压缩机,コンプレッサー,압축기,máy nén,คอมเพรสเซอร์,ضاغط,کمپرسور,کمپریسر,kompresa,কম্প্রেসার,कंप्रेसर,कॉम्प्रेसर,ਕੰਪ੍ਰੈਸਰ,அமுக்கி,కంప్రెసర్
+computer code,программный код,código,code,código,codice,Quellcode,програмний код,праграмны код,program kodu,kode program,?,代码,コード,코드,mã lập trình,โค้ด,شيفرة برمجية,?,کوڈ,msimbo,কোড,कंप्यूटर कोड,कोड,ਕੰਪਿਊਟਰ ਕੋਡ,நிரல் குறியீடு,కోడ్
+computer science,информатика,informática,informatique,informática,informatica,Informatik,інформатика,інфарматыка,bilişim,ilmu komputer,?,计算机科学,情報科学,컴퓨터과학,tin học,วิทยาการคอมพิวเตอร์,علوم الحاسوب,انفورماتیک,کمپیوٹر سائنس,sayansi ya kompyuta,কম্পিউটার বিজ্ঞান,कंप्यूटर विज्ञान,?,ਕੰਪਿਊਟਰ ਵਿਗਿਆਨ,கணினி அறிவியல்,కంప్యూటర్ సైన్స్
+computer software,программное обеспечение,software,logiciel,software,software,Software,програмне забезпечення,праграмнае забеспячэнне,yazılım,perangkat lunak,software,软件,ソフトウェア,소프트웨어,phần mềm,ซอฟต์แวร์,برمجيات,نرم‌افزار,سافٹ ویئر,programu,সফটওয়্যার,सॉफ़्टवेयर,सॉफ्टवेअर,ਸੌਫ਼ਟਵੇਅਰ,மென்பொருள்,సాఫ్ట్‌వేర్
+computer virus,компьютерный вирус,virus informático,virus informatique,vírus de computador,virus informatico,Computervirus,комп'ютерний вірус,камп'ютарны вірус,bilgisayar virüsü,virus komputer,computer virus,电脑病毒,コンピューターウイルス,컴퓨터바이러스,virus máy tính,ไวรัสคอมพิวเตอร์,فيروس حاسوب,ویروس رایانه‌ای,کمپیوٹر وائرس,virusi vya kompyuta,কম্পিউটার ভাইরাস,कंप्यूटर वायरस,कॉम्प्युटर व्हायरस,ਕੰਪਿਊਟਰ ਵਾਇਰਸ,கணினி வைரஸ்,కంప్యూటర్ వైరస్
+connector,разъём,conector,connecteur,conector,connettore,Stecker,роз'єм,раз'ём,konnektör,konektor,?,连接器,コネクタ,커넥터,đầu nối,ขั้วต่อ,موصل,رابط,کنیکٹر,?,কানেক্টর,कनेक्टर,कनेक्टर,ਕਨੈਕਟਰ,இணைப்பி,కనెక్టర్
+control panel,панель управления,panel de control,panneau de commande,painel de controle,pannello di controllo,Bedienfeld,панель керування,панэль кіравання,kontrol paneli,panel kontrol,control panel,控制面板,コントロールパネル,제어판,bảng điều khiển,แผงควบคุม,لوحة التحكم,پنل کنترل,کنٹرول پینل,?,কন্ট্রোল প্যানেল,कंट्रोल पैनल,कंट्रोल पॅनल,ਕੰਟਰੋਲ ਪੈਨਲ,கட்டுப்பாட்டுப் பலகை,కంట్రోల్ ప్యానెల్
+controller,контроллер,controlador,contrôleur,controlador,controller,Controller,контролер,кантролер,kontrolcü,kontroler,controller,控制器,コントローラー,컨트롤러,bộ điều khiển,คอนโทรลเลอร์,وحدة تحكم,کنترلر,کنٹرولر,?,কন্ট্রোলার,कंट्रोलर,?,ਕੰਟਰੋਲਰ,கட்டுப்படுத்தி,కంట్రోలర్
 cookie,куки,galleta,biscuit,biscoito,biscotto,Keks,печиво,пячэнне,bisküvi,biskuit,cookie,饼干,クッキー,쿠키,bánh quy,คุกกี้,بسكويت,کلوچه,کوکی,biskuti,কুকি,कुकी,कुकी,ਬਿਸਕੁਟ,குக்கீ,కుకీ
-crank,?,gruñón,manivelle,?,?,Muffel,?,дзівак,huysuz,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cyberattack,кибератака,ciberataque,cyberattaque,ciberataque,cyberattacco,Cyberangriff,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cyberbullying,кибербуллинг,ciberacoso,cyberharcèlement,cyberbullying,cyberbullismo,Cybermobbing,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-dashboard,торпедо,salpicadero,tableau de bord,painel,cruscotto,Armaturenbrett,?,?,?,?,?,仪表盘,ダッシュボード,?,?,?,?,?,?,?,?,?,?,?,?,?
-data,данные,datos,données,dados,dati,Daten,дані,дадзеныя,veri,data,datos,数据,データ,데이터,dữ liệu,ข้อมูล,بيانات,اطلاعات,ڈیٹا,data,?,डेटा,?,?,தரவு,?
-deepfake,дипфейк,deepfake,deepfake,deepfake,deepfake,Deepfake,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-device,девайс,dispositivo,appareil,aparato,congegno,Hilfsmittel,пристрій,?,alet,peranti,?,装置,装置,장치,?,?,جهاز,?,?,?,?,?,?,?,?,?
-device driver,драйвер,controlador,pilote,driver,driver,Treiber,драйвер,?,?,?,?,驱动程序,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-display,дисплей,pantalla,écran,tela,video,Display,?,дысплей,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-earphone,?,auricular,écouteur,auricular,auricolare,Ohrhörer,?,навушнікі,kulaklık,headphone,headphone,耳机,ヘッドフォン,이어폰,tai nghe,หูฟัง,?,هدفون,?,?,হেডফোন,हेडफ़ोन,हेडफोन,ਹੈੱਡਫ਼ੋਨ,ஹெட்ஃபோன்,హెడ్‌ఫోన్
-earpiece,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-electric current,ток,corriente,courant,corrente,corrente,Strom,струм,ток,akım,arus,?,电流,電流,전류,dòng điện,กระแสไฟฟ้า,تيار,جریان برق,کرنٹ,mkondo wa umeme,?,?,?,ਕਰੰਟ,மின்னோட்டம்,?
-electric motor,электромотор,motor eléctrico,moteur électrique,motor elétrico,motore elettrico,Elektromotor,електродвигун,электраматор,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-encryption,шифрование,cifrado,chiffrement,criptografia,crittografia,Verschlüsselung,шифрування,шыфраванне,?,?,?,?,?,?,?,?,?,رمزگذاری,?,?,?,?,?,?,?,?
-engineering,инженерия,ingeniería,ingénierie,engenharia,ingegneria,Ingenieurwesen,інженерія,?,?,?,?,?,工学,공학,?,?,هندسة,مهندسی,?,?,?,अभियांत्रिकी,?,?,?,?
-equalizer,эквалайзер,ecualizador,égaliseur,equalizador,equalizzatore,Equalizer,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-file,вереница,fila,fichier,fila,fila,Datei,?,чарада,?,?,?,?,?,?,?,?,ملف,?,?,?,?,?,?,?,?,?
-file format,формат,formato,format,formato,formato,Dateiformat,?,фармат,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-firewall,брандмауэр,cortafuegos,pare-feu,firewall,firewall,Brandmauer,?,брандмаўар,?,?,?,防火墙,?,?,tường lửa,?,?,?,?,?,?,?,?,?,?,?
-flight recorder,самописец,registrador,enregistreur,registrador,scatola nera,Flugschreiber,?,самапісец,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-flywheel,маховик,volante de inercia,volant d'inertie,volante,volano,Schwungrad,маховик,махавік,volan,roda gila,flywheel,飞轮,?,플라이휠,bánh đà,?,حدافة,?,فلائی وہیل,?,ফ্লাইহুইল,?,?,ਫਲਾਈਵ੍ਹੀਲ,?,ఫ్లైవీల్
-formatting,форматирование,formateo,formatage,formatação,formattazione,Formatierung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-freeze,зависание,cuelgue,plantage,travamento,blocco,Hänger,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-fuse,предохранитель,fusible,fusible,fusível,fusibile,Sicherung,запобіжник,засцерагальнік,sigorta,sekring,piyus,保险丝,ヒューズ,퓨즈,cầu chì,ฟิวส์,فيوز,فیوز,فیوز,fyuzi,ফিউজ,फ़्यूज़,फ्यूज,?,ஃப்யூஸ்,ఫ్యూజ్
-gadget,гаджет,gadget,gadget,apetrecho,aggeggio,Apparat,гаджет,гаджэт,?,gawai,gadget,器械,ガジェット,가젯,?,เครื่องมือ,?,گجت,?,?,?,गैजेट,गॅजेट,?,?,?
-game engine,движок,motor de juego,moteur,motor de jogo,motore,Engine,?,рухавічок,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-gauge,?,indicador,jauge,bitola,calibro,?,?,?,?,?,?,测量仪器,ゲージ,?,?,?,?,?,?,?,?,?,?,?,?,?
-gearshift,?,?,?,?,?,?,?,?,?,?,?,?,ギアシフト,?,?,?,?,?,?,?,?,?,?,?,?,?
+copier,копировальный аппарат,fotocopiadora,photocopieuse,copiadora,fotocopiatrice,Kopierer,копіювальний апарат,капіравальны апарат,fotokopi makinesi,mesin fotokopi,xerox,复印机,コピー機,복사기,máy photocopy,เครื่องถ่ายเอกสาร,آلة نسخ,دستگاه کپی,فوٹو کاپی مشین,?,?,फ़ोटोकॉपी मशीन,झेरॉक्स मशीन,ਫੋਟੋਕਾਪੀਅਰ,நகலெடுக்கும் இயந்திரம்,జెరాక్స్ మెషిన్
+cordless phone,радиотелефон,teléfono inalámbrico,téléphone sans fil,telefone sem fio,telefono cordless,Schnurlostelefon,радіотелефон,радыётэлефон,telsiz telefon,telepon nirkabel,?,无绳电话,コードレス電話,무선전화기,điện thoại không dây,โทรศัพท์ไร้สาย,هاتف لاسلكي,?,کورڈ لیس فون,?,কর্ডলেস ফোন,कॉर्डलेस फ़ोन,कॉर्डलेस फोन,ਕੋਰਡਲੈੱਸ ਫ਼ੋਨ,கம்பியில்லாத் தொலைபேசி,కార్డ్‌లెస్ ఫోన్
+crank,?,gruñón,manivelle,manivela,manovella,Muffel,корба,дзівак,huysuz,engkol,?,曲柄,クランク,크랭크,tay quay,มือหมุน,ذراع,?,?,?,?,हत्था,?,?,?,?
+cyberattack,кибератака,ciberataque,cyberattaque,ciberataque,cyberattacco,Cyberangriff,кібератака,кібератака,siber saldırı,serangan siber,?,网络攻击,サイバー攻撃,사이버공격,tấn công mạng,การโจมตีทางไซเบอร์,هجوم إلكتروني,حمله سایبری,سائبر حملہ,shambulio la mtandaoni,সাইবার হামলা,साइबर हमला,सायबर हल्ला,ਸਾਈਬਰ ਹਮਲਾ,இணையத் தாக்குதல்,సైబర్ దాడి
+cyberbullying,кибербуллинг,ciberacoso,cyberharcèlement,cyberbullying,cyberbullismo,Cybermobbing,кібербулінг,кібербулінг,siber zorbalık,perundungan siber,?,网络霸凌,ネットいじめ,사이버폭력,bắt nạt trên mạng,ไซเบอร์บูลลี่,تنمر إلكتروني,?,?,?,সাইবার বুলিং,साइबरबुलिंग,?,ਸਾਈਬਰ ਬੁਲਿੰਗ,?,?
+dashboard,торпедо,salpicadero,tableau de bord,painel,cruscotto,Armaturenbrett,панель приладів,прыборная панэль,gösterge paneli,dasbor,dashboard,仪表盘,ダッシュボード,계기판,táp-lô,แผงหน้าปัด,لوحة القيادة,داشبورد,ڈیش بورڈ,?,ড্যাশবোর্ড,डैशबोर्ड,?,ਡੈਸ਼ਬੋਰਡ,?,డ్యాష్ బోర్డ్
+data,данные,datos,données,dados,dati,Daten,дані,дадзеныя,veri,data,datos,数据,データ,데이터,dữ liệu,ข้อมูล,بيانات,اطلاعات,ڈیٹا,data,ডেটা,डेटा,डेटा,ਡਾਟਾ,தரவு,డేటా
+deepfake,дипфейк,deepfake,deepfake,deepfake,deepfake,Deepfake,діпфейк,дыпфэйк,deepfake,deepfake,deepfake,深度伪造,ディープフェイク,딥페이크,deepfake,ดีพเฟค,تزييف عميق,دیپ‌فیک,ڈیپ فیک,?,ডিপফেক,डीपफ़ेक,?,ਡੀਪਫੇਕ,டீப்ஃபேக்,డీప్ ఫేక్
+device,девайс,dispositivo,appareil,aparato,congegno,Hilfsmittel,пристрій,дэвайс,alet,peranti,gadget,装置,装置,장치,thiết bị,อุปกรณ์,جهاز,دستگاه,ڈیوائس,kifaa,ডিভাইস,डिवाइस,उपकरण,ਡਿਵਾਈਸ,சாதனம்,పరికరం
+device driver,драйвер,controlador,pilote,driver,driver,Treiber,драйвер,драйвер,sürücü,driver,driver,驱动程序,ドライバー,드라이버,trình điều khiển,ไดรเวอร์,برنامج تشغيل,درایور,ڈرائیور,?,ড্রাইভার,ड्राइवर,?,ਡਰਾਈਵਰ,டிரைவர்,డ్రైవర్
+diesel motor,дизельный двигатель,motor diésel,moteur diesel,motor a diesel,motore diesel,Dieselmotor,дизельний двигун,дызельны рухавік,dizel motor,mesin diesel,?,柴油机,ディーゼルエンジン,디젤엔진,động cơ diesel,เครื่องยนต์ดีเซล,محرك ديزل,موتور دیزل,ڈیزل انجن,injini ya dizeli,ডিজেল ইঞ্জিন,डीज़ल इंजन,डिझेल इंजिन,ਡੀਜ਼ਲ ਇੰਜਣ,டீசல் இயந்திரம்,డీజిల్ ఇంజిన్
+display,дисплей,pantalla,écran,tela,video,Display,дисплей,дысплей,ekran,layar,display,显示屏,ディスプレイ,디스플레이,màn hình,จอแสดงผล,شاشة,نمایشگر,ڈسپلے,skrini,ডিসপ্লে,डिस्प्ले,डिस्प्ले,ਡਿਸਪਲੇ,திரை,డిస్ప్లే
+earphone,?,auricular,écouteur,auricular,auricolare,Ohrhörer,навушник,навушнікі,kulaklık,headphone,headphone,耳机,ヘッドフォン,이어폰,tai nghe,หูฟัง,سماعة أذن,هدفون,ایئر فون,vipokea sauti,হেডফোন,हेडफ़ोन,हेडफोन,ਹੈੱਡਫ਼ੋਨ,ஹெட்ஃபோன்,హెడ్‌ఫోన్
+earpiece,наушник,auricular,écouteur,fone,auricolare,Hörmuschel,навушник,навушнік,kulaklık,?,?,耳机,イヤホン,이어피스,tai nghe,หูฟัง,سماعة,?,?,?,ইয়ারফোন,ईयरपीस,?,ਈਅਰਪੀਸ,?,?
+electric current,ток,corriente,courant,corrente,corrente,Strom,струм,ток,akım,arus,kuryente,电流,電流,전류,dòng điện,กระแสไฟฟ้า,تيار,جریان برق,کرنٹ,mkondo wa umeme,কারেন্ট,बिजली,विद्युतप्रवाह,ਕਰੰਟ,மின்னோட்டம்,విద్యుత్ ప్రవాహం
+electric motor,электромотор,motor eléctrico,moteur électrique,motor elétrico,motore elettrico,Elektromotor,електродвигун,электраматор,elektrik motoru,motor listrik,motor,电动机,モーター,모터,động cơ điện,มอเตอร์ไฟฟ้า,محرك كهربائي,موتور برقی,برقی موٹر,injini ya umeme,মোটর,इलेक्ट्रिक मोटर,विद्युत मोटर,ਬਿਜਲੀ ਮੋਟਰ,மின்மோட்டார்,ఎలక్ట్రిక్ మోటార్
+electricity,электроэнергия,electricidad,électricité,eletricidade,elettricità,Strom,електроенергія,электраэнергія,elektrik enerjisi,listrik,kuryente,电力,電力,전력,điện,ไฟฟ้า,كهرباء,برق,بجلی,umeme,বিদ্যুৎ,बिजली,वीज,ਬਿਜਲੀ,மின்சாரம்,విద్యుత్తు
+encryption,шифрование,cifrado,chiffrement,criptografia,crittografia,Verschlüsselung,шифрування,шыфраванне,şifreleme,enkripsi,?,加密,暗号化,암호화,mã hóa,การเข้ารหัส,تشفير,رمزگذاری,خفیہ کاری,usimbaji fiche,এনক্রিপশন,एन्क्रिप्शन,?,ਐਨਕ੍ਰਿਪਸ਼ਨ,குறியாக்கம்,ఎన్క్రిప్షన్
+engineering,инженерия,ingeniería,ingénierie,engenharia,ingegneria,Ingenieurwesen,інженерія,інжынерыя,mühendislik,rekayasa,inhinyeriya,工程,工学,공학,kỹ thuật,วิศวกรรมศาสตร์,هندسة,مهندسی,انجینئرنگ,uhandisi,প্রকৌশল,अभियांत्रिकी,अभियांत्रिकी,ਇੰਜੀਨੀਅਰਿੰਗ,பொறியியல்,ఇంజనీరింగ్
+equalizer,эквалайзер,ecualizador,égaliseur,equalizador,equalizzatore,Equalizer,еквалайзер,эквалайзер,ekolayzer,ekualiser,equalizer,均衡器,イコライザー,이퀄라이저,equalizer,อีควอไลเซอร์,معادل,اکولایزر,ایکولائزر,?,ইকুয়ালাইজার,इक्वलाइज़र,इक्वेलायझर,ਇਕੁਆਲਾਈਜ਼ਰ,ஈக்வலைசர்,ఈక్వలైజర్
+file,вереница,fila,fichier,fila,fila,Datei,низка,чарада,sıra,barisan,hanay,纵队,?,행렬,hàng,แถว,ملف,?,قطار,msururu,সারি,कतार,रांग,?,?,?
+file format,формат,formato,format,formato,formato,Dateiformat,формат,фармат,dosya biçimi,format file,?,文件格式,ファイル形式,파일형식,định dạng,รูปแบบไฟล์,صيغة,قالب,فارمیٹ,?,ফরম্যাট,फ़ॉर्मेट,?,ਫਾਰਮੈਟ,?,ఫార్మాట్
+firewall,брандмауэр,cortafuegos,pare-feu,firewall,firewall,Brandmauer,брандмауер,брандмаўар,güvenlik duvarı,firewall,firewall,防火墙,ファイアウォール,방화벽,tường lửa,ไฟร์วอลล์,جدار حماية,دیواره آتش,فائر وال,?,ফায়ারওয়াল,फ़ायरवॉल,फायरवॉल,ਫਾਇਰਵਾਲ,ஃபயர்வால்,ఫైర్ వాల్
+flight recorder,самописец,registrador,enregistreur,registrador,scatola nera,Flugschreiber,чорна скринька,самапісец,kara kutu,kotak hitam,?,黑匣子,ブラックボックス,블랙박스,hộp đen,กล่องดำ,صندوق أسود,جعبه سیاه,بلیک باکس,?,ব্ল্যাক বক্স,ब्लैक बॉक्स,?,ਬਲੈਕ ਬਾਕਸ,கறுப்புப் பெட்டி,బ్లాక్ బాక్స్
+flywheel,маховик,volante de inercia,volant d'inertie,volante,volano,Schwungrad,маховик,махавік,volan,roda gila,flywheel,飞轮,はずみ車,플라이휠,bánh đà,ล้อช่วยแรง,حدافة,چرخ لنگر,فلائی وہیل,?,ফ্লাইহুইল,चक्का,?,ਫਲਾਈਵ੍ਹੀਲ,?,ఫ్లైవీల్
+forklift,автопогрузчик,carretilla elevadora,chariot élévateur,empilhadeira,carrello elevatore,Gabelstapler,автонавантажувач,аўтапагрузчык,forklift,forklift,forklift,叉车,フォークリフト,지게차,xe nâng,รถโฟล์คลิฟท์,رافعة شوكية,لیفتراک,فورک لفٹ,?,ফর্কলিফট,फ़ोर्कलिफ़्ट,फोर्कलिफ्ट,ਫੋਰਕਲਿਫਟ,ஃபோர்க்லிஃப்ட்,ఫోర్క్‌లిఫ్ట్
+formatting,форматирование,formateo,formatage,formatação,formattazione,Formatierung,форматування,фарматаванне,biçimlendirme,pemformatan,?,格式化,フォーマット,포맷,định dạng,การฟอร์แมต,تهيئة,قالب‌بندی,فارمیٹنگ,?,ফরম্যাটিং,फ़ॉर्मेटिंग,फॉरमॅटिंग,ਫਾਰਮੈਟਿੰਗ,வடிவமைப்பு,ఫార్మాటింగ్
+freeze,зависание,cuelgue,plantage,travamento,blocco,Hänger,зависання,завісанне,donma,hang,?,死机,フリーズ,먹통,treo máy,การค้าง,تجمد,?,?,?,হ্যাং,हैंग,?,?,?,?
+fuel oil,мазут,fueloil,mazout,óleo combustível,nafta,Heizöl,мазут,мазут,fuel oil,minyak bakar,?,重油,重油,중유,dầu mazut,น้ำมันเตา,مازوت,?,?,?,?,ईंधन तेल,?,ਬਾਲਣ ਤੇਲ,எரிபொருள் எண்ணெய்,?
+fuse,предохранитель,fusible,fusible,fusível,fusibile,Sicherung,запобіжник,засцерагальнік,sigorta,sekring,piyus,保险丝,ヒューズ,퓨즈,cầu chì,ฟิวส์,فيوز,فیوز,فیوز,fyuzi,ফিউজ,फ़्यूज़,फ्यूज,ਫਿਊਜ਼,ஃப்யூஸ்,ఫ్యూజ్
+gadget,гаджет,gadget,gadget,apetrecho,aggeggio,Apparat,гаджет,гаджэт,gadget,gawai,gadget,器械,ガジェット,가젯,gadget,เครื่องมือ,جهاز,گجت,گیجٹ,kifaa,গ্যাজেট,गैजेट,गॅजेट,ਗੈਜੇਟ,கேஜெட்,గాడ్జెట్
+game engine,движок,motor de juego,moteur,motor de jogo,motore,Engine,рушій,рухавічок,oyun motoru,mesin gim,?,游戏引擎,ゲームエンジン,게임엔진,game engine,เกมเอนจิน,محرك,موتور بازی,?,?,গেম ইঞ্জিন,इंजन,?,ਗੇਮ ਇੰਜਣ,?,?
+gap,зазор,holgura,jeu,folga,gioco,Spalt,зазор,зазор,boşluk,celah,?,间隙,隙間,틈새,khe hở,ช่องว่าง,فجوة,?,?,pengo,ব্যবধান,दरार,फट,?,இடைவெளி,?
+gauge,?,indicador,jauge,bitola,calibro,Messgerät,датчик,?,gösterge,pengukur,?,测量仪器,ゲージ,계기,đồng hồ đo,มาตรวัด,مقياس,?,?,?,মিটার,गेज,?,ਗੇਜ,அளவி,గేజ్
+gearshift,рычаг переключения,palanca de cambios,levier de vitesse,câmbio,leva del cambio,Schalthebel,?,?,vites,persneling,?,变速杆,ギアシフト,변속기,cần số,คันเกียร์,ناقل السرعة,دنده,گیئر,?,গিয়ার লিভার,गियर लीवर,?,ਗੀਅਰ,?,?
 generator,генератор,generador,générateur,gerador,generatore,Generator,генератор,генератар,jeneratör,genset,generator,发电机,発電機,발전기,máy phát điện,เครื่องปั่นไฟ,مولد,ژنراتور,جنریٹر,jenereta,জেনারেটর,जनरेटर,जनरेटर,ਜਨਰੇਟਰ,ஜெனரேட்டர்,జనరేటర్
-hardware,аппаратура,hardware,matériel,hardware,hardware,Hardware,апаратура,апаратура,donanım,?,?,硬件,ハードウェア,하드웨어,?,ฮาร์ดแวร์,?,?,?,?,হার্ডওয়্যার,?,?,?,?,?
-headphone,?,auricular,écouteur,?,cuffie,Kopfhörer,?,навушнікі,kulaklık,headphone,headphone,耳机,ヘッドフォン,헤드폰,tai nghe,หูฟัง,?,هدفون,ہیڈ فون,-,হেডফোন,हेडफ़ोन,हेडफोन,ਹੈੱਡਫ਼ੋਨ,ஹெட்ஃபோன்,హెడ్‌ఫోన్
-icon,иконка,icono,icône,ícone,icona,Symbol,?,?,?,ikon,?,圣像,アイコン,?,?,?,أيقونة,?,?,?,?,?,?,?,?,?
-interference,помехи,interferencias,parasites,interferência,interferenze,Störungen,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+hand pump,ручной насос,bomba manual,pompe à main,bomba manual,pompa a mano,Handpumpe,ручний насос,ручная помпа,el pompası,pompa tangan,?,手动泵,手押しポンプ,손펌프,bơm tay,ปั๊มมือ,مضخة يدوية,?,ہینڈ پمپ,?,হ্যান্ডপাম্প,हैंडपंप,हातपंप,ਹੈਂਡ ਪੰਪ,கை பம்பு,చేతి పంపు
+hard disc,жёсткий диск,disco duro,disque dur,disco rígido,disco rigido,Festplatte,жорсткий диск,жорсткі дыск,sabit disk,hard disk,hard disk,硬盘,ハードディスク,하드디스크,ổ cứng,ฮาร์ดดิสก์,قرص صلب,هارد دیسک,ہارڈ ڈسک,diski ngumu,হার্ড ডিস্ক,हार्ड डिस्क,हार्ड डिस्क,ਹਾਰਡ ਡਿਸਕ,வன்தகடு,హార్డ్ డిస్క్
+hardware,аппаратура,hardware,matériel,hardware,hardware,Hardware,апаратура,апаратура,donanım,perangkat keras,hardware,硬件,ハードウェア,하드웨어,phần cứng,ฮาร์ดแวร์,عتاد,سخت‌افزار,ہارڈ ویئر,maunzi,হার্ডওয়্যার,हार्डवेयर,हार्डवेअर,ਹਾਰਡਵੇਅਰ,வன்பொருள்,హార్డ్ వేర్
+headphone,?,auricular,écouteur,fone de ouvido,cuffie,Kopfhörer,навушники,навушнікі,kulaklık,headphone,headphone,耳机,ヘッドフォン,헤드폰,tai nghe,หูฟัง,سماعة,هدفون,ہیڈ فون,-,হেডফোন,हेडफ़ोन,हेडफोन,ਹੈੱਡਫ਼ੋਨ,ஹெட்ஃபோன்,హెడ్‌ఫోన్
+help desk,служба поддержки,soporte técnico,assistance,suporte técnico,assistenza clienti,Helpdesk,служба підтримки,служба падтрымкі,yardım masası,helpdesk,help desk,客服,ヘルプデスク,헬프데스크,bộ phận hỗ trợ,เฮลป์เดสก์,خدمة الدعم,?,ہیلپ ڈیسک,?,হেল্প ডেস্ক,हेल्प डेस्क,हेल्पडेस्क,ਹੈਲਪ ਡੈਸਕ,உதவி மையம்,హెల్ప్ డెస్క్
+high technology,высокие технологии,alta tecnología,haute technologie,alta tecnologia,alta tecnologia,Hochtechnologie,високі технології,высокія тэхналогіі,yüksek teknoloji,teknologi tinggi,?,高科技,ハイテク,하이테크,công nghệ cao,เทคโนโลยีขั้นสูง,تكنولوجيا متقدمة,?,ہائی ٹیک,?,উচ্চপ্রযুক্তি,उच्च तकनीक,उच्च तंत्रज्ञान,ਉੱਚ ਤਕਨੀਕ,உயர் தொழில்நுட்பம்,హైటెక్
+icon,иконка,icono,icône,ícone,icona,Symbol,іконка,іконка,simge,ikon,icon,圣像,アイコン,아이콘,biểu tượng,ไอคอน,أيقونة,آیکون,آئیکن,ikoni,আইকন,आइकन,आयकॉन,ਆਈਕਨ,ஐகான்,ఐకాన్
+incandescent lamp,лампа накаливания,bombilla,ampoule,lâmpada incandescente,lampadina a incandescenza,Glühlampe,лампа розжарювання,лямпа напальвання,akkor lamba,lampu pijar,bombilya,白炽灯,白熱電球,백열전구,bóng đèn sợi đốt,หลอดไส้,مصباح متوهج,لامپ رشته‌ای,بلب,balbu,বাল্ব,बल्ब,बल्ब,ਬਲਬ,மின்விளக்கு,బల్బు
+information technology,информационные технологии,?,informatique,tecnologia da informação,informatica,Informationstechnik,інформаційні технології,інфармацыйныя тэхналогіі,bilgi teknolojisi,teknologi informasi,information technology,信息技术,情報技術,정보기술,công nghệ thông tin,เทคโนโลยีสารสนเทศ,تكنولوجيا المعلومات,فناوری اطلاعات,انفارمیشن ٹیکنالوجی,teknolojia ya habari,তথ্যপ্রযুক্তি,सूचना प्रौद्योगिकी,माहिती तंत्रज्ञान,ਸੂਚਨਾ ਤਕਨਾਲੋਜੀ,தகவல் தொழில்நுட்பம்,ఇన్ఫర్మేషన్ టెక్నాలజీ
+innovation,новшество,innovación,innovation,inovação,novità,Innovation,новація,навінка,yenilik,inovasi,inobasyon,创新,イノベーション,혁신,đổi mới,นวัตกรรม,ابتكار,?,جدت,uvumbuzi,উদ্ভাবন,आविष्कार,नवोपक्रम,ਨਵੀਨਤਾ,புதுமை,ఆవిష్కరణ
+interference,помехи,interferencias,parasites,interferência,interferenze,Störungen,перешкоди,перашкоды,parazit,gangguan,?,干扰,ノイズ,간섭,nhiễu,สัญญาณรบกวน,تشويش,پارازیت,خلل,?,ব্যাঘাত,व्यवधान,?,?,குறுக்கீடு,?
 internet,интернет,internet,internet,internet,internet,Internet,інтернет,інтэрнэт,internet,internet,internet,互联网,インターネット,인터넷,internet,อินเทอร์เน็ต,إنترنت,اینترنت,انٹرنیٹ,intaneti,ইন্টারনেট,इंटरनेट,इंटरनेट,ਇੰਟਰਨੈੱਟ,இணையம்,ఇంటర్నెట్
-internet provider,провайдер,proveedor,fournisseur d'accès,provedor,provider,Provider,провайдер,правайдар,internet sağlayıcısı,provider,?,网络运营商,プロバイダー,통신사,nhà mạng,ผู้ให้บริการอินเทอร์เน็ต,?,ارائه‌دهنده اینترنت,?,?,ইন্টারনেট প্রোভাইডার,इंटरनेट प्रोवाइडर,इंटरनेट प्रोव्हायडर,ਇੰਟਰਨੈੱਟ ਪ੍ਰੋਵਾਈਡਰ,?,?
-keypad,?,?,?,teclado numérico,tastierino,?,?,?,?,?,?,?,キーパッド,?,?,?,?,?,?,?,?,?,?,?,?,?
-leaflet,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-login,?,login,identifiant,login,?,?,?,?,?,?,?,登录,ログイン,로그인,?,?,?,?,?,?,?,?,?,?,?,?
-malfunction,сбой,fallo,panne,falha,guasto,Störung,збій,збой,arıza,?,aberya,故障,不具合,?,?,?,?,?,خرابی,hitilafu,?,गड़बड़ी,बिघाड,ਗੜਬੜ,கோளாறு,లోపం
-megabyte,мегабайт,megabyte,mégaoctet,megabyte,megabyte,Megabyte,?,?,?,?,?,兆字节,?,메가바이트,?,?,ميغابايت,?,?,?,মেগাবাইট,?,?,?,?,?
-mention,упоминание,mención,mention,menção,menzione,Erwähnung,згадка,згадванне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-meter,счётчик,contador,compteur,medidor,contatore,Zähler,лічильник,лічыльнік,sayaç,meteran listrik,metro,电表,メーター,계량기,?,มิเตอร์,عداد,کنتور,میٹر,mita,মিটার,मीटर,मीटर,ਮੀਟਰ,மீட்டர்,మీటర్
-microchip,микросхема,chip,puce,chip,chip,Mikrochip,мікросхема,мікрасхема,mikroçip,cip,microchip,芯片,マイクロチップ,마이크로칩,vi mạch,ไมโครชิป,رقاقة,?,?,chipu,মাইক্রোচিপ,माइक्रोचिप,मायक्रोचिप,ਮਾਈਕ੍ਰੋਚਿੱਪ,?,మైక్రోచిప్
+internet provider,провайдер,proveedor,fournisseur d'accès,provedor,provider,Provider,провайдер,правайдар,internet sağlayıcısı,provider,?,网络运营商,プロバイダー,통신사,nhà mạng,ผู้ให้บริการอินเทอร์เน็ต,مزود الإنترنت,ارائه‌دهنده اینترنت,?,?,ইন্টারনেট প্রোভাইডার,इंटरनेट प्रोवाइडर,इंटरनेट प्रोव्हायडर,ਇੰਟਰਨੈੱਟ ਪ੍ਰੋਵਾਈਡਰ,?,ఇంటర్నెట్ ప్రొవైడర్
+jet engine,реактивный двигатель,motor a reacción,réacteur,motor a jato,motore a reazione,Strahltriebwerk,реактивний двигун,рэактыўны рухавік,jet motoru,mesin jet,?,喷气发动机,ジェットエンジン,제트엔진,động cơ phản lực,เครื่องยนต์ไอพ่น,محرك نفاث,موتور جت,جیٹ انجن,?,জেট ইঞ্জিন,जेट इंजन,जेट इंजिन,ਜੈੱਟ ਇੰਜਣ,ஜெட் இயந்திரம்,జెట్ ఇంజిన్
+keypad,?,teclado,pavé numérique,teclado numérico,tastierino,Tastenfeld,клавіатура,клавіятура,tuş takımı,keypad,?,小键盘,キーパッド,키패드,bàn phím số,แป้นตัวเลข,لوحة أرقام,?,کی پیڈ,?,কীপ্যাড,कीपैड,कीपॅड,ਕੀਪੈਡ,?,కీప్యాడ్
+kilobyte,килобайт,kilobyte,kilooctet,quilobyte,kilobyte,Kilobyte,кілобайт,кілабайт,kilobayt,kilobita,kilobyte,千字节,キロバイト,킬로바이트,kilobyte,กิโลไบต์,كيلوبايت,کیلوبایت,کلو بائٹ,kilobaiti,কিলোবাইট,किलोबाइट,किलोबाइट,ਕਿਲੋਬਾਈਟ,கிலோபைட்,కిలోబైట్
+leaflet,?,folleto,dépliant,folheto,volantino,Prospekt,листівка,улётка,el ilanı,selebaran,polyeto,宣传单,チラシ,전단지,tờ rơi,แผ่นพับ,نشرة,بروشور,پرچہ,kipeperushi,লিফলেট,पर्चा,पत्रक,ਪਰਚਾ,துண்டுப்பிரசுரம்,కరపత్రం
+lightning rod,громоотвод,pararrayos,paratonnerre,para-raios,parafulmine,Blitzableiter,громовідвід,громаадвод,paratoner,penangkal petir,?,避雷针,避雷針,피뢰침,cột thu lôi,สายล่อฟ้า,مانعة صواعق,برقگیر,برق گیر,?,বজ্রনিবারক,तड़ित चालक,?,?,இடிதாங்கி,?
+login,?,login,identifiant,login,login,Login,логін,лагін,oturum açma,login,?,登录,ログイン,로그인,đăng nhập,การล็อกอิน,تسجيل الدخول,ورود,لاگ ان,?,লগইন,लॉगिन,लॉगिन,ਲੌਗਇਨ,உள்நுழைவு,లాగిన్
+loudspeaker,репродуктор,altavoz,haut-parleur,alto-falante,altoparlante,Lautsprecher,гучномовець,гучнагаварыцель,hoparlör,pengeras suara,speaker,喇叭,スピーカー,확성기,loa,ลำโพง,مكبر صوت,بلندگو,لاؤڈ اسپیکر,spika,লাউডস্পিকার,लाउडस्पीकर,लाऊडस्पीकर,ਲਾਊਡਸਪੀਕਰ,ஒலிபெருக்கி,లౌడ్‌స్పీకర్
+mag tape,магнитная лента,cinta magnética,bande magnétique,fita magnética,nastro magnetico,Magnetband,магнітна стрічка,магнітная стужка,manyetik bant,pita magnetik,?,磁带,磁気テープ,자기테이프,băng từ,เทปแม่เหล็ก,شريط مغناطيسي,نوار مغناطیسی,?,?,টেপ,चुंबकीय टेप,?,ਚੁੰਬਕੀ ਟੇਪ,காந்த நாடா,?
+malfunction,сбой,fallo,panne,falha,guasto,Störung,збій,збой,arıza,gangguan,aberya,故障,不具合,고장,sự cố,ความขัดข้อง,عطل,خرابی,خرابی,hitilafu,?,गड़बड़ी,बिघाड,ਗੜਬੜ,கோளாறு,లోపం
+megabyte,мегабайт,megabyte,mégaoctet,megabyte,megabyte,Megabyte,мегабайт,мегабайт,megabayt,megabyte,megabyte,兆字节,メガバイト,메가바이트,megabyte,เมกะไบต์,ميغابايت,مگابایت,میگا بائٹ,megabaiti,মেগাবাইট,मेगाबाइट,मेगाबाइट,ਮੈਗਾਬਾਈਟ,மெகாபைட்,మెగాబైట్
+mention,упоминание,mención,mention,menção,menzione,Erwähnung,згадка,згадванне,bahsetme,mention,?,提及,メンション,멘션,đề cập,การกล่าวถึง,إشارة,?,?,?,উল্লেখ,उल्लेख,?,ਜ਼ਿਕਰ,?,?
+meter,счётчик,contador,compteur,medidor,contatore,Zähler,лічильник,лічыльнік,sayaç,meteran listrik,metro,电表,メーター,계량기,công tơ,มิเตอร์,عداد,کنتور,میٹر,mita,মিটার,मीटर,मीटर,ਮੀਟਰ,மீட்டர்,మీటర్
+microchip,микросхема,chip,puce,chip,chip,Mikrochip,мікросхема,мікрасхема,mikroçip,cip,microchip,芯片,マイクロチップ,마이크로칩,vi mạch,ไมโครชิป,رقاقة,تراشه,چپ,chipu,মাইক্রোচিপ,माइक्रोचिप,मायक्रोचिप,ਮਾਈਕ੍ਰੋਚਿੱਪ,?,మైక్రోచిప్
 modem,модем,módem,modem,modem,modem,Modem,модем,мадэм,modem,modem,modem,调制解调器,モデム,모뎀,modem,โมเด็ม,مودم,مودم,موڈیم,modemu,মডেম,मॉडेम,मॉडेम,ਮੋਡਮ,மோடம்,మోడెమ్
-navigation,навигация,navegación,navigation,navegação,navigazione,Navigation,навігація,навігацыя,navigasyon,navigasi,nabigasyon,导航,?,항법,dẫn đường,การนำทาง,ملاحة,ناوبری,جہاز رانی,?,দিকনির্ণয়,?,दिशादर्शन,ਨੈਵੀਗੇਸ਼ਨ,வழிசெலுத்தல்,నావిగేషన్
-neural network,нейросеть,red neuronal,réseau neuronal,rede neural,rete neurale,neuronales Netz,нейромережа,нейрасетка,sinir ağı,jaringan saraf,neural network,神经网络,ニューラルネットワーク,신경망,mạng nơ-ron,โครงข่ายประสาทเทียม,شبكة عصبية,شبکه عصبی,?,mtandao wa neva,নিউরাল নেটওয়ার্ক,न्यूरल नेटवर्क,न्यूरल नेटवर्क,ਨਿਊਰਲ ਨੈੱਟਵਰਕ,?,న్యూరల్ నెట్వర్క్
-noise cancellation,шумоподавление,cancelación de ruido,réduction de bruit,cancelamento de ruído,riduzione del rumore,Rauschunterdrückung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-odometer,одометр,cuentakilómetros,odomètre,hodômetro,contachilometri,Kilometerzähler,одометр,адометр,kilometre sayacı,odometer,odometer,里程表,走行距離計,?,?,?,?,کیلومترشمار,?,?,?,?,ओडोमीटर,?,?,?
-optical fiber,оптоволокно,fibra óptica,fibre optique,fibra óptica,fibra ottica,Glasfaser,оптоволокно,аптаваалакно,fiber optik,serat optik,?,光纤,光ファイバー,광섬유,cáp quang,ใยแก้วนำแสง,?,?,?,?,?,?,?,?,?,?
-patch,патч,parche,correctif,remendo,pezza,Patch,?,?,yama,?,?,?,?,패치,?,?,?,?,?,?,?,?,?,?,?,?
-phonograph,фонограф,tocadiscos,électrophone,fonógrafo,fonografo,Plattenspieler,?,фанограф,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-photocopier,?,copiadora,photocopieur,copiadora,fotocopiatrice,Fotokopierer,?,?,?,?,?,复印机,複写機,복사기,?,เครื่องถ่ายเอกสาร,?,?,?,?,?,?,?,?,?,?
-ping,пинг,ping,ping,ping,ping,Ping,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-piston,поршень,pistón,piston,pistão,pistone,Kolben,поршень,паршань,piston,piston,piston,活塞,ピストン,피스톤,pít-tông,ลูกสูบ,?,?,?,?,?,?,?,?,?,?
-plugin,плагин,complemento,extension,plugin,plugin,Plugin,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-processing,обработка,procesamiento,traitement,processamento,elaborazione,Verarbeitung,обробка,апрацоўка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-query,запрос,consulta,requête,consulta,query,Abfrage,запит,запрос,?,?,?,问题,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-recognition,распознавание,reconocimiento,reconnaissance,reconhecimento,riconoscimento,Erkennung,розпізнавання,распазнаванне,?,?,?,?,?,?,?,?,?,?,شناخت,?,?,पहचान,?,?,?,?
-recording,запись,grabación,enregistrement,gravação,registrazione,Aufnahme,запис,запіс,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-release,релиз,lanzamiento,sortie,lançamento,rilascio,Release,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-resistor,резистор,resistor,résistance,resistor,resistore,Widerstand,резистор,рэзістар,?,?,?,电阻器,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-reverse,?,?,?,?,retromarcia,Rückwärtsgang,?,?,?,?,?,?,?,?,số de,?,?,?,?,?,?,?,?,?,?,?
-robotics,робототехника,robótica,robotique,robótica,robotica,Robotik,робототехніка,робататэхніка,robotik,robotika,robotics,?,ロボット工学,?,?,วิทยาการหุ่นยนต์,الروبوتات,رباتیک,روبوٹکس,roboti,?,रोबोटिक्स,रोबोटिक्स,ਰੋਬੋਟਿਕਸ,?,రోబోటిక్స్
-script,скрипт,script,script,script,script,Skript,?,?,betik,skrip,?,脚本,脚本,?,?,?,كتابة,?,?,?,?,लिपि,?,?,?,?
-scrolling,прокрутка,desplazamiento,défilement,rolagem,scorrimento,Bildlauf,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-seismograph,сейсмограф,sismógrafo,sismographe,sismógrafo,sismografo,Seismograf,сейсмограф,сейсмограф,sismograf,seismograf,seismograph,地震仪,地震計,지진계,máy đo địa chấn,เครื่องวัดแผ่นดินไหว,?,لرزه‌نگار,زلزلہ پیما,sismografu,সিসমোগ্রাফ,?,भूकंपमापक,ਭੂਚਾਲ ਮਾਪਕ,?,భూకంపలేఖిని
-server,сервер,servidor,serveur,servidor,server,Server,сервер,сервер,sunucu,server,server,服务器,サーバー,?,máy chủ,เซิร์ฟเวอร์,?,?,?,?,?,?,?,?,?,?
-short circuit,замыкание,cortocircuito,court-circuit,curto-circuito,cortocircuito,Kurzschluss,замикання,замыканне,kısa devre,korsleting,short circuit,短路,ショート,합선,chập điện,?,ماس كهربائي,اتصالی,شارٹ سرکٹ,shoti,শর্ট সার্কিট,शॉर्ट सर्किट,शॉर्ट सर्किट,ਸ਼ਾਰਟ ਸਰਕਟ,ஷார்ட் சர்க்யூட்,షార్ట్ సర్క్యూట్
-skin,скин,piel,peau,pele,pelle,Skin,?,?,deri,kulit,?,皮肤,?,?,?,?,بشرة,?,?,?,ত্বক,त्वचा,?,ਚਮੜੀ,தோல்,?
-slider,ползунок,deslizador,curseur,controle deslizante,cursore,Schieberegler,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-stereo,стерео,estéreo,stéréo,estéreo,stereo,Stereo,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-subscriber,абонент,abonado,abonné,assinante,abbonato,Teilnehmer,абонент,абанентка,abone,?,?,?,?,구독자,?,?,?,?,?,?,?,?,?,?,?,?
-supercomputer,суперкомпьютер,supercomputadora,superordinateur,supercomputador,supercomputer,Supercomputer,?,?,?,?,?,超级计算机,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-swipe,свайп,deslizamiento,glissement,deslize,swipe,Wischgeste,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-tag,тег,etiqueta,balise,tag,tag,Tag,?,?,?,?,?,?,鬼ごっこ,?,?,?,?,?,?,?,?,?,?,?,?,?
-tech support,техподдержка,soporte técnico,support technique,suporte técnico,assistenza tecnica,Support,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+mother board,материнская плата,placa base,carte mère,placa-mãe,scheda madre,Hauptplatine,материнська плата,мацярынская плата,anakart,motherboard,motherboard,主板,マザーボード,메인보드,bo mạch chủ,เมนบอร์ด,لوحة أم,مادربرد,مدر بورڈ,?,মাদারবোর্ড,मदरबोर्ड,मदरबोर्ड,ਮਦਰਬੋਰਡ,தாய்ப்பலகை,మదర్‌బోర్డ్
+navigation,навигация,navegación,navigation,navegação,navigazione,Navigation,навігація,навігацыя,navigasyon,navigasi,nabigasyon,导航,ナビゲーション,항법,dẫn đường,การนำทาง,ملاحة,ناوبری,جہاز رانی,urambazaji,দিকনির্ণয়,नेविगेशन,दिशादर्शन,ਨੈਵੀਗੇਸ਼ਨ,வழிசெலுத்தல்,నావిగేషన్
+netbook,нетбук,netbook,netbook,netbook,netbook,Netbook,нетбук,нэтбук,netbook,netbook,netbook,上网本,ネットブック,넷북,netbook,เน็ตบุ๊ก,نت بوك,نت‌بوک,نیٹ بک,?,নেটবুক,नेटबुक,नेटबुक,ਨੈੱਟਬੁੱਕ,?,నెట్‌బుక్
+neural network,нейросеть,red neuronal,réseau neuronal,rede neural,rete neurale,neuronales Netz,нейромережа,нейрасетка,sinir ağı,jaringan saraf,neural network,神经网络,ニューラルネットワーク,신경망,mạng nơ-ron,โครงข่ายประสาทเทียม,شبكة عصبية,شبکه عصبی,نیورل نیٹ ورک,mtandao wa neva,নিউরাল নেটওয়ার্ক,न्यूरल नेटवर्क,न्यूरल नेटवर्क,ਨਿਊਰਲ ਨੈੱਟਵਰਕ,?,న్యూరల్ నెట్వర్క్
+noise cancellation,шумоподавление,cancelación de ruido,réduction de bruit,cancelamento de ruído,riduzione del rumore,Rauschunterdrückung,шумозаглушення,шумападаўленне,gürültü engelleme,peredam bising,?,降噪,ノイズキャンセリング,노이즈캔슬링,chống ồn,การตัดเสียงรบกวน,عزل الضوضاء,?,?,?,নয়েজ ক্যান্সেলেশন,नॉइज़ कैंसलेशन,?,?,?,?
+nuclear reactor,ядерный реактор,reactor nuclear,réacteur nucléaire,reator nuclear,reattore nucleare,Kernreaktor,ядерний реактор,ядзерны рэактар,nükleer reaktör,reaktor nuklir,nuclear reactor,核反应堆,原子炉,원자로,?,เตาปฏิกรณ์นิวเคลียร์,مفاعل نووي,راکتور هسته‌ای,جوہری ری ایکٹر,kinu cha nyuklia,পারমাণবিক চুল্লি,परमाणु रिएक्टर,अणुभट्टी,ਨਿਊਕਲੀਅਰ ਰਿਐਕਟਰ,அணு உலை,అణు రియాక్టర్
+odometer,одометр,cuentakilómetros,odomètre,hodômetro,contachilometri,Kilometerzähler,одометр,адометр,kilometre sayacı,odometer,odometer,里程表,走行距離計,주행거리계,công tơ mét,มาตรวัดระยะทาง,عداد المسافة,کیلومترشمار,?,?,ওডোমিটার,ओडोमीटर,ओडोमीटर,ਓਡੋਮੀਟਰ,?,ఓడోమీటర్
+operating system,операционная система,sistema operativo,système d'exploitation,sistema operacional,sistema operativo,Betriebssystem,операційна система,аперацыйная сістэма,işletim sistemi,sistem operasi,operating system,操作系统,?,운영체제,hệ điều hành,ระบบปฏิบัติการ,نظام تشغيل,سیستم‌عامل,آپریٹنگ سسٹم,mfumo wa uendeshaji,অপারেটিং সিস্টেম,ऑपरेटिंग सिस्टम,ऑपरेटिंग सिस्टम,ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ,இயங்குதளம்,ఆపరేటింగ్ సిస్టమ్
+optical fiber,оптоволокно,fibra óptica,fibre optique,fibra óptica,fibra ottica,Glasfaser,оптоволокно,аптаваалакно,fiber optik,serat optik,?,光纤,光ファイバー,광섬유,cáp quang,ใยแก้วนำแสง,ألياف ضوئية,فیبر نوری,?,?,অপটিক্যাল ফাইবার,ऑप्टिकल फ़ाइबर,?,ਆਪਟੀਕਲ ਫਾਈਬਰ,ஒளியிழை,ఆప్టికల్ ఫైబర్
+option,опция,opción,option,opção,opzione,Option,опція,опцыя,seçenek,opsi,opsyon,选项,オプション,옵션,tùy chọn,ตัวเลือก,خيار,?,آپشن,chaguo,বিকল্প,विकल्प,पर्याय,ਵਿਕਲਪ,தேர்வு,ఆప్షన్
+patch,патч,parche,correctif,remendo,pezza,Patch,патч,патч,yama,patch,patch,补丁,パッチ,패치,bản vá,แพตช์,تحديث ترقيعي,پچ,پیچ,?,প্যাচ,पैच,?,ਪੈਚ,பேட்ச்,ప్యాచ్
+phonograph,фонограф,tocadiscos,électrophone,fonógrafo,fonografo,Plattenspieler,фонограф,фанограф,fonograf,fonograf,?,留声机,蓄音機,축음기,máy hát,โฟโนกราฟ,فونوغراف,گرامافون,?,?,ফোনোগ্রাফ,फोनोग्राफ़,?,ਫੋਨੋਗ੍ਰਾਫ,?,?
+photocopier,?,copiadora,photocopieur,copiadora,fotocopiatrice,Fotokopierer,ксерокс,ксерокс,fotokopi makinesi,mesin fotokopi,?,复印机,複写機,복사기,máy photocopy,เครื่องถ่ายเอกสาร,آلة تصوير مستندات,فتوکپی,فوٹو کاپی,?,ফটোকপি মেশিন,फ़ोटोकॉपी मशीन,झेरॉक्स,ਫੋਟੋਕਾਪੀਅਰ,ஜெராக்ஸ்,జిరాక్స్ మెషిన్
+photocopy,фотокопия,fotocopia,photocopie,fotocópia,fotocopia,Fotokopie,фотокопія,фотакопія,fotokopi,fotokopi,photocopy,复印件,コピー,복사,bản sao,ถ่ายเอกสาร,نسخة مصورة,فتوکپی,فوٹو کاپی,nakala,ফটোকপি,फ़ोटोकॉपी,झेरॉक्स,ਫੋਟੋਕਾਪੀ,ஜெராக்ஸ்,ఫోటోకాపీ
+ping,пинг,ping,ping,ping,ping,Ping,пінг,пінг,ping,ping,?,延迟,ピング,핑,ping,ปิง,بينغ,پینگ,پنگ,?,পিং,पिंग,?,ਪਿੰਗ,?,?
+piston,поршень,pistón,piston,pistão,pistone,Kolben,поршень,паршань,piston,piston,piston,活塞,ピストン,피스톤,pít-tông,ลูกสูบ,مكبس,پیستون,پسٹن,pistoni,পিস্টন,पिस्टन,?,ਪਿਸਟਨ,பிஸ்டன்,పిస్టన్
+pixel,пиксел,píxel,pixel,pixel,pixel,Pixel,піксель,піксель,piksel,piksel,pixel,像素,ピクセル,픽셀,điểm ảnh,พิกเซล,بكسل,پیکسل,پکسل,pikseli,পিক্সেল,पिक्सेल,पिक्सेल,ਪਿਕਸਲ,பிக்சல்,పిక్సెల్
+plugin,плагин,complemento,extension,plugin,plugin,Plugin,плагін,плагін,eklenti,plugin,plugin,插件,プラグイン,플러그인,plugin,ปลั๊กอิน,إضافة,افزونه,پلگ ان,?,প্লাগইন,प्लगइन,प्लगइन,ਪਲੱਗਇਨ,பிளகின்,ప్లగిన్
+processing,обработка,procesamiento,traitement,processamento,elaborazione,Verarbeitung,обробка,апрацоўка,işleme,pemrosesan,?,处理,処理,처리,xử lý,การประมวลผล,معالجة,پردازش,?,?,প্রক্রিয়াকরণ,प्रोसेसिंग,प्रक्रिया,ਪ੍ਰੋਸੈਸਿੰਗ,செயலாக்கம்,ప్రాసెసింగ్
+programming language,язык программирования,lenguaje de programación,langage de programmation,linguagem de programação,linguaggio di programmazione,Programmiersprache,мова програмування,мова праграмавання,programlama dili,bahasa pemrograman,?,编程语言,プログラミング言語,프로그래밍언어,ngôn ngữ lập trình,ภาษาโปรแกรม,لغة برمجة,زبان برنامه‌نویسی,پروگرامنگ لینگویج,lugha ya programu,প্রোগ্রামিং ভাষা,प्रोग्रामिंग भाषा,प्रोग्रामिंग भाषा,ਪ੍ਰੋਗਰਾਮਿੰਗ ਭਾਸ਼ਾ,நிரலாக்க மொழி,ప్రోగ్రామింగ్ భాష
+query,запрос,consulta,requête,consulta,query,Abfrage,запит,запрос,sorgu,kueri,?,问题,クエリ,쿼리,truy vấn,คำค้นหา,استعلام,پرس‌وجو,سوال,swali,কোয়েরি,क्वेरी,?,ਪੁੱਛਗਿੱਛ,வினவல்,?
+radar,радиолокатор,radar,radar,radar,radar,Radar,радіолокатор,радыёлакатар,radar,radar,radar,雷达,レーダー,레이더,ra đa,เรดาร์,رادار,رادار,رڈار,rada,রাডার,रडार,रडार,ਰਾਡਾਰ,ராடார்,రాడార్
+radio link,радиосвязь,radioenlace,liaison radio,radiocomunicação,radiocomunicazione,Funkverbindung,радіозв'язок,радыёсувязь,telsiz,?,?,无线通信,無線通信,무선통신,liên lạc vô tuyến,วิทยุสื่อสาร,اتصال لاسلكي,?,?,?,রেডিও যোগাযোগ,रेडियो संचार,?,ਰੇਡੀਓ ਲਿੰਕ,வானொலித் தொடர்பு,?
+recognition,распознавание,reconocimiento,reconnaissance,reconhecimento,riconoscimento,Erkennung,розпізнавання,распазнаванне,tanıma,pengenalan,?,识别,認識,인식,nhận dạng,การรู้จำ,تعرف,تشخیص,شناخت,?,শনাক্তকরণ,पहचान,?,ਪਛਾਣ,?,గుర్తింపు
+recording,запись,grabación,enregistrement,gravação,registrazione,Aufnahme,запис,запіс,kayıt,rekaman,?,录音,録音,녹음,bản ghi âm,การบันทึก,تسجيل,ضبط,ریکارڈنگ,rekodi,রেকর্ডিং,रिकॉर्डिंग,रेकॉर्डिंग,ਰਿਕਾਰਡਿੰਗ,பதிவு,రికార్డింగ్
+release,релиз,lanzamiento,sortie,lançamento,rilascio,Release,реліз,рэліз,yayın,rilis,?,发布,リリース,출시,bản phát hành,การเปิดตัว,إصدار,?,ریلیز,?,রিলিজ,रिलीज़,?,ਰਿਲੀਜ਼,?,రిలీజ్
+resistor,резистор,resistor,résistance,resistor,resistore,Widerstand,резистор,рэзістар,direnç,resistor,resistor,电阻器,抵抗器,저항기,điện trở,ตัวต้านทาน,مقاوم,مقاومت,ریزسٹر,?,রোধক,प्रतिरोधक,?,ਰੋਧਕ,மின்தடையம்,రెసిస్టర్
+reverse,задний ход,marcha atrás,marche arrière,marcha à ré,retromarcia,Rückwärtsgang,задня передача,задні ход,geri vites,gigi mundur,?,倒档,バック,후진,số de,เกียร์ถอย,رجوع,دنده عقب,ریورس,?,?,रिवर्स गियर,?,ਰਿਵਰਸ,?,రివర్స్ గేర్
+rim,обод,llanta,jante,aro,cerchio,Felge,обід,вобад,jant,pelek,?,轮辋,リム,테두리,vành,ขอบล้อ,إطار العجلة,?,?,?,?,किनारा,?,?,விளிம்பு,?
+robotics,робототехника,robótica,robotique,robótica,robotica,Robotik,робототехніка,робататэхніка,robotik,robotika,robotics,机器人学,ロボット工学,로봇공학,robot học,วิทยาการหุ่นยนต์,الروبوتات,رباتیک,روبوٹکس,roboti,রোবোটিক্স,रोबोटिक्स,रोबोटिक्स,ਰੋਬੋਟਿਕਸ,ரோபாட்டிக்ஸ்,రోబోటిక్స్
+rocket engine,ракетный двигатель,motor cohete,moteur-fusée,motor de foguete,motore a razzo,Raketentriebwerk,ракетний двигун,ракетны рухавік,roket motoru,mesin roket,?,火箭发动机,ロケットエンジン,로켓엔진,động cơ tên lửa,เครื่องยนต์จรวด,محرك صاروخي,موتور موشک,راکٹ انجن,?,রকেট ইঞ্জিন,रॉकेट इंजन,रॉकेट इंजिन,ਰਾਕੇਟ ਇੰਜਣ,ராக்கெட் இயந்திரம்,రాకెట్ ఇంజిన్
+rod,стержень,varilla,tige,haste,asta,Stab,стрижень,стрыжань,çubuk,batang,?,杆,棒,막대,thanh,ก้าน,قضيب,?,چھڑ,?,দণ্ড,छड़,सळई,ਡੰਡਾ,கம்பி,కడ్డీ
+scrap metal,металлолом,chatarra,ferraille,sucata,rottami metallici,Altmetall,металобрухт,металалом,hurda metal,besi tua,?,废金属,スクラップ,고철,sắt vụn,เศษโลหะ,خردة معدنية,ضایعات فلزی,کباڑ,chuma chakavu,লোহালক্কড়,कबाड़,भंगार,ਕਬਾੜ ਧਾਤ,பழைய இரும்பு,తుక్కు
+script,скрипт,script,script,script,script,Skript,скрипт,скрыпт,betik,skrip,?,脚本,脚本,스크립트,script,สคริปต์,كتابة,اسکریپت,اسکرپٹ,?,স্ক্রিপ্ট,लिपि,?,ਸਕ੍ਰਿਪਟ,ஸ்கிரிப்ட்,స్క్రిప్ట్
+scrolling,прокрутка,desplazamiento,défilement,rolagem,scorrimento,Bildlauf,прокручування,пракрутка,kaydırma,gulir,?,滚动,スクロール,스크롤,cuộn,การเลื่อนหน้าจอ,تمرير,?,اسکرولنگ,?,স্ক্রলিং,स्क्रॉलिंग,?,ਸਕ੍ਰੌਲ,?,స్క్రోలింగ్
+seismograph,сейсмограф,sismógrafo,sismographe,sismógrafo,sismografo,Seismograf,сейсмограф,сейсмограф,sismograf,seismograf,seismograph,地震仪,地震計,지진계,máy đo địa chấn,เครื่องวัดแผ่นดินไหว,مقياس زلازل,لرزه‌نگار,زلزلہ پیما,sismografu,সিসমোগ্রাফ,सीस्मोग्राफ़,भूकंपमापक,ਭੂਚਾਲ ਮਾਪਕ,நிலநடுக்கமானி,భూకంపలేఖిని
+server,сервер,servidor,serveur,servidor,server,Server,сервер,сервер,sunucu,server,server,服务器,サーバー,서버,máy chủ,เซิร์ฟเวอร์,خادم,سرور,سرور,seva,সার্ভার,सर्वर,सर्व्हर,ਸਰਵਰ,சர்வர்,సర్వర్
+short circuit,замыкание,cortocircuito,court-circuit,curto-circuito,cortocircuito,Kurzschluss,замикання,замыканне,kısa devre,korsleting,short circuit,短路,ショート,합선,chập điện,ไฟฟ้าลัดวงจร,ماس كهربائي,اتصالی,شارٹ سرکٹ,shoti,শর্ট সার্কিট,शॉर्ट सर्किट,शॉर्ट सर्किट,ਸ਼ਾਰਟ ਸਰਕਟ,ஷார்ட் சர்க்யூட்,షార్ట్ సర్క్యూట్
+skin,скин,piel,peau,pele,pelle,Skin,скін,скін,deri,kulit,skin,皮肤,スキン,스킨,skin,สกิน,بشرة,?,اسکن,?,ত্বক,त्वचा,?,ਚਮੜੀ,தோல்,స్కిన్
+slider,ползунок,deslizador,curseur,controle deslizante,cursore,Schieberegler,повзунок,паўзунок,kaydırıcı,penggeser,?,滑块,スライダー,슬라이더,thanh trượt,แถบเลื่อน,شريط تمرير,?,سلائیڈر,?,স্লাইডার,स्लाइडर,?,ਸਲਾਈਡਰ,?,స్లైడర్
+source code,исходный код,código fuente,code source,código-fonte,codice sorgente,Quelltext,вихідний код,зыходны код,kaynak kod,kode sumber,source code,源代码,ソースコード,소스코드,mã nguồn,ซอร์สโค้ด,شيفرة مصدرية,کد منبع,سورس کوڈ,?,সোর্স কোড,सोर्स कोड,सोर्स कोड,ਸੋਰਸ ਕੋਡ,மூலக் குறியீடு,సోర్స్ కోడ్
+spreadsheet,электронная таблица,hoja de cálculo,tableur,planilha,foglio di calcolo,Tabellenkalkulation,електронна таблиця,электронная табліца,elektronik tablo,spreadsheet,spreadsheet,电子表格,表計算,스프레드시트,bảng tính,สเปรดชีต,جدول بيانات,صفحه گسترده,اسپریڈ شیٹ,lahajedwali,স্প্রেডশিট,स्प्रेडशीट,स्प्रेडशीट,ਸਪ੍ਰੈੱਡਸ਼ੀਟ,விரிதாள்,స్ప్రెడ్‌షీట్
+steam boiler,паровой котёл,caldera de vapor,chaudière,caldeira,caldaia a vapore,Dampfkessel,паровий котел,паравы кацёл,buhar kazanı,ketel uap,?,锅炉,ボイラー,보일러,nồi hơi,หม้อไอน้ำ,غلاية بخارية,دیگ بخار,بوائلر,?,বয়লার,भाप बॉयलर,बॉयलर,ਭਾਫ਼ ਬਾਇਲਰ,நீராவி கொதிகலன்,బాయిలర్
+stereo,стерео,estéreo,stéréo,estéreo,stereo,Stereo,стерео,стэрэа,stereo,stereo,stereo,立体声,ステレオ,스테레오,stereo,สเตอริโอ,ستيريو,استریو,اسٹیریو,?,স্টেরিও,स्टीरियो,स्टिरिओ,ਸਟੀਰੀਓ,ஸ்டீரியோ,స్టీరియో
+subscriber,абонент,abonado,abonné,assinante,abbonato,Teilnehmer,абонент,абанентка,abone,pelanggan,subscriber,用户,加入者,구독자,thuê bao,ผู้ใช้บริการ,مشترك,مشترک,صارف,mteja,গ্রাহক,ग्राहक,?,ਗਾਹਕ,சந்தாதாரர்,చందాదారుడు
+supercomputer,суперкомпьютер,supercomputadora,superordinateur,supercomputador,supercomputer,Supercomputer,суперкомп'ютер,суперкампутар,süper bilgisayar,superkomputer,supercomputer,超级计算机,スーパーコンピュータ,슈퍼컴퓨터,siêu máy tính,ซูเปอร์คอมพิวเตอร์,حاسوب خارق,ابررایانه,سپر کمپیوٹر,?,সুপারকম্পিউটার,सुपरकंप्यूटर,महासंगणक,ਸੁਪਰ ਕੰਪਿਊਟਰ,மீக்கணினி,సూపర్ కంప్యూటర్
+swipe,свайп,deslizamiento,glissement,deslize,swipe,Wischgeste,свайп,свайп,kaydırma,geser,?,滑动,スワイプ,스와이프,vuốt,การปัด,تمرير,?,سوائپ,?,সোয়াইপ,स्वाइप,?,ਸਵਾਈਪ,?,స్వైప్
+tag,тег,etiqueta,balise,tag,tag,Tag,тег,тэг,etiket,tag,tag,标签,鬼ごっこ,태그,thẻ,แท็ก,وسم,برچسب,ٹیگ,?,ট্যাগ,टैग,टॅग,ਟੈਗ,குறிச்சொல்,ట్యాగ్
+tech support,техподдержка,soporte técnico,support technique,suporte técnico,assistenza tecnica,Support,техпідтримка,тэхпадтрымка,teknik destek,dukungan teknis,?,技术支持,テクニカルサポート,기술지원,hỗ trợ kỹ thuật,ฝ่ายสนับสนุนเทคนิค,دعم فني,پشتیبانی,?,?,টেক সাপোর্ট,तकनीकी सहायता,?,ਤਕਨੀਕੀ ਸਹਾਇਤਾ,?,టెక్ సపోర్ట్
 technology,технология,tecnología,technologie,tecnologia,tecnologia,Technologie,технологія,тэхналогія,teknoloji,teknologi,teknolohiya,技术,技術,기술,công nghệ,เทคโนโลยี,تكنولوجيا,فناوری,ٹیکنالوجی,teknolojia,প্রযুক্তি,प्रौद्योगिकी,तंत्रज्ञान,ਤਕਨਾਲੋਜੀ,தொழில்நுட்பம்,సాంకేతికత
-telegraph,телеграф,telégrafo,télégraphe,telégrafo,telegrafo,Telegraf,телеграф,тэлеграф,telgraf,telegraf,telegrapo,电报机,?,전신,điện báo,โทรเลข,تلغراف,تلگراف,?,?,?,तार,तार,ਤਾਰ,?,?
-testing,тестирование,pruebas,tests,testes,test,Testen,тестування,тэсціраванне,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+telegraph,телеграф,telégrafo,télégraphe,telégrafo,telegrafo,Telegraf,телеграф,тэлеграф,telgraf,telegraf,telegrapo,电报机,電信機,전신,điện báo,โทรเลข,تلغراف,تلگراف,تار,telegrafu,টেলিগ্রাফ,तार,तार,ਤਾਰ,தந்தி,టెలిగ్రాఫ్
+telephone exchange,телефонная станция,central telefónica,central téléphonique,central telefônica,centrale telefonica,Telefonzentrale,телефонна станція,тэлефонная станцыя,telefon santrali,sentral telepon,?,电话交换机,電話交換局,전화교환국,tổng đài điện thoại,ชุมสายโทรศัพท์,مقسم هاتفي,?,ٹیلی فون ایکسچینج,?,টেলিফোন এক্সচেঞ্জ,टेलीफ़ोन एक्सचेंज,टेलिफोन एक्सचेंज,ਟੈਲੀਫ਼ੋਨ ਐਕਸਚੇਂਜ,தொலைபேசி நிலையம்,టెలిఫోన్ ఎక్స్ఛేంజ్
+testing,тестирование,pruebas,tests,testes,test,Testen,тестування,тэсціраванне,test,pengujian,?,测试,テスト,테스트,kiểm thử,การทดสอบ,اختبار,آزمایش,ٹیسٹنگ,majaribio,পরীক্ষা,परीक्षण,चाचणी,ਟੈਸਟਿੰਗ,சோதனை,పరీక్ష
 thermal camera,тепловизор,cámara térmica,caméra thermique,câmera térmica,termocamera,Wärmebildkamera,тепловізор,цеплавізар,termal kamera,kamera termal,thermal camera,热像仪,サーモグラフィー,열화상 카메라,camera nhiệt,กล้องถ่ายภาพความร้อน,كاميرا حرارية,دوربین حرارتی,?,kamera ya joto,থার্মাল ক্যামেরা,थर्मल कैमरा,थर्मल कॅमेरा,ਥਰਮਲ ਕੈਮਰਾ,தெர்மல் கேமரா,థర్మల్ కెమెరా
-touchscreen,тачскрин,pantalla táctil,écran tactile,touchscreen,touchscreen,Touchscreen,?,?,?,?,?,触摸屏,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+toggle switch,тумблер,interruptor,interrupteur,interruptor,interruttore,Kippschalter,тумблер,тумблер,şalter,sakelar,?,拨动开关,トグルスイッチ,?,công tắc gạt,สวิตช์,مفتاح تبديل,?,?,?,সুইচ,टॉगल स्विच,?,ਟੌਗਲ ਸਵਿੱਚ,சுவிட்ச்,స్విచ్
+touchscreen,тачскрин,pantalla táctil,écran tactile,touchscreen,touchscreen,Touchscreen,тачскрін,сэнсарны экран,dokunmatik ekran,layar sentuh,touchscreen,触摸屏,タッチパネル,터치스크린,màn hình cảm ứng,หน้าจอสัมผัส,شاشة لمس,صفحه لمسی,ٹچ اسکرین,?,টাচস্ক্রিন,टचस्क्रीन,टचस्क्रीन,ਟੱਚ ਸਕ੍ਰੀਨ,தொடுதிரை,టచ్ స్క్రీన్
 transformer,трансформатор,transformador,transformateur,transformador,trasformatore,Transformator,трансформатор,трансфарматар,trafo,trafo,transformer,变压器,変圧器,변압기,máy biến áp,หม้อแปลงไฟฟ้า,محول,ترانسفورماتور,ٹرانسفارمر,transfoma,ট্রান্সফর্মার,ट्रांसफ़ॉर्मर,ट्रान्सफॉर्मर,ਟਰਾਂਸਫਾਰਮਰ,மின்மாற்றி,ట్రాన్స్ఫార్మర్
-transistor,транзистор,transistor,transistor,transístor,transistor,Transistor,транзистор,транзістар,transistör,?,?,晶体管,?,트랜지스터,?,?,ترانزستور,ترانزیستور,?,?,?,?,?,?,?,?
-trojan horse,троян,troyano,cheval de Troie,trojan,trojan,Trojaner,троян,?,?,?,?,特洛伊木马,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-turbine,турбина,turbina,turbine,turbina,turbina,Turbine,турбіна,турбіна,türbin,turbin,turbina,涡轮机,タービン,터빈,?,กังหัน,توربين,توربین,?,?,?,?,टर्बाइन,?,?,?
-turntable,?,?,?,?,?,?,?,?,?,?,?,转盘,ターンテーブル,?,?,?,?,?,?,?,?,?,?,?,?,?
-update,обновление,actualización,mise à jour,atualização,aggiornamento,Update,оновлення,абнаўленне,?,?,?,?,?,?,?,?,?,آپدیت,?,sasisho,?,?,?,?,?,?
-upgrade,апгрейд,actualización,mise à niveau,atualização,aggiornamento,Upgrade,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-upload,?,?,?,upload,?,Upload,?,?,?,?,?,?,アップロード,?,?,?,?,بارگذاری,?,?,?,?,?,?,பதிவேற்றம்,?
-valve,клапан,válvula,valve,válvula,valvola,Herzklappe,клапан,клапан,kapakçık,katup,balbula,瓣膜,弁,판막,van tim,ลิ้นหัวใจ,صمام,دریچه,والو,vali,?,वाल्व,झडप,ਵਾਲਵ,வால்வு,కవాటం
-waterwheel,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-widget,виджет,widget,widget,widget,widget,Widget,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-wiki,вики,wiki,wiki,wiki,wiki,Wiki,?,?,viki,?,?,维基,?,위키,?,?,?,?,?,?,?,?,?,?,?,?
-windshield wiper,дворник,limpiaparabrisas,balayeur,gari,tergicristallo,Scheibenwischer,двірник,дворнік,?,?,tagawalis,雨刷,清掃員,와이퍼,?,คนกวาดถนน,?,?,?,?,?,?,?,?,?,?
+transistor,транзистор,transistor,transistor,transístor,transistor,Transistor,транзистор,транзістар,transistör,transistor,transistor,晶体管,トランジスタ,트랜지스터,transistor,ทรานซิสเตอร์,ترانزستور,ترانزیستور,ٹرانزسٹر,transista,ট্রানজিস্টর,ट्रांज़िस्टर,ट्रान्झिस्टर,ਟਰਾਂਜ਼ਿਸਟਰ,திரிதடையம்,ట్రాన్సిస్టర్
+tripod,тренога,trípode,trépied,tripé,treppiede,Dreibein,триніжок,трыножка,üç ayak,tripod,tripod,三脚架,三脚,삼각대,giá ba chân,ขาตั้งกล้อง,حامل ثلاثي,سه‌پایه,تپائی,?,ট্রাইপড,तिपाई,तिपाई,ਤਿਪਾਈ,முக்காலி,ట్రైపాడ్
+trojan horse,троян,troyano,cheval de Troie,trojan,trojan,Trojaner,троян,траян,truva atı,trojan,?,特洛伊木马,トロイの木馬,트로이목마,trojan,ม้าโทรจัน,حصان طروادة,تروجان,ٹروجن,?,ট্রোজান,ट्रोजन,?,ਟ੍ਰੋਜਨ,ட்ரோஜன்,ట్రోజన్
+turbine,турбина,turbina,turbine,turbina,turbina,Turbine,турбіна,турбіна,türbin,turbin,turbina,涡轮机,タービン,터빈,tuabin,กังหัน,توربين,توربین,ٹربائن,turbini,টারবাইন,टरबाइन,टर्बाइन,ਟਰਬਾਈਨ,டர்பைன்,టర్బైన్
+turntable,?,tocadiscos,platine,toca-discos,giradischi,Plattenspieler,програвач,прайгравальнік,pikap,pemutar piringan hitam,?,转盘,ターンテーブル,턴테이블,bàn xoay,เครื่องเล่นแผ่นเสียง,قرص دوار,?,?,?,রেকর্ড প্লেয়ার,टर्नटेबल,?,?,?,?
+tv camera,телекамера,cámara de televisión,caméra,câmera de TV,telecamera,Fernsehkamera,телекамера,тэлекамера,televizyon kamerası,kamera televisi,?,摄像机,テレビカメラ,텔레비전카메라,máy quay phim,กล้องโทรทัศน์,كاميرا تلفزيونية,دوربین تلویزیونی,?,kamera ya televisheni,টিভি ক্যামেরা,टीवी कैमरा,टीव्ही कॅमेरा,ਟੀਵੀ ਕੈਮਰਾ,தொலைக்காட்சி கேமரா,టీవీ కెమెరా
+update,обновление,actualización,mise à jour,atualização,aggiornamento,Update,оновлення,абнаўленне,güncelleme,pembaruan,update,更新,アップデート,업데이트,cập nhật,การอัปเดต,تحديث,آپدیت,اپ ڈیٹ,sasisho,আপডেট,अपडेट,अपडेट,ਅੱਪਡੇਟ,புதுப்பிப்பு,అప్ డేట్
+upgrade,апгрейд,actualización,mise à niveau,atualização,aggiornamento,Upgrade,апгрейд,апгрэйд,yükseltme,upgrade,upgrade,升级,アップグレード,업그레이드,nâng cấp,การอัปเกรด,ترقية,ارتقا,اپ گریڈ,?,আপগ্রেড,अपग्रेड,अपग्रेड,ਅੱਪਗ੍ਰੇਡ,?,అప్ గ్రేడ్
+upload,загрузка,subida,téléversement,upload,upload,Upload,завантаження,загрузка,yükleme,unggah,?,上传,アップロード,업로드,tải lên,การอัปโหลด,رفع,بارگذاری,اپ لوڈ,upakiaji,আপলোড,अपलोड,अपलोड,ਅੱਪਲੋਡ,பதிவேற்றம்,అప్ లోడ్
+valve,клапан,válvula,valve,válvula,valvola,Herzklappe,клапан,клапан,kapakçık,katup,balbula,瓣膜,弁,판막,van tim,ลิ้นหัวใจ,صمام,دریچه,والو,vali,ভালভ,वाल्व,झडप,ਵਾਲਵ,வால்வு,కవాటం
+virtual reality,виртуальная реальность,realidad virtual,réalité virtuelle,realidade virtual,realtà virtuale,virtuelle Realität,віртуальна реальність,віртуальная рэальнасць,sanal gerçeklik,realitas virtual,virtual reality,虚拟现实,仮想現実,가상현실,thực tế ảo,โลกเสมือนจริง,واقع افتراضي,واقعیت مجازی,ورچوئل ریئلٹی,uhalisia pepe,ভার্চুয়াল রিয়েলিটি,वर्चुअल रियलिटी,आभासी वास्तव,ਵਰਚੁਅਲ ਰਿਐਲਿਟੀ,மெய்நிகர் உண்மை,వర్చువల్ రియాలిటీ
+voicemail,голосовая почта,buzón de voz,messagerie vocale,correio de voz,segreteria telefonica,Mailbox,голосова пошта,галасавая пошта,sesli mesaj,kotak suara,voicemail,语音信箱,ボイスメール,음성사서함,hộp thư thoại,วอยซ์เมล,بريد صوتي,پست صوتی,وائس میل,?,ভয়েসমেইল,वॉइसमेल,व्हॉइसमेल,ਵੌਇਸਮੇਲ,குரல் அஞ்சல்,వాయిస్ మెయిల్
+waterwheel,водяное колесо,noria,roue à aubes,?,ruota idraulica,Wasserrad,водяне колесо,вадзяное кола,su çarkı,kincir air,?,水车,水車,물레방아,guồng nước,กังหันน้ำ,ساقية,چرخ آب,?,?,জলচক্র,पनचक्की,?,ਪਣ ਚੱਕੀ,?,?
+widget,виджет,widget,widget,widget,widget,Widget,віджет,віджэт,widget,widget,widget,小部件,ウィジェット,위젯,widget,วิดเจ็ต,أداة,ویجت,ویجیٹ,?,উইজেট,विजेट,विजेट,ਵਿਜੇਟ,?,?
+wiki,вики,wiki,wiki,wiki,wiki,Wiki,вікі,вікі,viki,wiki,wiki,维基,ウィキ,위키,wiki,วิกิ,ويكي,ویکی,وکی,?,উইকি,विकी,?,ਵਿਕੀ,விக்கி,వికీ
+wind turbine,ветрогенератор,aerogenerador,éolienne,turbina eólica,turbina eolica,Windkraftanlage,вітрогенератор,ветрагенератар,rüzgar türbini,turbin angin,wind turbine,风力发电机,風力発電機,풍력발전기,tuabin gió,กังหันลม,توربين رياح,توربین بادی,ونڈ ٹربائن,?,উইন্ড টারবাইন,पवन चक्की,पवनचक्की,ਪੌਣ ਚੱਕੀ,காற்றாலை,విండ్ టర్బైన్
+windshield wiper,дворник,limpiaparabrisas,balayeur,gari,tergicristallo,Scheibenwischer,двірник,дворнік,silecek,wiper,tagawalis,雨刷,清掃員,와이퍼,cần gạt nước,คนกวาดถนน,ماسحة زجاج,برف‌پاک‌کن,وائپر,?,ওয়াইপার,वाइपर,वायपर,ਵਾਈਪਰ,?,వైపర్

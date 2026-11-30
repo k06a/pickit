@@ -1,34 +1,53 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-amp,?,ampli,ampli,ampere,ampere,?,?,?,?,?,?,安培,?,?,?,?,أمبير,?,ایمپیئر,?,অ্যাম্পিয়ার,एम्पीयर,अॅम्पिअर,ਐਮਪੀਅਰ,?,?
-analysis,разбор,análisis,analyse,análise,analisi,Analysis,розгляд,разбор,?,?,?,分析,解析学,?,?,?,?,?,?,?,?,?,?,?,?,?
-averaging,усреднение,promediado,moyennage,média,media,Mittelung,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-bushel,бушель,fanega,boisseau,alqueire,moggio,Scheffel,?,бушаль,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cameo,камея,camafeo,camaïeu,camafeu,cammeo,Kamee,?,камея,?,?,?,浮雕宝石,カメオ,카메오,đá khắc nổi,คามีโอ,?,?,?,?,?,?,?,?,?,?
-compasses,циркуль,compás,compas,compasso,compasso,Zirkel,циркуль,цыркуль,pergel,jangka,?,圆规,コンパス,컴퍼스,compa,วงเวียน,?,?,?,?,?,?,?,?,?,?
-convexity,выпуклость,convexidad,convexité,convexidade,convessità,Konvexität,?,выпукласць,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cosine,косинус,coseno,cosinus,cosseno,coseno,Kosinus,?,косінус,kosinüs,?,?,余弦,余弦,?,?,โคไซน์,?,?,?,?,?,?,?,?,?,?
-ellipsoid,эллипсоид,elipsoide,ellipsoïde,elipsoide,ellissoide,Ellipsoid,?,эліпсоід,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-exponent,экспонента,exponencial,exponentielle,exponencial,esponenziale,Exponentialfunktion,експонента,экспанента,üstel fonksiyon,fungsi eksponensial,eksponente,指数,?,?,?,?,أس,?,قوت نما,kipeo,সূচক,घातांक,घातांक,?,?,ఘాతాంకం
+amp,?,ampli,ampli,ampere,ampere,Ampere,ампер,ампер,amper,ampere,ampere,安培,アンペア,암페어,ampe,แอมป์,أمبير,آمپر,ایمپیئر,ampea,অ্যাম্পিয়ার,एम्पीयर,अॅम्पिअर,ਐਮਪੀਅਰ,ஆம்பியர்,?
+analysis,разбор,análisis,analyse,análise,analisi,Analysis,розгляд,разбор,analiz,analisis,pagsusuri,分析,解析学,분석,phân tích,การวิเคราะห์,تحليل,تحلیل,تجزیہ,uchambuzi,বিশ্লেষণ,विश्लेषण,विश्लेषण,ਵਿਸ਼ਲੇਸ਼ਣ,பகுப்பாய்வு,విశ్లేషణ
+averaging,усреднение,promediado,moyennage,média,media,Mittelung,усереднення,усярэдненне,ortalama alma,perataan,?,求平均,平均化,평균화,lấy trung bình,การหาค่าเฉลี่ย,حساب المتوسط,میانگین‌گیری,?,?,?,औसत निकालना,?,?,?,?
+bushel,бушель,fanega,boisseau,alqueire,moggio,Scheffel,бушель,бушаль,buşel,bushel,?,蒲式耳,ブッシェル,부셸,bushel,บุชเชล,بوشل,بوشل,?,?,?,बुशेल,?,ਬੁਸ਼ਲ,புஷல்,?
+cameo,камея,camafeo,camaïeu,camafeu,cammeo,Kamee,камея,камея,kameo,kamea,?,浮雕宝石,カメオ,카메오,đá khắc nổi,คามีโอ,كاميو,?,?,?,?,कैमियो,?,?,?,?
+compasses,циркуль,compás,compas,compasso,compasso,Zirkel,циркуль,цыркуль,pergel,jangka,kompas,圆规,コンパス,컴퍼스,compa,วงเวียน,برجل,پرگار,پرکار,bikari,কম্পাস,परकार,कंपास,ਪਰਕਾਰ,கவராயம்,కంపాస్
+complex number,комплексное число,número complejo,nombre complexe,número complexo,numero complesso,komplexe Zahl,комплексне число,камплексны лік,karmaşık sayı,bilangan kompleks,?,复数,複素数,복소수,số phức,จำนวนเชิงซ้อน,عدد مركب,عدد مختلط,مخلوط عدد,namba changamano,জটিল সংখ্যা,सम्मिश्र संख्या,संमिश्र संख्या,?,சிக்கலெண்,సంకీర్ణ సంఖ్య
+convexity,выпуклость,convexidad,convexité,convexidade,convessità,Konvexität,опуклість,выпукласць,dışbükeylik,konveksitas,?,凸性,凸性,볼록성,độ lồi,ความโค้งนูน,تحدب,تحدب,?,?,?,उत्तलता,?,?,?,?
+cosine,косинус,coseno,cosinus,cosseno,coseno,Kosinus,косинус,косінус,kosinüs,kosinus,kosine,余弦,余弦,코사인,cosin,โคไซน์,جيب التمام,کسینوس,?,?,কোসাইন,कोज्या,?,ਕੋਸਾਈਨ,கோசைன்,కొసైన్
+cubic meter,кубометр,metro cúbico,mètre cube,metro cúbico,metro cubo,Kubikmeter,кубометр,кубаметр,metreküp,meter kubik,metro kubiko,立方米,立方メートル,세제곱미터,mét khối,ลูกบาศก์เมตร,متر مكعب,متر مکعب,مکعب میٹر,mita ya ujazo,ঘনমিটার,घन मीटर,घनमीटर,ਘਣ ਮੀਟਰ,கன மீட்டர்,ఘన మీటరు
+ellipsoid,эллипсоид,elipsoide,ellipsoïde,elipsoide,ellissoide,Ellipsoid,еліпсоїд,эліпсоід,elipsoit,elipsoid,?,椭球,楕円体,타원체,elipxoit,ทรงรี,شكل إهليلجي,بیضی‌گون,?,?,?,?,?,?,?,?
+epsilon,эпсилон,épsilon,epsilon,épsilon,epsilon,Epsilon,епсилон,эпсілон,epsilon,epsilon,epsilon,艾普西龙,イプシロン,엡실론,epsilon,เอปไซลอน,إبسيلون,اپسیلون,ایپسیلون,?,এপসিলন,एप्सिलॉन,एप्सिलॉन,ਐਪਸਿਲਨ,எப்சிலான்,ఎప్సిలాన్
+exponent,экспонента,exponencial,exponentielle,exponencial,esponenziale,Exponentialfunktion,експонента,экспанента,üstel fonksiyon,fungsi eksponensial,eksponente,指数,指数,지수,hàm mũ,เลขชี้กำลัง,أس,?,قوت نما,kipeo,সূচক,घातांक,घातांक,ਘਾਤ,?,ఘాతాంకం
+geometric progression,геометрическая прогрессия,progresión geométrica,suite géométrique,progressão geométrica,progressione geometrica,geometrische Folge,геометрична прогресія,геаметрычная прагрэсія,geometrik dizi,deret geometri,?,等比数列,等比数列,등비수열,cấp số nhân,ลำดับเรขาคณิต,متتالية هندسية,دنباله هندسی,ہندسی تسلسل,?,গুণোত্তর ধারা,गुणोत्तर श्रेणी,भौमितिक श्रेढी,ਗੁਣੋਤਰ ਲੜੀ,பெருக்குத் தொடர்,గుణ శ్రేణి
 geometry,геометрия,geometría,géométrie,geometria,geometria,Geometrie,геометрія,геаметрыя,geometri,geometri,heometriya,几何,幾何学,기하학,hình học,เรขาคณิต,هندسة,هندسه,جیومیٹری,jiometri,জ্যামিতি,ज्यामिति,भूमिती,ਰੇਖਾਗਣਿਤ,வடிவியல்,జ్యామితి
-helix,?,hélice,hélice,hélice,elica,?,?,?,?,?,?,螺旋,螺線,?,?,?,?,پیچه,?,?,?,?,?,?,?,?
-icosahedron,икосаэдр,icosaedro,icosaèdre,icosaedro,icosaedro,Ikosaeder,?,?,?,?,?,?,?,?,?,ทรงยี่สิบหน้า,?,?,?,?,?,?,?,?,?,?
-inequality,неравенство,desigualdad,inégalité,desigualdade,disuguaglianza,Ungleichheit,нерівність,няроўнасць,eşitsizlik,ketimpangan,?,?,不平等,불평등,?,?,?,نابرابری,?,?,?,?,?,?,?,?
-integer,?,entero,entier,inteiro,intero,Ganzzahl,?,?,adedimürettep,?,buumbilang,整数,整数,정수,số nguyên,จำนวนเต็ม,?,?,?,?,?,पूर्णांक,पूर्णांक,?,முழுமையான,పూర్ణాంకము
+half sphere,полусфера,hemisferio,demi-sphère,semiesfera,semisfera,Halbkugel,півсфера,паўсфера,yarım küre,belahan bola,hemispero,半球,半球,반구,bán cầu,ซีกทรงกลม,نصف كرة,نیمکره,نصف کرہ,nusu tufe,অর্ধগোলক,अर्धगोला,अर्धगोल,ਅਰਧ ਗੋਲਾ,அரைக்கோளம்,అర్ధగోళం
+helix,?,hélice,hélice,hélice,elica,Helix,спіраль,спіраль,sarmal,heliks,helis,螺旋,螺線,나선,đường xoắn ốc,เกลียว,حلزون,پیچه,?,?,?,कुंडलिनी,?,?,சுருள்,?
+icosahedron,икосаэдр,icosaedro,icosaèdre,icosaedro,icosaedro,Ikosaeder,ікосаедр,ікасаэдр,yirmiyüzlü,ikosahedron,?,二十面体,正二十面体,정이십면체,nhị thập diện,ทรงยี่สิบหน้า,عشريني الوجوه,بیست‌وجهی,?,?,?,?,?,?,?,?
+imaginary number,мнимое число,número imaginario,nombre imaginaire,número imaginário,numero immaginario,imaginäre Zahl,уявне число,мнімы лік,sanal sayı,bilangan imajiner,?,虚数,虚数,허수,số ảo,จำนวนจินตภาพ,عدد تخيلي,عدد موهومی,خیالی عدد,namba dhahania,কাল্পনিক সংখ্যা,काल्पनिक संख्या,काल्पनिक संख्या,ਕਾਲਪਨਿਕ ਸੰਖਿਆ,கற்பனை எண்,కాల్పనిక సంఖ్య
+independent variable,независимая переменная,variable independiente,variable indépendante,variável independente,variabile indipendente,unabhängige Variable,незалежна змінна,незалежная зменная,bağımsız değişken,variabel bebas,?,自变量,独立変数,독립변수,biến độc lập,ตัวแปรอิสระ,متغير مستقل,متغیر مستقل,آزاد متغیر,?,স্বাধীন চলক,स्वतंत्र चर,स्वतंत्र चल,?,சார்பற்ற மாறி,స్వతంత్ర చరరాశి
+inequality,неравенство,desigualdad,inégalité,desigualdade,disuguaglianza,Ungleichheit,нерівність,няроўнасць,eşitsizlik,ketimpangan,?,不等式,不平等,불평등,bất đẳng thức,อสมการ,متراجحة,نابرابری,?,?,অসমতা,असमिका,असमानता,ਅਸਮਾਨਤਾ,சமனிலி,అసమానత
+integer,?,entero,entier,inteiro,intero,Ganzzahl,ціле число,цэлы лік,adedimürettep,bilangan bulat,buumbilang,整数,整数,정수,số nguyên,จำนวนเต็ม,عدد صحيح,عدد صحیح,صحیح عدد,namba kamili,পূর্ণসংখ্যা,पूर्णांक,पूर्णांक,ਪੂਰਨ ਅੰਕ,முழுமையான,పూర్ణాంకము
 integral,интеграл,integral,intégrale,integral,integrale,Integral,інтеграл,інтэграл,integral,integral,integral,积分,積分,적분,tích phân,ปริพันธ์,تكامل,انتگرال,عدد صحیح,rejeo,অবিচ্ছেদ্য,समाकलन,अविभाज्य,ਪੂਰਕ,தொகையம்,కలనము
-kilogram,кило,kilo,kilo,quilo,chilo,Kilo,кілограм,кілаграм,kilogram,kilogram,?,?,キログラム,킬로,kilôgam,กิโลกรัม,كيلوجرام,کیلوگرم,کلوگرام,kilo,কিলো,किलो,?,?,?,?
-leg,катет,?,?,?,?,?,?,катэт,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-logarithm,логарифм,logaritmo,logarithme,logaritmo,logaritmo,Logarithmus,логарифм,лагарыфм,logaritma,?,?,对数,対数,로그,lôgarit,ลอการิทึม,لوغارثم,?,?,?,?,?,?,?,?,?
-megawatt,мегаватт,megavatio,mégawatt,megawatt,megawatt,Megawatt,мегават,мегават,megavat,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-octahedron,октаэдр,octaedro,octaèdre,octaedro,ottaedro,Oktaeder,?,актаэдр,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-pi,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-polynomial,многочлен,polinomio,polynôme,polinômio,polinomio,Polynom,?,паліном,polinom,?,?,?,多項式,?,?,?,?,?,?,?,?,?,?,?,?,?
-prism,призма,prisma,prisme,prisma,prisma,Prisma,призма,прызма,prizma,prisma,prisma,棱镜,プリズム,프리즘,lăng kính,ปริซึม,منشور,منشور,منشور,prizimu,প্রিজম,प्रिज़्म,?,ਪ੍ਰਿਜ਼ਮ,முப்பட்டகம்,పట్టకం
-quadrillion,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-quantity,?,cantidad,quantité,quantidade,?,?,?,?,?,?,?,数量,数量,?,?,จำนวน,كمية,?,?,?,?,?,?,?,?,?
-radian,радиан,radián,radian,radiano,radiante,Radiant,?,радыян,radyan,?,?,?,?,?,?,เรเดียน,?,?,?,?,?,?,?,?,?,?
-rhombus,ромб,rombo,losange,losango,rombo,Rhombus,ромб,ромб,eşkenar dörtgen,belah ketupat,rombo,菱形,菱形,마름모,hình thoi,สี่เหลี่ยมขนมเปียกปูน,معين,?,?,?,?,?,?,?,?,?
+inverse function,обратная функция,función inversa,fonction réciproque,função inversa,funzione inversa,Umkehrfunktion,обернена функція,адваротная функцыя,ters fonksiyon,fungsi invers,?,反函数,逆関数,역함수,hàm ngược,ฟังก์ชันผกผัน,دالة عكسية,تابع معکوس,معکوس تفاعل,?,বিপরীত ফাংশন,प्रतिलोम फलन,व्यस्त फलन,ਉਲਟ ਫਲਨ,நேர்மாறு சார்பு,విలోమ ప్రమేయం
+irrational number,иррациональное число,número irracional,nombre irrationnel,número irracional,numero irrazionale,irrationale Zahl,ірраціональне число,ірацыянальны лік,irrasyonel sayı,bilangan irasional,?,无理数,無理数,무리수,số vô tỉ,จำนวนอตรรกยะ,عدد غير نسبي,عدد گنگ,غیر ناطق عدد,?,অমূলদ সংখ্যা,अपरिमेय संख्या,अपरिमेय संख्या,ਅਪਰਿਮੇਯ ਸੰਖਿਆ,விகிதமுறா எண்,కరణీయ సంఖ్య
+kilogram,кило,kilo,kilo,quilo,chilo,Kilo,кілограм,кілаграм,kilogram,kilogram,kilo,公斤,キログラム,킬로,kilôgam,กิโลกรัม,كيلوجرام,کیلوگرم,کلوگرام,kilo,কিলো,किलो,किलो,ਕਿਲੋਗ੍ਰਾਮ,கிலோகிராம்,కిలో
+leg,катет,cateto,cathète,cateto,cateto,Kathete,катет,катэт,dik kenar,sisi siku-siku,?,直角边,?,직각변,cạnh góc vuông,ด้านประกอบมุมฉาก,ضلع قائم,ساق,?,?,?,लंब भुजा,?,?,?,?
+logarithm,логарифм,logaritmo,logarithme,logaritmo,logaritmo,Logarithmus,логарифм,лагарыфм,logaritma,logaritma,logaritmo,对数,対数,로그,lôgarit,ลอการิทึม,لوغارثم,لگاریتم,لوگارتھم,logarithimu,লগারিদম,लघुगणक,लघुगणक,ਲਘੂਗਣਕ,மடக்கை,సంవర్గమానం
+megawatt,мегаватт,megavatio,mégawatt,megawatt,megawatt,Megawatt,мегават,мегават,megavat,megawatt,megawatt,兆瓦,メガワット,메가와트,megawatt,เมกะวัตต์,ميغاواط,مگاوات,میگاواٹ,megawati,মেগাওয়াট,मेगावाट,मेगावॅट,ਮੈਗਾਵਾਟ,மெகாவாட்,మెగావాట్
+octahedron,октаэдр,octaedro,octaèdre,octaedro,ottaedro,Oktaeder,октаедр,актаэдр,sekizyüzlü,oktahedron,?,八面体,八面体,정팔면체,bát diện,ทรงแปดหน้า,ثماني الوجوه,هشت‌وجهی,?,?,?,अष्टफलक,?,?,?,?
+ordinate,ордината,ordenada,ordonnée,ordenada,ordinata,Ordinate,ордината,ардыната,ordinat,ordinat,?,纵坐标,縦座標,?,tung độ,?,الإحداثي الصادي,?,?,?,কোটি,कोटि,?,?,?,?
+pi,пи,pi,pi,pi,pi greco,Pi,пі,пі,pi,pi,pi,圆周率,円周率,파이,số pi,พาย,باي,پی,پائی,pai,পাই,पाई,पाय,ਪਾਈ,பை,పై
+polynomial,многочлен,polinomio,polynôme,polinômio,polinomio,Polynom,многочлен,паліном,polinom,polinomial,polinomyal,多项式,多項式,다항식,đa thức,พหุนาม,كثير حدود,چندجمله‌ای,کثیر رکنی,?,বহুপদী,बहुपद,बहुपदी,ਬਹੁਪਦ,பல்லுறுப்புக்கோவை,బహుపది
+pood,пуд,pud,pood,pud,pud,Pud,пуд,пуд,?,?,?,普特,?,?,?,?,بود,?,?,?,?,?,?,?,?,?
+prime factor,простой множитель,factor primo,facteur premier,fator primo,fattore primo,Primfaktor,простий множник,просты множнік,asal çarpan,faktor prima,?,质因数,素因数,소인수,thừa số nguyên tố,ตัวประกอบเฉพาะ,عامل أولي,عامل اول,?,?,মৌলিক উৎপাদক,अभाज्य गुणनखंड,मूळ अवयव,?,பகாக் காரணி,ప్రధాన కారణాంకం
+prism,призма,prisma,prisme,prisma,prisma,Prisma,призма,прызма,prizma,prisma,prisma,棱镜,プリズム,프리즘,lăng kính,ปริซึม,منشور,منشور,منشور,prizimu,প্রিজম,प्रिज़्म,प्रिझम,ਪ੍ਰਿਜ਼ਮ,முப்பட்டகம்,పట్టకం
+probability theory,теория вероятностей,?,théorie des probabilités,teoria da probabilidade,teoria della probabilità,Wahrscheinlichkeitstheorie,теорія ймовірностей,тэорыя імавернасцей,olasılık kuramı,teori peluang,?,概率论,確率論,확률론,lý thuyết xác suất,ทฤษฎีความน่าจะเป็น,نظرية الاحتمالات,نظریه احتمال,نظریہ احتمال,nadharia ya uwezekano,সম্ভাবনা তত্ত্ব,प्रायिकता सिद्धांत,संभाव्यता सिद्धांत,ਸੰਭਾਵਨਾ ਸਿਧਾਂਤ,நிகழ்தகவுக் கோட்பாடு,సంభావ్యతా సిద్ధాంతం
+quadrillion,квадриллион,?,quadrillion,quatrilhão,quadrilione,Billiarde,квадрильйон,квадрыльён,katrilyon,kuadriliun,kwadrilyon,千万亿,千兆,천조,triệu tỷ,ควอดริลเลียน,كوادريليون,?,?,?,?,?,?,?,?,?
+quantity,?,cantidad,quantité,quantidade,quantità,Menge,кількість,колькасць,nicelik,kuantitas,kantidad,数量,数量,수량,đại lượng,จำนวน,كمية,مقدار,مقدار,kiasi,পরিমাণ,मात्रा,प्रमाण,ਮਾਤਰਾ,அளவு,పరిమాణం
+radian,радиан,radián,radian,radiano,radiante,Radiant,радіан,радыян,radyan,radian,radian,弧度,ラジアン,라디안,radian,เรเดียน,راديان,رادیان,ریڈیئن,?,রেডিয়ান,कोणीय माप,?,ਰੇਡੀਅਨ,ரேடியன்,రేడియన్
+rational number,рациональное число,número racional,nombre rationnel,número racional,numero razionale,rationale Zahl,раціональне число,рацыянальны лік,rasyonel sayı,bilangan rasional,?,有理数,有理数,유리수,số hữu tỉ,จำนวนตรรกยะ,عدد نسبي,عدد گویا,ناطق عدد,namba mantiki,মূলদ সংখ্যা,परिमेय संख्या,परिमेय संख्या,ਪਰਿਮੇਯ ਸੰਖਿਆ,விகித எண்,అకరణీయ సంఖ్య
+real number,вещественное число,número real,nombre réel,número real,numero reale,reelle Zahl,дійсне число,рэчаісны лік,gerçek sayı,bilangan riil,tunay na bilang,实数,実数,실수,số thực,จำนวนจริง,عدد حقيقي,عدد حقیقی,حقیقی عدد,namba halisi,বাস্তব সংখ্যা,वास्तविक संख्या,वास्तव संख्या,ਵਾਸਤਵਿਕ ਸੰਖਿਆ,மெய் எண்,వాస్తవ సంఖ్య
+rhombus,ромб,rombo,losange,losango,rombo,Rhombus,ромб,ромб,eşkenar dörtgen,belah ketupat,rombo,菱形,菱形,마름모,hình thoi,สี่เหลี่ยมขนมเปียกปูน,معين,لوزی,معین,?,রম্বস,समचतुर्भुज,समभुज चौकोन,ਸਮਚਤੁਰਭੁਜ,சாய்சதுரம்,రాంబస్
 set,множество,conjunto,ensemble,conjunto,insieme,Menge,множина,мноства,küme,himpunan,set,集合,集合,집합,tập hợp,เซต,مجموعة,مجموعه,مجموعہ,seti,সেট,समुच्चय,संच,ਸਮੂਹ,கணம்,సమితి
-tally,?,cuenta,?,?,run,?,?,?,?,?,?,?,打点,?,?,?,?,?,?,?,?,?,?,?,?,?
-torus,тор,toro,tore,toro,toro,Torus,тор,тор,?,torus,torus,环面,トーラス,토러스,hình xuyến,ทอรัส,طارة,چنبره,ٹورس,?,টোরাস,टोरस,टोरस,ਟੋਰਸ,?,టోరస్
-transformation,преобразование,transformación,transformation,transformação,trasformazione,Transformation,перетворення,пераўтварэнне,?,transformasi,?,?,?,?,?,?,?,تبدیل,?,?,?,रूपांतर,?,?,?,?
-vertex,?,vértice,sommet,vértice,vertice,Scheitelpunkt,?,?,?,?,?,顶点,頂点,?,?,?,?,?,?,?,?,शीर्ष,शिरोबिंदू,?,?,?
+standard deviation,стандартное отклонение,desviación típica,écart type,desvio padrão,deviazione standard,Standardabweichung,стандартне відхилення,стандартнае адхіленне,standart sapma,simpangan baku,?,标准差,標準偏差,표준편차,độ lệch chuẩn,ส่วนเบี่ยงเบนมาตรฐาน,انحراف معياري,انحراف معیار,معیاری انحراف,mkengeuko wa kawaida,প্রমিত বিচ্যুতি,मानक विचलन,प्रमाण विचलन,ਮਿਆਰੀ ਵਿਚਲਨ,திட்ட விலக்கம்,ప్రామాణిక విచలనం
+subgroup,подгруппа,subgrupo,sous-groupe,subgrupo,sottogruppo,Untergruppe,підгрупа,падгрупа,alt grup,subgrup,?,子群,部分群,부분군,nhóm con,กลุ่มย่อย,زمرة جزئية,زیرگروه,?,?,উপগ্রুপ,उपसमूह,?,?,துணைக்குழு,ఉపసమూహం
+subset,подмножество,subconjunto,sous-ensemble,subconjunto,sottoinsieme,Teilmenge,підмножина,падмноства,alt küme,himpunan bagian,subset,子集,部分集合,부분집합,tập con,เซตย่อย,مجموعة جزئية,زیرمجموعه,ذیلی سیٹ,?,উপসেট,उपसमुच्चय,उपसंच,ਉਪ ਸਮੂਹ,உட்கணம்,ఉపసమితి
+tally,?,cuenta,décompte,contagem,run,Strichliste,?,падлік,çetele,?,?,计分,打点,집계,vạch đếm,การนับ,عد,?,?,?,?,गिनती,?,?,?,?
+torus,тор,toro,tore,toro,toro,Torus,тор,тор,torus,torus,torus,环面,トーラス,토러스,hình xuyến,ทอรัส,طارة,چنبره,ٹورس,?,টোরাস,टोरस,टोरस,ਟੋਰਸ,?,టోరస్
+transformation,преобразование,transformación,transformation,transformação,trasformazione,Transformation,перетворення,пераўтварэнне,dönüşüm,transformasi,transpormasyon,变换,変換,변환,phép biến đổi,การแปลง,تحويل,تبدیل,?,?,রূপান্তর,रूपांतर,रूपांतर,ਰੂਪਾਂਤਰਨ,உருமாற்றம்,పరివర్తనం
+vertex,?,vértice,sommet,vértice,vertice,Scheitelpunkt,вершина,вяршыня,köşe,titik sudut,?,顶点,頂点,꼭짓점,đỉnh,จุดยอด,رأس,رأس,راس,?,শীর্ষবিন্দু,शीर्ष,शिरोबिंदू,ਸਿਖਰ,முனை,శీర్షం
+zeta,дзета,zeta,zêta,zeta,zeta,Zeta,дзета,дзэта,zeta,zeta,zeta,泽塔,ゼータ,제타,zeta,ซีตา,زيتا,زتا,زیٹا,?,জিটা,ज़ीटा,झीटा,ਜ਼ੀਟਾ,ஸீட்டா,జీటా

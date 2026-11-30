@@ -1,40 +1,67 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-advertisement,анонс,anuncio,annonce,anúncio,annuncio,Ankündigung,?,анонс,reklam,iklan,?,预告,予告,예고,quảng cáo,โฆษณา,إعلان,?,اشتہار,?,বিজ্ঞাপন,विज्ञापन,जाहिरात,?,விளம்பரம்,?
-audience,аудитория,público,public,público,pubblico,Publikum,аудиторія,аўдыторыя,?,penonton,?,观众,観客,관중,?,ผู้ชม,جمهور,?,?,?,?,?,?,?,?,ప్రేక్షకులు
-banner,баннер,pancarta,?,banner,?,Banner,банер,?,?,spanduk,banner,横幅,横断幕,현수막,băng rôn,ป้ายผ้า,?,?,?,?,?,?,?,?,?,?
-blog,блог,blog,blog,blog,blog,Blog,блог,блог,blog,blog,blog,博客,ブログ,블로그,?,บล็อก,مدونة,بلاگ,?,blogu,?,?,?,?,?,?
-brand,бренд,marca,marque,marca,marchio,Marke,бренд,брэнд,marka,merek,?,品牌,ブランド,브랜드,?,?,ماركة,?,?,?,?,?,?,?,?,?
-censorship,цензура,censura,censure,censura,censura,Zensur,цензура,цэнзура,sansür,sensor,sensura,审查,検閲,검열,kiểm duyệt,?,رقابة,?,?,?,?,?,?,?,?,?
-column,рубрика,?,?,?,?,?,?,рубрыка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-content,контент,contenido,contenu,conteúdo,contenuto,Inhalt,контент,кантэнт,içerik,konten,?,内容,コンテンツ,콘텐츠,?,?,?,?,?,?,?,?,?,?,?,?
-correspondent,корреспондент,corresponsal,correspondant,correspondente,corrispondente,Korrespondent,кореспондент,карэспандэнт,muhabir,koresponden,koresponsal,记者,記者,?,?,?,?,?,?,?,?,?,?,?,?,?
-donation,донат,donación,donation,doação,donazione,Spende,?,?,bağişlama,sumbangan,?,打赏,投げ銭,후원,tiền ủng hộ,โดเนท,تبرع,?,?,mchango,?,चंदा,?,?,?,?
-fake,фейк,bulo,fake,fake,fake,Fake,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-follower,подписчик,seguidor,abonné,seguidor,follower,Follower,підписник,падпісчык,takipçi,pengikut,follower,关注者,フォロワー,?,người theo dõi,ผู้ติดตาม,متابع,دنبال‌کننده,?,mfuasi,অনুসারী,फ़ॉलोअर,फॉलोअर,?,பின்தொடர்பவர்,అనుచరుడు
-forum,форум,foro,forum,fórum,forum,Forum,форум,форум,forum,forum,forum,论坛,フォーラム,?,?,?,?,?,?,?,?,?,?,?,?,?
-hyperlink,гиперссылка,hipervínculo,lien hypertexte,hiperlink,link,Hyperlink,гіперпосилання,?,?,?,?,超链接,ハイパーリンク,하이퍼링크,siêu liên kết,ไฮเปอร์ลิงก์,?,?,?,?,?,?,?,?,?,?
-influencer,инфлюенсер,influencer,influenceur,influenciador,influencer,Influencer,інфлюенсер,інфлюэнсер,fenomen,influencer,influencer,网红,インフルエンサー,?,?,?,?,?,?,?,?,?,?,?,?,?
-issue,номер,?,?,número,?,?,номер,нумар,sayı,?,?,?,?,?,?,?,?,?,نمبر,?,?,नंबर,?,?,?,?
-journalism,журналистика,periodismo,journalisme,jornalismo,giornalismo,Journalismus,журналістика,журналістыка,?,?,?,新闻业,ジャーナリズム,저널리즘,báo chí,วารสารศาสตร์,صحافة,روزنامه‌نگاری,?,?,?,?,?,?,?,?
-mascot,маскот,mascota,mascotte,mascote,mascotte,Maskottchen,?,?,?,?,?,吉祥物,マスコット,마스코트,linh vật,มาสคอต,?,?,?,?,?,?,?,?,?,?
-misunderstanding,недопонимание,malentendido,malentendu,mal-entendido,malinteso,Missverständnis,?,?,?,?,?,误会,誤解,오해,hiểu lầm,ความเข้าใจผิด,?,?,?,?,?,?,?,?,?,?
-moderator,модератор,moderador,modérateur,moderador,moderatore,Moderator,модератор,мадэратар,moderatör,moderator,?,主持人,司会者,?,?,?,?,?,?,?,?,?,?,?,?,?
-newsletter,рассылка,boletín,newsletter,newsletter,newsletter,Newsletter,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-paparazzi,папарацци,paparazzi,paparazzi,paparazzi,paparazzo,Paparazzo,папараці,?,paparazzi,?,paparazzi,狗仔队,パパラッチ,파파라치,?,?,?,?,?,?,?,?,?,?,?,?
-photojournalist,фоторепортёр,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-podcast,подкаст,podcast,podcast,podcast,podcast,Podcast,подкаст,падкаст,podcast,podcast,podcast,播客,ポッドキャスト,팟캐스트,?,?,?,?,?,?,?,?,?,?,?,?
-press,пресса,prensa,presse,imprensa,stampa,Presse,преса,прэса,basın,pers,pamamahayag,媒体,報道機関,?,báo chí,?,صحافة,مطبوعات,?,?,?,प्रेस,?,?,?,?
-print run,тираж,tirada,tirage,tiragem,tiratura,Auflage,тираж,?,tiraj,oplah,?,印数,発行部数,발행 부수,?,?,?,?,?,?,?,?,?,?,?,?
-printing house,типография,imprenta,imprimerie,gráfica,tipografia,Druckerei,друкарня,друкарня,matbaa,percetakan,?,印刷厂,印刷所,인쇄소,?,?,?,?,?,?,?,?,?,?,?,?
-publication,публикация,publicación,publication,publicação,pubblicazione,Veröffentlichung,?,публікацыя,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-publisher,издатель,editor,éditeur,editor,editore,Verleger,видавець,выдавец,yayıncı,penerbit,tagapaglathala,出版商,出版社,출판사,nhà xuất bản,ผู้พิมพ์,?,?,?,?,?,प्रकाशक,?,?,?,?
-publishing house,издательство,editorial,maison d'édition,editora,casa editrice,Verlag,видавництво,выдавецтва,yayınevi,penerbit,?,出版社,出版社,출판사,nhà xuất bản,?,نشر,?,?,?,?,?,?,?,?,?
-radio listener,радиослушатель,?,?,?,?,?,радіослухач,радыёслухач,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-stream,стрим,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-streamer,стример,streamer,streamer,streamer,streamer,Streamer,стример,стрымер,yayıncı,streamer,streamer,?,配信者,스트리머,streamer,สตรีมเมอร์,?,استریمر,اسٹریمر,mtiririshaji,স্ট্রিমার,स्ट्रीमर,स्ट्रीमर,ਸਟ੍ਰੀਮਰ,ஸ்ட்ரீமர்,స్ట్రీమర్
-television host,телеведущий,presentador,présentateur,apresentador,presentatore,Fernsehmoderator,телеведучий,?,sunucu,pembawa acara,host,电视主持人,テレビ司会者,?,?,?,?,?,?,?,?,?,?,?,?,?
-trend,тенденция,tendencia,tendance,tendência,tendenza,Trend,тенденція,тэндэнцыя,eğilim,kecenderungan,?,趋势,傾向,경향,xu hướng,แนวโน้ม,اتجاه,?,رجحان,mwelekeo,প্রবণতা,प्रवृत्ति,कल,ਰੁਝਾਨ,போக்கு,ధోరణి
-tv journalist,тележурналист,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-tv studio,телестудия,?,?,?,?,?,?,тэлестудыя,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-vlog,влог,vlog,vlog,vlog,vlog,Vlog,?,?,vlog,vlog,vlog,视频博客,ブイログ,브이로그,vlog,?,?,?,?,?,?,?,?,?,?,?
-yearbook,ежегодник,anuario,annuaire,anuário,annuario,Jahrbuch,?,штогоднік,?,?,?,年鉴,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+advertisement,анонс,anuncio,annonce,anúncio,annuncio,Ankündigung,оголошення,анонс,reklam,iklan,patalastas,预告,予告,예고,quảng cáo,โฆษณา,إعلان,آگهی,اشتہار,tangazo,বিজ্ঞাপন,विज्ञापन,जाहिरात,ਇਸ਼ਤਿਹਾਰ,விளம்பரம்,ప్రకటన
+advertising agency,рекламное агентство,agencia de publicidad,agence de publicité,agência de publicidade,agenzia pubblicitaria,Werbeagentur,рекламне агентство,рэкламнае агенцтва,reklam ajansı,biro iklan,?,广告公司,広告代理店,광고대행사,công ty quảng cáo,เอเจนซี่โฆษณา,وكالة إعلانات,آژانس تبلیغاتی,اشتہاری ایجنسی,wakala wa matangazo,বিজ্ঞাপন সংস্থা,विज्ञापन एजेंसी,जाहिरात संस्था,ਵਿਗਿਆਪਨ ਏਜੰਸੀ,விளம்பர நிறுவனம்,అడ్వర్టైజింగ్ ఏజెన్సీ
+audience,аудитория,público,public,público,pubblico,Publikum,аудиторія,аўдыторыя,kitle,penonton,madla,观众,観客,관중,khán giả,ผู้ชม,جمهور,مخاطبان,ناظرین,hadhira,দর্শক,श्रोता,?,ਦਰਸ਼ਕ,பார்வையாளர்,ప్రేక్షకులు
+banner,баннер,pancarta,bannière,banner,banner,Banner,банер,банер,banner,spanduk,banner,横幅,横断幕,현수막,băng rôn,ป้ายผ้า,لافتة,بنر,بینر,bango,ব্যানার,बैनर,बॅनर,ਬੈਨਰ,பேனர்,బ్యానర్
+blog,блог,blog,blog,blog,blog,Blog,блог,блог,blog,blog,blog,博客,ブログ,블로그,blog,บล็อก,مدونة,بلاگ,بلاگ,blogu,ব্লগ,ब्लॉग,ब्लॉग,ਬਲੌਗ,வலைப்பதிவு,బ్లాగ్
+brand,бренд,marca,marque,marca,marchio,Marke,бренд,брэнд,marka,merek,tatak,品牌,ブランド,브랜드,thương hiệu,แบรนด์,ماركة,برند,برانڈ,chapa,ব্র্যান্ড,ब्रांड,ब्रँड,ਬ੍ਰਾਂਡ,பிராண்ட்,బ్రాండ్
+bulletin,сводка,boletín,bulletin,boletim,bollettino,Meldung,зведення,зводка,bülten,buletin,?,简报,速報,?,bản tin,?,نشرة,?,بلیٹن,taarifa,বুলেটিন,बुलेटिन,?,ਬੁਲੇਟਿਨ,?,బులెటిన్
+censorship,цензура,censura,censure,censura,censura,Zensur,цензура,цэнзура,sansür,sensor,sensura,审查,検閲,검열,kiểm duyệt,การเซ็นเซอร์,رقابة,سانسور,سنسر شپ,udhibiti,সেন্সরশিপ,सेंसरशिप,सेन्सॉरशिप,ਸੈਂਸਰਸ਼ਿਪ,தணிக்கை,సెన్సార్షిప్
+chain letter,письмо счастья,cadena,chaîne de lettres,corrente,catena di sant'Antonio,Kettenbrief,?,ліст шчасця,zincir mektup,surat berantai,?,?,チェーンレター,행운의편지,thư dây chuyền,จดหมายลูกโซ่,رسالة متسلسلة,?,?,?,?,चेन लेटर,?,ਚੇਨ ਲੈਟਰ,?,?
+chat show,?,tertulia,talk-show,talk show,talk show,Talkshow,?,?,talk show,talk show,talk show,脱口秀,トークショー,토크쇼,talk show,ทอล์กโชว์,برنامج حواري,برنامه گفتگو,ٹاک شو,?,টক শো,टॉक शो,?,ਚੈਟ ਸ਼ੋਅ,?,టాక్ షో
+column,рубрика,sección,rubrique,coluna,rubrica,Rubrik,рубрика,рубрыка,köşe,rubrik,kolum,栏目,コラム,코너,chuyên mục,คอลัมน์,عمود,ستون,کالم,safu,কলাম,स्तंभ,सदर,ਕਾਲਮ,?,?
+content,контент,contenido,contenu,conteúdo,contenuto,Inhalt,контент,кантэнт,içerik,konten,nilalaman,内容,コンテンツ,콘텐츠,nội dung,คอนเทนต์,محتوى,محتوا,مواد,maudhui,কনটেন্ট,सामग्री,मजकूर,ਸਮੱਗਰੀ,உள்ளடக்கம்,కంటెంట్
+correspondent,корреспондент,corresponsal,correspondant,correspondente,corrispondente,Korrespondent,кореспондент,карэспандэнт,muhabir,koresponden,koresponsal,记者,記者,특파원,phóng viên,ผู้สื่อข่าว,مراسل,خبرنگار,نامہ نگار,mwandishi wa habari,সংবাদদাতা,संवाददाता,वार्ताहर,ਪੱਤਰ ਪ੍ਰੇਰਕ,செய்தியாளர்,?
+donation,донат,donación,donation,doação,donazione,Spende,донат,данат,bağişlama,sumbangan,donasyon,打赏,投げ銭,후원,tiền ủng hộ,โดเนท,تبرع,اهدا,عطیہ,mchango,দান,चंदा,देणगी,ਦਾਨ,நன்கொடை,విరాళం
+edition,издание,edición,édition,edição,edizione,Ausgabe,видання,выданне,baskı,edisi,edisyon,版本,版,판,ấn bản,ฉบับ,إصدار,نشریه,ایڈیشن,toleo,সংস্করণ,संस्करण,आवृत्ती,ਸੰਸਕਰਣ,பதிப்பு,ఎడిషన్
+fake,фейк,bulo,fake,fake,fake,Fake,фейк,фэйк,sahte,hoaks,peke,假消息,フェイク,가짜뉴스,tin giả,ข่าวปลอม,مزيف,?,فیک,?,ভুয়া,फ़र्ज़ी,?,?,போலி,నకిలీ
+film studio,кинокомпания,productora,studio de cinéma,produtora de cinema,casa cinematografica,Filmgesellschaft,кінокомпанія,кінакампанія,film şirketi,studio film,?,电影公司,映画会社,영화사,hãng phim,สตูดิโอภาพยนตร์,شركة أفلام,شرکت فیلم‌سازی,فلم اسٹوڈیو,?,ফিল্ম স্টুডিও,फ़िल्म कंपनी,?,ਫ਼ਿਲਮ ਸਟੂਡੀਓ,திரைப்பட நிறுவனம்,ఫిల్మ్ స్టూడియో
+follower,подписчик,seguidor,abonné,seguidor,follower,Follower,підписник,падпісчык,takipçi,pengikut,follower,关注者,フォロワー,팔로워,người theo dõi,ผู้ติดตาม,متابع,دنبال‌کننده,فالوور,mfuasi,অনুসারী,फ़ॉलोअर,फॉलोअर,ਫਾਲੋਅਰ,பின்தொடர்பவர்,అనుచరుడు
+forum,форум,foro,forum,fórum,forum,Forum,форум,форум,forum,forum,forum,论坛,フォーラム,포럼,diễn đàn,ฟอรัม,منتدى,انجمن,فورم,jukwaa,ফোরাম,मंच,?,ਫੋਰਮ,மன்றம்,ఫోరమ్
+game show,телеигра,concurso,jeu télévisé,game show,gioco a premi,Spielshow,телегра,тэлегульня,yarışma programı,kuis,game show,游戏节目,クイズ番組,퀴즈쇼,game show,เกมโชว์,برنامج مسابقات,مسابقه تلویزیونی,گیم شو,?,গেম শো,गेम शो,?,ਗੇਮ ਸ਼ੋਅ,?,గేమ్ షో
+hot line,горячая линия,línea directa,hotline,linha direta,linea diretta,Hotline,гаряча лінія,гарачая лінія,acil hat,hotline,hotline,热线,ホットライン,핫라인,đường dây nóng,สายด่วน,خط ساخن,خط ویژه,ہاٹ لائن,?,হটলাইন,हॉटलाइन,हॉटलाइन,ਹੌਟਲਾਈਨ,உதவி எண்,హాట్‌లైన్
+hyperlink,гиперссылка,hipervínculo,lien hypertexte,hiperlink,link,Hyperlink,гіперпосилання,гіперспасылка,bağlantı,tautan,hyperlink,超链接,ハイパーリンク,하이퍼링크,siêu liên kết,ไฮเปอร์ลิงก์,رابط,پیوند,ہائپر لنک,kiungo,হাইপারলিংক,हाइपरलिंक,?,ਹਾਈਪਰਲਿੰਕ,ஹைப்பர்லிங்க்,లింక్
+influencer,инфлюенсер,influencer,influenceur,influenciador,influencer,Influencer,інфлюенсер,інфлюэнсер,fenomen,influencer,influencer,网红,インフルエンサー,인플루언서,influencer,อินฟลูเอนเซอร์,مؤثر,اینفلوئنسر,انفلوئنسر,?,ইনফ্লুয়েন্সার,इन्फ्लुएंसर,इन्फ्लुएन्सर,ਇਨਫ਼ਲੂਐਂਸਰ,இன்ஃபுளுயன்சர்,ఇన్ఫ్లుయెన్సర్
+issue,номер,número,numéro,número,numero,Ausgabe,номер,нумар,sayı,edisi,isyu,期,号,호,số báo,ฉบับ,عدد,شماره,نمبر,toleo,সংখ্যা,नंबर,अंक,ਅੰਕ,இதழ்,సంచిక
+journalism,журналистика,periodismo,journalisme,jornalismo,giornalismo,Journalismus,журналістика,журналістыка,gazetecilik,jurnalisme,peryodismo,新闻业,ジャーナリズム,저널리즘,báo chí,วารสารศาสตร์,صحافة,روزنامه‌نگاری,صحافت,uandishi wa habari,সাংবাদিকতা,पत्रकारिता,पत्रकारिता,ਪੱਤਰਕਾਰੀ,பத்திரிகைத்துறை,జర్నలిజం
+mascot,маскот,mascota,mascotte,mascote,mascotte,Maskottchen,маскот,маскот,maskot,maskot,maskot,吉祥物,マスコット,마스코트,linh vật,มาสคอต,تميمة,?,?,?,মাসকট,शुभंकर,?,ਮਸਕਟ,சின்னம்,మస్కట్
+mass medium,?,medio de comunicación,média,meio de comunicação,mezzo di comunicazione,Massenmedium,медіа,?,kitle iletişim aracı,media massa,?,媒介,マスメディア,매체,truyền thông đại chúng,สื่อมวลชน,وسيلة إعلام,رسانه جمعی,ذرائع ابلاغ,?,গণমাধ্যম,जनसंचार माध्यम,प्रसारमाध्यम,ਮੀਡੀਆ,?,?
+misunderstanding,недопонимание,malentendido,malentendu,mal-entendido,malinteso,Missverständnis,непорозуміння,непаразуменне,yanlış anlaşılma,salah paham,?,误会,誤解,오해,hiểu lầm,ความเข้าใจผิด,سوء فهم,سوءتفاهم,غلط فہمی,kutoelewana,ভুলবোঝাবুঝি,ग़लतफ़हमी,गैरसमज,ਗ਼ਲਤਫ਼ਹਿਮੀ,தவறான புரிதல்,అపార్థం
+moderator,модератор,moderador,modérateur,moderador,moderatore,Moderator,модератор,мадэратар,moderatör,moderator,moderator,主持人,司会者,모더레이터,người kiểm duyệt,โมเดอเรเตอร์,مشرف,ناظر,ماڈریٹر,msimamizi,মডারেটর,संचालक,?,ਮਾਡਰੇਟਰ,நெறியாளர்,మోడరేటర్
+monthly,ежемесячный журнал,revista mensual,mensuel,revista mensal,mensile,Monatszeitschrift,щомісячник,штомесячны часопіс,aylık dergi,majalah bulanan,?,月刊,月刊誌,월간지,nguyệt san,นิตยสารรายเดือน,مجلة شهرية,ماهنامه,ماہنامہ,?,মাসিক,मासिक पत्रिका,मासिक,ਮਾਸਿਕ,மாத இதழ்,మాస పత్రిక
+news agency,информационное агентство,agencia de noticias,agence de presse,agência de notícias,agenzia di stampa,Nachrichtenagentur,інформаційне агентство,інфармацыйнае агенцтва,haber ajansı,kantor berita,?,通讯社,通信社,통신사,hãng thông tấn,สำนักข่าว,وكالة أنباء,خبرگزاری,خبر ایجنسی,shirika la habari,সংবাদ সংস্থা,समाचार एजेंसी,वृत्तसंस्था,ਸਮਾਚਾਰ ਏਜੰਸੀ,செய்தி நிறுவனம்,వార్తా సంస్థ
+newsletter,рассылка,boletín,newsletter,newsletter,newsletter,Newsletter,розсилка,рассылка,bülten,newsletter,newsletter,电子通讯,メルマガ,뉴스레터,bản tin,จดหมายข่าว,نشرة بريدية,خبرنامه,?,jarida,নিউজলেটার,न्यूज़लेटर,?,ਨਿਊਜ਼ਲੈਟਰ,செய்திமடல்,?
+nickname,никнейм,nick,pseudo,apelido,nickname,Nickname,нікнейм,нікнэйм,takma ad,nickname,palayaw,昵称,ニックネーム,닉네임,biệt danh,ชื่อเล่น,اسم مستعار,نام مستعار,عرفیت,jina la utani,ডাকনাম,उपनाम,टोपणनाव,ਉਪਨਾਮ,புனைப்பெயர்,?
+paparazzi,папарацци,paparazzi,paparazzi,paparazzi,paparazzo,Paparazzo,папараці,папараца,paparazzi,paparazi,paparazzi,狗仔队,パパラッチ,파파라치,paparazzi,ปาปารัซซี,باباراتزي,پاپاراتزی,پاپارازی,?,পাপারাজ্জি,पपराज़ी,पापाराझी,ਪਾਪਾਰਾਜ਼ੀ,?,పాపరాజీ
+photojournalist,фоторепортёр,fotoperiodista,photoreporter,fotojornalista,fotoreporter,Fotoreporter,фотокореспондент,фотарэпарцёр,foto muhabiri,jurnalis foto,?,摄影记者,報道カメラマン,사진기자,phóng viên ảnh,ช่างภาพข่าว,مصور صحفي,عکاس خبری,?,?,ফটোসাংবাদিক,फ़ोटो पत्रकार,?,?,?,?
+podcast,подкаст,podcast,podcast,podcast,podcast,Podcast,подкаст,падкаст,podcast,podcast,podcast,播客,ポッドキャスト,팟캐스트,podcast,พอดแคสต์,بودكاست,پادکست,پوڈکاسٹ,podikasti,পডকাস্ট,पॉडकास्ट,पॉडकास्ट,ਪੌਡਕਾਸਟ,பாட்காஸ்ட்,పాడ్ కాస్ట్
+press,пресса,prensa,presse,imprensa,stampa,Presse,преса,прэса,basın,pers,pamamahayag,媒体,報道機関,언론,báo chí,สื่อมวลชน,صحافة,مطبوعات,پریس,vyombo vya habari,সংবাদমাধ্যম,प्रेस,वृत्तपत्रे,ਪ੍ਰੈੱਸ,பத்திரிகைத்துறை,ప్రెస్
+press conference,?,rueda de prensa,conférence de presse,coletiva de imprensa,conferenza stampa,Pressekonferenz,прес-конференція,прэс-канферэнцыя,basın toplantısı,konferensi pers,press conference,记者会,記者会見,기자회견,họp báo,การแถลงข่าว,مؤتمر صحفي,نشست خبری,پریس کانفرنس,?,সংবাদ সম্মেলন,प्रेस कॉन्फ़्रेंस,पत्रकार परिषद,ਪ੍ਰੈੱਸ ਕਾਨਫ਼ਰੰਸ,செய்தியாளர் சந்திப்பு,విలేకరుల సమావేశం
+print run,тираж,tirada,tirage,tiragem,tiratura,Auflage,тираж,тыраж,tiraj,oplah,?,印数,発行部数,발행 부수,số bản in,จำนวนพิมพ์,عدد النسخ,تیراژ,?,?,?,संस्करण,?,?,?,?
+printing house,типография,imprenta,imprimerie,gráfica,tipografia,Druckerei,друкарня,друкарня,matbaa,percetakan,palimbagan,印刷厂,印刷所,인쇄소,nhà in,โรงพิมพ์,مطبعة,چاپخانه,چھاپہ خانہ,uchapaji,ছাপাখানা,छापाखाना,छापखाना,ਪ੍ਰਿੰਟਿੰਗ ਪ੍ਰੈੱਸ,அச்சகம்,ప్రింటింగ్ ప్రెస్
+public opinion,общественное мнение,opinión pública,opinion publique,opinião pública,opinione pubblica,öffentliche Meinung,громадська думка,грамадская думка,kamuoyu,opini publik,opinyon ng publiko,舆论,世論,여론,dư luận,มติมหาชน,رأي عام,افکار عمومی,رائے عامہ,maoni ya umma,জনমত,जनमत,जनमत,ਲੋਕ ਰਾਏ,பொதுக் கருத்து,ప్రజాభిప్రాయం
+publication,публикация,publicación,publication,publicação,pubblicazione,Veröffentlichung,публікація,публікацыя,yayın,publikasi,publikasyon,出版物,刊行,간행물,ấn phẩm,การตีพิมพ์,منشور,انتشار,اشاعت,chapisho,প্রকাশনা,प्रकाशन,प्रकाशन,ਪ੍ਰਕਾਸ਼ਨ,வெளியீடு,ప్రచురణ
+publisher,издатель,editor,éditeur,editor,editore,Verleger,видавець,выдавец,yayıncı,penerbit,tagapaglathala,出版商,出版社,출판사,nhà xuất bản,ผู้พิมพ์,ناشر,ناشر,ناشر,mchapishaji,প্রকাশক,प्रकाशक,प्रकाशक,ਪ੍ਰਕਾਸ਼ਕ,பதிப்பாளர்,ప్రచురణకర్త
+publishing house,издательство,editorial,maison d'édition,editora,casa editrice,Verlag,видавництво,выдавецтва,yayınevi,penerbit,palimbagan,出版社,出版社,출판사,nhà xuất bản,สำนักพิมพ์,نشر,انتشارات,?,nyumba ya uchapishaji,প্রকাশনী,प्रकाशन गृह,?,ਪ੍ਰਕਾਸ਼ਨ,பதிப்பகம்,ప్రచురణ సంస్థ
+radio listener,радиослушатель,radioyente,auditeur,radiouvinte,radioascoltatore,Radiohörer,радіослухач,радыёслухач,radyo dinleyicisi,pendengar radio,tagapakinig,广播听众,リスナー,청취자,thính giả,ผู้ฟังวิทยุ,مستمع,شنونده,?,msikilizaji,শ্রোতা,रेडियो श्रोता,श्रोता,ਰੇਡੀਓ ਸਰੋਤਾ,வானொலி நேயர்,?
+scribbler,писака,escritorzuelo,gratte-papier,escrevinhador,scribacchino,Schreiberling,писака,пісака,?,?,?,?,?,?,?,?,كاتب رديء,?,?,?,?,लिखाड़,?,?,?,?
+smiley,смайл,emoticono,smiley,smiley,smile,Smiley,смайлик,смайлік,emoji,emotikon,?,表情,顔文字,스마일,mặt cười,อีโมจิ,وجه ضاحك,شکلک,اسمائلی,?,স্মাইলি,स्माइली,स्मायली,ਸਮਾਈਲੀ,ஸ்மைலி,స్మైలీ
+soap opera,мыльная опера,telenovela,feuilleton,novela,telenovela,Seifenoper,мильна опера,мыльная опера,pembe dizi,sinetron,teleserye,肥皂剧,ソープオペラ,연속극,phim dài tập,ละครน้ำเน่า,مسلسل,سریال,ڈرامہ سیریل,?,সোপ অপেরা,धारावाहिक,मालिका,ਸੋਪ ਓਪੇਰਾ,?,సీరియల్
+stream,стрим,streaming,stream,live,streaming,Stream,стрім,стрым,canlı yayın,streaming,stream,直播,配信,스트리밍,livestream,สตรีม,بث مباشر,پخش زنده,اسٹریم,?,স্ট্রিম,स्ट्रीम,?,ਸਟ੍ਰੀਮ,ஸ்ட்ரீம்,?
+streamer,стример,streamer,streamer,streamer,streamer,Streamer,стример,стрымер,yayıncı,streamer,streamer,主播,配信者,스트리머,streamer,สตรีมเมอร์,ستريمر,استریمر,اسٹریمر,mtiririshaji,স্ট্রিমার,स्ट्रीमर,स्ट्रीमर,ਸਟ੍ਰੀਮਰ,ஸ்ட்ரீமர்,స్ట్రీమర్
+superstar,суперзвезда,superestrella,superstar,superestrela,superstar,Superstar,суперзірка,суперзорка,süperstar,superstar,superstar,超级明星,スーパースター,슈퍼스타,siêu sao,ซูเปอร์สตาร์,نجم,ابرستاره,سپر اسٹار,?,সুপারস্টার,सुपरस्टार,सुपरस्टार,ਸੁਪਰਸਟਾਰ,?,సూపర్‌స్టార్
+talk show,?,talk show,talk-show,talk show,talk show,Talkshow,ток-шоу,ток-шоу,talk show,talk show,talk show,脱口秀,トークショー,토크쇼,talk show,ทอล์กโชว์,برنامج حواري,تاک‌شو,ٹاک شو,?,টক শো,टॉक शो,टॉक शो,ਟਾਕ ਸ਼ੋਅ,?,టాక్ షో
+television host,телеведущий,presentador,présentateur,apresentador,presentatore,Fernsehmoderator,телеведучий,тэлевядучы,sunucu,pembawa acara,host,电视主持人,テレビ司会者,진행자,người dẫn chương trình,พิธีกร,مقدم برامج,مجری,?,mtangazaji,উপস্থাপক,टीवी एंकर,सूत्रसंचालक,?,தொகுப்பாளர்,యాంకర్
+trend,тенденция,tendencia,tendance,tendência,tendenza,Trend,тенденція,тэндэнцыя,eğilim,kecenderungan,trend,趋势,傾向,경향,xu hướng,แนวโน้ม,اتجاه,روند,رجحان,mwelekeo,প্রবণতা,प्रवृत्ति,कल,ਰੁਝਾਨ,போக்கு,ధోరణి
+tv ad,телереклама,spot,spot,comercial de TV,spot televisivo,Fernsehwerbung,телереклама,тэлерэклама,televizyon reklamı,iklan televisi,?,电视广告,?,?,quảng cáo truyền hình,โฆษณาทางทีวี,إعلان تلفزيوني,تبلیغ تلویزیونی,ٹی وی اشتہار,?,টিভি বিজ্ঞাপন,टीवी विज्ञापन,टीव्ही जाहिरात,ਟੀਵੀ ਇਸ਼ਤਿਹਾਰ,தொலைக்காட்சி விளம்பரம்,టీవీ ప్రకటన
+tv journalist,тележурналист,periodista de televisión,journaliste de télévision,telejornalista,telegiornalista,Fernsehjournalist,тележурналіст,тэлежурналіст,televizyon gazetecisi,jurnalis televisi,?,电视记者,テレビ記者,방송기자,phóng viên truyền hình,นักข่าวโทรทัศน์,صحفي تلفزيوني,?,?,mwandishi wa habari,?,टीवी पत्रकार,?,?,?,?
+tv movie,телефильм,telefilme,téléfilm,telefilme,?,Fernsehfilm,телефільм,тэлефільм,televizyon filmi,film televisi,?,电视电影,テレビ映画,?,phim truyền hình,?,فيلم تلفزيوني,تله‌فیلم,ٹی وی فلم,?,?,टीवी फ़िल्म,?,ਟੀਵੀ ਫ਼ਿਲਮ,?,?
+tv program,телепрограмма,programa de televisión,programme télé,programação de TV,palinsesto,Fernsehprogramm,телепрограма,тэлепраграма,televizyon programı,acara televisi,programa sa telebisyon,电视节目,テレビ番組,?,chương trình truyền hình,รายการโทรทัศน์,برنامج تلفزيوني,برنامه تلویزیونی,ٹی وی پروگرام,?,টিভি অনুষ্ঠান,टीवी कार्यक्रम,टीव्ही कार्यक्रम,ਟੀਵੀ ਪ੍ਰੋਗਰਾਮ,?,టీవీ కార్యక్రమం
+tv star,телезвезда,estrella de televisión,vedette de télévision,estrela de TV,star della televisione,Fernsehstar,телезірка,тэлезорка,televizyon yıldızı,bintang televisi,?,电视明星,テレビスター,?,ngôi sao truyền hình,ดาราโทรทัศน์,نجم تلفزيوني,ستاره تلویزیون,?,?,টিভি তারকা,टीवी स्टार,?,?,?,టీవీ స్టార్
+tv studio,телестудия,estudio de televisión,studio de télévision,estúdio de TV,studio televisivo,Fernsehstudio,телестудія,тэлестудыя,televizyon stüdyosu,studio televisi,?,演播室,テレビスタジオ,방송스튜디오,trường quay,สตูดิโอโทรทัศน์,استوديو تلفزيوني,?,?,studio ya televisheni,টিভি স্টুডিও,टीवी स्टूडियो,?,ਟੀਵੀ ਸਟੂਡੀਓ,?,?
+tweet,твит,tuit,tweet,tuíte,tweet,Tweet,твіт,твіт,tweet,cuitan,tweet,推文,ツイート,트윗,tweet,ทวีต,تغريدة,توییت,ٹویٹ,?,টুইট,ट्वीट,ट्विट,ਟਵੀਟ,ட்வீட்,ట్వీట్
+video blog,видеоблог,videoblog,vlog,videoblog,videoblog,Videoblog,відеоблог,відэаблог,video blog,vlog,vlog,视频博客,ブイログ,브이로그,vlog,วล็อก,مدونة فيديو,ویدیوبلاگ,ویلاگ,?,ভিডিও ব্লগ,वीडियो ब्लॉग,व्हिडिओ ब्लॉग,ਵੀਡੀਓ ਬਲੌਗ,?,వీడియో బ్లాగ్
+video chat,видеочат,videochat,appel vidéo,chat de vídeo,videochat,Videochat,відеочат,відэачат,görüntülü sohbet,panggilan video,video call,视频聊天,ビデオチャット,화상채팅,gọi video,วิดีโอแชท,محادثة فيديو,چت تصویری,ویڈیو چیٹ,?,ভিডিও চ্যাট,वीडियो चैट,व्हिडिओ चॅट,ਵੀਡੀਓ ਚੈਟ,வீடியோ அரட்டை,వీడియో చాట్
+video recording,видеозапись,vídeo,enregistrement vidéo,gravação de vídeo,videoregistrazione,Videoaufnahme,відеозапис,відэазапіс,video kaydı,rekaman video,?,录像,録画,녹화,bản ghi video,วิดีโอ,تسجيل فيديو,ضبط ویدیو,ویڈیو ریکارڈنگ,?,ভিডিও রেকর্ডিং,वीडियो रिकॉर्डिंग,व्हिडिओ रेकॉर्डिंग,ਵੀਡੀਓ ਰਿਕਾਰਡਿੰਗ,வீடியோ பதிவு,వీడియో రికార్డింగ్
+vlog,влог,vlog,vlog,vlog,vlog,Vlog,влог,влог,vlog,vlog,vlog,视频博客,ブイログ,브이로그,vlog,วล็อก,فلوغ,ولاگ,ولاگ,?,ভ্লগ,वीलॉग,?,ਵਲੌਗ,வ்லாக்,వ్లాగ్
+yearbook,ежегодник,anuario,annuaire,anuário,annuario,Jahrbuch,щорічник,штогоднік,yıllık,buku tahunan,yearbook,年鉴,年鑑,연감,niên giám,หนังสือประจำปี,حولية,سالنامه,سالنامہ,?,বার্ষিকী,वार्षिकी,?,?,?,?

@@ -1,72 +1,82 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-addition,сложение,suma,addition,adição,addizione,Addition,складення,складанне,?,penambahan,?,加法,足し算,덧셈,phép cộng,การบวก,?,?,?,?,?,?,?,?,கூட்டல்,కూడిక
-amount,количество,cantidad,quantité,quantidade,quantità,Menge,кількість,колькасць,?,jumlah,?,?,量,?,?,?,مبلغ,مقدار,?,?,?,मान,?,?,அளவு,?
-arithmetic,арифметика,aritmética,arithmétique,aritmética,aritmetica,Arithmetik,арифметика,арыфметыка,aritmetik,aritmetika,?,算术,算数,산수,số học,เลขคณิต,حساب,حساب,حساب,?,?,अंकगणित,अंकगणित,?,?,అంకగణితం
+acute angle,острый угол,ángulo agudo,angle aigu,ângulo agudo,angolo acuto,spitzer Winkel,гострий кут,востры кут,dar açı,sudut lancip,?,锐角,鋭角,예각,góc nhọn,มุมแหลม,زاوية حادة,زاویه حاده,حادہ زاویہ,?,সূক্ষ্মকোণ,न्यूनकोण,लघुकोन,?,குறுங்கோணம்,అల్పకోణం
+addition,сложение,suma,addition,adição,addizione,Addition,складення,складанне,toplama,penambahan,pagdaragdag,加法,足し算,덧셈,phép cộng,การบวก,جمع,جمع,جمع,kujumlisha,যোগ,जोड़,बेरीज,ਜੋੜ,கூட்டல்,కూడిక
+amount,количество,cantidad,quantité,quantidade,quantità,Menge,кількість,колькасць,miktar,jumlah,dami,数量,量,양,số lượng,จำนวน,مبلغ,مقدار,مقدار,kiasi,পরিমাণ,मान,?,ਮਾਤਰਾ,அளவு,పరిమాణం
+arithmetic,арифметика,aritmética,arithmétique,aritmética,aritmetica,Arithmetik,арифметика,арыфметыка,aritmetik,aritmetika,aritmetika,算术,算数,산수,số học,เลขคณิต,حساب,حساب,حساب,hesabu,পাটিগণিত,अंकगणित,अंकगणित,ਅੰਕ ਗਣਿਤ,எண்கணிதம்,అంకగణితం
 axis,ось,eje,axe,eixo,asse,Achse,вісь,вось,eksen,sumbu,aksis,轴,軸,축,trục,แกน,محور,محور,محور,mhimili,অক্ষ,धुरी,अक्ष,ਧੁਰਾ,அச்சு,అక్షం
 billion,миллиард,mil millones,milliard,bilhão,miliardo,Milliarde,мільярд,мільярд,milyar,miliar,bilyon,十亿,十億,십억,tỷ,พันล้าน,مليار,میلیارد,ارب,bilioni,শত কোটি,अरब,अब्ज,ਅਰਬ,நூறு கோடி,వంద కోట్లు
-bracket,скобка,?,?,?,?,?,?,дужка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-calculator,калькулятор,calculadora,calculatrice,calculadora,calcolatrice,Taschenrechner,калькулятор,калькулятар,hesap makinesi,kalkulator,?,计算器,電卓,계산기,?,เครื่องคิดเลข,?,?,?,?,?,?,?,?,?,?
-carving,резьба,?,?,entalhe,intaglio,Schnitzerei,різьблення,разьба,oyma,ukiran,ukit,雕刻,彫刻,조각,chạm khắc,งานแกะสลัก,نحت,?,?,?,?,?,?,?,?,?
-cone,конус,cono,cône,cone,cono,Hütchen,конус,конус,koni,kerucut,kono,锥,山形,콘,?,กรวย,?,مخروط,مخروط,koni,শঙ্কু,शंकु,शंकू,ਸ਼ੰਕੂ,சங்குவடிவம்,శంకాకారం
-degree,градус,grado,degré,grau,grado,Grad,градус,градус,derece,derajat,digri,度,度,도,độ,องศา,درجة,درجه,درجہ,?,ডিগ্রি,डिग्री,अंश,ਡਿਗਰੀ,பாகை,డిగ్రీ
-depth,глубина,profundidad,profondeur,profundidade,profondità,Tiefe,глибина,глыбіня,derinlik,kedalaman,lalim,深度,深さ,깊이,độ sâu,ความลึก,عمق,عمق,?,kina,?,गहराई,खोली,?,?,?
+bracket,скобка,corchete,crochet,colchete,parentesi,Klammer,дужка,дужка,parantez,tanda kurung,panaklong,括号,括弧,괄호,dấu ngoặc,วงเล็บ,قوس,پرانتز,قوسین,mabano,বন্ধনী,कोष्ठक,कंस,ਬਰੈਕਟ,அடைப்புக்குறி,బ్రాకెట్
+calculator,калькулятор,calculadora,calculatrice,calculadora,calcolatrice,Taschenrechner,калькулятор,калькулятар,hesap makinesi,kalkulator,kalkulyadora,计算器,電卓,계산기,máy tính,เครื่องคิดเลข,آلة حاسبة,ماشین حساب,کیلکولیٹر,kikokotoo,ক্যালকুলেটর,कैलकुलेटर,कॅल्क्युलेटर,ਕੈਲਕੁਲੇਟਰ,கால்குலேட்டர்,కాలిక్యులేటర్
+carving,резьба,tallado,sculpture,entalhe,intaglio,Schnitzerei,різьблення,разьба,oyma,ukiran,ukit,雕刻,彫刻,조각,chạm khắc,งานแกะสลัก,نحت,کنده‌کاری,?,uchongaji,খোদাই,नक्काशी,कोरीवकाम,ਨੱਕਾਸ਼ੀ,செதுக்கல்,చెక్కడం
+column,столбец,columna,colonne,coluna,colonna,Spalte,стовпець,слупок,sütun,kolom,kolum,列,列,열,cột,คอลัมน์,عمود,?,کالم,safu,স্তম্ভ,स्तंभ,स्तंभ,ਕਾਲਮ,நிரல்,నిలువు వరుస
+cone,конус,cono,cône,cone,cono,Hütchen,конус,конус,koni,kerucut,kono,锥,山形,콘,hình nón,กรวย,مخروط,مخروط,مخروط,koni,শঙ্কু,शंकु,शंकू,ਸ਼ੰਕੂ,சங்குவடிவம்,శంకాకారం
+degree,градус,grado,degré,grau,grado,Grad,градус,градус,derece,derajat,digri,度,度,도,độ,องศา,درجة,درجه,درجہ,nyuzi,ডিগ্রি,डिग्री,अंश,ਡਿਗਰੀ,பாகை,డిగ్రీ
+depth,глубина,profundidad,profondeur,profundidade,profondità,Tiefe,глибина,глыбіня,derinlik,kedalaman,lalim,深度,深さ,깊이,độ sâu,ความลึก,عمق,عمق,گہرائی,kina,গভীরতা,गहराई,खोली,ਡੂੰਘਾਈ,ஆழம்,లోతు
 diameter,диаметр,diámetro,diamètre,diâmetro,diametro,Durchmesser,діаметр,дыяметр,çap,diameter,diyametro,直径,直径,지름,đường kính,เส้นผ่านศูนย์กลาง,قطر,قطر,قطر,kipenyo,ব্যাস,व्यास,व्यास,ਵਿਆਸ,விட்டம்,వ్యాసం
-difference,разность,diferencia,différend,diferença,differenza,Differenz,різниця,рознасць,fark,perbedaan,?,差,差,차,hiệu,ผลต่าง,فرق,فرق,فرق,?,তফাত,अंतर,?,ਫ਼ਰਕ,வித்தியாசம்,?
-digit,цифра,cifra,chiffre,dígito,cifra,Ziffer,цифра,лічба,rakam,angka,?,数字,数字,숫자,chữ số,ตัวเลข,رقم,رقم,?,?,?,अंक,आकडा,?,?,?
+difference,разность,diferencia,différend,diferença,differenza,Differenz,різниця,рознасць,fark,perbedaan,pagkakaiba,差,差,차,hiệu,ผลต่าง,فرق,فرق,فرق,tofauti,তফাত,अंतर,फरक,ਫ਼ਰਕ,வித்தியாசம்,భేదం
+digit,цифра,cifra,chiffre,dígito,cifra,Ziffer,цифра,лічба,rakam,angka,digit,数字,数字,숫자,chữ số,ตัวเลข,رقم,رقم,ہندسہ,tarakimu,অঙ্ক,अंक,आकडा,ਅੰਕ,இலக்கம்,అంకె
 distance,расстояние,distancia,distance,distância,distanza,Entfernung,відстань,адлегласць,mesafe,jarak,layo,距离,距離,거리,khoảng cách,ระยะทาง,مسافة,فاصله,فاصلہ,umbali,দূরত্ব,दूरी,अंतर,ਦੂਰੀ,தூரம்,దూరం
-division,деление,división,division,divisão,divisione,Division,?,дзяленне,?,divisi,?,除法,割り算,나눗셈,phép chia,การหาร,?,?,تقسیم,?,?,विभाजन,?,?,பங்கீடு,?
-dotted line,пунктир,línea de puntos,pointillé,?,?,Punktlinie,пунктир,пункцір,kesikli çizgi,garis putus-putus,?,虚线,点線,점선,đường chấm chấm,เส้นประ,?,?,?,?,?,?,?,?,?,?
+division,деление,división,division,divisão,divisione,Division,ділення,дзяленне,bölme,divisi,paghahati,除法,割り算,나눗셈,phép chia,การหาร,قسمة,تقسیم,تقسیم,kugawanya,ভাগ,विभाजन,भागाकार,ਭਾਗ,பங்கீடு,భాగహారం
+dotted line,пунктир,línea de puntos,pointillé,linha pontilhada,tratteggio,Punktlinie,пунктир,пункцір,kesikli çizgi,garis putus-putus,?,虚线,点線,점선,đường chấm chấm,เส้นประ,خط متقطع,خط‌چین,?,mstari wa nukta,?,बिंदीदार रेखा,?,ਬਿੰਦੀਦਾਰ ਲਕੀਰ,புள்ளிக்கோடு,చుక్కల గీత
 dozen,дюжина,docena,douzaine,dúzia,dozzina,Dutzend,дюжина,тузін,düzine,lusin,dosena,一打,ダース,다스,tá,โหล,دزينة,دوجین,درجن,dazeni,ডজন,दर्जन,डझन,ਦਰਜਨ,டஜன்,డజను
-eighty,?,?,?,oitenta,ottanta,?,?,?,?,?,?,八十,八十,?,?,?,?,?,?,?,আশি,अस्सी,ऐंशी,ਅੱਸੀ,எண்பது,అశీతి
-expression,выражение,aspecto,expression,expressão,espressione,Ausdruck,вираз,выражэнне,ifade,rupa,?,?,?,?,?,?,تعبير,?,?,?,?,?,चेहरा,?,?,?
-factor,множитель,factor,facteur,fator,fattore,Faktor,чинник,множнік,çarpan,?,?,因数,因数,인수,thừa số,ตัวประกอบ,عامل,?,?,?,?,?,?,?,?,?
+eighty,восемьдесят,ochenta,quatre-vingts,oitenta,ottanta,Achtzig,вісімдесят,восемдзесят,seksen,delapan puluh,walumpu,八十,八十,팔십,tám mươi,แปดสิบ,ثمانون,هشتاد,اسی,themanini,আশি,अस्सी,ऐंशी,ਅੱਸੀ,எண்பது,అశీతి
+expression,выражение,aspecto,expression,expressão,espressione,Ausdruck,вираз,выражэнне,ifade,rupa,?,表达式,式,식,biểu thức,นิพจน์,تعبير,عبارت,?,?,রাশি,व्यंजक,चेहरा,?,கோவை,?
+factor,множитель,factor,facteur,fator,fattore,Faktor,чинник,множнік,çarpan,faktor,?,因数,因数,인수,thừa số,ตัวประกอบ,عامل,عامل,?,kigawo,উৎপাদক,गुणनखंड,अवयव,ਗੁਣਨਖੰਡ,காரணி,కారణాంకం
 formula,формула,fórmula,formule,fórmula,formula,Formel,формула,формула,formül,rumus,pormula,公式,公式,공식,công thức,สูตร,صيغة,فرمول,فارمولا,fomula,সূত্র,सूत्र,सूत्र,ਫ਼ਾਰਮੂਲਾ,சூத்திரம்,సూత్రం
-fraction,дробь,fracción,fraction,fração,frazione,Bruch,?,дробат,?,?,?,分数,分数,분수,phân số,เศษส่วน,?,کسر,?,?,?,?,?,?,?,?
-gallon,галлон,galón,gallon,galão,gallone,Gallone,?,галон,galon,?,?,?,ガロン,?,?,?,?,?,?,?,?,गैलन,?,?,?,?
+fraction,дробь,fracción,fraction,fração,frazione,Bruch,дріб,дробат,kesir,pecahan,praksiyon,分数,分数,분수,phân số,เศษส่วน,كسر,کسر,کسر,sehemu,ভগ্নাংশ,भिन्न,अपूर्णांक,ਭਿੰਨ,பின்னம்,భిన్నం
+gallon,галлон,galón,gallon,galão,gallone,Gallone,галон,галон,galon,galon,galon,加仑,ガロン,갤런,gallon,แกลลอน,غالون,گالن,گیلن,galoni,গ্যালন,गैलन,गॅलन,ਗੈਲਨ,கேலன்,గ్యాలన్
 gill,жабры,agalla,branchies,guelra,branchia,Kieme,зябра,шчэлепы,solungaç,insang,hasang,鳃,えら,아가미,mang,เหงือก,خياشيم,آبشش,گلپھڑے,matamvua,কানকো,गलफड़े,कल्ले,ਗਲਫੜੇ,செவுள்,మొప్పలు
-gram,грамм,gramo,gramme,grama,grammo,Gramm,грам,грам,gram,?,?,?,グラム,그램,gam,กรัม,جرام,گرم,گرام,?,?,ग्राम,?,?,?,గ్రాము
+gram,грамм,gramo,gramme,grama,grammo,Gramm,грам,грам,gram,gram,gramo,克,グラム,그램,gam,กรัม,جرام,گرم,گرام,gramu,গ্রাম,ग्राम,ग्रॅम,ਗ੍ਰਾਮ,கிராம்,గ్రాము
 half,половина,mitad,moitié,metade,metà,Hälfte,половина,палова,yarım,setengah,kalahati,一半,半分,절반,một nửa,ครึ่ง,نصف,نصف,آدھا,nusu,অর্ধেক,आधा,अर्धा,ਅੱਧ,பாதி,సగం
-hexagon,шестиугольник,hexágono,hexagone,hexágono,esagono,Sechseck,шестикутник,шасцівугольнік,altıgen,?,?,六边形,六角形,육각형,hình lục giác,รูปหกเหลี่ยม,?,?,?,?,ষড়ভুজ,षट्कोण,?,?,அறுகோணம்,?
-hundred,сотня,centena,centaine,centena,centinaio,Hundert,сотня,сотня,?,?,?,一百,百,백,trăm,ร้อย,?,?,?,mia,?,?,?,?,?,?
-inch,дюйм,pulgada,pouce,polegada,pollice,Zoll,дюйм,цаля,inç,inci,?,英寸,インチ,인치,?,?,بوصة,?,?,inchi,?,इंच,?,?,அங்குலம்,అంగుళము
+hexagon,шестиугольник,hexágono,hexagone,hexágono,esagono,Sechseck,шестикутник,шасцівугольнік,altıgen,segi enam,heksagono,六边形,六角形,육각형,hình lục giác,รูปหกเหลี่ยม,سداسي,شش‌ضلعی,مسدس,pembesita,ষড়ভুজ,षट्कोण,षटकोन,ਖਟਭੁਜ,அறுகோணம்,షడ్భుజి
+hundred,сотня,centena,centaine,centena,centinaio,Hundert,сотня,сотня,yüz,seratus,daan,一百,百,백,trăm,ร้อย,مئة,صد,سو,mia,একশো,सैकड़ा,शंभर,ਸੈਂਕੜਾ,நூறு,వంద
+inch,дюйм,pulgada,pouce,polegada,pollice,Zoll,дюйм,цаля,inç,inci,pulgada,英寸,インチ,인치,inch,นิ้ว,بوصة,اینچ,انچ,inchi,ইঞ্চি,इंच,इंच,ਇੰਚ,அங்குலம்,అంగుళము
 infinity,бесконечность,infinito,infini,infinito,infinito,Unendlichkeit,нескінченність,бясконцасць,sonsuzluk,ketakterhinggaan,infinity,无限,無限,무한,vô tận,อนันต์,لانهاية,بی‌نهایت,لامحدودیت,milele,অসীম,अनंत,अनंत,ਅਨੰਤਤਾ,முடிவிலி,అనంతం
 kilogram,килограмм,kilogramo,kilogramme,quilograma,chilogrammo,Kilogramm,кілограм,кілаграм,kilogram,kilogram,kilo,公斤,キログラム,킬로그램,kilôgam,กิโลกรัม,كيلوغرام,کیلوگرم,کلوگرام,kilo,কিলোগ্রাম,किलोग्राम,किलोग्रॅम,ਕਿਲੋਗ੍ਰਾਮ,கிலோகிராம்,కిలోగ్రాము
-kilometer,километр,kilómetro,kilomètre,quilômetro,chilometro,Kilometer,кілометр,кіламетр,kilometre,kilometer,kilometro,公里,キロメートル,킬로미터,kilômet,กิโลเมตร,كيلومتر,کیلومتر,کلومیٹر,?,?,किलोमीटर,किलोमीटर,ਕਿਲੋਮੀਟਰ,?,?
+kilometer,километр,kilómetro,kilomètre,quilômetro,chilometro,Kilometer,кілометр,кіламетр,kilometre,kilometer,kilometro,公里,キロメートル,킬로미터,kilômet,กิโลเมตร,كيلومتر,کیلومتر,کلومیٹر,kilomita,কিলোমিটার,किलोमीटर,किलोमीटर,ਕਿਲੋਮੀਟਰ,கிலோமீட்டர்,కిలోమీటరు
 length,длина,longitud,longueur,comprimento,lunghezza,Länge,довжина,даўжыня,uzunluk,panjang,haba,长度,長さ,길이,chiều dài,ความยาว,طول,طول,لمبائی,urefu,দৈর্ঘ্য,लंबाई,लांबी,ਲੰਬਾਈ,நீளம்,పొడవు
-liter,литр,litro,litre,litro,litro,Liter,літр,літр,?,?,?,升,リットル,리터,lít,ลิตร,?,?,?,?,?,लीटर,?,?,?,?
+liter,литр,litro,litre,litro,litro,Liter,літр,літр,litre,liter,litro,升,リットル,리터,lít,ลิตร,لتر,لیتر,لیٹر,lita,লিটার,लीटर,लिटर,ਲੀਟਰ,லிட்டர்,లీటరు
 meter,метр,metro,mètre,metro,metro,Meter,метр,метр,metre,meter,metro,米,メートル,미터,mét,เมตร,متر,متر,میٹر,mita,মিটার,मीटर,मीटर,ਮੀਟਰ,மீட்டர்,మీటరు
-mile,миля,milla,mille,milha,miglio,Meile,миля,міля,mil,mil,milya,英里,マイル,마일,dặm,ไมล์,ميل,مایل,میل,?,?,मील,मैल,ਮੀਲ,மைல்,?
+mile,миля,milla,mille,milha,miglio,Meile,миля,міля,mil,mil,milya,英里,マイル,마일,dặm,ไมล์,ميل,مایل,میل,maili,মাইল,मील,मैल,ਮੀਲ,மைல்,మైలు
 million,миллион,millón,million,milhão,milione,Million,мільйон,мільён,milyon,juta,milyon,百万,百万,백만,triệu,ล้าน,مليون,میلیون,دس لاکھ,milioni,দশ লাখ,दस लाख,दशलक्ष,ਦਸ ਲੱਖ,பத்து லட்சம்,పది లక్షలు
-minus,минус,menos,moins,subtração,sottrazione,Minus,мінус,мінус,eksi,kurang,minus,减号,マイナス,마이너스,dấu trừ,เครื่องหมายลบ,?,تفریق,منفی,kutoa,বিয়োগ,ऋण,वजा,ਘਟਾਓ,?,తీసివేత
-multiplication,умножение,multiplicación,multiplication,multiplicação,moltiplicazione,Multiplikation,множення,множанне,?,?,?,乘法,掛け算,곱셈,phép nhân,การคูณ,ضرب,ضرب,ضرب,?,?,गुणा,?,?,பெருக்கல்,?
-nineteen,?,?,?,?,diciannove,Neunzehn,?,?,?,?,?,十九,十九,?,?,สิบเก้า,?,?,?,?,উনিশ,उन्नीस,एकोणीस,ਉੱਨੀ,பத்தொன்பது,పందొమ్మిది
+minus,минус,menos,moins,subtração,sottrazione,Minus,мінус,мінус,eksi,kurang,minus,减号,マイナス,마이너스,dấu trừ,เครื่องหมายลบ,ناقص,تفریق,منفی,kutoa,বিয়োগ,ऋण,वजा,ਘਟਾਓ,கழித்தல்,తీసివేత
+multiplication,умножение,multiplicación,multiplication,multiplicação,moltiplicazione,Multiplikation,множення,множанне,çarpma,perkalian,pagpaparami,乘法,掛け算,곱셈,phép nhân,การคูณ,ضرب,ضرب,ضرب,kuzidisha,গুণ,गुणा,गुणाकार,ਗੁਣਾ,பெருக்கல்,గుణకారం
+nine,девятка,nueve,neuf,nove,nove,Neun,дев'ятка,дзевятка,dokuz,sembilan,siyam,九,九,아홉,số chín,เก้า,تسعة,نه,نو,tisa,নয়,नौ,नऊ,ਨੌਂ,ஒன்பது,తొమ్మిది
+nineteen,девятнадцать,diecinueve,dix-neuf,dezenove,diciannove,Neunzehn,дев'ятнадцять,дзевятнаццаць,on dokuz,sembilan belas,labing-siyam,十九,十九,십구,mười chín,สิบเก้า,تسعة عشر,نوزده,انیس,kumi na tisa,উনিশ,उन्नीस,एकोणीस,ਉੱਨੀ,பத்தொன்பது,పందొమ్మిది
 number,число,número,nombre,número,numero,Zahl,число,лік,sayı,angka,bilang,数字,数,숫자,con số,ตัวเลข,عدد,عدد,عدد,namba,সংখ্যা,संख्या,संख्या,ਸੰਖਿਆ,எண்,సంఖ్య
-perimeter,периметр,perímetro,périmètre,perímetro,perimetro,Umfang,периметр,перыметр,?,?,?,周长,周の長さ,둘레,chu vi,เส้นรอบรูป,?,?,?,?,?,?,?,?,?,?
-pint,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-plus,плюс,más,addition,adição,addizione,Addition,плюс,?,?,?,?,加号,プラス,플러스,dấu cộng,เครื่องหมายบวก,?,?,?,?,?,?,?,?,?,కూడిక
-point,очко,punto,point,ponto,punto,Punkt,очко,ачко,?,?,?,?,?,포인트,?,?,نقطة,?,?,?,?,?,?,?,?,?
-polygon,многоугольник,polígono,polygone,polígono,poligono,Vieleck,багатокутник,многавугольнік,çokgen,?,?,多边形,多角形,다각형,đa giác,รูปหลายเหลี่ยม,مضلع,چندضلعی,?,pembenyingi,বহুভুজ,बहुभुज,?,?,?,?
-product,произведение,producto,produit,produto,prodotto,Produkt,?,твор,?,?,?,积,積,곱,tích,ผลคูณ,?,?,?,?,?,?,?,?,?,?
+number eight,восьмёрка,ocho,huit,oito,otto,Acht,вісімка,васьмёрка,sekiz,angka delapan,walo,八,八,여덟,số tám,เลขแปด,ثمانية,هشت,آٹھ,nane,আট,आठ,आठ,ਅੱਠ,எட்டு,ఎనిమిది
+perimeter,периметр,perímetro,périmètre,perímetro,perimetro,Umfang,периметр,перыметр,çevre,keliling,perimetro,周长,周の長さ,둘레,chu vi,เส้นรอบรูป,محيط,محیط,احاطہ,mzingo,পরিসীমা,परिमाप,परिमिती,ਘੇਰਾ,சுற்றளவு,చుట్టుకొలత
+pint,?,pinta,pinte,pinta,pinta,Pint,пінта,пінта,pint,pint,pinta,品脱,パイント,파인트,pint,ไพนต์,باينت,پاینت,پائنٹ,painti,পাইন্ট,पिंट,?,ਪਾਇੰਟ,பைண்ட்,పింట్
+plus,плюс,más,addition,adição,addizione,Addition,плюс,плюс,artı,plus,dagdag,加号,プラス,플러스,dấu cộng,เครื่องหมายบวก,زائد,به‌علاوه,جمع,jumlisha,প্লাস,धन,अधिक,ਪਲੱਸ,கூட்டல்,కూడిక
+point,очко,punto,point,ponto,punto,Punkt,очко,ачко,puan,poin,puntos,点,点,포인트,điểm,คะแนน,نقطة,امتیاز,پوائنٹ,alama,পয়েন্ট,अंक,गुण,ਅੰਕ,புள்ளி,పాయింట్
+polygon,многоугольник,polígono,polygone,polígono,poligono,Vieleck,багатокутник,многавугольнік,çokgen,poligon,poligono,多边形,多角形,다각형,đa giác,รูปหลายเหลี่ยม,مضلع,چندضلعی,کثیر الاضلاع,pembenyingi,বহুভুজ,बहुभुज,बहुभुज,ਬਹੁਭੁਜ,பலகோணம்,బహుభుజి
+prime number,простое число,número primo,nombre premier,número primo,numero primo,Primzahl,просте число,просты лік,asal sayı,bilangan prima,bilang na primo,素数,素数,소수,số nguyên tố,จำนวนเฉพาะ,عدد أولي,عدد اول,مفرد عدد,namba tasa,মৌলিক সংখ্যা,अभाज्य संख्या,मूळ संख्या,?,பகா எண்,ప్రధాన సంఖ్య
+product,произведение,producto,produit,produto,prodotto,Produkt,добуток,твор,çarpım,hasil kali,produkto,积,積,곱,tích,ผลคูณ,حاصل الضرب,حاصل‌ضرب,حاصل ضرب,zao,গুণফল,गुणनफल,गुणाकार,ਗੁਣਨਫਲ,பெருக்கற்பலன்,లబ్ధం
+quadrilateral,четырёхугольник,cuadrilátero,quadrilatère,quadrilátero,quadrilatero,Viereck,чотирикутник,чатырохвугольнік,dörtgen,segi empat,?,四边形,四角形,사각형,tứ giác,รูปสี่เหลี่ยม,شكل رباعي,چهارضلعی,چوکور,pembenne,চতুর্ভুজ,चतुर्भुज,चौकोन,?,நாற்கரம்,చతుర్భుజం
 quarter,четверть,cuarto,quart,quarto,quarto,Viertel,чверть,чвэрць,çeyrek,seperempat,kapat,四分之一,四分の一,?,một phần tư,หนึ่งในสี่,ربع,ربع,چوتھائی,robo,চতুর্থাংশ,चौथाई,पाव,ਚੌਥਾਈ,கால்,పావు
-radius,радиус,radio,rayon,raio,raggio,Radius,радіус,радыус,yarıçap,jari-jari,radyus,半径,半径,반지름,bán kính,รัศมี,نصف قطر,شعاع,نصف قطر,nusu kipenyo,ব্যাসার্ধ,त्रिज्या,त्रिज्या,?,ஆரம்,వ్యాసార్థం
-rectangle,прямоугольник,rectángulo,rectangle,retângulo,rettangolo,Rechteck,прямокутник,прамавугольнік,dikdörtgen,?,parihaba,长方形,長方形,직사각형,hình chữ nhật,สี่เหลี่ยมผืนผ้า,مستطيل,مستطیل,?,mstatili,আয়তক্ষেত্র,आयत,?,?,?,?
-remainder,остаток,resto,reste,resto,resto,Rest,решта,рэшта,?,baki,?,余数,余り,나머지,số dư,เศษ,بقية,?,?,baki,?,बाक़ी,बाकी,?,?,?
-score,счёт,marcador,score,placar,punteggio,Spielstand,рахунок,лік,skor,skor,iskor,比分,スコア,득점,tỉ số,?,إصابة,?,اسکور,alama,স্কোর,स्कोर,स्कोअर,ਸਕੋਰ,மதிப்பெண்,స్కోరు
-sculpture,скульптура,escultura,sculpture,escultura,scultura,Skulptur,скульптура,скульптура,heykel,?,iskultura,雕塑,彫刻,조각상,tác phẩm điêu khắc,ประติมากรรม,تمثال,مجسمه,?,kinyago,?,?,?,?,?,?
-side,сторона,lado,côté,lado,lato,Seite,сторона,бок,yan,?,?,?,?,?,?,?,جانب,طرف,?,?,?,?,?,?,பக்கம்,?
-sixteen,?,?,?,?,sedici,Sechzehn,?,?,?,?,?,十六,二八,이팔,?,สิบหก,?,?,?,?,ষোলো,सोलह,सोळा,ਸੋਲ੍ਹਾਂ,பதினாறு,పదహారు
-sphere,сфера,esfera,sphère,esfera,sfera,Sphäre,сфера,сфера,küre,bola,?,球体,球体,구체,hình cầu,ทรงกลม,كرة,کره,کرہ,tufe,গোলক,गोलक,?,?,கோளம்,?
-subtraction,вычитание,resta,soustraction,subtração,sottrazione,Subtraktion,?,адніманне,?,pengurangan,?,减法,引き算,뺄셈,phép trừ,การลบ,طرح,?,?,?,?,?,?,?,கழித்தல்,?
-sum,сумма,suma,somme,soma,somma,Summe,сума,сума,?,jumlah,?,总和,和,합계,?,?,مجموع,?,?,jumla,?,?,?,?,?,?
+radius,радиус,radio,rayon,raio,raggio,Radius,радіус,радыус,yarıçap,jari-jari,radyus,半径,半径,반지름,bán kính,รัศมี,نصف قطر,شعاع,نصف قطر,nusu kipenyo,ব্যাসার্ধ,त्रिज्या,त्रिज्या,ਅਰਧਵਿਆਸ,ஆரம்,వ్యాసార్థం
+rectangle,прямоугольник,rectángulo,rectangle,retângulo,rettangolo,Rechteck,прямокутник,прамавугольнік,dikdörtgen,persegi panjang,parihaba,长方形,長方形,직사각형,hình chữ nhật,สี่เหลี่ยมผืนผ้า,مستطيل,مستطیل,مستطیل,mstatili,আয়তক্ষেত্র,आयत,आयत,ਆਇਤ,செவ்வகம்,దీర్ఘచతురస్రం
+remainder,остаток,resto,reste,resto,resto,Rest,решта,рэшта,kalan,baki,?,余数,余り,나머지,số dư,เศษ,بقية,باقی‌مانده,باقی,baki,ভাগশেষ,बाक़ी,बाकी,ਬਾਕੀ,மீதி,శేషం
+right angle,прямой угол,ángulo recto,angle droit,ângulo reto,angolo retto,rechter Winkel,прямий кут,прамы кут,dik açı,sudut siku-siku,tamang anggulo,直角,直角,직각,góc vuông,มุมฉาก,زاوية قائمة,زاویه قائمه,قائمہ زاویہ,pembe mraba,সমকোণ,समकोण,काटकोन,ਸਮਕੋਣ,செங்கோணம்,లంబకోణం
+score,счёт,marcador,score,placar,punteggio,Spielstand,рахунок,лік,skor,skor,iskor,比分,スコア,득점,tỉ số,สกอร์,إصابة,امتیاز,اسکور,alama,স্কোর,स्कोर,स्कोअर,ਸਕੋਰ,மதிப்பெண்,స్కోరు
+sculpture,скульптура,escultura,sculpture,escultura,scultura,Skulptur,скульптура,скульптура,heykel,patung,iskultura,雕塑,彫刻,조각상,tác phẩm điêu khắc,ประติมากรรม,تمثال,مجسمه,مجسمہ,kinyago,ভাস্কর্য,मूर्तिकला,शिल्प,ਮੂਰਤੀ,சிற்பம்,శిల్పం
+side,сторона,lado,côté,lado,lato,Seite,сторона,бок,yan,sisi,gilid,边,辺,변,cạnh,ด้าน,جانب,طرف,ضلع,upande,বাহু,भुजा,बाजू,ਭੁਜਾ,பக்கம்,భుజం
+sixteen,шестнадцать,dieciséis,seize,dezesseis,sedici,Sechzehn,шістнадцять,шаснаццаць,on altı,enam belas,labing-anim,十六,二八,이팔,mười sáu,สิบหก,ستة عشر,شانزده,سولہ,kumi na sita,ষোলো,सोलह,सोळा,ਸੋਲ੍ਹਾਂ,பதினாறு,పదహారు
+sphere,сфера,esfera,sphère,esfera,sfera,Sphäre,сфера,сфера,küre,bola,esfera,球体,球体,구체,hình cầu,ทรงกลม,كرة,کره,کرہ,tufe,গোলক,गोलक,गोल,ਗੋਲਾ,கோளம்,గోళం
+square meter,квадратный метр,metro cuadrado,mètre carré,metro quadrado,metro quadrato,Quadratmeter,квадратний метр,квадратны метр,metrekare,meter persegi,metro kuwadrado,平方米,平方メートル,제곱미터,mét vuông,ตารางเมตร,متر مربع,متر مربع,مربع میٹر,mita ya mraba,বর্গমিটার,वर्ग मीटर,चौरस मीटर,ਵਰਗ ਮੀਟਰ,சதுர மீட்டர்,చదరపు మీటరు
+subtraction,вычитание,resta,soustraction,subtração,sottrazione,Subtraktion,віднімання,адніманне,çıkarma,pengurangan,pagbabawas,减法,引き算,뺄셈,phép trừ,การลบ,طرح,تفریق,تفریق,kutoa,বিয়োগ,घटाव,वजाबाकी,ਘਟਾਓ,கழித்தல்,తీసివేత
+sum,сумма,suma,somme,soma,somma,Summe,сума,сума,toplam,jumlah,kabuuan,总和,和,합계,tổng,ผลรวม,مجموع,مجموع,مجموعہ,jumla,যোগফল,योगफल,बेरीज,ਜੋੜ,கூட்டுத்தொகை,మొత్తం
 symmetry,симметрия,simetría,symétrie,simetria,simmetria,Symmetrie,симетрія,сіметрыя,simetri,simetri,simetriya,对称,対称,대칭,đối xứng,ความสมมาตร,تناظر,تقارن,تشاکل,ulinganifu,প্রতিসাম্য,समरूपता,सममिती,ਸਮਰੂਪਤਾ,சமச்சீர்,సౌష్ఠవం
 table,таблица,mesa,table,mesa,tavola,Tabelle,стіл,стол,masa,meja,lamesa,表格,表,표,bảng,ตาราง,منضدة,میز,میز,meza,টেবিল,मेज़,मेज,ਮੇਜ਼,மேசை,బల్ల
-ten,десятка,decena,dix,dez,dieci,Zehn,?,дзесятка,?,?,?,?,?,?,?,สิบ,?,?,?,kumi,?,?,?,?,?,?
-tenth,?,décimo,dixième,décimo,decimo,Zehntel,?,?,?,?,?,十分之一,一分,?,?,?,?,?,?,?,দশাংশ,दशांश,दशांश,ਦਸਵਾਂ,?,దశాంశము
-third,треть,tercio,tiers,terço,terzo,Drittel,третина,траціна,?,?,?,三分之一,三分の一,3분의 1,một phần ba,หนึ่งในสาม,?,?,?,?,?,?,?,?,?,?
+ten,десятка,decena,dix,dez,dieci,Zehn,десять,дзесятка,on,sepuluh,sampu,十,十,열,mười,สิบ,عشرة,ده,دس,kumi,দশ,दहाई,दहा,ਦਸ,பத்து,పది
+tenth,десятая,décimo,dixième,décimo,decimo,Zehntel,десята,дзясятая частка,onda bir,sepersepuluh,ikasampu,十分之一,一分,?,một phần mười,หนึ่งในสิบ,عشر,یک‌دهم,دسواں,sehemu ya kumi,দশাংশ,दशांश,दशांश,ਦਸਵਾਂ,?,దశాంశము
+third,треть,tercio,tiers,terço,terzo,Drittel,третина,траціна,üçte bir,sepertiga,ikatlo,三分之一,三分の一,3분의 1,một phần ba,หนึ่งในสาม,ثلث,یک‌سوم,تہائی,theluthi,তৃতীয়াংশ,तिहाई,तृतीयांश,ਤਿਹਾਈ,?,మూడో వంతు
 ton,тонна,tonelada,tonne,tonelada,tonnellata,Tonne,тонна,тона,ton,ton,tonelada,吨,トン,톤,tấn,ตัน,طن,تن,ٹن,tani,টন,टन,टन,ਟਨ,டன்,టన్ను
 triangle,треугольник,triángulo,triangle,triângulo,triangolo,Dreieck,трикутник,трохвугольнік,üçgen,segitiga,tatsulok,三角,三角形,삼각형,tam giác,สามเหลี่ยม,مثلث,مثلث,مثلث,pembetatu,ত্রিভুজ,त्रिकोण,त्रिकोण,ਤਿਕੋਣ,முக்கோணம்,త్రికోణము
-trillion,триллион,billón,billion,trilhão,bilione,Billion,трильйон,трыльён,trilyon,triliun,trilyon,万亿,?,조,nghìn tỷ,ล้านล้าน,تريليون,تریلیون,?,trilioni,?,?,ट्रिलियन,?,டிரில்லியன்,ట్రిలియన్
-unknown,?,incógnita,inconnue,incógnita,incognita,Unbekannte,?,?,?,?,?,?,不明,?,?,?,?,?,?,?,অব্যক্তরাশি,अव्यक्तराशि,?,?,?,?
+trillion,триллион,billón,billion,trilhão,bilione,Billion,трильйон,трыльён,trilyon,triliun,trilyon,万亿,兆,조,nghìn tỷ,ล้านล้าน,تريليون,تریلیون,کھرب,trilioni,ট্রিলিয়ন,खरब,ट्रिलियन,ਟ੍ਰਿਲੀਅਨ,டிரில்லியன்,ట్రిలియన్
+unknown,неизвестное,incógnita,inconnue,incógnita,incognita,Unbekannte,невідоме,невядомае,bilinmeyen,variabel,?,未知数,不明,미지수,ẩn số,ตัวไม่ทราบค่า,مجهول,مجهول,نامعلوم,?,অব্যক্তরাশি,अव्यक्तराशि,अज्ञात,ਅਗਿਆਤ,?,?
+vertical,вертикаль,vertical,verticale,vertical,verticale,Senkrechte,вертикаль,вертыкаль,dikey,vertikal,patayo,垂线,垂直,수직,phương thẳng đứng,แนวตั้ง,عمودي,قائم,عمود,?,উল্লম্ব,ऊर्ध्वाधर,?,?,செங்குத்து,నిలువు
+whole number,целое число,número entero,nombre entier,número inteiro,numero intero,ganze Zahl,ціле число,цэлы лік,tam sayı,bilangan bulat,buong bilang,整数,整数,정수,số nguyên,จำนวนเต็ม,عدد صحيح,عدد صحیح,صحیح عدد,nambari kamili,পূর্ণসংখ্যা,पूर्ण संख्या,पूर्णांक,ਪੂਰਨ ਅੰਕ,முழு எண்,పూర్ణ సంఖ్య
 width,ширина,ancho,largeur,largura,larghezza,Breite,ширина,шырыня,genişlik,lebar,lapad,宽度,幅,너비,chiều rộng,ความกว้าง,عرض,عرض,چوڑائی,upana,প্রস্থ,चौड़ाई,रुंदी,ਚੌੜਾਈ,அகலம்,వెడల్పు
 zero,ноль,cero,zéro,zero,zero,Null,нуль,нуль,sıfır,nol,sero,零,ゼロ,영,số không,ศูนย์,صفر,صفر,صفر,sifuri,শূন্য,शून्य,शून्य,ਸਿਫ਼ਰ,பூஜ்ஜியம்,సున్నా
-zigzag,зигзаг,zigzag,zigzag,ziguezague,zigzag,Zickzack,зигзаг,зігзаг,zikzak,zigzag,zigzag,之字形,ジグザグ,지그재그,hình zích zắc,ซิกแซก,?,?,?,?,?,?,?,?,?,?
+zigzag,зигзаг,zigzag,zigzag,ziguezague,zigzag,Zickzack,зигзаг,зігзаг,zikzak,zigzag,zigzag,之字形,ジグザグ,지그재그,hình zích zắc,ซิกแซก,متعرج,زیگزاگ,زگ زیگ,zigzag,জিগজ্যাগ,ज़िगज़ैग,?,ਜ਼ਿਗਜ਼ੈਗ,ஜிக்ஜாக்,జిగ్ జాగ్

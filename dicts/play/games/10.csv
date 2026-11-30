@@ -1,36 +1,42 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-ace,туз,as,as,ás,asso,Ass,туз,туз,as,as,alas,?,エース,에이스,?,?,الآس,آس,ایس,ree,টেক্কা,इक्का,एक्का,?,ஏஸ்,ఏస్
-blindfold,?,venda,bandeau,venda,benda,Augenbinde,?,?,?,?,piring,?,アイマスク,눈가리개,?,?,?,?,?,?,?,?,?,?,?,?
-board game,настолка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-brain teaser,головоломка,rompecabezas,casse-tête,quebra-cabeça,rompicapo,Rätsel,головоломка,галаваломка,bulmaca,teka-teki,palaisipan,?,パズル,퍼즐,câu đố,?,لغز,معما,پہیلی,kitendawili,ধাঁধা,पहेली,कोडे,ਬੁਝਾਰਤ,புதிர்,?
-card,карточка,tarjeta,carte,cartão,carta,Karte,картка,картачка,kart,kartu,?,卡片,カード,카드,thẻ,บัตร,بطاقة,?,کارڈ,kadi,?,कार्ड,?,?,?,?
-character,персонаж,personaje,personnage,caráter,carattere,Charakter,персонаж,персанаж,karakter,tokoh,tauhan,角色,登場人物,등장인물,nhân vật,ตัวละคร,?,?,?,?,ভূমিকা,किरदार,?,?,?,?
-charades,шарады,charadas,charades,mímica,sciarade,Scharade,шаради,шарады,sessiz sinema,tebak gaya,charades,字谜,ジェスチャーゲーム,제스처 게임,?,เกมใบ้คำ,?,?,?,mchezo wa ishara,?,डम्ब शराड्स,डम्ब शराड्स,ਡੰਬ ਸ਼ਰਾਡਜ਼,?,?
-checkerboard,?,?,damier,?,scacchiera,?,?,?,?,?,damahan,?,チェッカーボード,?,?,?,?,?,?,?,?,?,?,?,?,?
-chessboard,шахматная доска,damero,échiquier,?,scacchiera,Schachbrett,шахівниця,?,?,?,?,棋盘,チェスボード,?,bàn cờ,กระดานหมากรุก,?,?,?,?,বোর্ড,बिसात,पट,ਬਿਸਾਤੀ,?,?
-clubs,?,?,trèfle,paus,fiori,Treff,?,?,sinek,?,bastos,?,?,?,nhép,ดอกจิก,?,?,?,pao,?,?,?,?,?,?
-collector,сборщик,coleccionista,collectionneur,coletor,collezionista,Sammler,?,зборшчык,montajcı,perakit,?,收藏家,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-construction set,конструктор,juego de construcción,jeu de construction,jogo de montar,costruzioni,Baukasten,конструктор,канструктар,yapı oyuncağı,bongkar pasang,building blocks,积木,?,?,?,ตัวต่อ,?,?,?,seti ya ujenzi,?,कंस्ट्रक्शन सेट,कन्स्ट्रक्शन सेट,ਕੰਸਟ੍ਰਕਸ਼ਨ ਸੈੱਟ,?,?
-dare,?,reto,défi,desafio,sfida,Mutprobe,?,?,?,tantangan,?,?,挑戦,?,?,?,?,?,?,?,উস্কানি,चुनौती,आव्हान,ਚੁਨੌਤੀ,சவால்,సవాలు
-domino,костяшка,nudillo,jointure,dominó,nocca,Fingerknöchel,кісточка,костачка,?,buku jari,buko ng daliri,指关节,ドミノ,도미노,?,โดมิโน,مفصل إصبع,بند انگشت,انگلی کا جوڑ,?,আঙুলের গাঁট,पोर,पेर,ਉਂਗਲ ਦਾ ਜੋੜ,?,వేలి కణుపు
-elastics,резиночка,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+ace,туз,as,as,ás,asso,Ass,туз,туз,as,as,alas,?,エース,에이스,át,เอซ,الآس,آس,ایس,ree,টেক্কা,इक्का,एक्का,ਇੱਕਾ,ஏஸ்,ఏస్
+blindfold,?,venda,bandeau,venda,benda,Augenbinde,пов'язка,павязка,göz bandı,penutup mata,piring,眼罩,アイマスク,눈가리개,băng bịt mắt,ผ้าปิดตา,عصابة العينين,چشم‌بند,پٹی,kitambaa cha macho,?,पट्टी,?,?,கண்கட்டு,?
+board game,настолка,juego de mesa,jeu de société,jogo de tabuleiro,gioco da tavolo,Brettspiel,настільна гра,настолка,masa oyunu,permainan papan,board game,桌游,ボードゲーム,보드게임,board game,บอร์ดเกม,لعبة لوحية,بازی رومیزی,بورڈ گیم,?,বোর্ড গেম,बोर्ड गेम,?,?,?,?
+brain teaser,головоломка,rompecabezas,casse-tête,quebra-cabeça,rompicapo,Rätsel,головоломка,галаваломка,bulmaca,teka-teki,palaisipan,脑筋急转弯,パズル,퍼즐,câu đố,ปริศนาเชาว์,لغز,معما,پہیلی,kitendawili,ধাঁধা,पहेली,कोडे,ਬੁਝਾਰਤ,புதிர்,?
+bullseye,яблочко,diana,mille,alvo,centro,Zielscheibe,яблучко,яблычак,hedef,?,bullseye,靶心,的,과녁,hồng tâm,กลางเป้า,مركز الهدف,هدف,?,?,?,निशाना,?,ਨਿਸ਼ਾਨਾ,?,?
+card,карточка,tarjeta,carte,cartão,carta,Karte,картка,картачка,kart,kartu,kard,卡片,カード,카드,thẻ,บัตร,بطاقة,کارت,کارڈ,kadi,কার্ড,कार्ड,पत्ता,ਤਾਸ਼,அட்டை,పేకముక్క
+character,персонаж,personaje,personnage,caráter,carattere,Charakter,персонаж,персанаж,karakter,tokoh,tauhan,角色,登場人物,등장인물,nhân vật,ตัวละคร,شخصية,شخصیت,کردار,mhusika,ভূমিকা,किरदार,पात्र,ਕਿਰਦਾਰ,கதாபாத்திரம்,పాత్ర
+charades,шарады,charadas,charades,mímica,sciarade,Scharade,шаради,шарады,sessiz sinema,tebak gaya,charades,字谜,ジェスチャーゲーム,제스처 게임,đoán chữ,เกมใบ้คำ,?,?,?,mchezo wa ishara,?,डम्ब शराड्स,डम्ब शराड्स,ਡੰਬ ਸ਼ਰਾਡਜ਼,?,?
+checker,шашка,ficha,pion,peça de damas,pedina,Damestein,шашка,шашка,dama taşı,?,?,跳棋,チェッカー,체커,quân cờ,หมากฮอส,قطعة داما,مهره,?,?,?,गोटी,?,ਚੈਕਰ,?,?
+checkerboard,?,tablero de damas,damier,tabuleiro de damas,scacchiera,Schachbrett,шахівниця,шашачная дошка,dama tahtası,papan dam,damahan,棋盘,チェッカーボード,체커판,bàn cờ,กระดานหมากรุก,رقعة الداما,?,?,?,দাবার ছক,?,?,?,?,?
+chess game,шахматная партия,partida de ajedrez,partie d'échecs,partida de xadrez,partita a scacchi,Schachpartie,шахова партія,шахматная партыя,satranç partisi,permainan catur,?,棋局,対局,?,ván cờ,เกมหมากรุก,مباراة شطرنج,?,شطرنج کی بازی,?,দাবা খেলা,शतरंज की बाज़ी,बुद्धिबळाचा डाव,ਸ਼ਤਰੰਜ,சதுரங்க ஆட்டம்,?
+chessboard,шахматная доска,damero,échiquier,tabuleiro de xadrez,scacchiera,Schachbrett,шахівниця,шахматная дошка,satranç tahtası,papan catur,tablero ng ahedres,棋盘,チェスボード,체스판,bàn cờ,กระดานหมากรุก,رقعة الشطرنج,صفحه شطرنج,بساط,?,বোর্ড,बिसात,पट,ਬਿਸਾਤੀ,சதுரங்கப்பலகை,?
+clubs,трефы,tréboles,trèfle,paus,fiori,Treff,трефи,трэфы,sinek,keriting,bastos,梅花,クラブ,클로버,nhép,ดอกจิก,سباتي,خاج,چڑی,pao,চিড়িতন,चिड़ी,?,?,?,కళావరు
+collector,сборщик,coleccionista,collectionneur,coletor,collezionista,Sammler,колекціонер,зборшчык,montajcı,perakit,kolektor,收藏家,コレクター,수집가,người sưu tầm,นักสะสม,جامع,کلکسیونر,?,mkusanyaji,সংগ্রাহক,संग्रहकर्ता,संग्राहक,?,சேகரிப்பாளர்,?
+computer game,компьютерная игра,videojuego,jeu vidéo,videogame,videogioco,Computerspiel,комп'ютерна гра,камп'ютарная гульня,bilgisayar oyunu,gim komputer,computer game,电脑游戏,コンピューターゲーム,컴퓨터게임,trò chơi điện tử,เกมคอมพิวเตอร์,لعبة كمبيوتر,بازی رایانه‌ای,کمپیوٹر گیم,mchezo wa kompyuta,কম্পিউটার গেম,कंप्यूटर गेम,कॉम्प्युटर गेम,ਕੰਪਿਊਟਰ ਗੇਮ,கணினி விளையாட்டு,కంప్యూటర్ గేమ్
+construction set,конструктор,juego de construcción,jeu de construction,jogo de montar,costruzioni,Baukasten,конструктор,канструктар,yapı oyuncağı,bongkar pasang,building blocks,积木,ブロック,블록,bộ xếp hình,ตัวต่อ,?,?,?,seti ya ujenzi,?,कंस्ट्रक्शन सेट,कन्स्ट्रक्शन सेट,ਕੰਸਟ੍ਰਕਸ਼ਨ ਸੈੱਟ,?,?
+dare,?,reto,défi,desafio,sfida,Mutprobe,виклик,выклік,?,tantangan,hamon,挑战,挑戦,도전,thử thách,การท้าทาย,تحد,?,?,changamoto,উস্কানি,चुनौती,आव्हान,ਚੁਨੌਤੀ,சவால்,సవాలు
+domino,костяшка,nudillo,jointure,dominó,nocca,Fingerknöchel,кісточка,костачка,domino taşı,buku jari,buko ng daliri,指关节,ドミノ,도미노,quân domino,โดมิโน,مفصل إصبع,بند انگشت,انگلی کا جوڑ,?,আঙুলের গাঁট,पोर,पेर,ਉਂਗਲ ਦਾ ਜੋੜ,டோமினோ,వేలి కణుపు
+elastics,резиночка,elástico,élastique,elástico,elastico,Gummitwist,резинка,рэзінка,lastik,lompat karet,?,跳皮筋,ゴム跳び,고무줄놀이,nhảy dây,กระโดดยาง,?,?,?,?,?,?,?,?,?,?
 embroidery,вышивка,bordado,broderie,bordado,ricamo,Stickerei,вишивка,вышыўка,nakış,sulaman,burda,刺绣,刺繍,자수,đồ thêu,งานปัก,تطريز,گلدوزی,کڑھائی,darizi,সূচিকর্ম,कढ़ाई,भरतकाम,ਕਢਾਈ,பூத்தையல்,ఎంబ్రాయిడరీ
-fishing line,леска,sedal,fil de pêche,linha,lenza,Angelschnur,волосінь,лёска,misina,senar pancing,tansi,钓鱼线,釣り糸,낚싯줄,dây câu,สายเบ็ด,خيط الصيد,نخ ماهیگیری,?,?,?,?,?,ਡੋਰੀ,மீன்பிடி நூல்,చేపల దారం
-float,поплавок,flotador,flotteur,boia,galleggiante,Schwimmer,поплавець,плавок,şamandıra,?,?,?,浮き,찌,phao câu,ทุ่น,?,شناور,فلوٹ,kizibo,?,?,?,ਫਲੋਟ,மிதவை,ఫ్లోట్
-forfeit,фант,prenda,gage,prenda,pegno,Pfand,фант,фант,?,?,?,?,罰ゲーム,벌칙,?,บทลงโทษ,?,جریمه,?,?,জরিমানা,?,?,?,அபராதம்,?
-frisbee,?,?,frisbee,frisbee,?,Frisbee,?,?,frizbi,?,?,飞盘,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-hobby,хобби,afición,passe-temps,hobby,hobby,Hobby,хобі,хобі,hobi,hobi,hobby,爱好,趣味,취미,sở thích,งานอดิเรก,الهواية,سرگرمی,مشغلہ,?,শখ,शौक,छंद,ਸ਼ੌਕ,பொழுதுபோக்கு,హాబీ
-jack,валет,jota,valet,valete,fante,Bube,валет,валет,vale,jack,jack,杰克,ジャック,잭,?,?,?,سرباز,جیک,jaki,জ্যাক,?,?,?,ஜாக்,జాక్
-joker,джокер,comodín,joker,curinga,jolly,Joker,джокер,джокер,joker,joker,joker,?,ジョーカー,조커,?,โจ๊กเกอร์,الجوكر,جوکر,جوکر,jokeri,জোকার,जोकर,जोकर,ਜੋਕਰ,ஜோக்கர்,జోకర్
-knitting,вязание,tejido,tricot,tricô,lavoro a maglia,Stricken,?,вязанне,örgü,rajutan,pagniniting,编织,編み物,뜨개질,đan len,?,حياكة,بافتنی,بنائی,ufumaji,?,बुनाई,विणकाम,ਬੁਣਾਈ,?,అల్లిక
-level,уровень,nivel,niveau,nível,livello,Level,рівень,узровень,seviye,level,level,等级,レベル,?,cấp độ,ระดับ,المستوى,سطح,سطح,kiwango,স্তর,स्तर,पातळी,ਪੱਧਰ,நிலை,స్థాయి
-needlework,рукоделие,?,travaux d'aiguille,?,?,Handarbeit,рукоділля,рукадзелле,?,?,?,手工活,手芸,수공예,thêu thùa,งานฝีมือ,?,?,?,?,?,?,?,?,?,?
+fishing line,леска,sedal,fil de pêche,linha,lenza,Angelschnur,волосінь,лёска,misina,senar pancing,tansi,钓鱼线,釣り糸,낚싯줄,dây câu,สายเบ็ด,خيط الصيد,نخ ماهیگیری,ڈور,uzi wa kuvulia,?,?,?,ਡੋਰੀ,மீன்பிடி நூல்,చేపల దారం
+fishing net,рыболовная сеть,red de pesca,filet de pêche,rede de pesca,rete da pesca,Fischernetz,рибальська сітка,рыбалоўная сетка,balık ağı,jaring ikan,lambat,渔网,漁網,그물,lưới đánh cá,แห,شبكة صيد,تور ماهیگیری,جال,wavu,জাল,?,जाळे,?,மீன்வலை,వల
+float,поплавок,flotador,flotteur,boia,galleggiante,Schwimmer,поплавець,плавок,şamandıra,pelampung,?,浮漂,浮き,찌,phao câu,ทุ่น,عوامة,شناور,فلوٹ,kizibo,ফাতনা,?,?,ਫਲੋਟ,மிதவை,ఫ్లోట్
+forfeit,фант,prenda,gage,prenda,pegno,Pfand,фант,фант,ceza,?,?,惩罚,罰ゲーム,벌칙,hình phạt,บทลงโทษ,?,جریمه,?,?,জরিমানা,?,?,?,அபராதம்,?
+frisbee,фрисби,frisbee,frisbee,frisbee,frisbee,Frisbee,фрисбі,фрызбі,frizbi,frisbee,frisbee,飞盘,フリスビー,프리스비,đĩa bay,ฟริสบี้,فريسبي,فریزبی,فریسبی,?,ফ্রিসবি,फ़्रिस्बी,?,ਫ਼੍ਰਿਸਬੀ,ஃப்ரிஸ்பீ,?
+grand prize,суперприз,premio gordo,gros lot,grande prêmio,super premio,Hauptgewinn,суперприз,суперпрыз,büyük ödül,hadiah utama,grand prize,大奖,特賞,대상,giải đặc biệt,รางวัลใหญ่,الجائزة الكبرى,جایزه بزرگ,?,?,প্রধান পুরস্কার,बंपर इनाम,?,ਵੱਡਾ ਇਨਾਮ,?,?
+hobby,хобби,afición,passe-temps,hobby,hobby,Hobby,хобі,хобі,hobi,hobi,hobby,爱好,趣味,취미,sở thích,งานอดิเรก,الهواية,سرگرمی,مشغلہ,burudani,শখ,शौक,छंद,ਸ਼ੌਕ,பொழுதுபோக்கு,హాబీ
+jack,валет,jota,valet,valete,fante,Bube,валет,валет,vale,jack,jack,杰克,ジャック,잭,bồi,แจ็ค,ولد,سرباز,جیک,jaki,জ্যাক,गुलाम,?,ਗੁਲਾਮ,ஜாக்,జాక్
+joker,джокер,comodín,joker,curinga,jolly,Joker,джокер,джокер,joker,joker,joker,鬼牌,ジョーカー,조커,joker,โจ๊กเกอร์,الجوكر,جوکر,جوکر,jokeri,জোকার,जोकर,जोकर,ਜੋਕਰ,ஜோக்கர்,జోకర్
+knitting,вязание,tejido,tricot,tricô,lavoro a maglia,Stricken,в'язання,вязанне,örgü,rajutan,pagniniting,编织,編み物,뜨개질,đan len,การถัก,حياكة,بافتنی,بنائی,ufumaji,বুনন,बुनाई,विणकाम,ਬੁਣਾਈ,பின்னல்,అల్లిక
+level,уровень,nivel,niveau,nível,livello,Level,рівень,узровень,seviye,level,level,等级,レベル,레벨,cấp độ,ระดับ,المستوى,سطح,سطح,kiwango,স্তর,स्तर,पातळी,ਪੱਧਰ,நிலை,స్థాయి
+needlework,рукоделие,labores,travaux d'aiguille,bordado,lavori manuali,Handarbeit,рукоділля,рукадзелле,el işi,kerajinan tangan,pananahi,手工活,手芸,수공예,thêu thùa,งานฝีมือ,تطريز,سوزن‌دوزی,دستکاری,ushonaji,সূচিকর্ম,कढ़ाई,?,ਕਢਾਈ,தையல்,?
 shooting range,тир,galería de tiro,stand de tir,estande de tiro,poligono,Schießstand,тир,цір,atış poligonu,lapangan tembak,shooting range,射击场,射撃場,사격장,trường bắn,สนามยิงปืน,ميدان الرماية,میدان تیراندازی,شوٹنگ رینج,uwanja wa upigaji risasi,শুটিং রেঞ্জ,शूटिंग रेंज,शूटिंग रेंज,ਸ਼ੂਟਿੰਗ ਰੇਂਜ,?,షూటింగ్ రేంజ్
-skittles,кегли,bolos,quilles,boliche,birilli,Kegel,кеглі,кеглі,lobut,boling,bowling pin,?,?,?,?,พินโบว์ลิ่ง,?,میله‌های بولینگ,?,?,?,स्किटल्स,स्किटल्स,ਸਕਿਟਲਜ਼,ஸ்கிட்டில்ஸ்,స్కిటిల్స్
-spades,?,?,?,?,picche,?,?,?,?,?,?,?,?,스페이드,pích,?,?,?,?,majembe,?,?,?,?,?,?
-tall tale,небылица,patraña,sornette,lorota,frottola,Lügengeschichte,небилиця,небыліца,?,?,?,?,?,?,chuyện bịa,?,خرافة,?,گپ,hadithi ya uongo,?,गप्प,थाप,ਗੱਪ,கட்டுக்கதை,?
-teeter,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-tongue twister,скороговорка,trabalenguas,virelangue,trava-língua,scioglilingua,Zungenbrecher,скоромовка,скорагаворка,tekerleme,?,tongue twister,绕口令,早口言葉,잰말놀이,?,?,?,?,?,?,?,?,?,?,?,?
-trump card,козырь,triunfo,atout,trunfo,briscola,Trumpf,козир,козыр,koz,kartu truf,trump card,王牌,切り札,으뜸패,?,?,الورقة الرابحة,برگ برنده,ترپ کا پتا,turufu,?,तुरुप का पत्ता,तुरुप,ਤੁਰਪ ਦਾ ਪੱਤਾ,துருப்புச் சீட்டு,ట్రంప్ కార్డు
-weaving,ткачество,tejido,tissage,tecelagem,tessitura,Weberei,ткацтво,ткацтва,dokumacılık,?,paghahabi,织布,?,직조,?,?,?,?,?,?,?,?,?,?,?,?
-wood burning,выжигание,pirograbado,pyrogravure,pirogravura,pirografia,Brandmalerei,випалювання,выпальванне,?,pirografi,?,烙画,ウッドバーニング,우드버닝,tranh khắc nhiệt,ศิลปะเผาไม้,?,?,?,?,?,?,?,?,?,?
+skittles,кегли,bolos,quilles,boliche,birilli,Kegel,кеглі,кеглі,lobut,boling,bowling pin,九柱戏,?,볼링핀,ky,พินโบว์ลิ่ง,?,میله‌های بولینگ,?,?,?,स्किटल्स,स्किटल्स,ਸਕਿਟਲਜ਼,ஸ்கிட்டில்ஸ்,స్కిటిల్స్
+spades,пики,picas,pique,espadas,picche,Pik,піки,пікі,maça,sekop,espada,黑桃,スペード,스페이드,pích,โพดำ,بستوني,پیک,حکم,majembe,ইস্কাপন,हुकुम,?,?,?,ఇస్పేటు
+tall tale,небылица,patraña,sornette,lorota,frottola,Lügengeschichte,небилиця,небыліца,palavra,bualan,?,瞎话,ほら話,허풍,chuyện bịa,เรื่องโม้,خرافة,?,گپ,hadithi ya uongo,গাঁজাখুরি গল্প,गप्प,थाप,ਗੱਪ,கட்டுக்கதை,?
+teeter,?,balancín,bascule,gangorra,altalena,Wippe,?,?,tahterevalli,jungkat-jungkit,?,跷跷板,シーソー,널뛰기,bập bênh,ไม้กระดก,?,?,?,?,?,?,?,?,?,?
+tongue twister,скороговорка,trabalenguas,virelangue,trava-língua,scioglilingua,Zungenbrecher,скоромовка,скорагаворка,tekerleme,pelintir lidah,tongue twister,绕口令,早口言葉,잰말놀이,câu líu lưỡi,ประโยคพูดยาก,?,?,?,kidonge cha ulimi,?,?,?,?,?,?
+trump card,козырь,triunfo,atout,trunfo,briscola,Trumpf,козир,козыр,koz,kartu truf,trump card,王牌,切り札,으뜸패,con át chủ bài,ไพ่ตาย,الورقة الرابحة,برگ برنده,ترپ کا پتا,turufu,তুরুপ,तुरुप का पत्ता,तुरुप,ਤੁਰਪ ਦਾ ਪੱਤਾ,துருப்புச் சீட்டு,ట్రంప్ కార్డు
+weaving,ткачество,tejido,tissage,tecelagem,tessitura,Weberei,ткацтво,ткацтва,dokumacılık,tenun,paghahabi,织布,機織り,직조,dệt,การทอผ้า,نسيج,بافندگی,بُنائی,ususi,বয়ন,बुनाई,विणकाम,ਬੁਣਾਈ,நெசவு,నేత
+wood burning,выжигание,pirograbado,pyrogravure,pirogravura,pirografia,Brandmalerei,випалювання,выпальванне,pirografi,pirografi,?,烙画,ウッドバーニング,우드버닝,tranh khắc nhiệt,ศิลปะเผาไม้,?,?,?,?,?,?,?,?,?,?

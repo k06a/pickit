@@ -1,37 +1,49 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-abstract,конспект,resumen,résumé,resumo,estratto,Zusammenfassung,?,канспект,?,abstrak,?,?,概要,?,?,?,?,?,?,?,?,सारांश,?,?,?,?
-academic department,кафедра,departamento,département,departamento,cattedra,Lehrstuhl,кафедра,кафедра,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-academy,академия,academia,académie,academia,accademia,Akademie,академія,акадэмія,akademi,akademi,akademya,学院,アカデミー,아카데미,học viện,?,الأكاديمية,آکادمی,اکیڈمی,akademia,?,अकादमी,अकादमी,ਅਕੈਡਮੀ,அகாடமி,అకాడమీ
-applicant,абитуриент,aspirante,candidat,vestibulando,maturando,Studienbewerber,вступник,абітурыент,üniversite adayı,calon mahasiswa,aplikante sa kolehiyo,考生,受験生,?,?,?,?,?,?,?,?,?,?,?,?,?
-associate professor,доцент,profesor titular,maître de conférences,professor adjunto,professore associato,Dozent,доцент,дацэнт,doçent,?,?,副教授,准教授,?,?,รองศาสตราจารย์,?,?,?,?,?,?,?,?,?,?
-bachelor,бакалавр,bachiller,?,bacharel,baccelliere,Bachelor,?,бакалаўр,?,?,?,?,学士,?,?,?,?,?,?,?,?,?,?,?,?,?
-boarding school,интернат,internado,internat,internato,collegio,Internat,інтернат,інтэрнат,yatılı okul,asrama,boarding school,寄宿学校,寄宿学校,기숙학교,trường nội trú,โรงเรียนประจำ,مدرسة داخلية,?,بورڈنگ اسکول,?,আবাসিক বিদ্যালয়,बोर्डिंग स्कूल,?,ਬੋਰਡਿੰਗ ਸਕੂਲ,உறைவிடப் பள்ளி,?
-copybook,пропись,cuaderno de caligrafía,cahier d'écriture,caderno de caligrafia,quaderno di calligrafia,Schreibheft,прописи,пропісь,?,?,?,字帖,手本,습자본,?,?,?,?,?,?,?,?,?,?,?,?
-credential,?,credencial,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-credit test,зачёт,?,?,?,?,?,залік,залік,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-curriculum,?,currículo,?,matriz,curriculum,?,?,?,müfredat,kurikulum,?,专业课程,カリキュラム,?,?,หลักสูตร,?,?,نصاب,mtaala,পাঠ্যক্রম,पाठ्यक्रम,अभ्यासक्रम,ਪਾਠਕ੍ਰਮ,பாடத்திட்டம்,పాఠ్యక్రమం
-dean,декан,decano,doyen,decano,preside,Dekan,декан,дэкан,dekan,dekan,dekano,院长,学部長,?,?,?,?,?,?,mudiri,?,?,?,?,?,?
-dean's office,деканат,decanato,décanat,decanato,presidenza,Dekanat,деканат,дэканат,?,?,?,院长办公室,学部事務室,학장실,văn phòng khoa,สำนักงานคณบดี,?,?,?,?,?,?,?,?,?,?
-dictation,диктант,?,?,?,dettato,?,диктант,дыктант,?,?,?,?,?,?,?,?,?,?,املا,?,শ্রুতিলিপি,श्रुतलेख,श्रुतलेखन,?,?,డిక్టేషన్
-dissertation,диссертация,tesis,thèse,tese,tesi,Dissertation,дисертація,дысертацыя,tez,disertasi,disertasyon,论文,論文,?,?,วิทยานิพนธ์,أطروحة,?,?,?,?,?,?,?,?,?
+abstract,конспект,resumen,résumé,resumo,estratto,Zusammenfassung,конспект,канспект,özet,abstrak,?,笔记,概要,강의노트,bài ghi chép,บันทึกย่อ,ملخص,?,نوٹس,muhtasari,নোট,सारांश,?,ਸਾਰ,குறிப்பு,?
+academic degree,учёная степень,grado académico,grade universitaire,grau acadêmico,titolo accademico,akademischer Grad,вчений ступінь,вучоная ступень,akademik derece,gelar akademik,?,学位,学位,학위,học vị,ปริญญา,درجة علمية,مدرک دانشگاهی,ڈگری,shahada,ডিগ্রি,शैक्षणिक उपाधि,पदवी,ਡਿਗਰੀ,கல்விப் பட்டம்,డిగ్రీ
+academic department,кафедра,departamento,département,departamento,cattedra,Lehrstuhl,кафедра,кафедра,bölüm,jurusan,?,教研室,学科,학과,bộ môn,ภาควิชา,قسم,گروه,شعبہ,idara,বিভাগ,विभाग,विभाग,?,?,?
+academy,академия,academia,académie,academia,accademia,Akademie,академія,акадэмія,akademi,akademi,akademya,学院,アカデミー,아카데미,học viện,อะคาเดมี,الأكاديمية,آکادمی,اکیڈمی,akademia,অ্যাকাডেমি,अकादमी,अकादमी,ਅਕੈਡਮੀ,அகாடமி,అకాడమీ
+applicant,абитуриент,aspirante,candidat,vestibulando,maturando,Studienbewerber,вступник,абітурыент,üniversite adayı,calon mahasiswa,aplikante sa kolehiyo,考生,受験生,지원자,thí sinh,ผู้สมัครเข้าเรียน,متقدم للجامعة,داوطلب,?,mwombaji,?,?,उमेदवार,?,?,?
+associate professor,доцент,profesor titular,maître de conférences,professor adjunto,professore associato,Dozent,доцент,дацэнт,doçent,lektor,?,副教授,准教授,부교수,phó giáo sư,รองศาสตราจารย์,أستاذ مشارك,دانشیار,?,?,সহযোগী অধ্যাপক,सह आचार्य,?,ਐਸੋਸੀਏਟ ਪ੍ਰੋਫੈਸਰ,?,?
+bachelor,бакалавр,bachiller,licence,bacharel,baccelliere,Bachelor,бакалавр,бакалаўр,lisans mezunu,sarjana,?,学士,学士,학사,cử nhân,บัณฑิต,بكالوريوس,لیسانس,بیچلر,shahada ya kwanza,স্নাতক,स्नातक,?,?,?,?
+boarding school,интернат,internado,internat,internato,collegio,Internat,інтернат,інтэрнат,yatılı okul,asrama,boarding school,寄宿学校,寄宿学校,기숙학교,trường nội trú,โรงเรียนประจำ,مدرسة داخلية,شبانه‌روزی,بورڈنگ اسکول,shule ya bweni,আবাসিক বিদ্যালয়,बोर्डिंग स्कूल,निवासी शाळा,ਬੋਰਡਿੰਗ ਸਕੂਲ,உறைவிடப் பள்ளி,?
+copybook,пропись,cuaderno de caligrafía,cahier d'écriture,caderno de caligrafia,quaderno di calligrafia,Schreibheft,прописи,пропісь,yazı defteri,buku tulis,?,字帖,手本,습자본,vở tập viết,สมุดคัดลายมือ,دفتر خط,?,کاپی,?,?,?,?,?,?,?
+credential,?,credencial,titre,credencial,titolo di studio,Zertifikat,?,пасведчанне,belge,kredensial,kredensiyal,证书,資格,자격증명,chứng chỉ,ใบรับรอง,شهادة اعتماد,?,?,hati,?,प्रमाणपत्र,?,?,சான்றிதழ்,?
+credit test,зачёт,?,?,?,esame di profitto,Testat,залік,залік,?,?,?,考查,単位認定,이수시험,bài kiểm tra,?,اختبار اجتياز,?,?,?,?,?,?,?,?,?
+curriculum,учебная программа,currículo,programme,matriz,curriculum,Lehrplan,програма,вучэбная праграма,müfredat,kurikulum,kurikulum,专业课程,カリキュラム,교육과정,chương trình học,หลักสูตร,منهج,برنامه درسی,نصاب,mtaala,পাঠ্যক্রম,पाठ्यक्रम,अभ्यासक्रम,ਪਾਠਕ੍ਰਮ,பாடத்திட்டம்,పాఠ్యక్రమం
+dean,декан,decano,doyen,decano,preside,Dekan,декан,дэкан,dekan,dekan,dekano,院长,学部長,학장,trưởng khoa,คณบดี,عميد,?,ڈین,mudiri,ডিন,डीन,अधिष्ठाता,ਡੀਨ,?,?
+dean's office,деканат,decanato,décanat,decanato,presidenza,Dekanat,деканат,дэканат,dekanlık,dekanat,?,院长办公室,学部事務室,학장실,văn phòng khoa,สำนักงานคณบดี,مكتب العميد,?,?,?,?,?,?,?,?,?
+dictation,диктант,dictado,dictée,ditado,dettato,Diktat,диктант,дыктант,dikte,dikte,diktado,听写,書き取り,받아쓰기,chính tả,การเขียนตามคำบอก,إملاء,دیکته,املا,?,শ্রুতিলিপি,श्रुतलेख,श्रुतलेखन,ਇਮਲਾ,?,డిక్టేషన్
+dissertation,диссертация,tesis,thèse,tese,tesi,Dissertation,дисертація,дысертацыя,tez,disertasi,disertasyon,论文,論文,학위논문,luận án,วิทยานิพนธ์,أطروحة,پایان‌نامه,مقالہ,tasnifu,অভিসন্দর্ভ,शोध प्रबंध,प्रबंध,ਥੀਸਿਸ,ஆய்வேடு,?
+doctorate,докторская степень,doctorado,doctorat,doutorado,dottorato,Doktorat,докторат,доктарская ступень,doktora,doktor,doktorado,博士学位,博士号,박사,bằng tiến sĩ,ปริญญาเอก,دكتوراه,دکتری,ڈاکٹریٹ,shahada ya uzamivu,ডক্টরেট,डॉक्टरेट,पीएचडी,ਡਾਕਟਰੇਟ,முனைவர் பட்டம்,డాక్టరేట్
+dropout,недоучка,?,décrocheur,desistente,abbandono scolastico,Studienabbrecher,недоучка,недавучка,?,putus sekolah,?,辍学生,中退者,중퇴자,người bỏ học,?,منقطع عن الدراسة,ترک‌تحصیل,?,?,?,अधूरी पढ़ाई वाला,?,ਪੜ੍ਹਾਈ ਛੱਡਣ ਵਾਲਾ,?,?
 education,образование,educación,instruction,educação,istruzione,Bildung,освіта,адукацыя,eğitim,pendidikan,edukasyon,教育,教育,교육,giáo dục,การศึกษา,تعليم,آموزش,تعلیم,elimu,শিক্ষা,शिक्षा,शिक्षण,ਸਿੱਖਿਆ,கல்வி,విద్య
-exam session,сессия,?,?,?,?,?,сесія,сесія,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-giftedness,одарённость,talento,talent,talento,talento,Begabung,обдарованість,адоранасць,yetenek,bakat,talento,天赋,才能,재능,năng khiếu,พรสวรรค์,?,استعداد,?,kipaji,প্রতিভা,प्रतिभा,प्रतिभा,ਪ੍ਰਤਿਭਾ,தனித்திறமை,ప్రతిభ
-graduate school,аспирантура,doctorado,doctorat,pós-graduação,dottorato,Promotionsstudium,аспірантура,аспірантура,?,?,?,研究生院,大学院,대학원,cao học,บัณฑิตวิทยาลัย,?,?,?,?,?,?,?,?,?,?
-graduate student,аспирант,doctorando,doctorant,pós-graduando,dottorando,Doktorand,аспірант,аспірант,doktora öğrencisi,?,gradwadong estudyante,研究生,大学院生,?,?,?,?,?,?,?,?,?,?,?,?,?
-headmaster,?,director,proviseur,?,?,?,?,?,?,?,?,?,?,?,?,ครูใหญ่,?,?,?,?,?,प्रधानाध्यापक,?,?,?,ప్రధానఅధ్యాపకుడు
-headmistress,директриса,directora,directrice,diretora,direttrice,Schulleiterin,?,?,?,?,?,女校长,女性校長,여교장,nữ hiệu trưởng,ครูใหญ่หญิง,مديرة,?,?,?,?,?,?,?,?,?
-master,магистр,?,?,?,?,?,?,магістр,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-mentor,ментор,mentor,mentor,mentor,mentore,Mentor,ментор,ментар,hoca,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-political science,политология,ciencia política,sciences politiques,ciência política,scienze politiche,Politikwissenschaft,політологія,паліталогія,?,?,?,政治学,政治学,정치학,chính trị học,รัฐศาสตร์,?,?,?,?,?,?,?,?,?,?
-prefect,префект,prefecto,préfet,monitor,prefetto,Präfekt,?,прэфект,?,?,?,级长,監督生,반장,huynh trưởng,หัวหน้านักเรียน,?,?,?,kiranja,?,?,?,?,?,?
-primer,букварь,silabario,abécédaire,cartilha,sillabario,Fibel,буквар,буквар,?,?,?,识字课本,読本,한글 교본,sách vỡ lòng,แบบเรียน,?,?,?,?,?,?,?,?,?,?
-rector,пастор,pastor,pasteur,pastor,pastore,Pfarrer,пастор,пастар,?,rektor,?,牧师,牧師,목사,mục sư,บาทหลวง,?,?,?,?,?,?,?,?,?,?
-retake,пересдача,recuperación,rattrapage,recuperação,esame di riparazione,Nachprüfung,?,пераздача,?,?,?,补考,再試験,재시험,thi lại,สอบซ่อม,?,?,?,?,?,?,?,?,?,?
-satchel,?,mochila,?,?,cartella,Ranzen,?,?,?,?,?,?,?,?,xà cột,?,?,?,?,?,?,?,?,?,?,?
-semester,семестр,semestre,semestre,semestre,semestre,Semester,?,семестр,?,?,?,学期,学期,학기,học kỳ,ภาคเรียน,?,?,?,?,?,?,?,?,?,?
-sophomore,второкурсник,estudiante de segundo año,étudiant de deuxième année,aluno do segundo ano,studente del secondo anno,Student im zweiten Jahr,?,другакурснік,?,?,?,大二学生,二年生,2학년,sinh viên năm hai,นักศึกษาปีสอง,?,?,?,?,?,?,?,?,?,?
-speech therapy,логопедия,logopedia,orthophonie,fonoaudiologia,logopedia,Logopädie,?,?,?,?,?,言语治疗,言語療法,언어치료,trị liệu ngôn ngữ,อรรถบำบัด,?,?,?,?,?,?,?,?,?,?
-speed reading,скорочтение,lectura rápida,lecture rapide,leitura dinâmica,lettura veloce,Schnelllesen,?,?,?,?,?,速读,速読,속독,đọc nhanh,การอ่านเร็ว,?,?,?,?,?,?,?,?,?,?
-truant,прогульщик,ausente,?,?,?,?,?,прагульшчык,?,?,?,?,休み,?,?,?,?,?,?,?,?,?,?,?,?,?
-whiteboard,?,?,?,?,?,Whiteboard,?,?,?,?,?,白板,ホワイトボード,백판,?,?,?,?,?,?,?,?,?,?,?,?
+elective,факультатив,optativa,option,optativa,corso facoltativo,Wahlfach,факультатив,факультатыў,seçmeli ders,mata kuliah pilihan,elective,选修课,選択科目,선택과목,môn tự chọn,วิชาเลือก,مادة اختيارية,درس اختیاری,?,?,ঐচ্ছিক বিষয়,वैकल्पिक विषय,?,ਚੋਣਵਾਂ ਵਿਸ਼ਾ,?,?
+exam session,сессия,?,session d'examens,período de provas,sessione d'esami,Prüfungsphase,сесія,сесія,sınav dönemi,sesi ujian,?,考试周,試験期間,시험기간,mùa thi,ช่วงสอบ,فترة الامتحانات,?,امتحانات,?,?,परीक्षा सत्र,?,?,?,?
+giftedness,одарённость,talento,talent,talento,talento,Begabung,обдарованість,адоранасць,yetenek,bakat,talento,天赋,才能,재능,năng khiếu,พรสวรรค์,موهبة,استعداد,?,kipaji,প্রতিভা,प्रतिभा,प्रतिभा,ਪ੍ਰਤਿਭਾ,தனித்திறமை,ప్రతిభ
+graduate school,аспирантура,doctorado,doctorat,pós-graduação,dottorato,Promotionsstudium,аспірантура,аспірантура,lisansüstü,pascasarjana,?,研究生院,大学院,대학원,cao học,บัณฑิตวิทยาลัย,دراسات عليا,تحصیلات تکمیلی,?,?,?,?,?,?,?,?
+graduate student,аспирант,doctorando,doctorant,pós-graduando,dottorando,Doktorand,аспірант,аспірант,doktora öğrencisi,mahasiswa pascasarjana,gradwadong estudyante,研究生,大学院生,대학원생,nghiên cứu sinh,นักศึกษาปริญญาเอก,طالب دراسات عليا,?,?,?,?,शोध छात्र,?,?,?,?
+headmaster,?,director,proviseur,diretor,preside,Schulleiter,директор,дырэктар,müdür,kepala sekolah,punong-guro,校长,校長,교장,hiệu trưởng,ครูใหญ่,مدير المدرسة,مدیر,ہیڈ ماسٹر,mwalimu mkuu,প্রধান শিক্ষক,प्रधानाध्यापक,मुख्याध्यापक,ਹੈੱਡਮਾਸਟਰ,தலைமையாசிரியர்,ప్రధానఅధ్యాపకుడు
+headmistress,директриса,directora,directrice,diretora,direttrice,Schulleiterin,директорка,дырэктарка,müdire,kepala sekolah,punong-guro,女校长,女性校長,여교장,nữ hiệu trưởng,ครูใหญ่หญิง,مديرة,مدیر,ہیڈ مسٹریس,mwalimu mkuu,প্রধান শিক্ষিকা,प्रधानाचार्या,मुख्याध्यापिका,ਹੈੱਡਮਿਸਟ੍ਰੈੱਸ,தலைமையாசிரியை,ప్రధానోపాధ్యాయురాలు
+intellectual,интеллигент,intelectual,intellectuel,intelectual,intellettuale,Intellektueller,інтелігент,інтэлігент,aydın,cendekiawan,intelektuwal,知识分子,知識人,지식인,trí thức,ปัญญาชน,مثقف,روشنفکر,دانشور,msomi,বুদ্ধিজীবী,बुद्धिजीवी,बुद्धिजीवी,ਬੁੱਧੀਜੀਵੀ,அறிவுஜீவி,మేధావి
+liberal arts,гуманитарные науки,humanidades,sciences humaines,humanidades,discipline umanistiche,Geisteswissenschaften,гуманітарні науки,гуманітарныя навукі,beşeri bilimler,humaniora,?,人文学科,人文科学,인문학,khoa học nhân văn,ศิลปศาสตร์,علوم إنسانية,علوم انسانی,?,?,?,मानविकी,?,?,?,?
+master,магистр,máster,master,mestre,laurea magistrale,Master,магістр,магістр,yüksek lisans öğrencisi,magister,?,硕士,修士,석사,thạc sĩ,มหาบัณฑิต,ماجستير,?,ماسٹر,?,?,स्नातकोत्तर,?,?,?,?
+master's student,магистрант,estudiante de máster,?,mestrando,studente magistrale,Masterstudent,магістрант,магістрант,yüksek lisans öğrencisi,mahasiswa magister,?,硕士生,大学院生,?,học viên cao học,นักศึกษาปริญญาโท,طالب ماجستير,دانشجوی کارشناسی ارشد,?,?,স্নাতকোত্তর শিক্ষার্থী,परास्नातक छात्र,?,ਮਾਸਟਰਜ਼ ਵਿਦਿਆਰਥੀ,?,?
+medical school,?,facultad de medicina,faculté de médecine,faculdade de medicina,facoltà di medicina,Medizinische Fakultät,медичний університет,медыцынскі ўніверсітэт,tıp fakültesi,fakultas kedokteran,?,医学院,医学部,의과대학,trường y,คณะแพทยศาสตร์,كلية الطب,دانشکده پزشکی,میڈیکل کالج,?,মেডিকেল কলেজ,मेडिकल कॉलेज,वैद्यकीय महाविद्यालय,ਮੈਡੀਕਲ ਕਾਲਜ,மருத்துவக் கல்லூரி,మెడికల్ కాలేజీ
+mentor,ментор,mentor,mentor,mentor,mentore,Mentor,ментор,ментар,hoca,mentor,mentor,导师,メンター,멘토,người cố vấn,เมนเทอร์,مرشد,مربی,مینٹور,mshauri,মেন্টর,मार्गदर्शक,मार्गदर्शक,ਮੈਂਟਰ,வழிகாட்டி,?
+political science,политология,ciencia política,sciences politiques,ciência política,scienze politiche,Politikwissenschaft,політологія,паліталогія,siyaset bilimi,ilmu politik,agham pampulitika,政治学,政治学,정치학,chính trị học,รัฐศาสตร์,علوم سياسية,علوم سیاسی,سیاسیات,sayansi ya siasa,রাষ্ট্রবিজ্ঞান,राजनीति विज्ञान,राज्यशास्त्र,ਰਾਜਨੀਤੀ ਸ਼ਾਸਤਰ,அரசியல் அறிவியல்,?
+polytechnic,политехникум,politécnico,?,escola politécnica,politecnico,Polytechnikum,політехнікум,палітэхнікум,politeknik,politeknik,politeknik,理工学院,工業学校,?,bách khoa,โพลีเทคนิค,معهد فني,پلی‌تکنیک,پالی ٹیکنک,?,পলিটেকনিক,पॉलिटेक्निक,पॉलिटेक्निक,ਪੌਲੀਟੈਕਨਿਕ,பாலிடெக்னிக்,పాలిటెక్నిక్
+prefect,префект,prefecto,préfet,monitor,prefetto,Präfekt,префект,прэфект,nöbetçi öğrenci,prefek,?,级长,監督生,반장,huynh trưởng,หัวหน้านักเรียน,مراقب,?,?,kiranja,?,?,?,?,?,?
+primer,букварь,silabario,abécédaire,cartilha,sillabario,Fibel,буквар,буквар,alfabe,?,?,识字课本,読本,한글 교본,sách vỡ lòng,แบบเรียน,كتاب القراءة,?,قاعدہ,?,?,वर्णमाला की किताब,?,ਕਾਇਦਾ,?,?
+rector,пастор,pastor,pasteur,pastor,pastore,Pfarrer,пастор,пастар,rektör,rektor,rektor,牧师,牧師,목사,mục sư,บาทหลวง,قس,کشیش,پادری,mchungaji,পাদরি,पादरी,?,ਪਾਦਰੀ,?,?
+retake,пересдача,recuperación,rattrapage,recuperação,esame di riparazione,Nachprüfung,перездача,пераздача,bütünleme,ujian ulang,?,补考,再試験,재시험,thi lại,สอบซ่อม,إعادة اختبار,?,?,?,?,पुनः परीक्षा,?,?,?,?
+satchel,?,mochila,cartable,mochila,cartella,Ranzen,ранець,ранец,sırt çantası,ransel,?,书包,ランドセル,가방,xà cột,กระเป๋านักเรียน,حقيبة مدرسية,کیف,بستہ,begi la shule,স্কুলব্যাগ,बस्ता,दप्तर,ਬਸਤਾ,?,?
+scholar,грамотей,erudito,lettré,letrado,erudito,Gelehrter,грамотій,грамацей,?,?,iskolar,?,?,학자,người biết chữ,?,متعلم,?,?,?,?,पढ़ा-लिखा,?,ਵਿਦਵਾਨ,அறிஞர்,?
+semester,семестр,semestre,semestre,semestre,semestre,Semester,семестр,семестр,dönem,semester,semestre,学期,学期,학기,học kỳ,ภาคเรียน,فصل دراسي,ترم,سمسٹر,muhula,সেমিস্টার,सेमेस्टर,सत्र,ਸਮੈਸਟਰ,செமஸ்டர்,సెమిస్టర్
+sophomore,второкурсник,estudiante de segundo año,étudiant de deuxième année,aluno do segundo ano,studente del secondo anno,Student im zweiten Jahr,другокурсник,другакурснік,ikinci sınıf öğrencisi,mahasiswa tahun kedua,?,大二学生,二年生,2학년,sinh viên năm hai,นักศึกษาปีสอง,طالب سنة ثانية,?,?,?,?,?,?,?,?,?
+speech therapy,логопедия,logopedia,orthophonie,fonoaudiologia,logopedia,Logopädie,логопедія,лагапедыя,konuşma terapisi,terapi wicara,?,言语治疗,言語療法,언어치료,trị liệu ngôn ngữ,อรรถบำบัด,علاج النطق,گفتاردرمانی,?,?,?,?,?,?,?,?
+speed reading,скорочтение,lectura rápida,lecture rapide,leitura dinâmica,lettura veloce,Schnelllesen,швидкочитання,скорачытанне,hızlı okuma,membaca cepat,?,速读,速読,속독,đọc nhanh,การอ่านเร็ว,قراءة سريعة,تندخوانی,?,?,?,?,?,?,?,?
+syllabus,учебный план,programa,programme,grade curricular,piano di studi,Lehrplan,навчальний план,вучэбны план,müfredat,silabus,silabus,教学大纲,シラバス,교육과정,chương trình học,หลักสูตร,خطة دراسية,برنامه درسی,نصاب,mtaala,পাঠ্যক্রম,पाठ्यक्रम,अभ्यासक्रम,ਸਿਲੇਬਸ,பாடத்திட்டம்,సిలబస్
+theology,богословие,teología,théologie,teologia,teologia,Theologie,богослов'я,багаслоўе,ilahiyat,teologi,teolohiya,神学,神学,신학,thần học,เทววิทยา,لاهوت,الهیات,الہیات,teolojia,ধর্মতত্ত্ব,धर्मशास्त्र,धर्मशास्त्र,ਧਰਮ ਸ਼ਾਸਤਰ,இறையியல்,దైవశాస్త్రం
+truant,прогульщик,ausente,?,?,scansafatiche,Schwänzer,прогульник,прагульшчык,devamsız,pembolos,?,逃课生,休み,무단결석생,học sinh trốn học,เด็กโดดเรียน,متغيب,?,?,mtoro,?,?,?,?,?,?
+whiteboard,маркерная доска,pizarra blanca,tableau blanc,quadro branco,lavagna bianca,Whiteboard,біла дошка,дошка,beyaz tahta,papan tulis,whiteboard,白板,ホワイトボード,백판,bảng trắng,ไวท์บอร์ด,سبورة بيضاء,وایت‌برد,وائٹ بورڈ,ubao mweupe,হোয়াইটবোর্ড,व्हाइटबोर्ड,व्हाईटबोर्ड,ਵਾਈਟਬੋਰਡ,வெள்ளைப்பலகை,వైట్ బోర్డ్

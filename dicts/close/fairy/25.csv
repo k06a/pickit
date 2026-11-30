@@ -1,23 +1,24 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-anathema,анафема,anatema,anathème,anátema,anatema,Bannfluch,анафема,анафема,aforoz,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-augur,авгур,augur,augure,áugure,augure,Augur,авгур,аўгур,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-cryptid,криптид,críptido,cryptide,criptídeo,criptide,Kryptid,криптид,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-demonology,демонология,demonología,démonologie,demonologia,demonologia,Dämonologie,демонологія,дэманалогія,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-didacticism,дидактизм,didactismo,didactisme,didatismo,didascalismo,Didaktizismus,дидактизм,дыдактызм,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-disenchantment,расколдовывание,desencantamiento,désenchantement,desencantamento,disincanto,Entzauberung,розчаклування,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-dowsing,лозоходство,radiestesia,radiesthésie,radiestesia,rabdomanzia,Wünschelrutengehen,лозоходство,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-freemasonry,масонство,masonería,franc-maçonnerie,maçonaria,massoneria,Freimaurerei,масонство,?,?,?,?,?,?,?,?,?,?,فراماسونری,?,?,?,?,?,?,?,?
-hagiography,агиография,hagiografía,hagiographie,hagiografia,agiografia,Hagiographie,агіографія,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-hermeneutics,герменевтика,hermenéutica,herméneutique,hermenêutica,ermeneutica,Hermeneutik,герменевтика,герменеўтыка,hermenötik,?,?,?,?,해석학,?,?,?,?,?,?,?,?,?,?,?,?
-hyperreality,гиперреальность,hiperrealidad,hyperréalité,hiper-realidade,iperrealtà,Hyperrealität,гіперреальність,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-macrocosm,макрокосм,macrocosmos,macrocosme,macrocosmo,macrocosmo,Makrokosmos,макрокосм,макракосм,?,?,?,宇宙,?,?,?,จักรวาล,?,?,کائنات,?,বিশ্ব,?,जग,?,உலகம்,?
-mythmaking,мифотворчество,creación de mitos,création de mythes,criação de mitos,mitopoiesi,Mythenbildung,міфотворчість,міфатворчасць,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-neopaganism,неоязычество,neopaganismo,néopaganisme,neopaganismo,neopaganesimo,Neuheidentum,неоязичництво,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-ordeal,ордалия,ordalía,ordalie,ordálio,ordalia,Gottesurteil,ордалія,ардалія,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-personification,персонификация,personificación,personnification,personificação,personificazione,Personifikation,персоніфікація,персаніфікацыя,tecessüm,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-pseudoscience,псевдонаука,pseudociencia,pseudoscience,pseudociência,pseudoscienza,Pseudowissenschaft,псевдонаука,?,?,?,?,伪科学,疑似科学,?,?,?,?,?,?,?,?,?,?,?,?,?
-serendipity,серендипность,serendipia,sérendipité,serendipidade,serendipità,Serendipität,серендипність,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-suggestibility,внушаемость,sugestionabilidad,suggestibilité,sugestionabilidade,suggestionabilità,Beeinflussbarkeit,навіюваність,унушальнасць,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-synchronicity,синхроничность,sincronicidad,synchronicité,sincronicidade,sincronicità,Synchronizität,синхронічність,сінхранічнасць,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-triad,триада,tríada,triade,tríade,triade,Triade,тріада,трыяда,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+anathema,анафема,anatema,anathème,anátema,anatema,Bannfluch,анафема,анафема,aforoz,anatema,?,绝罚,破門,파문,anathema,การสาปแช่ง,حرمان,?,?,laana,?,?,?,?,?,?
+augur,авгур,augur,augure,áugure,augure,Augur,авгур,аўгур,kâhin,?,?,占卜官,占い師,점쟁이,thầy bói,โหร,عراف,?,?,mnajimu,?,?,?,?,?,?
+cryptid,криптид,críptido,cryptide,criptídeo,criptide,Kryptid,криптид,крыптыд,kriptid,?,?,神秘生物,未確認動物,미확인생물,cryptid,คริปติด,?,?,?,?,?,?,?,?,?,?
+demonology,демонология,demonología,démonologie,demonologia,demonologia,Dämonologie,демонологія,дэманалогія,demonoloji,demonologi,?,恶魔学,悪魔学,악마학,quỷ học,ปีศาจวิทยา,?,?,?,?,?,?,?,?,?,?
+didacticism,дидактизм,didactismo,didactisme,didatismo,didascalismo,Didaktizismus,дидактизм,дыдактызм,didaktizm,?,?,说教,教訓主義,교훈주의,tính giáo huấn,?,?,?,?,?,?,?,?,?,?,?
+disenchantment,расколдовывание,desencantamiento,désenchantement,desencantamento,disincanto,Entzauberung,розчаклування,?,?,?,?,祛魅,脱魔術化,탈마법화,giải bùa,การปลดมนตร์,?,?,?,?,মোহভঙ্গ,मोहभंग,?,?,?,?
+dowsing,лозоходство,radiestesia,radiesthésie,radiestesia,rabdomanzia,Wünschelrutengehen,лозоходство,лазаходства,?,?,?,探水,ダウジング,다우징,dò mạch nước,การเสี่ยงทายหาน้ำ,?,?,?,?,?,?,?,?,?,?
+freemasonry,масонство,masonería,franc-maçonnerie,maçonaria,massoneria,Freimaurerei,масонство,масонства,masonluk,?,masonerya,共济会,フリーメイソン,프리메이슨,hội Tam điểm,ฟรีเมสัน,ماسونية,فراماسونری,فری میسنری,?,ফ্রিম্যাসনরি,?,?,?,?,?
+hagiography,агиография,hagiografía,hagiographie,hagiografia,agiografia,Hagiographie,агіографія,агіяграфія,hagiografi,hagiografi,?,圣徒传,聖人伝,성인전,thánh truyện,ชีวประวัตินักบุญ,?,?,?,?,?,?,?,?,?,?
+hermeneutics,герменевтика,hermenéutica,herméneutique,hermenêutica,ermeneutica,Hermeneutik,герменевтика,герменеўтыка,hermenötik,hermeneutika,?,诠释学,解釈学,해석학,thông diễn học,เฮอร์เมนูติกส์,هرمنيوطيقا,هرمنوتیک,?,?,হারমেনিউটিকস,?,?,?,?,?
+hyperreality,гиперреальность,hiperrealidad,hyperréalité,hiper-realidade,iperrealtà,Hyperrealität,гіперреальність,гіперрэальнасць,hipergerçeklik,hiperrealitas,?,超真实,ハイパーリアリティ,초실재,siêu thực tại,ไฮเปอร์เรียลลิตี,?,?,?,?,?,?,?,?,?,?
+macrocosm,макрокосм,macrocosmos,macrocosme,macrocosmo,macrocosmo,Makrokosmos,макрокосм,макракосм,makrokozmos,makrokosmos,?,宇宙,大宇宙,대우주,đại vũ trụ,จักรวาล,?,?,کائنات,ulimwengu,বিশ্ব,?,जग,?,உலகம்,?
+mythmaking,мифотворчество,creación de mitos,création de mythes,criação de mitos,mitopoiesi,Mythenbildung,міфотворчість,міфатворчасць,mit yaratma,?,?,神话创作,神話作り,신화창조,tạo huyền thoại,การสร้างตำนาน,?,?,?,?,?,?,?,?,?,?
+neopaganism,неоязычество,neopaganismo,néopaganisme,neopaganismo,neopaganesimo,Neuheidentum,неоязичництво,неапаганства,yeni paganizm,neopaganisme,?,新异教,ネオペイガニズム,신이교,tân ngoại giáo,ลัทธิเพแกนใหม่,?,?,?,?,?,?,?,?,?,?
+ordeal,ордалия,ordalía,ordalie,ordálio,ordalia,Gottesurteil,ордалія,ардалія,?,?,?,神判,神判,신명재판,thần phán,การพิสูจน์ความบริสุทธิ์,محنة,?,?,?,অগ্নিপরীক্ষা,अग्निपरीक्षा,?,?,?,?
+personification,персонификация,personificación,personnification,personificação,personificazione,Personifikation,персоніфікація,персаніфікацыя,tecessüm,personifikasi,?,拟人,擬人化,의인화,nhân cách hóa,บุคลาธิษฐาน,تشخيص,?,?,?,মানবীকরণ,?,?,?,?,?
+pseudoscience,псевдонаука,pseudociencia,pseudoscience,pseudociência,pseudoscienza,Pseudowissenschaft,псевдонаука,псеўданавука,sahte bilim,pseudosains,?,伪科学,疑似科学,사이비과학,ngụy khoa học,วิทยาศาสตร์เทียม,علم زائف,شبه‌علم,?,?,ছদ্মবিজ্ঞান,छद्म विज्ञान,?,?,போலி அறிவியல்,?
+serendipity,серендипность,serendipia,sérendipité,serendipidade,serendipità,Serendipität,серендипність,?,serendipite,serendipitas,?,机缘巧合,セレンディピティ,세렌디피티,serendipity,เซเรนดิพิตี,?,?,?,?,?,?,?,?,?,?
+suggestibility,внушаемость,sugestionabilidad,suggestibilité,sugestionabilidade,suggestionabilità,Beeinflussbarkeit,навіюваність,унушальнасць,?,sugestibilitas,?,暗示性,被暗示性,피암시성,dễ bị ám thị,ความถูกชักจูงง่าย,?,?,?,?,?,?,?,?,?,?
+supernatural,сверхъестественное,lo sobrenatural,surnaturel,sobrenatural,soprannaturale,Übernatürliches,надприродне,звышнатуральнае,doğaüstü,gaib,?,超自然,超自然,초자연,siêu nhiên,สิ่งเหนือธรรมชาติ,خارق للطبيعة,ماورای طبیعی,مافوق الفطرت,?,অলৌকিক,अलौकिक,अलौकिक,ਅਲੌਕਿਕ,?,అతీంద్రియం
+synchronicity,синхроничность,sincronicidad,synchronicité,sincronicidade,sincronicità,Synchronizität,синхронічність,сінхранічнасць,senkronisite,sinkronisitas,?,共时性,シンクロニシティ,동시성,synchronicity,ซิงโครนิซิตี,?,?,?,?,?,?,?,?,?,?
+triad,триада,tríada,triade,tríade,triade,Triade,тріада,трыяда,üçlü,?,?,三元组,三つ組,삼합,bộ ba,ไตรภาคี,ثالوث,?,?,?,ত্রয়ী,?,?,?,?,?
 wyvern,виверна,guiverno,vouivre,wyvern,viverna,Lindwurm,виверна,віверна,wyvern,wyvern,wyvern,双足飞龙,ワイバーン,와이번,rồng hai chân,มังกรสองขา,?,?,?,?,?,वाइवर्न,?,ਵਾਈਵਰਨ,?,?

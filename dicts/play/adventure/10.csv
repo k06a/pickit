@@ -1,136 +1,143 @@
 en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te
-accomplice,сообщник,cómplice,complice,cúmplice,complice,Komplize,спільник,саўдзельнік,suç ortağı,kaki tangan,kasabwat,同伙,共犯者,공범,đồng bọn,?,?,همدست,?,?,?,सहयोगी,साथीदार,?,?,?
-admiral,адмирал,almirante,amiral,almirante,ammiraglio,Admiral,адмірал,адмірал,amiral,laksamana,admiral,海军上将,提督,제독,đô đốc,พลเรือเอก,?,دریاسالار,?,?,?,एडमिरल,अॅडमिरल,?,?,?
-adventure,приключение,aventura,aventure,aventura,avventura,Abenteuer,пригода,прыгода,macera,petualangan,pakikipagsapalaran,冒险,冒険,모험,phiêu lưu,การผจญภัย,مغامرة,?,?,?,?,रोमांच,साहस,?,?,?
-agent,агент,agente,agent,agente,agente,Agent,агент,агент,ajan,agen,ahente,特工,代理人,요원,đặc vụ,?,?,?,?,?,?,एजेंट,एजंट,?,?,?
-airship,дирижабль,dirigible,dirigeable,dirigível,dirigibile,Luftschiff,дирижабль,дырыжабль,zeplin,kapal udara,airship,飞艇,飛行船,비행선,khí cầu,เรือเหาะ,?,کشتی هوایی,?,?,?,एयरशिप,एअरशिप,?,?,?
-amulet,амулет,amuleto,amulette,amuleto,amuleto,Amulett,амулет,амулет,muska,jimat,anting-anting,护身符,お守り,부적,?,เครื่องราง,تميمة,طلسم,?,hirizi,?,ताबीज़,ताईत,?,?,?
-artifact,артефакт,artefacto,artefact,artefato,artefatto,Artefakt,артефакт,артэфакт,antik eser,artefak,artifact,文物,遺物,유물,cổ vật,โบราณวัตถุ,?,اثر باستانی,?,?,?,?,प्राचीन वस्तू,?,?,?
-backwoods,глушь,espesura,trou perdu,mato,lande,Wildnis,глушина,глуш,?,pedalaman,?,荒野,奥地,오지,vùng hẻo lánh,?,البرية,بیابان,?,?,?,?,?,?,?,?
-bait,приманка,cebo,appât,isca,esca,Köder,принада,прынада,yem,umpan,pain,?,えさ,미끼,?,เหยื่อ,?,طعمه,?,?,?,चारा,आमिष,?,?,ఎర
-bandit,бандит,bandido,bandit,bandido,bandito,Bandit,бандит,бандыт,haydut,bandit,bandido,土匪,山賊,도적,tên cướp,โจร,?,راهزن,?,?,?,डाकू,दरोडेखोर,?,?,?
-banner,знамя,estandarte,étendard,estandarte,stendardo,Banner,стяг,сцяг,sancak,bendera,bandila,旗帜,旗,깃발,cờ,ธง,?,پرچم,?,?,?,?,ध्वज,?,?,?
-blade,лезвие,hoja,lame,lâmina,lama,Klinge,лезо,лязо,bıçak,bilah,talim,刀刃,刃,?,lưỡi,?,شفرة,تیغ,?,?,?,ब्लेड,?,ਬਲੇਡ,?,?
-blizzard,пурга,ventisca,tempête de neige,nevasca,bufera,Schneesturm,?,пурга,tipi,badai salju,bagyong niyebe,暴风雪,吹雪,눈보라,bão tuyết,พายุหิมะ,?,?,?,?,?,?,हिमवादळ,?,?,?
-boarding,абордаж,abordaje,abordage,abordagem,arrembaggio,Entern,абордаж,абардаж,rampa,penyerbuan kapal,?,接舷战,搭乗,?,?,การบุกขึ้นเรือ,?,?,?,?,?,?,जहाजावर हल्ला,?,?,?
+accomplice,сообщник,cómplice,complice,cúmplice,complice,Komplize,спільник,саўдзельнік,suç ortağı,kaki tangan,kasabwat,同伙,共犯者,공범,đồng bọn,ผู้สมรู้ร่วมคิด,متواطئ,همدست,شریک جرم,mshiriki,সহযোগী,सहयोगी,साथीदार,?,உடந்தையாளர்,?
+admiral,адмирал,almirante,amiral,almirante,ammiraglio,Admiral,адмірал,адмірал,amiral,laksamana,admiral,海军上将,提督,제독,đô đốc,พลเรือเอก,أميرال,دریاسالار,امیر البحر,admirali,অ্যাডমিরাল,एडमिरल,अॅडमिरल,ਐਡਮਿਰਲ,கடற்படைத்தளபதி,?
+adventure,приключение,aventura,aventure,aventura,avventura,Abenteuer,пригода,прыгода,macera,petualangan,pakikipagsapalaran,冒险,冒険,모험,phiêu lưu,การผจญภัย,مغامرة,ماجراجویی,مہم جوئی,matukio,অভিযান,रोमांच,साहस,ਮੁਹਿੰਮ,சாகசம்,సాహసం
+agent,агент,agente,agent,agente,agente,Agent,агент,агент,ajan,agen,ahente,特工,代理人,요원,đặc vụ,สายลับ,عميل,مأمور,ایجنٹ,wakala,এজেন্ট,एजेंट,एजंट,ਏਜੰਟ,முகவர்,ఏజెంట్
+airship,дирижабль,dirigible,dirigeable,dirigível,dirigibile,Luftschiff,дирижабль,дырыжабль,zeplin,kapal udara,airship,飞艇,飛行船,비행선,khí cầu,เรือเหาะ,منطاد,کشتی هوایی,?,?,এয়ারশিপ,एयरशिप,एअरशिप,?,?,?
+amulet,амулет,amuleto,amulette,amuleto,amuleto,Amulett,амулет,амулет,muska,jimat,anting-anting,护身符,お守り,부적,bùa,เครื่องราง,تميمة,طلسم,تعویذ,hirizi,তাবিজ,ताबीज़,ताईत,ਤਵੀਤ,தாயத்து,తాయెత్తు
+artifact,артефакт,artefacto,artefact,artefato,artefatto,Artefakt,артефакт,артэфакт,antik eser,artefak,artifact,文物,遺物,유물,cổ vật,โบราณวัตถุ,أثر,اثر باستانی,?,?,প্রত্নবস্তু,?,प्राचीन वस्तू,?,?,?
+backwoods,глушь,espesura,trou perdu,mato,lande,Wildnis,глушина,глуш,ücra,pedalaman,ilang,荒野,奥地,오지,vùng hẻo lánh,ถิ่นทุรกันดาร,البرية,بیابان,?,nyika,?,बीहड़,?,?,?,?
+bait,приманка,cebo,appât,isca,esca,Köder,принада,прынада,yem,umpan,pain,诱饵,えさ,미끼,mồi,เหยื่อ,طعم,طعمه,چارہ,chambo,টোপ,चारा,आमिष,ਚੋਗਾ,இரை,ఎర
+bandit,бандит,bandido,bandit,bandido,bandito,Bandit,бандит,бандыт,haydut,bandit,bandido,土匪,山賊,도적,tên cướp,โจร,قاطع طريق,راهزن,ڈاکو,jambazi,ডাকাত,डाकू,दरोडेखोर,ਡਾਕੂ,கொள்ளைக்காரன்,బందిపోటు
+banner,знамя,estandarte,étendard,estandarte,stendardo,Banner,стяг,сцяг,sancak,bendera,bandila,旗帜,旗,깃발,cờ,ธง,راية,پرچم,جھنڈا,bendera,পতাকা,झंडा,ध्वज,ਝੰਡਾ,கொடி,?
+blade,лезвие,hoja,lame,lâmina,lama,Klinge,лезо,лязо,bıçak,bilah,talim,刀刃,刃,칼날,lưỡi,ใบมีด,شفرة,تیغ,بلیڈ,makali,ফলা,ब्लेड,पाते,ਬਲੇਡ,?,?
+blizzard,пурга,ventisca,tempête de neige,nevasca,bufera,Schneesturm,хуртовина,пурга,tipi,badai salju,bagyong niyebe,暴风雪,吹雪,눈보라,bão tuyết,พายุหิมะ,عاصفة ثلجية,کولاک,برفانی طوفان,dhoruba ya theluji,তুষারঝড়,बर्फ़ीला तूफ़ान,हिमवादळ,?,?,?
+boarding,абордаж,abordaje,abordage,abordagem,arrembaggio,Entern,абордаж,абардаж,rampa,penyerbuan kapal,?,接舷战,搭乗,승선,áp mạn,การบุกขึ้นเรือ,?,?,?,?,?,?,जहाजावर हल्ला,?,?,?
 boatswain,боцман,contramaestre,bosco,contramestre,nostromo,Bootsmann,боцман,боцман,lostromo,?,bosun,水手长,甲板長,갑판장,thủy thủ trưởng,หัวหน้าลูกเรือ,رئيس البحارة,?,?,?,?,?,बोसन,?,?,?
-border,граница,frontera,frontière,fronteira,confine,Grenze,кордон,мяжа,sınır,perbatasan,hangganan,边境,国境,국경,biên giới,?,حد,مرز,سرحد,mpaka,সীমা,सीमा,सीमा,ਸੀਮਾ,எல்லை,హద్దు
-bravery,отвага,valentía,bravoure,coragem,coraggio,Tapferkeit,відвага,адвага,cesaret,keberanian,tapang,?,?,용기,can đảm,ความกล้าหาญ,شجاعة,دلیری,?,?,?,वीरता,शौर्य,?,வீரம்,?
-brushwood,хворост,leña,brindilles,gravetos,frasche,Reisig,хмиз,хмыз,çalı çırpı,ranting kering,tuyong sanga,柴火,小枝,?,?,กิ่งไม้แห้ง,?,هیزم,?,?,?,?,सुकी लाकडे,?,?,?
-cabin boy,юнга,grumete,mousse,grumete,mozzo,Schiffsjunge,юнга,юнга,miço,?,grumete,?,見習い水夫,견습 선원,?,?,?,?,?,?,?,?,?,?,?,?
-campsite,стоянка,acampada,campement,acampamento,accampamento,Lagerplatz,стоянка,стаянка,kamp yeri,?,?,宿营地,?,야영지,?,ที่พักแรม,?,?,?,?,?,?,?,?,?,?
-captive,пленница,cautiva,captive,prisioneira,prigioniera,Gefangene,полонянка,вязень,esir,?,?,俘虏,囚人,?,?,?,سجين,اسیر,?,?,?,?,?,?,?,?
-captivity,плен,cautiverio,captivité,cativeiro,prigionia,Gefangenschaft,полон,палон,esaret,penawanan,?,?,捕虜,포로,?,?,?,اسارت,?,?,?,?,बंदिवास,?,?,?
-caravan,караван,caravana,caravane,caravana,carovana,Karawane,караван,караван,kervan,kafilah,?,商队,キャラバン,대상,đoàn lạc đà,คาราวาน,قافلة,کاروان,?,?,?,काफ़िला,काफिला,?,?,?
-cargo hold,трюм,bodega,cale,porão,stiva,Laderaum,трюм,трум,ambar,?,?,?,船倉,선창,khoang hàng,?,?,?,?,?,?,माल-कक्ष,?,?,?,?
-catapult,катапульта,catapulta,catapulte,catapulta,catapulta,Katapult,катапульта,катапульта,mancınık,katapel,katapulta,投石机,パチンコ,새총,máy bắn đá,เครื่องยิงหิน,?,منجنیق,?,?,?,मंजनीक,?,?,?,?
-caver,спелеолог,espeleólogo,spéléologue,espeleólogo,speleologo,Höhlenforscher,спелеолог,спелеолаг,?,?,caver,洞穴探险者,洞窟探検家,동굴 탐험가,?,นักสำรวจถ้ำ,?,غارنورد,?,?,?,गुफ़ा-खोजी,?,?,?,?
-chain mail,кольчуга,cota de malla,cotte de mailles,cota de malha,cotta di maglia,Kettenhemd,кольчуга,кальчуга,zincir zırh,?,baluti,锁子甲,鎖帷子,?,?,?,?,?,?,?,?,?,चिलखत,?,?,?
-chief,вождь,jefe,chef,chefe,capo,Häuptling,вождь,правадыр,reis,kepala suku,?,酋长,主長,족장,?,หัวหน้าเผ่า,رئيس,رئیس قبیله,?,?,?,सरदार,सरदार,?,?,?
-cipher,шифр,código,chiffre,cifra,codice,Geheimcode,шифр,шыфр,şifre,sandi,?,?,暗号,암호,mật mã,รหัสลับ,?,رمز,?,?,?,?,सांकेतिक लिपी,?,?,?
-crevice,расщелина,grieta,crevasse,fenda,crepaccio,Felsspalte,розколина,расколіна,yarık,?,bitak,裂缝,割れ目,?,khe nứt,รอยแยก,?,شکاف,?,?,?,दरार,फट,?,?,?
-crossbow,арбалет,ballesta,arbalète,besta,balestra,Armbrust,арбалет,арбалет,?,busur silang,crossbow,弩,クロスボウ,석궁,nỏ,หน้าไม้,?,?,?,?,?,क्रॉसबो,क्रॉसबो,?,?,?
-crossing,переправа,cruce,traversée,travessia,traversata,Überquerung,переправа,пераправа,?,penyeberangan,?,渡口,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-danger,опасность,peligro,danger,perigo,pericolo,Gefahr,небезпека,небяспека,tehlike,bahaya,panganib,危险,危険,위험,nguy hiểm,อันตราย,خطر,خطر,خطرہ,hatari,বিপদ,ख़तरा,धोका,?,அபாயம்,ప్రమాదము
-daredevil,смельчак,valiente,casse-cou,destemido,temerario,Draufgänger,сміливець,смяльчак,?,pemberani,mapangahas,勇士,命知らず,?,?,?,?,?,?,?,?,?,धाडसी,?,?,?
-descent,спуск,descenso,descente,descida,discesa,Abstieg,спуск,спуск,iniş,?,pagbaba,下降,下り,하강,?,?,?,فرود,?,?,?,उतराई,?,?,?,?
-detour,обход,desvío,détour,desvio,deviazione,Umweg,обхід,абыход,?,jalan memutar,?,绕道,迂回,?,đường vòng,ทางอ้อม,?,?,?,?,?,?,वळसा,?,?,?
-disaster,бедствие,desastre,catastrophe,desastre,disastro,Katastrophe,лихо,бедства,felaket,bencana,sakuna,灾难,災害,재난,thảm họa,ภัยพิบัติ,كارثة,فاجعه,?,?,?,आपदा,आपत्ती,?,?,?
-discoverer,первооткрыватель,descubridor,découvreur,descobridor,scopritore,Entdecker,першовідкривач,першаадкрывальнік,?,penemu,?,发现者,発見者,발견자,người khám phá,ผู้ค้นพบ,?,کاشف,کاشف,?,?,खोजकर्ता,शोधकर्ता,?,?,?
-dive,погружение,inmersión,plongée,mergulho,immersione,Tauchgang,занурення,пагружэнне,dalış,penyelaman,pagsisid,潜水,潜水,잠수,lặn,?,?,غوطه‌وری,?,?,?,गोता,?,?,?,?
-dog sled,нарты,trineo,traîneau,trenó,slitta,Hundeschlitten,нарти,нарты,?,?,dog sled,雪橇,?,썰매,?,?,?,?,?,?,?,स्लेज,स्लेज,?,?,?
-dune,бархан,duna,dune,duna,duna,Düne,бархан,бархан,kum tepesi,?,dune,沙丘,砂丘,?,cồn cát,เนินทราย,كثيب,?,?,?,?,?,?,?,?,?
-evacuation,эвакуация,evacuación,évacuation,evacuação,evacuazione,Evakuierung,евакуація,эвакуацыя,tahliye,evakuasi,?,撤离,避難,대피,sơ tán,การอพยพ,?,تخلیه,?,?,?,निकासी,स्थलांतर,?,?,?
-excavation,раскопки,excavación,fouilles,escavação,scavi,Ausgrabung,розкопки,раскопкі,kazı,penggalian,paghuhukay,发掘,発掘,발굴,khai quật,การขุดค้น,?,کاوش,?,?,?,खुदाई,उत्खनन,?,?,?
-explorer,исследователь,explorador,explorateur,explorador,esploratore,Forscher,дослідник,даследчык,araştırmacı,penjelajah,mananaliksik,探险家,探検家,탐험가,nhà thám hiểm,นักสำรวจ,باحث,کاوشگر,?,mtafiti,অনুসন্ধানকারী,अन्वेषक,संशोधक,?,ஆராய்ச்சிசெய்பவன்,పరిశోధనాకర్త
-fear,страх,miedo,peur,medo,paura,Angst,страх,страх,korku,ketakutan,takot,恐惧,恐怖,공포,nỗi sợ,ความกลัว,خوف,ترس,ڈر,woga,ভয়,डर,भीती,ਡਰ,பயம்,?
-find,находка,hallazgo,trouvaille,achado,ritrovamento,Fund,знахідка,знаходка,buluntu,temuan,?,?,?,발견,?,?,?,یافته,دریافت,?,?,खोज,शोध,?,?,?
-fire pit,кострище,fogón,foyer,fogueira,focolare,Feuerstelle,вогнище,вогнішча,ateş çukuru,bekas api unggun,?,?,?,?,bếp lửa,?,?,?,?,?,?,अलाव,शेकोटी,?,?,?
-flare gun,ракетница,pistola de bengalas,fusée de détresse,sinalizador,pistola lanciarazzi,Leuchtpistole,ракетниця,ракетніца,işaret fişeği tabancası,pistol suar,flare gun,信号枪,?,신호총,?,?,?,?,?,?,?,?,फ्लेअर गन,?,?,?
-fleet,флот,flota,flotte,frota,flotta,Flotte,флот,флот,?,armada,?,舰队,艦隊,함대,hạm đội,กองเรือ,?,ناوگان,?,?,?,बेड़ा,ताफा,?,?,?
-footpath,?,sendero,trottoir,senda,stradina,?,?,?,?,?,?,人行小径,小道,보도,?,ทางเท้า,ممر,?,?,?,?,पगडंडी,पाऊलवाट,ਪਹੀ,நடைப்பாதை,కాలిబాట
-fort,форт,fuerte,fort,forte,forte,Fort,форт,форт,kale,benteng,kuta,堡垒,砦,요새,pháo đài,ป้อม,قلعة,دژ,قلعہ,?,কেল্লা,किला,किल्ला,?,கோட்டை,కోట
-gang,банда,banda,bande,gangue,banda,Bande,банда,банда,çete,geng,gang,匪帮,?,갱단,băng đảng,แก๊ง,?,باند,گروہ,?,?,गिरोह,टोळी,?,?,?
-gang leader,главарь,cabecilla,chef de bande,chefão,capobanda,Anführer,ватажок,верхавод,elebaşı,gembong,lider,头目,首領,우두머리,?,หัวหน้าแก๊ง,?,سرکرده,?,?,?,सरगना,म्होरक्या,?,?,?
-gear,снаряжение,equipo,équipement,equipamento,equipaggiamento,Ausrüstung,спорядження,рыштунак,teçhizat,perlengkapan,?,装备,ギア,장비,trang bị,อุปกรณ์,?,تجهیزات,?,?,?,सामान,?,?,?,?
-glory,слава,gloria,gloire,glória,gloria,Ruhm,слава,слава,?,kejayaan,kaluwalhatian,荣耀,栄光,영광,vinh quang,เกียรติยศ,مجد,?,?,?,?,?,कीर्ती,?,?,?
-gunpowder,порох,pólvora,poudre,pólvora,polvere da sparo,Schießpulver,порох,порах,barut,mesiu,pulbura,火药,火薬,화약,thuốc súng,ดินปืน,بارود,باروت,بارود,baruti,?,बारूद,दारू,?,வெடிமருந்து,?
-harpoon,гарпун,arpón,harpon,arpão,arpione,Harpune,гарпун,гарпун,zıpkın,harpun,?,鱼叉,銛,작살,?,ฉมวก,?,?,?,?,?,हार्पून,हार्पून,?,?,?
-headquarters,штаб,cuartel general,quartier général,quartel-general,quartier generale,Hauptquartier,штаб,штаб,karargâh,markas,himpilan,总部,本部,본부,bộ chỉ huy,กองบัญชาการ,?,ستاد,?,?,?,मुख्यालय,मुख्यालय,?,?,?
-healer,лекарь,curandero,guérisseur,curandeiro,guaritore,Heiler,цілитель,лекар,şifacı,tabib,manggagamot,?,?,?,thầy thuốc,หมอ,?,?,?,?,?,वैद्य,वैद्य,?,?,?
-hideaway,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-hideout,пристанище,refugio,refuge,refúgio,rifugio,Unterschlupf,притулок,прытулак,?,?,?,巢穴,アジト,?,?,?,?,?,?,?,?,?,?,?,?,?
-hieroglyph,иероглиф,jeroglífico,hiéroglyphe,hieróglifo,geroglifico,Hieroglyphe,ієрогліф,іерогліф,hiyeroglif,hieroglif,?,象形文字,象形文字,상형문자,chữ tượng hình,?,هيروغليفية,هیروگلیف,?,?,?,चित्रलिपि,चित्रलिपी,?,?,?
-impostor,самозванец,impostor,imposteur,impostor,impostore,Hochstapler,самозванець,самазванец,sahtekâr,penyamar,impostor,冒名者,?,?,kẻ mạo danh,ผู้แอบอ้าง,?,مدعی دروغین,?,?,?,ढोंगी,ढोंगी,?,?,?
-ingot,слиток,lingote,lingot,lingote,lingotto,Barren,злиток,злітак,külçe,batangan,?,锭,インゴット,주괴,thỏi,?,?,شمش,?,?,?,सिल्ली,?,?,?,?
-jewel,драгоценность,joya,bijou,joia,gioiello,Juwel,коштовність,каштоўнасць,mücevher,permata,?,珠宝,宝石,보석,?,อัญมณี,جوهرة,جواهر,?,johari,?,रत्न,रत्न,?,?,?
-kayak,каяк,kayak,kayak,caiaque,kayak,Kajak,каяк,каяк,kano,kayak,kayak,皮划艇,カヤック,카약,?,?,?,کایاک,?,?,?,?,कयाक,?,?,?
-kindling,растопка,yesca,petit bois,gravetos,legnetti,Anzündholz,розпалка,распалка,çıra,?,panggatong,?,焚きつけ,불쏘시개,?,?,?,?,?,?,?,जलावन,?,?,?,?
-lookout,впередсмотрящий,vigía,vigie,vigia,vedetta,Ausguck,спостерігач,назіральнік,pruva gözcüsü,?,?,瞭望员,?,망꾼,người canh gác,?,المراقب,دیده‌بان,?,?,?,?,?,?,?,?
-machete,мачете,machete,machette,facão,machete,Machete,мачете,мачэтэ,pala,parang,?,砍刀,?,마체테,?,พร้า,محش,قمه,?,panga,?,?,?,?,?,?
-mark,метка,marca,marque,marca,segno,Markierung,мітка,метка,işaret,tanda,marka,记号,印,?,?,เครื่องหมาย,?,?,نشان,?,চিহ্ন,निशान,खूण,?,அறிகுறி,?
-mate,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-merchant,торговец,mercader,marchand,comerciante,mercante,Händler,торговець,гандляр,tüccar,pedagang,mangangalakal,商人,商人,상인,thương nhân,พ่อค้า,تاجر,بازرگان,?,?,?,व्यापारी,व्यापारी,?,?,?
-metal detector,металлоискатель,detector de metales,détecteur de métaux,detector de metais,metal detector,Metalldetektor,металошукач,металашукальнік,metal dedektörü,detektor logam,metal detector,金属探测器,金属探知機,?,máy dò kim loại,?,?,فلزیاب,?,?,?,?,?,?,?,?
+border,граница,frontera,frontière,fronteira,confine,Grenze,кордон,мяжа,sınır,perbatasan,hangganan,边境,国境,국경,biên giới,พรมแดน,حد,مرز,سرحد,mpaka,সীমা,सीमा,सीमा,ਸੀਮਾ,எல்லை,హద్దు
+boy scout,бойскаут,boy scout,scout,escoteiro,boy scout,Pfadfinder,бойскаут,байскаут,izci,pramuka,boy scout,童子军,ボーイスカウト,보이스카우트,hướng đạo sinh,ลูกเสือ,كشاف,پیش‌آهنگ,بوائے اسکاؤٹ,skauti,স্কাউট,बॉय स्काउट,स्काउट,ਸਕਾਊਟ,?,స్కౌట్
+brave man,храбрец,valiente,brave,valente,coraggioso,Held,сміливець,храбрэц,cesur,pemberani,?,勇士,勇者,?,người dũng cảm,คนกล้า,شجاع,دلاور,بہادر,shujaa,বীর,बहादुर,?,?,வீரன்,ధైర్యవంతుడు
+bravery,отвага,valentía,bravoure,coragem,coraggio,Tapferkeit,відвага,адвага,cesaret,keberanian,tapang,勇敢,勇気,용기,can đảm,ความกล้าหาญ,شجاعة,دلیری,بہادری,ushujaa,সাহস,वीरता,शौर्य,ਬਹਾਦਰੀ,வீரம்,ధైర్యం
+brushwood,хворост,leña,brindilles,gravetos,frasche,Reisig,хмиз,хмыз,çalı çırpı,ranting kering,tuyong sanga,柴火,小枝,잔가지,củi,กิ่งไม้แห้ง,حطب,هیزم,?,kuni,কাঠকুটো,?,सुकी लाकडे,?,சுள்ளி,?
+cabin boy,юнга,grumete,mousse,grumete,mozzo,Schiffsjunge,юнга,юнга,miço,?,grumete,见习水手,見習い水夫,견습 선원,thủy thủ tập sự,เด็กเรือ,?,?,?,?,?,?,?,?,?,?
+camper,?,campista,campeur,campista,campeggiatore,Camper,турист,?,kampçı,pekemah,?,露营者,キャンパー,캠퍼,người cắm trại,คนตั้งแคมป์,مخيم,?,?,?,?,कैंपर,?,ਕੈਂਪਰ,?,?
+campsite,стоянка,acampada,campement,acampamento,accampamento,Lagerplatz,стоянка,стаянка,kamp yeri,perkemahan,kampo,宿营地,キャンプ場,야영지,khu cắm trại,ที่พักแรม,مخيم,?,?,kambi,?,पड़ाव,?,?,?,?
+captive,пленница,cautiva,captive,prisioneira,prigioniera,Gefangene,полонянка,вязень,esir,tawanan,bihag,俘虏,囚人,포로,tù nhân,เชลย,سجين,اسیر,قیدی,mateka,বন্দি,बंदी,?,ਕੈਦੀ,கைதி,ఖైదీ
+captivity,плен,cautiverio,captivité,cativeiro,prigionia,Gefangenschaft,полон,палон,esaret,penawanan,pagkabihag,囚禁,捕虜,포로,giam cầm,การเป็นเชลย,أسر,اسارت,قید,utumwa,বন্দিদশা,क़ैद,बंदिवास,ਕੈਦ,சிறை,?
+caravan,караван,caravana,caravane,caravana,carovana,Karawane,караван,караван,kervan,kafilah,karabana,商队,キャラバン,대상,đoàn lạc đà,คาราวาน,قافلة,کاروان,قافلہ,msafara,কাফেলা,काफ़िला,काफिला,ਕਾਫ਼ਲਾ,?,?
+cargo hold,трюм,bodega,cale,porão,stiva,Laderaum,трюм,трум,ambar,palka,?,货舱,船倉,선창,khoang hàng,ระวางเรือ,عنبر,?,?,ghala la meli,?,माल-कक्ष,?,?,?,?
+catapult,катапульта,catapulta,catapulte,catapulta,catapulta,Katapult,катапульта,катапульта,mancınık,katapel,katapulta,投石机,パチンコ,새총,máy bắn đá,เครื่องยิงหิน,منجنيق,منجنیق,منجنیق,?,?,मंजनीक,?,?,?,?
+caver,спелеолог,espeleólogo,spéléologue,espeleólogo,speleologo,Höhlenforscher,спелеолог,спелеолаг,mağaracı,penelusur gua,caver,洞穴探险者,洞窟探検家,동굴 탐험가,nhà hang động học,นักสำรวจถ้ำ,?,غارنورد,?,?,?,गुफ़ा-खोजी,?,?,?,?
+chain mail,кольчуга,cota de malla,cotte de mailles,cota de malha,cotta di maglia,Kettenhemd,кольчуга,кальчуга,zincir zırh,baju zirah,baluti,锁子甲,鎖帷子,사슬갑옷,áo giáp xích,เสื้อเกราะโซ่,درع,زره,زرہ,?,?,?,चिलखत,?,?,?
+chief,вождь,jefe,chef,chefe,capo,Häuptling,вождь,правадыр,reis,kepala suku,pinuno,酋长,主長,족장,thủ lĩnh,หัวหน้าเผ่า,رئيس,رئیس قبیله,سردار,chifu,সর্দার,सरदार,सरदार,ਸਰਦਾਰ,தலைவர்,నాయకుడు
+cipher,шифр,código,chiffre,cifra,codice,Geheimcode,шифр,шыфр,şifre,sandi,kodigo,密码,暗号,암호,mật mã,รหัสลับ,شفرة,رمز,کوڈ,msimbo,সংকেতলিপি,कूटलिपि,सांकेतिक लिपी,?,?,?
+crevice,расщелина,grieta,crevasse,fenda,crepaccio,Felsspalte,розколина,расколіна,yarık,celah,bitak,裂缝,割れ目,틈,khe nứt,รอยแยก,شق,شکاف,درز,ufa,ফাটল,दरार,फट,ਦਰਾੜ,பிளவு,పగులు
+crossbow,арбалет,ballesta,arbalète,besta,balestra,Armbrust,арбалет,арбалет,tatar yayı,busur silang,crossbow,弩,クロスボウ,석궁,nỏ,หน้าไม้,قوس,?,?,?,?,क्रॉसबो,क्रॉसबो,?,?,?
+crossing,переправа,cruce,traversée,travessia,traversata,Überquerung,переправа,пераправа,geçit,penyeberangan,tawiran,渡口,渡河,도하,bến đò,การข้าม,عبور,?,?,kivuko,পারাপার,घाट,?,?,?,?
+danger,опасность,peligro,danger,perigo,pericolo,Gefahr,небезпека,небяспека,tehlike,bahaya,panganib,危险,危険,위험,nguy hiểm,อันตราย,خطر,خطر,خطرہ,hatari,বিপদ,ख़तरा,धोका,ਖ਼ਤਰਾ,அபாயம்,ప్రమాదము
+daredevil,смельчак,valiente,casse-cou,destemido,temerario,Draufgänger,сміливець,смяльчак,gözü pek,pemberani,mapangahas,勇士,命知らず,?,người liều lĩnh,คนบ้าบิ่น,مغامر,?,?,jasiri,দুঃসাহসী,जाँबाज़,धाडसी,?,?,?
+descent,спуск,descenso,descente,descida,discesa,Abstieg,спуск,спуск,iniş,penurunan,pagbaba,下降,下り,하강,đường xuống,ทางลง,نزول,فرود,اترائی,mteremko,অবতরণ,उतराई,उतार,ਉਤਰਾਈ,இறக்கம்,?
+detour,обход,desvío,détour,desvio,deviazione,Umweg,обхід,абыход,yan yol,jalan memutar,detour,绕道,迂回,우회로,đường vòng,ทางอ้อม,التفاف,?,چکر,njia ya kuzunguka,ঘুরপথ,चक्कर,वळसा,?,?,?
+disaster,бедствие,desastre,catastrophe,desastre,disastro,Katastrophe,лихо,бедства,felaket,bencana,sakuna,灾难,災害,재난,thảm họa,ภัยพิบัติ,كارثة,فاجعه,آفت,maafa,দুর্যোগ,आपदा,आपत्ती,ਆਫ਼ਤ,பேரிடர்,విపత్తు
+discoverer,первооткрыватель,descubridor,découvreur,descobridor,scopritore,Entdecker,першовідкривач,першаадкрывальнік,kâşif,penemu,tagatuklas,发现者,発見者,발견자,người khám phá,ผู้ค้นพบ,مكتشف,کاشف,کاشف,mgunduzi,আবিষ্কারক,खोजकर्ता,शोधकर्ता,?,?,?
+dive,погружение,inmersión,plongée,mergulho,immersione,Tauchgang,занурення,пагружэнне,dalış,penyelaman,pagsisid,潜水,潜水,잠수,lặn,การดำน้ำ,غطس,غوطه‌وری,غوطہ,kuzama,ডুব,गोता,?,ਚੁੱਭੀ,?,?
+dog sled,нарты,trineo,traîneau,trenó,slitta,Hundeschlitten,нарти,нарты,köpek kızağı,kereta luncur anjing,dog sled,雪橇,犬ぞり,썰매,xe chó kéo,เลื่อนสุนัขลาก,مزلجة كلاب,?,?,?,?,स्लेज,स्लेज,?,?,?
+dune,бархан,duna,dune,duna,duna,Düne,бархан,бархан,kum tepesi,bukit pasir,dune,沙丘,砂丘,사구,cồn cát,เนินทราย,كثيب,تپه ماسه,ٹیلا,mchanga,বালিয়াড়ি,रेत का टीला,?,ਟਿੱਬਾ,மணல்மேடு,ఇసుక దిబ్బ
+evacuation,эвакуация,evacuación,évacuation,evacuação,evacuazione,Evakuierung,евакуація,эвакуацыя,tahliye,evakuasi,ebakwasyon,撤离,避難,대피,sơ tán,การอพยพ,إجلاء,تخلیه,انخلا,kuhamisha,অপসারণ,निकासी,स्थलांतर,?,வெளியேற்றம்,?
+excavation,раскопки,excavación,fouilles,escavação,scavi,Ausgrabung,розкопки,раскопкі,kazı,penggalian,paghuhukay,发掘,発掘,발굴,khai quật,การขุดค้น,تنقيب,کاوش,کھدائی,uchimbaji,খনন,खुदाई,उत्खनन,ਖੁਦਾਈ,அகழாய்வு,తవ్వకం
+explorer,исследователь,explorador,explorateur,explorador,esploratore,Forscher,дослідник,даследчык,araştırmacı,penjelajah,mananaliksik,探险家,探検家,탐험가,nhà thám hiểm,นักสำรวจ,باحث,کاوشگر,مہم جو,mtafiti,অনুসন্ধানকারী,अन्वेषक,संशोधक,ਖੋਜੀ,ஆராய்ச்சிசெய்பவன்,పరిశోధనాకర్త
+fear,страх,miedo,peur,medo,paura,Angst,страх,страх,korku,ketakutan,takot,恐惧,恐怖,공포,nỗi sợ,ความกลัว,خوف,ترس,ڈر,woga,ভয়,डर,भीती,ਡਰ,பயம்,భయం
+find,находка,hallazgo,trouvaille,achado,ritrovamento,Fund,знахідка,знаходка,buluntu,temuan,tuklas,发现,発見,발견,phát hiện,การค้นพบ,اكتشاف,یافته,دریافت,ugunduzi,?,खोज,शोध,ਖੋਜ,?,?
+fire pit,кострище,fogón,foyer,fogueira,focolare,Feuerstelle,вогнище,вогнішча,ateş çukuru,bekas api unggun,?,火塘,焚き火,화덕,bếp lửa,หลุมไฟ,?,?,?,mahali pa moto,?,अलाव,शेकोटी,?,?,?
+flare gun,ракетница,pistola de bengalas,fusée de détresse,sinalizador,pistola lanciarazzi,Leuchtpistole,ракетниця,ракетніца,işaret fişeği tabancası,pistol suar,flare gun,信号枪,信号銃,신호총,súng pháo sáng,ปืนยิงพลุ,?,?,?,?,?,?,फ्लेअर गन,?,?,?
+fleet,флот,flota,flotte,frota,flotta,Flotte,флот,флот,filo,armada,plota,舰队,艦隊,함대,hạm đội,กองเรือ,أسطول,ناوگان,بیڑا,jeshi la majini,নৌবহর,बेड़ा,ताफा,ਬੇੜਾ,கடற்படை,?
+footpath,?,sendero,trottoir,senda,stradina,Fußweg,стежка,сцежка,patika,jalan setapak,landas,人行小径,小道,보도,lối mòn,ทางเท้า,ممر,پیاده‌رو,پگڈنڈی,njia,পথ,पगडंडी,पाऊलवाट,ਪਹੀ,நடைப்பாதை,కాలిబాట
+fort,форт,fuerte,fort,forte,forte,Fort,форт,форт,kale,benteng,kuta,堡垒,砦,요새,pháo đài,ป้อม,قلعة,دژ,قلعہ,ngome,কেল্লা,किला,किल्ला,ਕਿਲ੍ਹਾ,கோட்டை,కోట
+gang,банда,banda,bande,gangue,banda,Bande,банда,банда,çete,geng,gang,匪帮,ギャング,갱단,băng đảng,แก๊ง,عصابة,باند,گروہ,genge,গ্যাং,गिरोह,टोळी,ਟੋਲਾ,கும்பல்,ముఠా
+gang leader,главарь,cabecilla,chef de bande,chefão,capobanda,Anführer,ватажок,верхавод,elebaşı,gembong,lider,头目,首領,우두머리,trùm,หัวหน้าแก๊ง,زعيم عصابة,سرکرده,سرغنہ,kiongozi wa genge,দলপতি,सरगना,म्होरक्या,ਸਰਗਨਾ,?,?
+gear,снаряжение,equipo,équipement,equipamento,equipaggiamento,Ausrüstung,спорядження,рыштунак,teçhizat,perlengkapan,kagamitan,装备,ギア,장비,trang bị,อุปกรณ์,عتاد,تجهیزات,سامان,vifaa,সরঞ্জাম,सामान,साहित्य,?,?,?
+glory,слава,gloria,gloire,glória,gloria,Ruhm,слава,слава,şan,kejayaan,kaluwalhatian,荣耀,栄光,영광,vinh quang,เกียรติยศ,مجد,شکوه,شان,utukufu,গৌরব,यश,कीर्ती,ਸ਼ੋਹਰਤ,புகழ்,కీర్తి
+gunpowder,порох,pólvora,poudre,pólvora,polvere da sparo,Schießpulver,порох,порах,barut,mesiu,pulbura,火药,火薬,화약,thuốc súng,ดินปืน,بارود,باروت,بارود,baruti,বারুদ,बारूद,दारू,ਬਾਰੂਦ,வெடிமருந்து,మందుగుండు
+harpoon,гарпун,arpón,harpon,arpão,arpione,Harpune,гарпун,гарпун,zıpkın,harpun,salapang,鱼叉,銛,작살,lao móc,ฉมวก,حربة,هارپون,?,?,হারপুন,हार्पून,हार्पून,?,?,?
+headquarters,штаб,cuartel general,quartier général,quartel-general,quartier generale,Hauptquartier,штаб,штаб,karargâh,markas,himpilan,总部,本部,본부,bộ chỉ huy,กองบัญชาการ,مقر,ستاد,صدر دفتر,makao makuu,সদর দপ্তর,मुख्यालय,मुख्यालय,?,தலைமையகம்,?
+healer,лекарь,curandero,guérisseur,curandeiro,guaritore,Heiler,цілитель,лекар,şifacı,tabib,manggagamot,治疗师,治療師,치료사,thầy thuốc,หมอ,معالج,طبیب,معالج,mganga,চিকিৎসক,वैद्य,वैद्य,ਵੈਦ,?,వైద్యుడు
+hideaway,?,escondite,cachette,esconderijo,nascondiglio,Versteck,схованка,сховішча,saklanak,persembunyian,taguan,隐蔽处,隠れ家,아지트,nơi ẩn náu,ที่ซ่อนตัว,مخبأ,مخفیگاه,?,maficho,আস্তানা,?,?,?,?,?
+hideout,пристанище,refugio,refuge,refúgio,rifugio,Unterschlupf,притулок,прытулак,sığınak,persembunyian,taguan,巢穴,アジト,은신처,chốn ẩn náu,ที่ซ่อนตัว,مخبأ,مخفیگاه,ٹھکانہ,makao,আস্তানা,ठिकाना,?,?,?,?
+hieroglyph,иероглиф,jeroglífico,hiéroglyphe,hieróglifo,geroglifico,Hieroglyphe,ієрогліф,іерогліф,hiyeroglif,hieroglif,hieroglyph,象形文字,象形文字,상형문자,chữ tượng hình,อักษรภาพ,هيروغليفية,هیروگلیف,?,?,চিত্রলিপি,चित्रलिपि,चित्रलिपी,?,?,?
+hike,турпоход,excursión,randonnée,trilha,escursione,Wanderung,похід,турпаход,doğa yürüyüşü,?,?,徒步,ハイキング,하이킹,đi bộ đường dài,เดินป่า,رحلة مشي,کوهنوردی,?,matembezi,ট্রেকিং,पदयात्रा,ट्रेक,ਪੈਦਲ ਯਾਤਰਾ,?,ట్రెక్కింగ్
+impostor,самозванец,impostor,imposteur,impostor,impostore,Hochstapler,самозванець,самазванец,sahtekâr,penyamar,impostor,冒名者,偽者,사칭자,kẻ mạo danh,ผู้แอบอ้าง,منتحل,مدعی دروغین,بہروپیا,mdanganyifu,ভণ্ড,ढोंगी,ढोंगी,ਬਹੁਰੂਪੀਆ,?,?
+ingot,слиток,lingote,lingot,lingote,lingotto,Barren,злиток,злітак,külçe,batangan,ingot,锭,インゴット,주괴,thỏi,แท่งโลหะ,سبيكة,شمش,?,?,?,सिल्ली,?,?,?,?
+jewel,драгоценность,joya,bijou,joia,gioiello,Juwel,коштовність,каштоўнасць,mücevher,permata,hiyas,珠宝,宝石,보석,đá quý,อัญมณี,جوهرة,جواهر,جواہر,johari,রত্ন,रत्न,रत्न,ਗਹਿਣਾ,ரத்தினம்,ఆభరణం
+kayak,каяк,kayak,kayak,caiaque,kayak,Kajak,каяк,каяк,kano,kayak,kayak,皮划艇,カヤック,카약,thuyền kayak,เรือคายัค,كاياك,کایاک,کیاک,?,কায়াক,कयाक,कयाक,ਕਾਇਆਕ,?,?
+kindling,растопка,yesca,petit bois,gravetos,legnetti,Anzündholz,розпалка,распалка,çıra,kayu bakar,panggatong,引火柴,焚きつけ,불쏘시개,củi nhóm,เชื้อไฟ,?,?,?,kuni za kuwashia,?,जलावन,?,?,?,?
+knight,витязь,caballero,chevalier,cavaleiro,cavaliere,Recke,витязь,віцязь,şövalye,ksatria,kabalyero,骑士,騎士,기사,hiệp sĩ,อัศวิน,فارس,دلاور,?,shujaa,নাইট,वीर,?,ਯੋਧਾ,?,వీరుడు
+lookout,впередсмотрящий,vigía,vigie,vigia,vedetta,Ausguck,спостерігач,назіральнік,pruva gözcüsü,pengintai,bantay,瞭望员,見張り,망꾼,người canh gác,คนเฝ้าสังเกตการณ์,المراقب,دیده‌بان,?,mlinzi,?,?,?,?,?,?
+machete,мачете,machete,machette,facão,machete,Machete,мачете,мачэтэ,pala,parang,itak,砍刀,マチェーテ,마체테,dao rựa,พร้า,محش,قمه,?,panga,?,?,मचेटे,?,?,?
+mark,метка,marca,marque,marca,segno,Markierung,мітка,метка,işaret,tanda,marka,记号,印,표시,dấu,เครื่องหมาย,علامة,نشان,نشان,alama,চিহ্ন,निशान,खूण,ਨਿਸ਼ਾਨ,அறிகுறி,గుర్తు
+mate,?,compañero,camarade,companheiro,compagno,Kamerad,?,?,arkadaş,mualim,kasama,大副,仲間,항해사,thuyền phó,เพื่อน,?,?,?,mwenzi,?,?,?,?,?,?
+merchant,торговец,mercader,marchand,comerciante,mercante,Händler,торговець,гандляр,tüccar,pedagang,mangangalakal,商人,商人,상인,thương nhân,พ่อค้า,تاجر,بازرگان,تاجر,mfanyabiashara,সওদাগর,व्यापारी,व्यापारी,ਵਪਾਰੀ,வியாபாரி,వ్యాపారి
+metal detector,металлоискатель,detector de metales,détecteur de métaux,detector de metais,metal detector,Metalldetektor,металошукач,металашукальнік,metal dedektörü,detektor logam,metal detector,金属探测器,金属探知機,금속탐지기,máy dò kim loại,เครื่องตรวจจับโลหะ,كاشف معادن,فلزیاب,میٹل ڈیٹیکٹر,?,মেটাল ডিটেক্টর,मेटल डिटेक्टर,?,?,?,?
 mine cart,вагонетка,vagoneta,wagonnet,vagonete,vagoncino,Lore,вагонетка,ваганетка,maden arabası,lori,?,矿车,トロッコ,광차,xe goòng,รถเข็นเหมือง,?,?,?,?,?,ट्रॉली,ट्रॉली,?,?,?
-mission,задание,misión,mission,missão,missione,Auftrag,завдання,заданне,görev,tugas,gawain,任务,任務,임무,nhiệm vụ,ภารกิจ,مهمة,مأموریت,?,?,?,मिशन,मोहीम,?,?,?
-moat,ров,foso,douve,fosso,fossato,Burggraben,рів,роў,hendek,parit,kanal,护城河,堀,해자,?,คูน้ำ,خندق,خندق,?,?,?,खाई,खंदक,ਖਾਈ,அகழி,?
-musketeer,мушкетёр,mosquetero,mousquetaire,mosqueteiro,moschettiere,Musketier,мушкетер,мушкецёр,silahşor,musketir,musketero,火枪手,銃士,총사,?,?,?,تفنگدار,?,?,?,मस्केटियर,मस्केटियर,?,?,?
-navigator,штурман,navegante,navigateur,navegador,navigatore,Navigator,штурман,штурман,navigatör,navigator,navigator,领航员,航海士,항해사,hoa tiêu,ต้นหน,?,ناوبر,?,?,?,?,?,?,?,?
+mission,задание,misión,mission,missão,missione,Auftrag,завдання,заданне,görev,tugas,gawain,任务,任務,임무,nhiệm vụ,ภารกิจ,مهمة,مأموریت,مشن,kazi,মিশন,मिशन,मोहीम,ਮਿਸ਼ਨ,?,?
+moat,ров,foso,douve,fosso,fossato,Burggraben,рів,роў,hendek,parit,kanal,护城河,堀,해자,hào,คูน้ำ,خندق,خندق,خندق,handaki,পরিখা,खाई,खंदक,ਖਾਈ,அகழி,కందకం
+musketeer,мушкетёр,mosquetero,mousquetaire,mosqueteiro,moschettiere,Musketier,мушкетер,мушкецёр,silahşor,musketir,musketero,火枪手,銃士,총사,lính ngự lâm,ทหารเสือ,?,تفنگدار,?,?,মাস্কেটিয়ার,मस्केटियर,मस्केटियर,?,?,?
+navigator,штурман,navegante,navigateur,navegador,navigatore,Navigator,штурман,штурман,navigatör,navigator,navigator,领航员,航海士,항해사,hoa tiêu,ต้นหน,ملاح,ناوبر,?,nahodha msaidizi,নেভিগেটর,?,?,?,?,?
 nugget,самородок,pepita,pépite,pepita,pepita,Goldklumpen,самородок,самародак,altın parçası,bongkahan emas,?,金块,金塊,금덩이,cục vàng,ก้อนทองคำ,?,?,?,?,?,सोने का डला,सोन्याचा ढेकूळ,?,?,?
-obstacle,препятствие,obstáculo,obstacle,obstáculo,ostacolo,Hindernis,перешкода,перашкода,engel,rintangan,balakid,障碍,障害物,장애물,chướng ngại vật,?,عقبة,مانع,?,?,?,बाधा,अडथळा,?,?,?
-orbit,орбита,órbita,orbite,órbita,orbita,Umlaufbahn,орбіта,арбіта,yörünge,orbit,?,轨道,軌道,궤도,quỹ đạo,วงโคจร,فلك,مدار,?,?,কক্ষপথ,कक्षा,कक्षा,?,சுற்றுப்பாதை,కక్ష్య
-outpost,застава,puesto avanzado,avant-poste,posto avançado,avamposto,Vorposten,застава,застава,karakol,?,poste,哨所,前哨,초소,tiền đồn,ด่านหน้า,?,پاسگاه,?,?,?,चौकी,चौकी,?,?,?
-partner,напарник,compañero,coéquipier,parceiro,compagno,Partner,напарник,напарнік,ortak,rekan,?,搭档,相棒,?,bạn đồng hành,คู่หู,?,?,ساتھی,?,অংশীদার,साथी,सहकारी,?,?,?
-patrol,дозор,patrulla,patrouille,patrulha,pattuglia,Patrouille,дозор,дазор,devriye,patroli,patrulya,巡逻,?,순찰,tuần tra,การลาดตระเวน,?,گشت,?,?,?,गश्त,गस्त,?,?,?
-peak,пик,pico,pic,pico,picco,Gipfel,пік,пік,zirve,puncak,tuktok,山峰,山頂,봉우리,?,?,قمة,قله,?,?,?,?,शिखर,?,உச்சி,?
-phoenix,феникс,fénix,phénix,fênix,fenice,Phönix,фенікс,фенікс,anka kuşu,feniks,phoenix,凤凰,不死鳥,불사조,?,?,?,ققنوس,?,?,?,फ़ीनिक्स,फिनिक्स,?,?,?
-plan,план,plan,plan,plano,piano,Plan,план,план,plan,rencana,plano,计划,プラン,계획,kế hoạch,แผน,خطة,پلان,?,mpango,?,योजना,योजना,?,?,?
-polar explorer,полярник,explorador polar,explorateur polaire,explorador polar,esploratore polare,Polarforscher,полярник,палярнік,kutup kâşifi,penjelajah kutub,polar explorer,极地探险家,極地探検家,극지 탐험가,?,นักสำรวจขั้วโลก,?,?,?,?,?,?,ध्रुवीय संशोधक,?,?,?
-prison,тюрьма,cárcel,prison,prisão,prigione,Gefängnis,в'язниця,турма,hapishane,penjara,bilangguan,监狱,刑務所,감옥,nhà tù,คุก,سجن,زندان,جیل,jela,?,जेल,तुरुंग,?,சிறை,జైలు
-prisoner,узник,prisionero,prisonnier,prisioneiro,prigioniero,Gefangener,в'язень,вязень,mahkûm,?,bilanggo,囚犯,囚人,죄수,tù nhân,นักโทษ,سجين,زندانی,?,habusu,?,क़ैदी,कैदी,?,?,?
-prophecy,пророчество,profecía,prophétie,profecia,profezia,Prophezeiung,пророцтво,прароцтва,kehanet,ramalan,propesiya,预言,予言,예언,lời tiên tri,?,?,پیشگویی,?,utabiri,?,भविष्यवाणी,भविष्यवाणी,?,?,?
-quiver,колчан,carcaj,carquois,aljava,faretra,Köcher,сагайдак,калчан,sadak,tabung panah,?,箭袋,矢筒,화살통,?,ซองลูกธนู,جعبة,ترکش,?,?,?,तरकश,भाता,?,?,?
-ranch,ранчо,rancho,ranch,rancho,ranch,Ranch,ранчо,ранча,çiftlik,peternakan,?,牧场,牧場,목장,trang trại,?,?,مزرعه,?,?,?,रैंच,रँच,?,?,?
-ranger,рейнджер,guardabosques,garde forestier,ranger,ranger,Ranger,рейнджер,рэйнджар,korucu,?,ranger,?,レンジャー,레인저,?,เรนเจอร์,?,رنجر,?,?,?,रेंजर,रेंजर,?,?,?
-rank,звание,rango,grade,patente,grado,Rang,звання,званне,rütbe,pangkat,ranggo,军衔,階級,계급,cấp bậc,ยศ,رتبة,درجه,?,?,?,पद,?,?,?,?
-rapier,шпага,espada,épée,espada,spada,Degen,шпага,шпага,meç,?,espada,?,レイピア,레이피어,?,ดาบเรเปียร์,?,شمشیر باریک,?,?,?,रेपियर,रेपियर,?,?,?
-relic,реликвия,reliquia,relique,relíquia,reliquia,Reliquie,реліквія,рэліквія,kutsal emanet,?,relikya,?,?,?,di vật,ของศักดิ์สิทธิ์,?,یادگار,یادگار,?,?,?,?,?,?,?
-rock climber,скалолаз,escalador,grimpeur,escalador,scalatore,Kletterer,скелелаз,скалалаз,kaya tırmanıcısı,pemanjat tebing,?,攀岩者,ロッククライマー,암벽 등반가,?,?,?,صخره‌نورد,?,?,?,रॉक क्लाइंबर,?,?,?,?
-rodeo,родео,rodeo,rodéo,rodeio,rodeo,Rodeo,родео,радэа,rodeo,rodeo,rodeo,牛仔竞技,ロデオ,로데오,rodeo,?,?,رودئو,?,?,?,रोडियो,रोडिओ,?,?,?
-route,маршрут,ruta,itinéraire,rota,percorso,Route,маршрут,маршрут,güzergâh,rute,ruta,路线,通路,경로,lộ trình,เส้นทาง,مسار,مسیر,راہ,tariki,?,रास्ता,मार्ग,?,?,?
-ruins,руины,ruinas,ruines,ruínas,rovine,Ruinen,руїни,руіны,harabe,reruntuhan,guho,废墟,遺跡,유적,tàn tích,ซากปรักหักพัง,خراب,ویرانه,?,?,?,खंडहर,?,?,?,?
-samurai,самурай,samurái,samouraï,samurai,samurai,Samurai,самурай,самурай,samuray,samurai,samurai,武士,武士,사무라이,samurai,ซามูไร,ساموراي,سامورایی,?,?,?,समुराई,?,?,?,?
+obstacle,препятствие,obstáculo,obstacle,obstáculo,ostacolo,Hindernis,перешкода,перашкода,engel,rintangan,balakid,障碍,障害物,장애물,chướng ngại vật,อุปสรรค,عقبة,مانع,رکاوٹ,kizuizi,বাধা,बाधा,अडथळा,ਰੁਕਾਵਟ,தடை,అడ్డంకి
+orbit,орбита,órbita,orbite,órbita,orbita,Umlaufbahn,орбіта,арбіта,yörünge,orbit,orbit,轨道,軌道,궤도,quỹ đạo,วงโคจร,فلك,مدار,مدار,mzingo,কক্ষপথ,कक्षा,कक्षा,ਪੰਧ,சுற்றுப்பாதை,కక్ష్య
+outpost,застава,puesto avanzado,avant-poste,posto avançado,avamposto,Vorposten,застава,застава,karakol,pos terdepan,poste,哨所,前哨,초소,tiền đồn,ด่านหน้า,?,پاسگاه,چوکی,kituo cha mpakani,?,चौकी,चौकी,?,?,?
+partner,напарник,compañero,coéquipier,parceiro,compagno,Partner,напарник,напарнік,ortak,rekan,kapareha,搭档,相棒,파트너,bạn đồng hành,คู่หู,رفيق,همراه,ساتھی,mwenzi,অংশীদার,साथी,सहकारी,ਸਾਥੀ,கூட்டாளி,భాగస్వామి
+patrol,дозор,patrulla,patrouille,patrulha,pattuglia,Patrouille,дозор,дазор,devriye,patroli,patrulya,巡逻,巡回,순찰,tuần tra,การลาดตระเวน,دورية,گشت,گشت,doria,টহল,गश्त,गस्त,?,ரோந்து,?
+peak,пик,pico,pic,pico,picco,Gipfel,пік,пік,zirve,puncak,tuktok,山峰,山頂,봉우리,đỉnh núi,ยอดเขา,قمة,قله,چوٹی,kilele,চূড়া,चोटी,शिखर,ਚੋਟੀ,உச்சி,శిఖరం
+phoenix,феникс,fénix,phénix,fênix,fenice,Phönix,фенікс,фенікс,anka kuşu,feniks,phoenix,凤凰,不死鳥,불사조,phượng hoàng,นกฟีนิกซ์,عنقاء,ققنوس,عنقا,?,ফিনিক্স,फ़ीनिक्स,फिनिक्स,ਫ਼ੀਨਿਕਸ,?,?
+plan,план,plan,plan,plano,piano,Plan,план,план,plan,rencana,plano,计划,プラン,계획,kế hoạch,แผน,خطة,پلان,منصوبہ,mpango,পরিকল্পনা,योजना,योजना,ਯੋਜਨਾ,திட்டம்,ప్రణాళిక
+polar explorer,полярник,explorador polar,explorateur polaire,explorador polar,esploratore polare,Polarforscher,полярник,палярнік,kutup kâşifi,penjelajah kutub,polar explorer,极地探险家,極地探検家,극지 탐험가,nhà thám hiểm cực,นักสำรวจขั้วโลก,مستكشف قطبي,?,?,?,?,?,ध्रुवीय संशोधक,?,?,?
+prison,тюрьма,cárcel,prison,prisão,prigione,Gefängnis,в'язниця,турма,hapishane,penjara,bilangguan,监狱,刑務所,감옥,nhà tù,คุก,سجن,زندان,جیل,jela,কারাগার,जेल,तुरुंग,ਜੇਲ੍ਹ,சிறை,జైలు
+prisoner,узник,prisionero,prisonnier,prisioneiro,prigioniero,Gefangener,в'язень,вязень,mahkûm,tahanan,bilanggo,囚犯,囚人,죄수,tù nhân,นักโทษ,سجين,زندانی,قیدی,habusu,কয়েদি,क़ैदी,कैदी,ਕੈਦੀ,கைதி,ఖైదీ
+prophecy,пророчество,profecía,prophétie,profecia,profezia,Prophezeiung,пророцтво,прароцтва,kehanet,ramalan,propesiya,预言,予言,예언,lời tiên tri,คำทำนาย,نبوءة,پیشگویی,پیشگوئی,utabiri,ভবিষ্যদ্বাণী,भविष्यवाणी,भविष्यवाणी,ਭਵਿੱਖਬਾਣੀ,தீர்க்கதரிசனம்,?
+quiver,колчан,carcaj,carquois,aljava,faretra,Köcher,сагайдак,калчан,sadak,tabung panah,talanga,箭袋,矢筒,화살통,ống tên,ซองลูกธนู,جعبة,ترکش,ترکش,podo,তূণ,तरकश,भाता,ਤਰਕਸ਼,அம்புக்கூடு,అంబులపొది
+ranch,ранчо,rancho,ranch,rancho,ranch,Ranch,ранчо,ранча,çiftlik,peternakan,rantso,牧场,牧場,목장,trang trại,แรนช์,مزرعة,مزرعه,رینچ,?,খামার,रैंच,रँच,?,?,?
+ranger,рейнджер,guardabosques,garde forestier,ranger,ranger,Ranger,рейнджер,рэйнджар,korucu,ranger,ranger,游侠,レンジャー,레인저,kiểm lâm,เรนเจอร์,حارس,رنجر,رینجر,mlinzi wa msitu,রেঞ্জার,रेंजर,रेंजर,?,?,?
+rank,звание,rango,grade,patente,grado,Rang,звання,званне,rütbe,pangkat,ranggo,军衔,階級,계급,cấp bậc,ยศ,رتبة,درجه,عہدہ,cheo,পদমর্যাদা,पद,?,ਰੁਤਬਾ,?,హోదా
+rapier,шпага,espada,épée,espada,spada,Degen,шпага,шпага,meç,rapier,espada,细剑,レイピア,레이피어,kiếm,ดาบเรเปียร์,?,شمشیر باریک,?,?,?,रेपियर,रेपियर,?,?,?
+relic,реликвия,reliquia,relique,relíquia,reliquia,Reliquie,реліквія,рэліквія,kutsal emanet,relik,relikya,遗物,遺物,유물,di vật,ของศักดิ์สิทธิ์,أثر,یادگار,یادگار,masalio,স্মৃতিচিহ্ন,अवशेष,?,?,?,?
+rock climber,скалолаз,escalador,grimpeur,escalador,scalatore,Kletterer,скелелаз,скалалаз,kaya tırmanıcısı,pemanjat tebing,?,攀岩者,ロッククライマー,암벽 등반가,người leo núi đá,นักปีนผา,متسلق صخور,صخره‌نورد,?,mpanda miamba,?,रॉक क्लाइंबर,?,?,?,?
+rodeo,родео,rodeo,rodéo,rodeio,rodeo,Rodeo,родео,радэа,rodeo,rodeo,rodeo,牛仔竞技,ロデオ,로데오,rodeo,โรดีโอ,روديو,رودئو,روڈیو,?,রোডিও,रोडियो,रोडिओ,ਰੋਡੀਓ,?,?
+route,маршрут,ruta,itinéraire,rota,percorso,Route,маршрут,маршрут,güzergâh,rute,ruta,路线,通路,경로,lộ trình,เส้นทาง,مسار,مسیر,راہ,tariki,পথ,रास्ता,मार्ग,ਰਸਤਾ,வழித்தடம்,మార్గం
+ruins,руины,ruinas,ruines,ruínas,rovine,Ruinen,руїни,руіны,harabe,reruntuhan,guho,废墟,遺跡,유적,tàn tích,ซากปรักหักพัง,خراب,ویرانه,کھنڈر,magofu,ধ্বংসাবশেষ,खंडहर,भग्नावशेष,ਖੰਡਰ,இடிபாடுகள்,శిథిలాలు
+samurai,самурай,samurái,samouraï,samurai,samurai,Samurai,самурай,самурай,samuray,samurai,samurai,武士,武士,사무라이,samurai,ซามูไร,ساموراي,سامورایی,سامورائی,?,সামুরাই,समुराई,सामुराई,ਸਮੁਰਾਈ,சாமுராய்,?
 scuba gear,акваланг,equipo de buceo,bouteille de plongée,cilindro de mergulho,bombola,Tauchgerät,акваланг,акваланг,dalış tüpü,tabung selam,?,水肺,スキューバ,스쿠버,bình lặn,ถังดำน้ำ,جهاز الغوص,کپسول غواصی,?,?,?,?,?,?,?,?
-seafarer,мореплаватель,marino,marin,navegante,navigante,Seefahrer,мореплавець,мараплавец,denizci,?,?,航海家,航海者,항해자,?,นักเดินเรือ,بحار,دریانورد,?,?,?,?,?,?,?,?
-search,поиски,búsqueda,recherche,busca,ricerca,Suche,пошуки,пошукі,?,pencarian,paghahanap,?,捜索,수색,tìm kiếm,การค้นหา,بحث,جستجو,تلاش,?,?,खोज,शोध,?,?,?
-sentry,часовой,centinela,sentinelle,sentinela,sentinella,Wachposten,вартовий,вартавы,nöbetçi,penjaga,?,哨兵,歩哨,?,lính gác,?,حارس,نگهبان,?,?,?,संतरी,पहारेकरी,?,?,?
-shelter,убежище,refugio,refuge,refúgio,rifugio,Zuflucht,притулок,прытулак,?,?,kanlungan,避难所,?,?,?,?,?,?,پناہ,?,?,शरण,आश्रय,?,?,?
-shipwreck,кораблекрушение,naufragio,naufrage,naufrágio,naufragio,Schiffbruch,кораблетроща,караблекрушэнне,gemi kazası,kapal karam,?,?,難破,난파,đắm tàu,เรืออับปาง,?,غرق کشتی,?,?,?,?,?,?,?,?
-shortcut,?,atajo,raccourci,atalho,scorciatoia,Abkürzung,?,?,kısayol,?,?,捷径,近道,바로가기,?,ทางลัด,?,?,?,mkato,?,?,?,?,?,?
-siege,осада,asedio,siège,cerco,assedio,Belagerung,облога,аблога,kuşatma,pengepungan,pagkubkob,攻城战,包囲,포위,?,?,?,محاصره,محاصرہ,?,?,घेराबंदी,वेढा,ਘੇਰਾਬੰਦੀ,முற்றுகை,?
-signet ring,перстень,sortija,chevalière,anel,anello,Siegelring,перстень,пярсцёнак,mühür yüzüğü,?,?,戒指,?,?,?,?,?,انگشتر,?,?,?,?,अंगठी,?,?,?
-skipper,шкипер,patrón,skipper,capitão,skipper,Skipper,шкіпер,шкіпер,kaptan,nakhoda,kapitan,船长,船長,선장,thuyền trưởng,?,?,ناخدا,کپتان,?,?,कप्तान,कप्तान,ਕਪਤਾਨ,?,?
-snowshoes,снегоступы,raquetas de nieve,raquettes,raquetes de neve,racchette da neve,Schneeschuhe,снігоступи,снегаступы,kar ayakkabısı,sepatu salju,snowshoes,雪鞋,かんじき,설피,?,รองเท้าหิมะ,أحذية الثلج,کفش برفی,?,?,?,स्नोशू,स्नोशू,?,?,?
-spice,пряность,especia,épice,especiaria,spezia,Gewürz,пряність,рэзкасць,baharat,rempah,pampalasa,香料,香辛料,향신료,gia vị,เครื่องเทศ,تابل,?,مسالہ,kiungo,?,मसाला,मसाला,ਮਸਾਲਾ,?,?
-spur,шпора,espuela,éperon,espora,sperone,Sporn,шпора,шпора,mahmuz,taji,espuwelas,马刺,拍車,박차,cựa,?,?,?,?,?,?,एड़,टाचेचा काटा,?,?,?
-squad,отряд,escuadrón,escouade,esquadrão,squadra,Trupp,загін,атрад,?,?,pangkat,小队,部隊,?,đội,หน่วย,?,دسته,?,?,?,दस्ता,?,?,?,?
-superpower,сверхспособность,superpoder,superpouvoir,superpoder,superpotere,Superkraft,суперсила,?,süper güç,kekuatan super,superpower,超能力,超能力,초능력,siêu năng lực,พลังพิเศษ,?,ابرقدرت,?,?,?,महाशक्ति,महाशक्ती,?,?,?
-surveillance,слежка,vigilancia,filature,vigilância,pedinamento,Beschattung,стеження,сачэнне,?,?,pagmamanman,跟踪,尾行,?,theo dõi,?,?,تعقیب,?,?,?,निगरानी,पाळत,?,?,?
-totem,тотем,tótem,totem,totem,totem,Totem,тотем,татэм,totem,totem,totem,图腾,トーテム,토템,vật tổ,?,?,توتم,?,?,?,?,टोटेम,?,?,?
-trace,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-tracker,следопыт,rastreador,pisteur,rastreador,segugio,Fährtenleser,слідопит,следапыт,iz sürücü,?,tagasubaybay,追踪者,追跡者,추적자,?,?,?,ردیاب,?,?,?,खोजी,माग काढणारा,?,?,?
-trade,торговля,comercio,commerce,comércio,commercio,Handel,торгівля,гандаль,ticaret,perdagangan,kalakalan,贸易,交易,무역,thương mại,?,تجارة,تجارت,تجارت,?,?,व्यापार,व्यापार,?,?,వర్తకము
-traitor,предатель,traidor,traître,traidor,traditore,Verräter,зрадник,здраднік,hain,pengkhianat,traidor,叛徒,裏切り者,배신자,kẻ phản bội,คนทรยศ,خائن,خائن,?,?,?,?,?,?,?,?
-trapdoor,?,?,?,alçapão,botola,Falltür,люк,люк,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-traveler,путешественник,viajero,voyageur,viajante,viaggiatore,Reisender,мандрівник,падарожнік,gezgin,?,manlalakbay,旅行者,旅人,여행자,du khách,นักเดินทาง,سائح,مسافر,مسافر,msafiri,?,यात्री,प्रवासी,?,?,?
-treasure hunter,кладоискатель,buscatesoros,chasseur de trésors,caçador de tesouros,cacciatore di tesori,Schatzsucher,шукач скарбів,шукальнік скарбаў,define avcısı,?,treasure hunter,寻宝者,?,보물 사냥꾼,?,นักล่าสมบัติ,?,گنج‌یاب,?,?,?,ख़ज़ाना खोजी,खजिना शोधणारा,?,?,?
-tribe,племя,tribu,tribu,tribo,tribù,Stamm,?,племя,kabile,suku,?,部落,部族,부족,?,เผ่า,قبيلة,قبیله,?,kabila,?,जनजाति,जमात,?,?,?
-tricorn,треуголка,tricornio,tricorne,tricórnio,tricorno,Dreispitz,?,трохкутны капялюш,üç köşeli şapka,?,tricorn,三角帽,?,삼각모,mũ ba góc,?,?,کلاه سه‌گوش,?,?,?,त्रिकोणी टोपी,त्रिकोणी टोपी,?,?,?
-trophy,трофей,trofeo,trophée,troféu,trofeo,Trophäe,трофей,трафей,ganimet,piala,trophy,奖杯,トロフィー,트로피,cúp,ถ้วยรางวัล,?,غنیمت,ٹرافی,?,ট্রফি,ट्रॉफ़ी,चषक,ਟ੍ਰਾਫੀ,?,ట్రోఫీ
-victory,победа,victoria,victoire,vitória,vittoria,Sieg,перемога,перамога,zafer,kemenangan,tagumpay,胜利,勝ち,승리,thắng lợi,ชัยชนะ,انتصار,پیروزی,جیت,ushindi,জয়,विजय,विजय,ਜਿੱਤ,வெற்றி,?
-viking,викинг,vikingo,viking,viking,vichingo,Wikinger,вікінг,вікінг,Viking,Viking,viking,维京人,ヴァイキング,바이킹,?,ไวกิ้ง,?,وایکینگ,?,?,?,वाइकिंग,वायकिंग,?,?,?
-visor,забрало,visera,visière,viseira,visiera,Visier,забрало,забрала,siperlik,?,visor,面甲,面頬,면갑,?,?,?,?,?,?,?,?,?,?,?,?
-volunteer,доброволец,voluntario,volontaire,voluntário,volontario,Freiwilliger,доброволець,добраахвотнік,gönüllü,sukarelawan,boluntaryo,志愿者,ボランティア,?,tình nguyện viên,อาสาสมัคร,متطوع,داوطلب,?,?,?,स्वयंसेवक,स्वयंसेवक,?,?,?
-voyage,вояж,viaje,voyage,viagem,viaggio,Reise,мандрівка,ваяж,seyahat,perjalanan,paglalakbay,海程,旅,여행,chuyến đi,การเดินทาง,رحلة,سفر,?,?,?,?,?,?,?,?
-wealth,богатство,riqueza,richesse,riqueza,ricchezza,Reichtum,багатство,багацце,servet,kekayaan,?,财富,富,부,của cải,?,ثروة,ثروت,دولت,?,ধন,दौलत,संपत्ती,?,செல்வம்,ధనము
+seafarer,мореплаватель,marino,marin,navegante,navigante,Seefahrer,мореплавець,мараплавец,denizci,pelaut,mandaragat,航海家,航海者,항해자,thủy thủ,นักเดินเรือ,بحار,دریانورد,جہاز ران,baharia,নাবিক,नाविक,?,?,மாலுமி,?
+search,поиски,búsqueda,recherche,busca,ricerca,Suche,пошуки,пошукі,arama,pencarian,paghahanap,搜寻,捜索,수색,tìm kiếm,การค้นหา,بحث,جستجو,تلاش,utafutaji,খোঁজ,खोज,शोध,ਖੋਜ,தேடல்,శోధన
+sentry,часовой,centinela,sentinelle,sentinela,sentinella,Wachposten,вартовий,вартавы,nöbetçi,penjaga,bantay,哨兵,歩哨,보초,lính gác,ยาม,حارس,نگهبان,پہرے دار,mlinzi,পাহারাদার,संतरी,पहारेकरी,ਪਹਿਰੇਦਾਰ,காவலாளி,కావలివాడు
+shelter,убежище,refugio,refuge,refúgio,rifugio,Zuflucht,притулок,прытулак,barınak,tempat berlindung,kanlungan,避难所,避難所,피난처,nơi trú ẩn,ที่หลบภัย,ملجأ,پناهگاه,پناہ,makazi,আশ্রয়,शरण,आश्रय,ਪਨਾਹ,அடைக்கலம்,ఆశ్రయం
+shipwreck,кораблекрушение,naufragio,naufrage,naufrágio,naufragio,Schiffbruch,кораблетроща,караблекрушэнне,gemi kazası,kapal karam,?,海难,難破,난파,đắm tàu,เรืออับปาง,?,غرق کشتی,?,ajali ya meli,জাহাজডুবি,?,?,?,?,?
+shortcut,короткий путь,atajo,raccourci,atalho,scorciatoia,Abkürzung,?,скарот,kısayol,jalan pintas,shortcut,捷径,近道,바로가기,đường tắt,ทางลัด,طريق مختصر,میان‌بر,شارٹ کٹ,mkato,শর্টকাট,शॉर्टकट,शॉर्टकट,?,குறுக்குவழி,?
+siege,осада,asedio,siège,cerco,assedio,Belagerung,облога,аблога,kuşatma,pengepungan,pagkubkob,攻城战,包囲,포위,vây hãm,การล้อม,حصار,محاصره,محاصرہ,kuzingira,অবরোধ,घेराबंदी,वेढा,ਘੇਰਾਬੰਦੀ,முற்றுகை,ముట్టడి
+signet ring,перстень,sortija,chevalière,anel,anello,Siegelring,перстень,пярсцёнак,mühür yüzüğü,cincin stempel,?,戒指,印章指輪,인장반지,nhẫn ấn,แหวนตราประทับ,خاتم,انگشتر,انگوٹھی,pete ya muhuri,?,?,अंगठी,?,?,?
+skipper,шкипер,patrón,skipper,capitão,skipper,Skipper,шкіпер,шкіпер,kaptan,nakhoda,kapitan,船长,船長,선장,thuyền trưởng,กัปตัน,ربان,ناخدا,کپتان,nahodha,কাপ্তান,कप्तान,कप्तान,ਕਪਤਾਨ,?,?
+snowshoes,снегоступы,raquetas de nieve,raquettes,raquetes de neve,racchette da neve,Schneeschuhe,снігоступи,снегаступы,kar ayakkabısı,sepatu salju,snowshoes,雪鞋,かんじき,설피,giày đi tuyết,รองเท้าหิมะ,أحذية الثلج,کفش برفی,?,?,?,स्नोशू,स्नोशू,?,?,?
+spice,пряность,especia,épice,especiaria,spezia,Gewürz,пряність,рэзкасць,baharat,rempah,pampalasa,香料,香辛料,향신료,gia vị,เครื่องเทศ,تابل,ادویه,مسالہ,kiungo,মশলা,मसाला,मसाला,ਮਸਾਲਾ,மசாலா,మసాలా
+spur,шпора,espuela,éperon,espora,sperone,Sporn,шпора,шпора,mahmuz,taji,espuwelas,马刺,拍車,박차,cựa,?,مهماز,مهمیز,مہمیز,?,?,एड़,टाचेचा काटा,?,?,?
+squad,отряд,escuadrón,escouade,esquadrão,squadra,Trupp,загін,атрад,müfreze,regu,pangkat,小队,部隊,분대,đội,หน่วย,فرقة,دسته,دستہ,kikosi,দল,दस्ता,?,ਦਸਤਾ,?,?
+superpower,сверхспособность,superpoder,superpouvoir,superpoder,superpotere,Superkraft,суперсила,звышздольнасць,süper güç,kekuatan super,superpower,超能力,超能力,초능력,siêu năng lực,พลังพิเศษ,قدرة خارقة,ابرقدرت,?,nguvu kuu,মহাশক্তি,महाशक्ति,महाशक्ती,?,?,?
+surveillance,слежка,vigilancia,filature,vigilância,pedinamento,Beschattung,стеження,сачэнне,gözetim,pengawasan,pagmamanman,跟踪,尾行,감시,theo dõi,การสอดแนม,مراقبة,تعقیب,نگرانی,upelelezi,নজরদারি,निगरानी,पाळत,?,?,?
+totem,тотем,tótem,totem,totem,totem,Totem,тотем,татэм,totem,totem,totem,图腾,トーテム,토템,vật tổ,โทเท็ม,طوطم,توتم,ٹوٹم,?,টোটেম,टोटम,टोटेम,?,?,?
+trace,?,rastro,trace,vestígio,traccia,Spur,слід,след,iz,jejak,bakas,痕迹,痕跡,흔적,dấu vết,ร่องรอย,أثر,ردپا,سراغ,alama,চিহ্ন,निशान,?,ਨਿਸ਼ਾਨ,தடம்,?
+tracker,следопыт,rastreador,pisteur,rastreador,segugio,Fährtenleser,слідопит,следапыт,iz sürücü,pelacak,tagasubaybay,追踪者,追跡者,추적자,người dò dấu,นักตามรอย,قصاص أثر,ردیاب,کھوجی,mfuatiliaji,?,खोजी,माग काढणारा,?,?,?
+trade,торговля,comercio,commerce,comércio,commercio,Handel,торгівля,гандаль,ticaret,perdagangan,kalakalan,贸易,交易,무역,thương mại,การค้า,تجارة,تجارت,تجارت,biashara,ব্যবসা,व्यापार,व्यापार,ਵਪਾਰ,வியாபாரம்,వర్తకము
+traitor,предатель,traidor,traître,traidor,traditore,Verräter,зрадник,здраднік,hain,pengkhianat,traidor,叛徒,裏切り者,배신자,kẻ phản bội,คนทรยศ,خائن,خائن,غدار,msaliti,বিশ্বাসঘাতক,ग़द्दार,गद्दार,ਗ਼ੱਦਾਰ,துரோகி,ద్రోహి
+trapdoor,?,trampilla,trappe,alçapão,botola,Falltür,люк,люк,tuzak kapı,pintu jebakan,?,活板门,落とし戸,뚜껑문,cửa sập,ประตูกล,?,?,?,mlango wa sakafuni,?,?,?,?,?,?
+traveler,путешественник,viajero,voyageur,viajante,viaggiatore,Reisender,мандрівник,падарожнік,gezgin,pelancong,manlalakbay,旅行者,旅人,여행자,du khách,นักเดินทาง,سائح,مسافر,مسافر,msafiri,পর্যটক,यात्री,प्रवासी,ਯਾਤਰੀ,பயணி,యాత్రికుడు
+treasure hunter,кладоискатель,buscatesoros,chasseur de trésors,caçador de tesouros,cacciatore di tesori,Schatzsucher,шукач скарбів,шукальнік скарбаў,define avcısı,pemburu harta karun,treasure hunter,寻宝者,トレジャーハンター,보물 사냥꾼,thợ săn kho báu,นักล่าสมบัติ,صائد كنوز,گنج‌یاب,?,mwindaji hazina,?,ख़ज़ाना खोजी,खजिना शोधणारा,?,?,?
+tribe,племя,tribu,tribu,tribo,tribù,Stamm,плем'я,племя,kabile,suku,tribo,部落,部族,부족,bộ lạc,เผ่า,قبيلة,قبیله,قبیلہ,kabila,উপজাতি,जनजाति,जमात,ਕਬੀਲਾ,பழங்குடி,తెగ
+tricorn,треуголка,tricornio,tricorne,tricórnio,tricorno,Dreispitz,трикутний капелюх,трохкутны капялюш,üç köşeli şapka,?,tricorn,三角帽,三角帽,삼각모,mũ ba góc,หมวกสามเหลี่ยม,?,کلاه سه‌گوش,?,?,?,त्रिकोणी टोपी,त्रिकोणी टोपी,?,?,?
+trophy,трофей,trofeo,trophée,troféu,trofeo,Trophäe,трофей,трафей,ganimet,piala,trophy,奖杯,トロフィー,트로피,cúp,ถ้วยรางวัล,كأس,غنیمت,ٹرافی,kombe,ট্রফি,ट्रॉफ़ी,चषक,ਟ੍ਰਾਫੀ,கோப்பை,ట్రోఫీ
+victory,победа,victoria,victoire,vitória,vittoria,Sieg,перемога,перамога,zafer,kemenangan,tagumpay,胜利,勝ち,승리,thắng lợi,ชัยชนะ,انتصار,پیروزی,جیت,ushindi,জয়,विजय,विजय,ਜਿੱਤ,வெற்றி,విజయం
+viking,викинг,vikingo,viking,viking,vichingo,Wikinger,вікінг,вікінг,Viking,Viking,viking,维京人,ヴァイキング,바이킹,viking,ไวกิ้ง,فايكنغ,وایکینگ,وائکنگ,?,ভাইকিং,वाइकिंग,वायकिंग,?,வைகிங்,?
+visor,забрало,visera,visière,viseira,visiera,Visier,забрало,забрала,siperlik,visor,visor,面甲,面頬,면갑,tấm che mặt,กระบังหน้า,?,?,?,?,?,?,?,?,?,?
+volunteer,доброволец,voluntario,volontaire,voluntário,volontario,Freiwilliger,доброволець,добраахвотнік,gönüllü,sukarelawan,boluntaryo,志愿者,ボランティア,자원봉사자,tình nguyện viên,อาสาสมัคร,متطوع,داوطلب,رضاکار,mtu wa kujitolea,স্বেচ্ছাসেবক,स्वयंसेवक,स्वयंसेवक,ਵਲੰਟੀਅਰ,தொண்டர்,స్వచ్ఛంద సేవకుడు
+voyage,вояж,viaje,voyage,viagem,viaggio,Reise,мандрівка,ваяж,seyahat,perjalanan,paglalakbay,海程,旅,여행,chuyến đi,การเดินทาง,رحلة,سفر,بحری سفر,safari,সমুদ্রযাত্রা,यात्रा,प्रवास,?,கடற்பயணம்,?
+wealth,богатство,riqueza,richesse,riqueza,ricchezza,Reichtum,багатство,багацце,servet,kekayaan,yaman,财富,富,부,của cải,ความมั่งคั่ง,ثروة,ثروت,دولت,utajiri,ধন,दौलत,संपत्ती,ਦੌਲਤ,செல்வம்,ధనము
+whip,плётка,látigo,fouet,chicote,frusta,Peitsche,батіг,пуга,kamçı,cambuk,latigo,鞭子,鞭,채찍,roi,แส้,سوط,شلاق,کوڑا,mjeledi,চাবুক,चाबुक,चाबूक,ਚਾਬਕ,சாட்டை,కొరడా
+wooden leg,деревянная нога,pata de palo,jambe de bois,perna de pau,gamba di legno,Holzbein,дерев'яна нога,драўляная нага,tahta bacak,kaki kayu,?,木腿,義足,의족,chân gỗ,ขาไม้,ساق خشبية,پای چوبی,لکڑی کی ٹانگ,?,কাঠের পা,लकड़ी की टाँग,?,ਲੱਕੜ ਦੀ ਲੱਤ,மரக்கால்,?
