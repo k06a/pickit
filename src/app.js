@@ -1217,7 +1217,7 @@ function loadBar() {
 // The difficulty slider of the decks screen: a track of five coloured segments, one for a level, from the everyday
 // words (green) to the exotic ones (red). A segment is as long as its level has words in the chosen decks, so the
 // track shows what the choice is made of: children's decks are mostly green, the decks for adults mostly red. Two
-// knobs stand where segments meet and at the ends; the levels between them are played, the others fade. The right
+// knobs stand where segments meet and at the ends; what lies between them is played, the rest fades. The right
 // knob moved left leaves the rare words out, the left knob moved right leaves the common ones out. Above the track:
 // "Difficulty:" and the names of the levels that are in.
 // The slider stays out of the part of the foot that is redrawn when a theme arrives, so a redraw never takes a
@@ -1262,17 +1262,18 @@ function rarityDraw() {
   el.querySelectorAll('.rk').forEach(k => { const e = +k.dataset.end; k.setAttribute('aria-valuenow', e ? hi : lo); k.setAttribute('aria-valuetext', names[e ? hi - 1 : lo]); });
 }
 // Moves an end of the range (0: from, 1: to) to a stop of the scale. A knob pushes the other one in front of it:
-// the two stay a level apart. The slider and the summary under it are changed in place.
+// the two stay a level apart. The slider and the summary under it are changed in place. Says whether anything changed.
 function setRarity(end, at) {
   const n = RARE_STOPS.length - 1, r = rareStops();
   if (end) { r[1] = Math.min(n, Math.max(1, at)); r[0] = Math.min(r[0], r[1] - 1); }
   else { r[0] = Math.max(0, Math.min(n - 1, at)); r[1] = Math.max(r[1], r[0] + 1); }
   const next = r.map(i => RARE_STOPS[i]);
-  if (String(next) === String(S.setup.rare)) return;
+  if (String(next) === String(S.setup.rare)) return false;
   S.setup.rare = next;
   rarityDraw();
   redrawFoot();
   saveDraft();
+  return true;
 }
 // The summary of the chosen decks stays on one line: where it is too long for the screen (a narrow phone, a language
 // of long words) its pieces come closer and then its letters get smaller
@@ -2085,32 +2086,76 @@ function toggleMany(ids) {
 }
 
 // ---------- the difficulty slider: a finger anywhere on the track takes the nearer knob ----------
-let rarDrag = null; // { end, id }: the knob that is being moved and the pointer that moves it
+// The knob goes with the finger, and the places where segments meet are notches that can be felt: the knob rests on
+// a notch while the finger moves on a little (RARE_HOLD percent of the track to each side), then catches up. Landing
+// on a notch changes the range and ticks; a knob that is let go between two notches goes to the nearer one.
+const RARE_HOLD = 3;
+let rarDrag = null; // { end, id, q }: the knob that is being moved, the pointer that moves it, where the knob is
 // the place of the track under the finger, in percent, and the stop nearest to a place
 function rarityAt(track, x) {
   const b = track.getBoundingClientRect(), p = Math.min(1, Math.max(0, (x - b.left) / Math.max(1, b.width)));
   return (rtl() ? 1 - p : p) * 100;
 }
 const rarityStop = v => (rarAt || rarePlaces()).reduce((best, x, i, at) => (Math.abs(x - v) < Math.abs(at[best] - v) ? i : best), 0);
+// where the knob is when the finger is at v: { q: the place, stop: the stop it rests on, or −1 between two }
+function rarityPull(v, at) {
+  let i = 0;
+  while (i < at.length - 2 && v > at[i + 1]) i++;
+  const a = at[i], b = at[i + 1], hold = Math.min(RARE_HOLD, (b - a) / 3);
+  if (v <= a + hold) return { q: a, stop: i };
+  if (v >= b - hold) return { q: b, stop: i + 1 };
+  return { q: a + (b - a) * (v - a - hold) / (b - a - 2 * hold), stop: -1 };
+}
+// A short tick under the finger. Where the browser may run the vibration motor, it does; iOS Safari may not, but
+// since iOS 18 its switch (a checkbox with the attribute "switch") ticks when it is toggled, also through its label:
+// a hidden one is toggled and thrown away. Elsewhere nothing happens.
+function tick() {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(10); return; }
+    if (!window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
+    const label = document.createElement('label'), box = document.createElement('input');
+    label.setAttribute('aria-hidden', 'true');
+    label.style.display = 'none';
+    box.type = 'checkbox';
+    box.setAttribute('switch', '');
+    label.appendChild(box);
+    document.head.appendChild(label);
+    label.click();
+    document.head.removeChild(label);
+  } catch (e) { }
+}
+// the knob that is held follows the finger at x
+function rarityFollow(track, x) {
+  const d = rarDrag, at = rarAt || rarePlaces(), n = at.length - 1;
+  const v = Math.min(d.end ? 100 : at[n - 1], Math.max(d.end ? at[1] : 0, rarityAt(track, x))); // the two stay a level apart
+  const { q, stop } = rarityPull(v, at);
+  if (stop >= 0 && setRarity(d.end, stop)) tick();
+  d.q = q;
+  root.querySelector('#rar').style.setProperty(d.end ? '--hi' : '--lo', q);
+}
 root.addEventListener('pointerdown', e => {
   const track = e.target.closest('#rart');
   if (!track || (e.pointerType === 'mouse' && e.button !== 0)) return;
   const v = rarityAt(track, e.clientX), at = rarAt || rarePlaces(), [lo, hi] = rareStops();
-  rarDrag = { end: Math.abs(v - at[lo]) < Math.abs(v - at[hi]) ? 0 : 1, id: e.pointerId };
+  rarDrag = { end: Math.abs(v - at[lo]) < Math.abs(v - at[hi]) ? 0 : 1, id: e.pointerId, q: v };
   try { track.setPointerCapture(e.pointerId); } catch (err) { }
   track.classList.add('drag');
-  setRarity(rarDrag.end, rarityStop(v));
+  rarityFollow(track, e.clientX);
 });
 root.addEventListener('pointermove', e => {
   if (!rarDrag || e.pointerId !== rarDrag.id) return;
   const track = root.querySelector('#rart');
-  if (track) setRarity(rarDrag.end, rarityStop(rarityAt(track, e.clientX)));
+  if (!track) return;
+  track.classList.add('live' + rarDrag.end); // from here on the knob is under the finger: it moves at once
+  rarityFollow(track, e.clientX);
 });
 ['pointerup', 'pointercancel'].forEach(ev => root.addEventListener(ev, e => {
   if (!rarDrag || e.pointerId !== rarDrag.id) return;
+  const d = rarDrag, track = root.querySelector('#rart');
   rarDrag = null;
-  const track = root.querySelector('#rart');
-  if (track) track.classList.remove('drag');
+  if (track) track.classList.remove('drag', 'live0', 'live1');
+  if (setRarity(d.end, rarityStop(d.q))) tick();
+  rarityDraw(); // the knob goes to its stop
 }));
 root.addEventListener('keydown', e => {
   const k = e.target.closest && e.target.closest('.rk');

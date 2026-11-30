@@ -188,9 +188,9 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .bx{width:40px;height:38px;display:flex;align-items:center;justify-content:center;margin:0 auto;transition:transform .08s}
 .bx::before{content:"";width:28px;height:28px;border-radius:8px;border:2px solid #CDBF9F;background:#fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
 .bx.on::before{content:"✓";background:var(--gold);border-color:var(--ink)}
-/* the box of a group when only some of its topics are chosen: a pale fill and a dark square in the middle, the
-   third state of a checkbox */
-.bx.part::before{background:linear-gradient(var(--ink),var(--ink)) center/42% 42% no-repeat,linear-gradient(rgba(245,184,46,.38),rgba(245,184,46,.38)),#fff;border-color:var(--ink)}
+/* the box of a group when only some of its topics are chosen: a pale fill and a minus, the third state of a
+   checkbox */
+.bx.part::before{background:linear-gradient(var(--ink),var(--ink)) center/50% 3px no-repeat,linear-gradient(rgba(245,184,46,.38),rgba(245,184,46,.38)),#fff;border-color:var(--ink)}
 .bx.na{pointer-events:none}
 .bx.na::before{content:"—";border:0;background:none;color:#CDBF9F}
 .sum{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;flex:none;padding:0 4px;gap:8px}
@@ -639,15 +639,21 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .rar .rh b{color:var(--ink);font-weight:800;text-align:end;min-width:0;margin-inline-start:auto}
 .rar .rt{position:relative;height:38px;margin:0 6px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rar .rb{position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;display:flex;border-radius:6px;overflow:hidden;background:var(--card)}
-.rar .sg{flex:none;height:100%;box-sizing:border-box;border-inline-start:2px solid var(--card);opacity:.22;transition:width .25s,opacity .15s}
+.rar .sg{flex:none;height:100%;box-sizing:border-box;border-inline-start:2px solid var(--card);transition:width .25s}
 .rar .sg:first-child{border-inline-start:0}
-.rar .sg.in{opacity:1}
+/* what is outside the knobs fades under two veils that follow them */
+.rar .rb::before,.rar .rb::after{content:"";position:absolute;top:0;bottom:0;background:var(--card);opacity:.78;transition:inset-inline-start .15s,width .15s}
+.rar .rb::before{inset-inline-start:0;width:calc(var(--lo)*1%)}
+.rar .rb::after{inset-inline-start:calc(var(--hi)*1%);width:calc(100% - var(--hi)*1%)}
 .rar .s0{background:#3F9E5A} .rar .s1{background:#9DBE3C} .rar .s2{background:var(--gold)} .rar .s3{background:#EC8A2F} .rar .s4{background:#D4453B}
 .rar .rk{position:absolute;top:50%;width:16px;height:30px;margin-top:-15px;border-radius:8px;background:#fff;border:2.5px solid var(--ink);box-sizing:border-box;box-shadow:0 2px 0 rgba(20,18,26,.25);transition:transform .08s,inset-inline-start .15s}
 .rar .rk.lo{inset-inline-start:calc(var(--lo)*1% - 8px)}
 .rar .rk.hi{inset-inline-start:calc(var(--hi)*1% - 8px)}
 .rar .rk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .rar .rt.drag .rk{transform:scale(1.12)}
+/* a knob under the finger moves with it at once */
+.rar .rt.live0 .rk.lo,.rar .rt.live1 .rk.hi{transition:transform .08s}
+.rar .rt.live0 .rb::before,.rar .rt.live1 .rb::after{transition:none}
 
 /* ---------- one frame for the screens of a turn: handing over, the turn, the pause, the end of the turn ----------
    title · time band · two players · main area · one line of state · the main button, in the same places and

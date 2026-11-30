@@ -514,6 +514,25 @@ try {
       && usual > 1000 && (await text('#rar .rh span')) === 'Сложность:' && await label() === 'простые – редкие', `${await range()} ${usual} ${await label()}`);
     const first = (await track()).at;
     check('a segment is as long as its level has words in the chosen decks', await fits() && first[1] > 12 && first[5] - first[4] < first[1], first.join());
+    {
+      // a notch can be felt: the knob rests on it while the finger moves on a little, lands on the next one with a tick
+      await js(`(() => { window.__ticks = 0; navigator.vibrate = () => { window.__ticks++; return true; }; })()`);
+      const t = await track(), x = p => t.x + t.w * p / 100, a = t.at[4], b = t.at[5];
+      const hi = () => js(`+document.getElementById('rar').style.getPropertyValue('--hi')`), ticks = () => js('window.__ticks');
+      const move = p => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x(p), y: t.y, button: 'left', buttons: 1 });
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: x(a), y: t.y, button: 'left', buttons: 1, clickCount: 1 });
+      await move(a + 2);
+      check('the knob rests on its notch while the finger moves on a little', Math.abs(await hi() - a) < 0.01 && await range() === '[0,90]', String(await hi()));
+      await move((a + b) / 2);
+      const between = await hi();
+      check('…then goes with the finger: between two notches nothing changes yet', between > a + 0.5 && between < b - 0.5 && await range() === '[0,90]' && await ticks() === 0, `${between} ${await range()}`);
+      await move(b - 2);
+      check('…and lands on the next notch a little early, with a tick: the range changes there', Math.abs(await hi() - b) < 0.01 && await range() === '[0,100]' && await ticks() === 1, `${await hi()} ${await range()} ${await ticks()}`);
+      await move(a + 4);
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x(a + 4), y: t.y, button: 'left', buttons: 0, clickCount: 1 });
+      await sleep(40);
+      check('a knob let go between two notches goes to the nearer one', Math.abs(await hi() - a) < 0.01 && await range() === '[0,90]' && await ticks() === 2 && await words() === usual, `${await hi()} ${await range()} ${await ticks()}`);
+    }
     await drag(4, 5);
     const all = await words();
     check('the right knob at the end takes every word in', await range() === '[0,100]' && all > usual && await label() === 'простые – диковинные' && await count('#rar .sg.in') === 5, `${await range()} ${all} ${await label()}`);
