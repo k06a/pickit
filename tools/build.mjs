@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Builds the whole game into one compact index.html: template + styles + core + unpacker + texts + UI,
 // plus compressed data blocks — UI texts of all languages before the code, one dictionary block per theme after it.
-// Run: node tools/build.mjs [--no-minify] [--release]
+// Run: node tools/build.mjs [--no-minify] [--release] [--out=<file>]     (the file to write instead of index.html)
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { checkEntry } from './lint-dict.mjs';
@@ -171,10 +171,11 @@ let html = read('src/template.html')
   .replace('/*ICON*/', 'data:image/svg+xml,' + encodeURIComponent(read('design/brand/icon.svg').trim()).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/').replace(/%22/g, "'"));
 if (minify) html = html.replace(/\n\s*/g, '\n').replace(/>\n</g, '><');
 
-writeFileSync(join(root, 'index.html'), html);
+const out = (process.argv.find(a => a.startsWith('--out=')) || '').slice(6);
+writeFileSync(out ? resolve(out) : join(root, 'index.html'), html);
 
 const total = Buffer.byteLength(html);
-console.log(`index.html: ${kb(total)} (over the network with gzip ≈ ${kb(gzipSync(html, { level: 9 }).length)})`);
+console.log(`${out || 'index.html'}: ${kb(total)} (over the network with gzip ≈ ${kb(gzipSync(html, { level: 9 }).length)})`);
 console.log(`  dictionaries: ${cells.length} cells, ${all.length} words; word languages: ${langs.join(', ')}`);
 console.log(`  card language coverage: ${Object.entries(coverage).filter(([l]) => l !== 'ru' && l !== 'en').map(([l, c]) => `${l} ${Math.round(c * 100)}%${langs.includes(l) ? '' : ' (not offered)'}`).join(', ')}`);
 console.log(`  dictionaries packed: ${kb(dictText)} of text → ${kb(dictPacked)}${cmCached ? ` (${cmCached} of ${cols.length} languages from build/zcache)` : ''}`);

@@ -97,6 +97,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
     reviewed and added; every translation is made twice independently and accepted when the two agree, a third one
     and an editor settle the rest
   - `e2e.mjs` — end-to-end check in Chrome; `screens.mjs` — the screenshots above
+  - `bundle.mjs` reads a built `index.html` back the way the game does, for the checks of the build
 
 ### The bundle
 
@@ -186,10 +187,10 @@ start, so a new way of counting applies to all past games.
 
 ```sh
 npm install
-npm test                        # rule, packing and dictionary tests
+npm test                        # rule, packing and dictionary tests; the built page unpacks into its source
 npm run lint                    # dictionary checks
 npm run build                   # build index.html
-node tools/e2e.mjs              # end-to-end check in Chrome: 8 parts side by side, a slow network included
+node tools/e2e.mjs              # end-to-end check in Chrome: 10 parts side by side, a slow network included
 node tools/screens.mjs          # the screenshots of this page and the link preview
 node tools/export-dicts.mjs     # the dictionaries with an index, for people who bring words
 ```
@@ -202,6 +203,12 @@ GitHub Actions (`.github/workflows/release.yml`): it checks the dictionaries and
 `index.html` and `VERSION` to `main` and tags `v<version>`. A release built and committed by hand is only tagged.
 The version, the build time (in the player's time zone) and a link to the tag are shown at the bottom of
 "How to play".
+
+The data of the page is packed by a coder of its own, so every build is checked for giving back what went in.
+`test/bundle.test.mjs` (a part of `npm test`) builds the page, unpacks every word of every language and every UI
+text from it and compares them with `dicts/` and `src/i18n/`; the `unpack` part of `tools/e2e.mjs` makes the page
+unpack its own data in Chrome and compares that word for word. Both run on every pull request
+(`.github/workflows/test.yml`) and on the page a release is about to publish: a mismatch stops the release.
 
 ## License
 

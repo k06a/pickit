@@ -1,0 +1,42 @@
+# Checks every pull request: the dictionaries, the tests and the built page. The page is built, every word of every
+# language and every UI text is unpacked from it and compared with dicts/ and src/i18n/ (test/bundle.test.mjs, a part
+# of "npm test"); then the page unpacks its own data in Chrome and that is compared word for word too
+# (the "unpack" part of tools/e2e.mjs). The release does the same with the page it is about to publish.
+name: Test
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: build/zcache # packed languages by content: unchanged dictionaries cost nothing
+          key: zcache-${{ github.run_id }}
+          restore-keys: zcache-
+      - run: npm ci
+      - name: Dictionaries
+        run: npm run lint
+      - name: Tests, the unpacking of the built page among them
+        run: npm test
+      - name: The page unpacks its own data in Chrome
+        run: |
+          node tools/build.mjs
+          printf '#!/bin/sh\nexec google-chrome --no-sandbox "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          node tools/e2e.mjs "$RUNNER_TEMP/chrome" --part=unpack

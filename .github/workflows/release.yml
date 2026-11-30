@@ -1,6 +1,6 @@
 # Publishes a release after every push to main that changes the game: checks the dictionaries and the tests,
-# builds index.html with "--release" (the version in VERSION goes up by one), commits it to main and tags
-# v<version>. GitHub Pages serves main, so the commit is the rollout.
+# builds index.html with "--release" (the version in VERSION goes up by one), checks that the built page unpacks
+# into exactly the words and texts it was built from, commits it to main and tags v<version>. GitHub Pages serves main, so the commit is the rollout.
 # A release that was built and committed by hand (VERSION raised, no tag yet) is only tagged, not built again.
 name: Release
 
@@ -62,6 +62,12 @@ jobs:
           npm run lint
           npm test
           node tools/build.mjs --release
+          # the page that is about to be published gives back every word and text: unpacked by Node and compared
+          # with dicts/ and src/i18n/, then unpacked by the page itself in Chrome and compared with that
+          BUNDLE=index.html node --test test/bundle.test.mjs
+          printf '#!/bin/sh\nexec google-chrome --no-sandbox "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          node tools/e2e.mjs "$RUNNER_TEMP/chrome" --part=unpack
           version=$(cat VERSION)
           git add index.html VERSION
           git commit -m "$version: $(printf '%s' "$SUBJECT" | head -n 1)"
