@@ -154,7 +154,7 @@ of "`theme.age` → how many lines in a row" (`DICT_INDEX.cells`).
 rarity the word falls into, `a` the most common (`DICT_INDEX.rare` is the number of bands). The bands are cut by the
 build from the `rarity` column of the dictionaries so that each holds about the same number of words, and the
 slider of the decks screen moves band by band. The column is packed by the same coder with a small model of its
-own, 8.4 KB for 16,657 words: 4 bits a word, about what twenty equally likely bands can be written in. With the
+own, 8.5 KB for 16,657 words: 4 bits a word, about what twenty equally likely bands can be written in. With the
 slider and its texts in 27 languages the page grew by 11 KB over the network, under 1%. (Sorting the words of a
 deck by rarity instead, so that the order itself says it, costs as much: Russian then packs 7 KB worse without its
 alphabetical order.)

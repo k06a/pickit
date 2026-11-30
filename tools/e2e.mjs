@@ -52,7 +52,8 @@ function send(method, params = {}) {
   return new Promise((res, rej) => pending.set(id, { res, rej }));
 }
 async function connect() {
-  for (let i = 0; i < 100; i++) {
+  // a cold Chrome on a build machine may take longer than ten seconds to open its debugging port: a minute, then give up
+  for (let i = 0; i < 600 && !ws; i++) {
     try {
       const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
       const page = list.find(t => t.type === 'page');
@@ -60,6 +61,7 @@ async function connect() {
     } catch (e) { }
     await sleep(100);
   }
+  if (!ws) throw new Error(`Chrome did not open its debugging port ${PORT} in a minute`);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   ws.onmessage = ev => {
     const m = JSON.parse(ev.data);
