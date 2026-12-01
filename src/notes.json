@@ -1,6 +1,6 @@
 [
  {
-  "v": "next",
+  "v": "0.1.27",
   "text": {
    "en": ["The game now tells you what has changed: before an update and after it."],
    "ru": ["Игра теперь сама рассказывает, что изменилось: перед обновлением и после него."],
