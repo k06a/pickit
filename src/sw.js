@@ -7,7 +7,7 @@
 // The life of a version:
 //   install    the page of exactly this version is downloaded and put away. Only then is the worker "installed": the
 //              open game learns about it at that moment and shows its "update" button, never earlier
-//   waiting    the game that is open goes on with the old page, as long as it likes
+//   waiting    the game that is open goes on with the old page, as long as it likes; it may ask what is new
 //   activate   the button was pressed (the message "update"), or every window of the old version was closed: the
 //              copies of other versions are thrown away, and the page opens from the new one
 const VERSION = '/*VERSION*/';
@@ -41,7 +41,22 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   await self.clients.claim(); // a game opened before the very first installation is looked after from now on too
 })()));
 
-self.addEventListener('message', e => { if (e.data === 'update') self.skipWaiting(); });
+// What the page of an older version asks the worker of a newer one, while that one waits:
+//   "about"   which version are you, and what is new in it? The answer goes back to the asking page as
+//             { pickit: version, notes: […] }, the notes as this worker's own page carries them (the block
+//             <script type="application/json" id="notes">, written by tools/build.mjs); none, if there are none
+//   "update"  take over now: the button was pressed
+// Old pages are in the wild for as long as they like, so these two words and the shape of the answer stay.
+async function notes() {
+  try {
+    const hit = await (await caches.open(CACHE)).match(HOME);
+    return JSON.parse(/<script type="application\/json" id="notes">([^<]*)<\/script>/.exec(await hit.text())[1]);
+  } catch (e) { return []; }
+}
+self.addEventListener('message', e => {
+  if (e.data === 'update') self.skipWaiting();
+  else if (e.data === 'about' && e.source) e.waitUntil(notes().then(list => e.source.postMessage({ pickit: VERSION, notes: list })));
+});
 
 // Only the page itself is answered, under its two names and with any "?…" after them: from the copy at once. Should
 // the browser have thrown the copy away, the page of this version is brought and put away again; and when there is

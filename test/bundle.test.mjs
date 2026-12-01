@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { readBundle, unpackWords, unpackTexts, unpackRarity } from '../tools/bundle.mjs';
 import { cellIds, readCell, LANGS, NONE, cellRarity, rarityCuts, rarityLevel } from '../tools/dict-store.mjs';
 import { checkEntry } from '../tools/lint-dict.mjs';
+import { pageNotes } from '../tools/notes.mjs';
 import { base64ToBytes, cmSplit, cmJoin, cmWasmUse } from '../src/pack.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -51,6 +52,19 @@ test('the built page and its worker name the same version, the one in VERSION', 
   assert.ok(!sw.includes('/*VERSION*/'));
   assert.match(html, /<\/html>\s*$/, 'the worker takes the end of the page for the sign that all of it has arrived');
   assert.ok(html.includes(`"${version}"`) && html.indexOf(`"${version}"`, 2000) > 0, 'the rules screen shows the same version');
+});
+
+// What is new, as the page carries it and as the worker of this version hands it to an older page (src/sw.js looks
+// for exactly this tag): the newest entries of src/notes.json, in every language of the interface
+test('the built page carries what is new, word for word', () => {
+  const m = /<script type="application\/json" id="notes">([^<]*)<\/script>/.exec(html);
+  assert.ok(m, 'the block the worker looks for');
+  assert.equal(html.split('id="notes"').length, 2, 'one block');
+  const notes = JSON.parse(m[1]), version = readFileSync(join(root, 'VERSION'), 'utf8').trim();
+  assert.deepEqual(notes, pageNotes(version, false));
+  assert.ok(notes.length > 0 && notes.every(e => /^\d+\.\d+\.\d+$/.test(e.v)), 'every entry has a number: ' + notes.map(e => e.v).join());
+  const langs = readdirSync(join(root, 'src/i18n')).map(f => f.replace('.json', ''));
+  for (const e of notes) assert.deepEqual(Object.keys(e.text).sort(), langs.sort(), `${e.v} in every language`);
 });
 
 test('the built page: every theme has its block, in the order of the index, and the page is whole', () => {
