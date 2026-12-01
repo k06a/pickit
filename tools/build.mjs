@@ -9,6 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { checkEntry } from './lint-dict.mjs';
+import { pageNotes, stampNotes } from './notes.mjs';
 import { cellIds, readCell, LANGS, NONE, META, cellRarity, rarityCuts, rarityLevel } from './dict-store.mjs';
 import { cmModel, cmColumn, cmJoin, cmSplit, uiPack, uiTexts, rareModel, rareColumn, rareLevels } from '../src/pack.js';
 
@@ -19,10 +20,17 @@ const REPO = 'https://github.com/k06a/pickit';
 // Version: VERSION holds the last published one; "--release" raises the last number (0.1.0 → 0.1.1) for a build
 // that will be published and tagged v<version>. Every build stamps its own date and time.
 let version = readFileSync(join(root, 'VERSION'), 'utf8').trim();
-if (process.argv.includes('--release')) {
+const release = process.argv.includes('--release');
+if (release) {
   const v = version.split('.').map(Number);
   version = `${v[0]}.${v[1]}.${v[2] + 1}`;
+}
+// What is new, for the players (src/notes.json, tools/notes.mjs): the newest entries go into the page as they are,
+// in every language. The entry of the coming release says "next"; a release writes its number there.
+const NOTES = pageNotes(version, release);
+if (release) {
   writeFileSync(join(root, 'VERSION'), version + '\n');
+  stampNotes(version);
 }
 const BUILD = { version, at: new Date().toISOString(), tag: `${REPO}/releases/tag/v${version}` };
 const minify = !process.argv.includes('--no-minify');
@@ -148,7 +156,10 @@ themeBlocks.forEach((b, i) => { blocks[b.id] = Buffer.from(cmJoin([...cmCodes.ma
 const dictText = themeBlocks.reduce((s, b) => s + cols.reduce((x, l) => x + b.col[l].length, 0), 0);
 const dictPacked = cmCodes.reduce((s, c) => s + c.reduce((x, y) => x + y.length, 0), 0);
 const blockHtml = id => `<script type="application/octet-stream" id="dz-${id}">${blocks[id]}</script>`;
-const uiHtml = blockHtml('ui');
+// the notes are plain JSON, not packed: the worker of a new version reads them out of its page for the page of the
+// old one (src/sw.js), and neither may depend on how the other unpacks
+const notesHtml = `<script type="application/json" id="notes">${JSON.stringify(NOTES).replace(/</g, '\\u003c')}</script>`;
+const uiHtml = blockHtml('ui') + '\n' + notesHtml;
 const dataHtml = themeBlocks.map(b => blockHtml(b.id)).join('\n') + '\n<i id="dz-end" hidden></i>';
 
 // ---------- styles: all sizes in rem, so the whole UI scales with one number ----------
@@ -162,6 +173,7 @@ let js = [
   "'use strict';",
   `const THEMES = ${JSON.stringify(themes)};`,
   `const BUILD = ${JSON.stringify(BUILD)};`,
+  "const NOTES = JSON.parse(document.getElementById('notes').textContent);",
   `const DICT_INDEX = ${JSON.stringify(DICT_INDEX)};`,
   strip(read('src/pack.js')),
   // the unpacker in WebAssembly (src/unpack.c), a few kilobytes: before the first text is unpacked
@@ -213,6 +225,7 @@ console.log(`  card language coverage: ${Object.entries(coverage).filter(([l]) =
 console.log(`  dictionaries packed: ${kb(dictText)} of text → ${kb(dictPacked)}${cmCached ? ` (${cmCached} of ${cols.length} languages from build/zcache)` : ''}`);
 console.log(`  rarity: ${RARE} bands of ${Math.min(...Array.from({ length: RARE }, (_, k) => rare.filter(v => v === k).length))}–${Math.max(...Array.from({ length: RARE }, (_, k) => rare.filter(v => v === k).length))} words, packed into ${(rareCodes.reduce((s, c) => s + c.length, 0) / 1024).toFixed(1)} KB`);
 console.log(`  data: ${Object.entries(blocks).map(([l, b]) => `${l} ${kb(b.length)}`).join(', ')}`);
+console.log(`  what is new: ${NOTES.map(e => `${e.v} (${e.text.en.length})`).join(', ')}, ${kb(Buffer.byteLength(notesHtml))} (with gzip ≈ ${(gzipSync(notesHtml, { level: 9 }).length / 1024).toFixed(1)} KB)`);
 console.log(`  UI languages: ${Object.keys(TEXT).join(', ')}`);
 console.log(`  code: ${kb(Buffer.byteLength(js))}, styles: ${kb(Buffer.byteLength(css))}${esbuild ? ' (minified)' : ''}; sw.js: ${Buffer.byteLength(sw)} bytes`);
 if (problems.length) console.log('Dictionary problems: ' + problems.join(', '));

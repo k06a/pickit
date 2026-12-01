@@ -78,7 +78,8 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 - One file, about 1.6 MB. It starts after the first 250 KB and loads the dictionaries while you type the names.
 - Opens without a network after the first visit, and from a saved copy; nothing is sent anywhere.
 - A new version is downloaded in the background while the old one is played; the "update" button appears only
-  when all of it is on the phone. On Android and on a computer the game installs as an app, on iPhone from
+  when all of it is on the phone, with the number of the version and what is new in it, in the language of the
+  game. A game that updated itself says so once and offers the same notes. On Android and on a computer the game installs as an app, on iPhone from
   "Add to Home Screen".
 - Portrait and landscape, phones and tablets; no horizontal scrolling on any screen in any language.
 
@@ -88,6 +89,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 
 - `src/core.js` — game rules without UI: pair schedule, hat, timer, scoring, statistics, the analytics log
 - `src/app.js`, `src/style.css`, `src/template.html`, `src/flip.js`, `src/i18n.js` — the UI; `src/i18n/<lang>.json` — its texts in 27 languages
+- `src/notes.json` — what is new in every release, for the players, in all 27 languages (`tools/notes.mjs` reads and checks it)
 - `src/sw.js` — the worker that keeps the page for playing without a network; the build writes it next to the page as `sw.js`, with the version in it
 - `src/pack.js` — the coder of the data blocks: a context-mixing packer and unpacker of the dictionaries and of the UI texts (no dependency on what the browser offers)
 - `src/unpack.c` — the same unpacker for WebAssembly, about twice as fast; `src/unpack.wasm` is built from it by `tools/wasm.mjs` (clang) and kept here, so a build needs no compiler
@@ -243,6 +245,18 @@ file: whatever a release does wrong, the next one reaches everybody. A page open
 stays as it is. iPhone keeps the copy of a site that is not on the home screen for a week without visits; the
 game added to the home screen keeps it.
 
+**What is new.** `src/notes.json` holds a few lines for every release that changes something a player can see,
+each in all 27 languages of the interface; the page carries the two newest entries as plain JSON (14 KB, 7 KB
+over the network). The page of the old version cannot know what is new in the next one, so it asks: when a new
+worker is waiting, the page sends it `about`, and the worker reads the notes out of its own page, the one it has
+just downloaded, and answers with its version and the notes. The line on the start screen then names the version
+and offers "What's new" next to the button. The notes are not packed like the other texts on purpose: a worker
+and a page of different versions must not depend on how the other unpacks. A worker that gives no answer in three
+seconds leaves the line as it was before notes existed: "A new version is ready" and the button. The game remembers
+the version this phone has seen (`ver` in `localStorage`): when it opens as a newer one without the button having
+been pressed, it says "Updated to version …" once, with the notes of the versions in between. A phone that has
+never played is told nothing.
+
 **Storage in the browser.** Everything stays on the phone (`localStorage`): the draft of the settings, saved games,
 remembered names, and the analytics log — an append-only list of finished games, renames and deletions whose format
 never changes (described in `src/core.js`). Ratings, charts and averages are recomputed from the log on every
@@ -265,16 +279,23 @@ node tools/export-dicts.mjs     # the dictionaries with an index, for people who
 `VERSION` holds the published version (from 0.1.0). Every push to `main` that changes the game is published by
 GitHub Actions (`.github/workflows/release.yml`): it checks the dictionaries and the tests, runs
 `node tools/build.mjs --release`, which raises the last number and stamps the build date and time, commits
-`index.html`, `sw.js` and `VERSION` to `main` and tags `v<version>`. A release built and committed by hand is only tagged.
+`index.html`, `sw.js`, `VERSION` and `src/notes.json` to `main` and tags `v<version>`. A release built and committed by hand is only tagged.
 The version, the build time (in the player's time zone) and a link to the tag are shown at the bottom of
 "How to play".
+
+**What is new, for the players.** A change a player can see comes with an entry at the top of `src/notes.json`:
+`"v": "next"` and one to three short lines in every language of the interface, the same number of lines in each.
+Nobody knows the number of a release before it is built, so the release build writes it in place of `next` and
+commits the file. A release without such an entry simply has no notes. `npm test` checks the file: every language,
+line for line, no entry numbered ahead of its release.
 
 The data of the page is packed by a coder of its own, so every build is checked for giving back what went in.
 `test/bundle.test.mjs` (a part of `npm test`) builds the page, unpacks every word of every language and every UI
 text from it and compares them with `dicts/` and `src/i18n/`; the `unpack` part of `tools/e2e.mjs` makes the page
 unpack its own data in Chrome and compares that word for word. The `offline` part serves the page and its worker
 as a site does and goes through their life: a first visit, the game without a network, a new version held back
-on its way (no button), arrived (the button) and taken, a worker that is ahead of its page. All of it runs on
+on its way (no button), arrived (the button, the number and the notes of the version that waits) and taken, a
+version that came without the button (it says so once), a worker that is ahead of its page. All of it runs on
 every pull request (`.github/workflows/test.yml`) and on the page a release is about to publish: a mismatch stops
 the release.
 

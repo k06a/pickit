@@ -661,7 +661,7 @@ try {
   // Nothing may be wider than its scroll area on any screen: a sideways scroll (or content cut off at the edge)
   // is a layout bug. Every demo screen, in languages with long words and right to left, narrow and wide, landscape.
   console.log('Nothing is wider than the screen');
-  const SCREENS = ['start', 'uilang', 'players', 'tags', 'dicts', 'settings', 'wordlang', 'handoff', 'interrupt', 'main', 'hurry',
+  const SCREENS = ['start', 'update', 'news', 'updated', 'uilang', 'players', 'tags', 'dicts', 'settings', 'wordlang', 'handoff', 'interrupt', 'main', 'hurry',
     'extra', 'over', 'long', 'pause', 'summary', 'results', 'history', 'ratings', 'rename', 'rules', 'replay'];
   const PASSES = [[320, 640, ['ru', 'en', 'de', 'ta', 'ar', 'fa', 'fil']], [390, 844, ['ru', 'de', 'ta']], [844, 390, ['ru', 'de']]];
   const wide = [];
@@ -923,7 +923,10 @@ try {
     const html1 = readFileSync(join(root, 'index.html'), 'utf8'), sw1 = readFileSync(join(root, 'sw.js'), 'utf8');
     const v1 = (/<meta name="version" content="([^"]+)">/.exec(html1) || [])[1] || '';
     // the next releases: the same page and worker with another version in them
-    const next = v => ({ v, html: html1.split(`"${v1}"`).join(`"${v}"`).split(`/v${v1}"`).join(`/v${v}"`), sw: sw1.split(`"${v1}"`).join(`"${v}"`) });
+    // …and its own notes of what is new, with a line that would break a page that trusted it
+    const notesOf = v => [{ v, text: { en: [`New in ${v}`, '<b id="evil">tags</b> stay text'], ru: [`Новое в ${v}`, 'вторая строка'] } }, { v: '0.0.1', text: { en: ['Long ago'] } }];
+    const next = v => ({ v, html: html1.split(`"${v1}"`).join(`"${v}"`).split(`/v${v1}"`).join(`/v${v}"`)
+      .replace(/(<script type="application\/json" id="notes">)[^<]*/, (m, tag) => tag + JSON.stringify(notesOf(v)).replace(/</g, '\\u003c')), sw: sw1.split(`"${v1}"`).join(`"${v}"`) });
     const R = [{ v: v1, html: html1, sw: sw1 }, next('99.0.1'), next('99.0.2')];
     const site = { page: 0, sw: 0, offline: false, hold: null, pages: 0, asked: [] };
     const server = createServer(async (req, r) => {
@@ -939,6 +942,9 @@ try {
       } else if (path === '/game/sw.js') {
         r.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'max-age=600' });
         r.end(R[site.sw].sw);
+      } else if (path === '/away') { // another page of the site, out of the worker's reach
+        r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        r.end('<!doctype html><title>away</title>');
       } else { r.writeHead(404); r.end(); }
     });
     await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -946,7 +952,7 @@ try {
     const until = async (expr, ms = 8000) => { for (let i = 0; i < ms / 100; i++) { if (await js(expr).catch(() => false)) return true; await sleep(100); } return false; };
     const version = () => js(`document.querySelector('meta[name=version]').content`);
     const st = () => js(`(async () => { const reg = await navigator.serviceWorker.getRegistration(); return { controlled: !!navigator.serviceWorker.controller, waiting: !!(reg && reg.waiting), installing: !!(reg && reg.installing),
-      toast: !!document.querySelector('#update'), caches: (await caches.keys()).join('|'), v: document.querySelector('meta[name=version]').content, screen: document.getElementById('app').dataset.screen }; })()`);
+      toast: !!document.querySelector('#update'), updated: !!document.querySelector('#updated'), caches: (await caches.keys()).join('|'), v: document.querySelector('meta[name=version]').content, screen: document.getElementById('app').dataset.screen }; })()`);
     try {
       console.log('The game without a network, and new versions');
       const before = errors.length;
@@ -955,6 +961,7 @@ try {
       check('a first visit: the worker installs itself and looks after the open page', await until(`!!navigator.serviceWorker.controller`), JSON.stringify(await st()));
       let s = await st();
       check('…the page is kept under its version, and no update is offered', s.caches === `pickit /game/ ${v1}` && !s.toast && !s.waiting && s.screen === 'start', JSON.stringify(s));
+      check('…a phone that has never played is told nothing about what is new', !s.updated && await js(`localStorage.getItem('hat.v1.ver')`) === JSON.stringify(v1), JSON.stringify(s));
       check('…and the page was downloaded once, not twice', site.pages === 1, site.asked.join(' '));
 
       site.offline = true;
@@ -977,7 +984,14 @@ try {
       check('the whole new version has arrived: the button appears on the start screen', await until(`!!document.querySelector('#update')`), JSON.stringify(await st()));
       s = await st();
       check('…the new version waits, the old one is still played', s.waiting && s.v === v1 && s.caches.split('|').length === 2, JSON.stringify(s));
-      check('…the button and its line have their texts', (await text('#update span')).trim().length > 5 && (await text('#update button')).trim().length > 1, await text('#update'));
+      check('…the line names the new version, with "what is new" and the button', (await text('#update span')).includes('99.0.1') && await count('#update [data-act="whats-new"]') === 1 && await count('#update [data-act="update"]') === 1, await text('#update'));
+      await click('#update [data-act="whats-new"]');
+      const news = () => js(`[...document.querySelectorAll('.sheet .news section')].map(x => x.querySelector('h4').textContent + ': ' + [...x.querySelectorAll('li')].map(li => li.textContent).join(' | ')).join(' ; ')`);
+      check('what is new is read from the version that waits, not from the one that is played', await news() === '99.0.1: New in 99.0.1 | <b id="evil">tags</b> stay text', await news());
+      check('…as text: nothing in it becomes a part of the page', await count('#evil') === 0);
+      check('…with the button to take it, and a way back', await count('.sheet [data-act="update"]') === 1 && await count('.sheet [data-act="sheet-close"]') === 1);
+      await click('.sheet [data-act="sheet-close"]');
+      check('…closing it leaves the offer where it was', await count('.sheet') === 0 && await count('#update') === 1);
       await open(home);
       s = await st();
       check('a reload without the button: still the old version, and the button is there at once', s.v === v1 && await until(`!!document.querySelector('#update')`), JSON.stringify(s));
@@ -990,6 +1004,7 @@ try {
       await sleep(300);
       s = await st();
       check('the button: the page reloads into the new version', s.v === '99.0.1' && s.screen === 'start' && s.controlled && !s.toast && !s.waiting, JSON.stringify(s));
+      check('…and says nothing more about it: what is new was offered before the button', !s.updated && await js(`localStorage.getItem('hat.v1.ver')`) === '"99.0.1"', JSON.stringify(s));
       check('…and the copy of the old version is thrown away', s.caches === 'pickit /game/ 99.0.1', s.caches);
       await click('[data-act="go"][data-v="rules"]');
       check('…the rules name the new version', (await text('.ver')).includes('v99.0.1'), await text('.ver'));
@@ -997,21 +1012,27 @@ try {
 
       // the site hands out the next worker a little earlier than the next page (its caches lag for a few minutes)
       site.sw = 2;
-      const pagesBefore = site.pages;
       await open(home);
-      await until(`navigator.serviceWorker.getRegistration().then(r => !!r.installing)`, 3000);
+      // the new worker has asked the server itself for its page, past the browser's cache, and got the old one
+      const wanted = () => site.asked.some(u => u.includes('?v=99.0.2'));
+      for (let i = 0; i < 200 && !wanted(); i++) await sleep(100);
       await until(`navigator.serviceWorker.getRegistration().then(r => !r.installing)`, 8000);
       s = await st();
-      check('a worker ahead of its page takes no page of another version: nothing is offered', !s.toast && !s.waiting && s.v === '99.0.1' && s.caches === 'pickit /game/ 99.0.1' && site.pages > pagesBefore, JSON.stringify(s));
+      check('a worker ahead of its page takes no page of another version: nothing is offered', !s.toast && !s.waiting && s.v === '99.0.1' && s.caches === 'pickit /game/ 99.0.1' && wanted(), JSON.stringify(s));
       site.page = 2;
       await open(home);
       check('…and when the page is there, the next look brings it', await until(`!!document.querySelector('#update')`), JSON.stringify(await st()));
-      loaded = new Promise(r => { const h = ev => { const m = JSON.parse(ev.data); if (m.method === 'Page.loadEventFired') { ws.removeEventListener('message', h); r(); } }; ws.addEventListener('message', h); });
-      await click('[data-act="update"]');
-      await loaded;
-      await sleep(300);
+      // no button this time: the game is closed, and the next time it is opened the new version is simply there
+      for (let i = 0; i < 6 && await version().catch(() => '') !== '99.0.2'; i++) { await open(home.replace('/game/', '/away')); await sleep(500); await open(home); }
       s = await st();
-      check('…with the button it is played', s.v === '99.0.2' && s.caches === 'pickit /game/ 99.0.2' && !s.toast, JSON.stringify(s));
+      check('without the button: closed and opened again, the game is the new version', s.v === '99.0.2' && s.caches === 'pickit /game/ 99.0.2' && !s.toast, JSON.stringify(s));
+      check('…and it says so once, with what is new', s.updated && (await text('#updated span')).includes('99.0.2') && await count('#updated [data-act="whats-new"]') === 1, await text('#updated').catch(() => ''));
+      await click('#updated [data-act="whats-new"]');
+      check('…the notes of the versions since the one this phone saw last', await news() === '99.0.2: New in 99.0.2 | <b id="evil">tags</b> stay text' && await count('.sheet [data-act="update"]') === 0, await news());
+      await click('.sheet [data-act="sheet-close"]');
+      check('…read once, the line is gone', await count('#updated') === 0 && await js(`localStorage.getItem('hat.v1.ver')`) === '"99.0.2"');
+      await open(home);
+      check('…and does not come back', await screen() === 'start' && await count('#updated') === 0);
 
       // the browser has thrown the copy away, the worker is still there
       await js(`caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))))`);

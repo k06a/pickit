@@ -201,7 +201,8 @@ const S = {
   demo: null,      // demo mode keeps its saves in memory and never touches storage
   inputAt: 0,      // taps before this moment belong to the previous screen (double tap) and are ignored
   skipUndo: null,  // the last skipped turn, while it can still be undone
-  update: 0,       // a new version has been downloaded and waits for its button: 1 not shown yet, 2 shown
+  update: null,    // a new version has been downloaded and waits for its button: { v, notes, shown } (Update)
+  news: null,      // the game was updated since the last visit and has not told what is new yet: { v, notes, shown }
 };
 if (!TEXT[S.ui.lang]) S.ui.lang = 'en';
 
@@ -875,9 +876,14 @@ const SCREENS = {
         when(s) + t('setupSub', { d: pl(s.sel.map(migrateCell).filter(hasCell).length, 'dictForms'), w: s.words, names: normalizedNames(s.names).join(', ') }))));
     const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves" data-kl="saves">${items.join('')}</div>` : '';
     const undo = S.undo ? `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>` : '';
-    // a new version is offered here only, between games, and only when it is already on the phone (Update)
-    const fresh = S.update ? `<div class="toast${S.update > 1 ? ' still' : ''}" role="status" id="update"><span>${t('updateReady')}</span><button data-act="update">${t('updateBtn')}</button></div>` : '';
-    if (S.update) S.update = 2;
+    // A new version is offered here only, between games, and only when it is already on the phone (Update): its
+    // number, what is new in it and the button. A game that was updated without the button says so once, here too.
+    const up = S.update, was = !up && S.news;
+    const newsBtn = cls => `<button class="${cls}" data-act="whats-new">${t('whatsNewBtn')}</button>`;
+    const fresh = up ? `<div class="toast two${up.shown ? ' still' : ''}" role="status" id="update"><span>${up.v ? t('updateVer', { v: esc(up.v) }) : t('updateReady')}</span>`
+      + `<span class="tbs">${up.notes.length ? newsBtn('quiet') : ''}<button data-act="update">${t('updateBtn')}</button></span></div>`
+      : was ? `<div class="toast two${was.shown ? ' still' : ''}" role="status" id="updated"><span>${t('updatedTo', { v: esc(was.v) })}</span><span class="tbs">${newsBtn('')}</span></div>` : '';
+    if (up || was) (up || was).shown = true;
     const toast = fresh + undo;
     // the ratings and "how to play" are two round buttons in the corner, across from the language and the sound
     const corner = `<button class="ic emj" data-act="open-ratings" aria-label="${esc(t('ratings'))}">${emo(E.TROPHY)}</button><button class="ic emj" data-act="go" data-v="rules" aria-label="${esc(t('howTo'))}">${emo('\u2753')}</button>`;
@@ -1393,11 +1399,38 @@ function sheetHtml() {
   } else if (sh.type === 'deldict') inner = `<h3>${esc(t('deleteQ', { name: sh.name }))}</h3>
     <button class="btn red" data-act="del-dict-yes">${t('deleteYes')}</button>
     <button class="btn ghost" data-act="sheet-close">${t('cancel')}</button>`;
+  else if (sh.type === 'news') inner = `<h3>${t('whatsNew')}</h3>${notesHtml(sh.notes)}
+    ${sh.install ? `<button class="btn gold" data-act="update">${t('updateBtn')}</button>` : ''}
+    <button class="btn ${sh.install ? 'ghost' : 'ink'}" data-act="sheet-close">${t('gotItBtn')}</button>`;
   else if (sh.type === 'uilang') inner = `<h3>${t('uiLangTitle')}</h3>${langListHtml('ui')}`;
   else if (sh.type === 'wordlang') inner = `<h3>${t('wordLangTitle')}</h3><p class="fnote">${t('wordLangNote')}</p>${langListHtml('word')}<button class="btn ink" data-act="sheet-close">${t('done')}</button>`;
   const still = root.dataset.sheet === sh.type ? ' still' : ''; // already on screen: redraw without the slide-in
   return `<div class="overlay${still}" data-act="sheet-close"><div class="sheet ${sh.type === 'uilang' || sh.type === 'wordlang' ? 'tall' : ''}" data-act="noop">${inner}</div></div>`;
 }
+// ---------- what is new ----------
+// The notes of the releases, as the build put them into the page (NOTES, from src/notes.json: the newest first,
+// { v, text: { language: [lines] } }), and as the worker of a newer version hands over its own (Update). Notes that
+// came from another version are checked like anything from outside.
+const verCmp = (a, b) => { const x = String(a).split('.'), y = String(b).split('.'); for (let i = 0; i < 3; i++) { const d = (+x[i] || 0) - (+y[i] || 0); if (d) return d; } return 0; };
+const noteLines = e => { const tx = (e && e.text) || {}, l = Array.isArray(tx[S.ui.lang]) ? tx[S.ui.lang] : tx.en; return (Array.isArray(l) ? l : []).filter(s => typeof s === 'string' && s.trim()); };
+// the entries of the versions after "from" (all of them when it is not known) up to "to"
+const notesFor = (list, from, to) => (Array.isArray(list) ? list : []).filter(e => e && typeof e.v === 'string' && /^\d+(\.\d+){0,2}$/.test(e.v)
+  && (!from || verCmp(e.v, from) > 0) && verCmp(e.v, to) <= 0 && typeof e.text === 'object').slice(0, 5);
+const notesHtml = list => `<div class="news">${list.filter(e => noteLines(e).length).map(e => `<section><h4>${esc(e.v)}</h4><ul>${noteLines(e).map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>`).join('')}</div>`;
+// The game has been updated since this phone saw it last (by the button or by itself): what is new is offered once.
+// A phone that has never played has nothing to be told.
+function newsAtStart(played) {
+  const seen = Store.get('ver', null), cur = BUILD.version;
+  if (seen === cur) return;
+  const list = seen || played ? notesFor(NOTES, seen, cur).filter(e => noteLines(e).length) : [];
+  if (list.length) S.news = { v: cur, notes: list, shown: false }; else Store.set('ver', cur);
+}
+function newsSeen() {
+  if (!S.news) return;
+  S.news = null;
+  Store.set('ver', BUILD.version);
+}
+
 function filterLangs(q) {
   const list = document.getElementById('llist');
   if (!list) return;
@@ -1515,7 +1548,7 @@ function render() {
 }
 
 function go(screen) {
-  if (screen !== 'start') S.undo = null;
+  if (screen !== 'start') { S.undo = null; if (!S.demo) newsSeen(); }
   S.order = {};
   S.chartN = null;
   S.renamingDict = null;
@@ -1927,6 +1960,12 @@ const ACTIONS = {
   'del-save': d => deleteSave(d.kind, d.id),
   undo: () => undoDelete(),
   update: () => Update.apply(),
+  'whats-new': () => {
+    const up = S.update, n = up || S.news;
+    if (!n) return;
+    openSheet({ type: 'news', notes: n.notes, install: !!up });
+    if (!up && !S.demo) newsSeen();
+  },
   rename: d => { S.renaming = { from: d.n, value: d.n, err: '', focus: true }; render(); },
   'rename-ok': () => finishRename(),
   'rename-cancel': () => { S.renaming = null; render(); },
@@ -2298,12 +2337,18 @@ window.addEventListener('pagehide', saveGame);
 // Without the button the new version is simply there the next time the game is opened after all its windows were
 // closed. A page opened from a file has no worker and stays as it is.
 const Update = {
-  reg: null, asked: false, at: 0,
+  reg: null, asked: false, asking: false, at: 0,
   start() {
     let sw = null;
     try { sw = navigator.serviceWorker; } catch (e) { /* a frame that is not allowed one */ }
     if (!sw || !/^https?:$/.test(location.protocol)) return;
     let mine = sw.controller; // the worker this page was opened by
+    // the worker of a newer version answers "about": its number and what is new in it
+    sw.addEventListener('message', e => {
+      const d = e.data;
+      if (!d || typeof d.pickit !== 'string' || d.pickit === BUILD.version) return;
+      Update.show(d.pickit, notesFor(d.notes, BUILD.version, d.pickit).filter(n => noteLines(n).length));
+    });
     sw.addEventListener('controllerchange', () => {
       if (Update.asked) location.reload();
       else if (mine) Update.offer(); // another window of the game took the new version: this one is behind
@@ -2331,13 +2376,23 @@ const Update = {
     Update.at = Date.now();
     try { reg.update().catch(() => { }); } catch (e) { }
   },
+  // A new version is on the phone. Its worker is asked what it is; the button waits for the answer a moment, and
+  // comes without a number and without notes if there is none (a worker that does not know the question)
   offer() {
-    if (S.update) return;
-    S.update = 1;
+    if (S.update || Update.asking) return;
+    Update.asking = true;
+    const w = (Update.reg && Update.reg.waiting) || navigator.serviceWorker.controller;
+    try { w.postMessage('about'); } catch (e) { }
+    setTimeout(() => { if (!S.update) Update.show('', []); }, 3000);
+  },
+  show(v, notes) {
+    const had = S.update;
+    S.update = { v, notes, shown: !!had && had.shown && had.v === v };
     if (S.screen === 'start' && !S.sheet) render();
   },
   apply() {
     const w = Update.reg && Update.reg.waiting;
+    if (S.update && S.update.v) Store.set('ver', S.update.v); // asked for by the player, who has seen what is new: no word about it afterwards
     if (!w) return location.reload(); // another window has let the new version in already
     Update.asked = true;
     w.postMessage('update');
@@ -2357,6 +2412,7 @@ const Update = {
   migrateSaves();
   migrateLog();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+  newsAtStart(Store.get('names', null) !== null || Store.get('ui', null) !== null);
   if (Store.get('names', null) === null) Store.set('names', rememberNames([], listSetups().flatMap(s => s.names).filter(n => typeof n === 'string' && !/^(Игрок|Player) \d+$/.test(n.trim()))));
   S.setup = freshSetup();
   if (!restoreView()) render();
@@ -2430,6 +2486,14 @@ function Demo(which) {
     case 'start': S.demo.games = [Object.assign({}, g, { savedAt: now - 120e3 })]; S.screen = 'start'; break;
     case 'players': case 'dicts': case 'settings': case 'rules': S.screen = which; break;
     case 'uilang': S.screen = 'start'; S.sheet = { type: 'uilang', q: '' }; break;
+    // a new version waits: its number and the buttons; what is new in it; a game that has updated itself
+    case 'update': case 'news': case 'updated': {
+      const n = { v: NOTES.length ? NOTES[0].v : BUILD.version, notes: NOTES.slice(0, 2), shown: true };
+      S.screen = 'start';
+      if (which === 'updated') S.news = n; else S.update = n;
+      if (which === 'news') S.sheet = { type: 'news', notes: n.notes, install: true };
+      break;
+    }
     case 'wordlang': S.screen = 'settings'; S.sheet = { type: 'wordlang', q: '' }; break;
     case 'handoff': S.screen = 'handoff'; break;
     case 'interrupt': playTurns(2, () => 2); S.screen = 'handoff'; S.sheet = { type: 'interrupt' }; break;

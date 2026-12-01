@@ -11,7 +11,9 @@ import vm from 'node:vm';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = readFileSync(join(root, 'src/sw.js'), 'utf8');
 const HOME = 'https://site.example/pickit/';
-const pageOf = v => `<!doctype html><html><head><meta charset="utf-8"><meta name="version" content="${v}"></head><body>${v}</body></html>\n`;
+const notesOf = v => [{ v, text: { en: [`What is new in ${v}`, 'A second line'], ru: [`Что нового в ${v}`, 'Вторая строка'] } }];
+const pageOf = v => `<!doctype html><html><head><meta charset="utf-8"><meta name="version" content="${v}"></head><body>${v}`
+  + (v === '0.0.9' ? '' : `<script type="application/json" id="notes">${JSON.stringify(notesOf(v))}</script>`) + `<script>var x = 1;</script></body></html>\n`;
 
 // A browser around a worker of the given version. site.page: what the server hands out now (a version, or null: no
 // network); site.kept: what the browser's own cache answers when it is asked without "no-store"
@@ -33,7 +35,7 @@ function browser(version, site, stores = new Map()) {
     return new Response(v === 'half' ? pageOf(version).slice(0, 80) : pageOf(v), { headers: { 'Content-Type': 'text/html' } });
   };
   const caches = { open: async name => cacheOf(name), keys: async () => [...stores.keys()], delete: async name => stores.delete(name) };
-  vm.runInNewContext(src.replace('/*VERSION*/', version), { self, caches, fetch, Request, Response, URL, encodeURIComponent, Error });
+  vm.runInNewContext(src.replace('/*VERSION*/', version), { self, caches, fetch, Request, Response, URL, encodeURIComponent, Error, JSON });
   // an event with waitUntil / respondWith, as the browser sends them
   const fire = async (type, init = {}) => { let p, answered = false; const e = Object.assign({ waitUntil: x => { p = x; }, respondWith: x => { p = x; answered = true; } }, init); on[type](e); return { answered, value: await p }; };
   const ask = (path, method = 'GET') => fire('fetch', { request: new Request(HOME.slice(0, -1) + path, { method }) });
@@ -113,6 +115,23 @@ test('a copy the browser has thrown away is brought again, of this very version'
   b.stores.clear(); site.page = '1.0.1'; site.kept = null;
   assert.equal(await (await b.ask('/')).value.text(), pageOf('1.0.1'));
   assert.equal(await b.kept(name('1.0.0')), null);
+});
+
+test('"about": the worker tells the asking page its version and what is new, from its own page', async () => {
+  const b = browser('1.0.1', { page: '1.0.1' });
+  await b.fire('install');
+  const got = [];
+  await b.fire('message', { data: 'about', source: { postMessage: m => got.push(m) } });
+  const plain = x => JSON.parse(JSON.stringify(x)); // what crosses from a worker to a page is copied
+  assert.deepEqual(plain(got), [{ pickit: '1.0.1', notes: notesOf('1.0.1') }]);
+  assert.equal(b.self.skipped, 0, 'asking is not taking over');
+  // a page without notes, or no page at all: the version alone
+  const old = browser('0.0.9', { page: '0.0.9' });
+  await old.fire('install');
+  await old.fire('message', { data: 'about', source: { postMessage: m => got.push(m) } });
+  old.stores.clear();
+  await old.fire('message', { data: 'about', source: { postMessage: m => got.push(m) } });
+  assert.deepEqual(plain(got.slice(1)), [{ pickit: '0.0.9', notes: [] }, { pickit: '0.0.9', notes: [] }]);
 });
 
 test('the waiting worker takes over when the page says "update", and at nothing else', async () => {

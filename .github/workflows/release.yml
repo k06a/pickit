@@ -73,7 +73,8 @@ jobs:
           # in the background and offered only when all of it has arrived
           node tools/e2e.mjs "$RUNNER_TEMP/chrome" --part=offline
           version=$(cat VERSION)
-          git add index.html sw.js VERSION
+          # src/notes.json: the build has written the number of this release into its entry of what is new
+          git add index.html sw.js VERSION src/notes.json
           git commit -m "$version: $(printf '%s' "$SUBJECT" | head -n 1)"
           git tag -a "v$version" -m "PICKIT $version"
           git push origin HEAD:main "v$version"
