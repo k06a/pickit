@@ -1,0 +1,16 @@
+{
+  "name": "PICKIT",
+  "short_name": "PICKIT",
+  "description": "Family word game for one phone: explain, guess, pass it on. 27 languages, ages 7+ to 25+.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6EEDC",
+  "theme_color": "#F6EEDC",
+  "icons": [
+    { "src": "design/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "design/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "design/brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

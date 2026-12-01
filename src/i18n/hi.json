@@ -55,6 +55,8 @@
  "deletedGame": "अधूरा खेल मिटा दिया",
  "deletedSetup": "सेटअप मिटा दिया",
  "undo": "वापस लाओ",
+ "updateReady": "नया संस्करण तैयार है",
+ "updateBtn": "अपडेट करो",
  "howTo": "कैसे खेलें",
  "playersTitle": "खिलाड़ी कौन-कौन हैं?",
  "step": "चरण {a} / 3",

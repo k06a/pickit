@@ -54,6 +54,8 @@
  "deletedGame": "未完成的游戏已删除",
  "deletedSetup": "配置已删除",
  "undo": "撤销",
+ "updateReady": "新版本已就绪",
+ "updateBtn": "更新",
  "howTo": "玩法",
  "playersTitle": "谁来玩？",
  "step": "第 {a} 步，共 3 步",

@@ -54,6 +54,8 @@
  "deletedGame": "Đã xóa ván chơi dở",
  "deletedSetup": "Đã xóa thiết lập",
  "undo": "HOÀN TÁC",
+ "updateReady": "Phiên bản mới đã sẵn sàng",
+ "updateBtn": "CẬP NHẬT",
  "howTo": "Cách chơi",
  "playersTitle": "Ai chơi nào?",
  "step": "bước {a}/3",

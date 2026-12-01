@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Screenshots of the game for the README: the demo screens of the built index.html in headless Chrome,
 // 390×780 points at 2×, then squeezed: a 256-colour palette (ffmpeg) and Zopfli (zopflipng), when installed.
-// Usage: node tools/screens.mjs [path to Chrome]     → design/screens/<name>.png, and og.png (the link preview)
+// Usage: node tools/screens.mjs [path to Chrome]     → design/screens/<name>.png, og.png (the link preview)
+// and design/brand/icon-*.png (the icons of the installed app)
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, mkdirSync, writeFileSync, statSync, renameSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -55,6 +56,17 @@ try {
   await sleep(900);
   writeFileSync(join(root, 'og.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
   squeeze(join(root, 'og.png'), join(profile, 'og.png'));
+  // the icons of the installed app (manifest.webmanifest): design/brand/icon.svg as it is, with clear corners, and
+  // icon-maskable.svg, the same drawing in the safe middle of a full square, which a phone cuts to its own shape
+  await send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
+  for (const [svg, size, name] of [['icon', 192, 'icon-192'], ['icon', 512, 'icon-512'], ['icon-maskable', 512, 'icon-maskable-512']]) {
+    await send('Emulation.setDeviceMetricsOverride', { width: size, height: size, deviceScaleFactor: 1, mobile: false });
+    await send('Page.navigate', { url: `file://${join(root, 'design', 'brand', svg + '.svg')}` });
+    await sleep(500);
+    const f = join(root, 'design', 'brand', name + '.png');
+    writeFileSync(f, Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+    console.log(`${f.slice(root.length + 1)}  ${statSync(f).size} bytes`); // as they are: a palette would notch the round corners
+  }
 } finally {
   chrome.kill();
   await sleep(200);

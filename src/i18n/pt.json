@@ -56,6 +56,8 @@
  "deletedGame": "Jogo inacabado excluído",
  "deletedSetup": "Configuração excluída",
  "undo": "DESFAZER",
+ "updateReady": "Nova versão pronta",
+ "updateBtn": "ATUALIZAR",
  "howTo": "Como jogar",
  "playersTitle": "Quem vai jogar?",
  "step": "etapa {a} de 3",

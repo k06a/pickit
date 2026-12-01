@@ -45,3 +45,14 @@ test('icons and the license are in place', () => {
   assert.ok(existsSync(join(root, 'design/brand/icon.svg')));
   assert.match(readFileSync(join(root, 'LICENSE'), 'utf8'), /^MIT License/);
 });
+
+test('the installed app: a manifest with icons of the sizes it names, and the page links it', () => {
+  assert.ok(tpl.includes('<link rel="manifest" href="manifest.webmanifest">'), 'a relative address: the game may live anywhere');
+  const m = JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(m.name, 'PICKIT');
+  assert.equal(m.display, 'standalone');
+  assert.deepEqual([m.start_url, m.scope], ['./', './'], 'the folder of the game, wherever it is');
+  assert.equal(m.background_color, meta('theme-color'));
+  assert.deepEqual(m.icons.map(i => i.sizes + (i.purpose ? ' ' + i.purpose : '')), ['192x192', '512x512', '512x512 maskable']);
+  for (const i of m.icons) assert.deepEqual(pngSize(i.src), i.sizes.split('x').map(Number), i.src);
+});

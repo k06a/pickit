@@ -55,6 +55,8 @@
  "deletedGame": "Unfinished game deleted",
  "deletedSetup": "Setup deleted",
  "undo": "UNDO",
+ "updateReady": "A new version is ready",
+ "updateBtn": "UPDATE",
  "howTo": "How to play",
  "playersTitle": "Who's playing?",
  "step": "step {a} of 3",

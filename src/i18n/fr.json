@@ -56,6 +56,8 @@
  "deletedGame": "Partie en cours supprimée",
  "deletedSetup": "Configuration supprimée",
  "undo": "ANNULER",
+ "updateReady": "Nouvelle version prête",
+ "updateBtn": "METTRE À JOUR",
  "howTo": "Comment jouer",
  "playersTitle": "Qui joue ?",
  "step": "étape {a} sur 3",

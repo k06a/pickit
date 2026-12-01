@@ -15,7 +15,7 @@ const ARGS = process.argv.slice(2);
 const CHROME = ARGS.find(a => !a.startsWith('--')) || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 // The checks are independent parts; each runs in its own Chrome, all at once. "--part=<name>" runs one of them.
 const WIDE = 4; // the "nothing is wider than the screen" pass is the longest: it is cut in this many slices
-const PARTS = ['game', 'demo', ...Array.from({ length: WIDE }, (_, i) => 'wide' + i), 'frame', 'slow', 'tenths', 'unpack'];
+const PARTS = ['game', 'demo', ...Array.from({ length: WIDE }, (_, i) => 'wide' + i), 'frame', 'slow', 'tenths', 'unpack', 'offline'];
 const PART = (ARGS.find(a => a.startsWith('--part=')) || '').slice(7);
 if (!PART) {
   const t0 = Date.now();
@@ -912,6 +912,124 @@ try {
     for (const lang of bundle.ui.langs) if (await js(`JSON.stringify(window.__pickit.TEXT[${JSON.stringify(lang)}])`) !== JSON.stringify(texts[lang])) bad.push(lang);
     check(`the UI texts of all ${bundle.ui.langs.length} languages are unpacked by the page word for word`, !bad.length && bundle.ui.langs.length > 20, bad.join());
     check('no JavaScript errors while unpacking', errors.length === errs, errors.slice(errs).join(' | '));
+  }
+  }
+  if (PART === 'offline') {
+  // The page on a site, with its worker (sw.js): it opens without a network, a new version is downloaded behind a
+  // game that goes on, and the "update" button appears only when the whole new version is on the phone. The site
+  // is a server here that hands out any of three versions of the page and of sw.js, can hold a download back and
+  // can drop off the network altogether.
+  {
+    const html1 = readFileSync(join(root, 'index.html'), 'utf8'), sw1 = readFileSync(join(root, 'sw.js'), 'utf8');
+    const v1 = (/<meta name="version" content="([^"]+)">/.exec(html1) || [])[1] || '';
+    // the next releases: the same page and worker with another version in them
+    const next = v => ({ v, html: html1.split(`"${v1}"`).join(`"${v}"`).split(`/v${v1}"`).join(`/v${v}"`), sw: sw1.split(`"${v1}"`).join(`"${v}"`) });
+    const R = [{ v: v1, html: html1, sw: sw1 }, next('99.0.1'), next('99.0.2')];
+    const site = { page: 0, sw: 0, offline: false, hold: null, pages: 0, asked: [] };
+    const server = createServer(async (req, r) => {
+      if (site.offline) { req.socket.destroy(); return; }
+      const path = req.url.split('?')[0];
+      site.asked.push(req.url);
+      if (path === '/game/' || path === '/game/index.html') {
+        site.pages++;
+        if (site.hold) await site.hold;
+        if (site.offline) { req.socket.destroy(); return; }
+        r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'max-age=600' }); // as the site does
+        r.end(R[site.page].html);
+      } else if (path === '/game/sw.js') {
+        r.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'max-age=600' });
+        r.end(R[site.sw].sw);
+      } else { r.writeHead(404); r.end(); }
+    });
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const home = `http://127.0.0.1:${server.address().port}/game/`;
+    const until = async (expr, ms = 8000) => { for (let i = 0; i < ms / 100; i++) { if (await js(expr).catch(() => false)) return true; await sleep(100); } return false; };
+    const version = () => js(`document.querySelector('meta[name=version]').content`);
+    const st = () => js(`(async () => { const reg = await navigator.serviceWorker.getRegistration(); return { controlled: !!navigator.serviceWorker.controller, waiting: !!(reg && reg.waiting), installing: !!(reg && reg.installing),
+      toast: !!document.querySelector('#update'), caches: (await caches.keys()).join('|'), v: document.querySelector('meta[name=version]').content, screen: document.getElementById('app').dataset.screen }; })()`);
+    try {
+      console.log('The game without a network, and new versions');
+      const before = errors.length;
+      check('the page and the worker say the same version', !!v1 && sw1.includes(`"${v1}"`) && R[1].html.includes('content="99.0.1"') && R[1].sw.includes('"99.0.1"') && !R[1].sw.includes(`"${v1}"`), v1);
+      await open(home);
+      check('a first visit: the worker installs itself and looks after the open page', await until(`!!navigator.serviceWorker.controller`), JSON.stringify(await st()));
+      let s = await st();
+      check('…the page is kept under its version, and no update is offered', s.caches === `pickit /game/ ${v1}` && !s.toast && !s.waiting && s.screen === 'start', JSON.stringify(s));
+      check('…and the page was downloaded once, not twice', site.pages === 1, site.asked.join(' '));
+
+      site.offline = true;
+      await open(home);
+      s = await st();
+      check('no network: the game opens', s.screen === 'start' && s.v === v1 && s.controlled && await count('#nojs') === 0, JSON.stringify(s));
+      await open(home + 'index.html?from=share#lang=en');
+      check('…under its other name too, with whatever follows the address', await screen() === 'start' && await version() === v1);
+
+      // a release: the site has a new worker and a new page; the page is slow to arrive
+      site.offline = false; site.page = 1; site.sw = 1;
+      let release; site.hold = new Promise(r => { release = r; });
+      await open(home);
+      check('a new version on the site: the page that opens is still the kept one', await version() === v1 && await screen() === 'start');
+      check('…the new worker is downloading its page', await until(`navigator.serviceWorker.getRegistration().then(r => !!r.installing)`), JSON.stringify(await st()));
+      await sleep(700);
+      s = await st();
+      check('…and while it is on its way there is no "update" button', !s.toast && !s.waiting && s.installing, JSON.stringify(s));
+      release(); site.hold = null;
+      check('the whole new version has arrived: the button appears on the start screen', await until(`!!document.querySelector('#update')`), JSON.stringify(await st()));
+      s = await st();
+      check('…the new version waits, the old one is still played', s.waiting && s.v === v1 && s.caches.split('|').length === 2, JSON.stringify(s));
+      check('…the button and its line have their texts', (await text('#update span')).trim().length > 5 && (await text('#update button')).trim().length > 1, await text('#update'));
+      await open(home);
+      s = await st();
+      check('a reload without the button: still the old version, and the button is there at once', s.v === v1 && await until(`!!document.querySelector('#update')`), JSON.stringify(s));
+      await click('[data-act="new"]');
+      check('…but not on other screens', await screen() === 'players' && await count('#update') === 0);
+      await click('[data-act="go"][data-v="start"]');
+      loaded = new Promise(r => { const h = ev => { const m = JSON.parse(ev.data); if (m.method === 'Page.loadEventFired') { ws.removeEventListener('message', h); r(); } }; ws.addEventListener('message', h); });
+      await click('[data-act="update"]');
+      await loaded;
+      await sleep(300);
+      s = await st();
+      check('the button: the page reloads into the new version', s.v === '99.0.1' && s.screen === 'start' && s.controlled && !s.toast && !s.waiting, JSON.stringify(s));
+      check('…and the copy of the old version is thrown away', s.caches === 'pickit /game/ 99.0.1', s.caches);
+      await click('[data-act="go"][data-v="rules"]');
+      check('…the rules name the new version', (await text('.ver')).includes('v99.0.1'), await text('.ver'));
+      await click('[data-act="go"][data-v="start"]');
+
+      // the site hands out the next worker a little earlier than the next page (its caches lag for a few minutes)
+      site.sw = 2;
+      const pagesBefore = site.pages;
+      await open(home);
+      await until(`navigator.serviceWorker.getRegistration().then(r => !!r.installing)`, 3000);
+      await until(`navigator.serviceWorker.getRegistration().then(r => !r.installing)`, 8000);
+      s = await st();
+      check('a worker ahead of its page takes no page of another version: nothing is offered', !s.toast && !s.waiting && s.v === '99.0.1' && s.caches === 'pickit /game/ 99.0.1' && site.pages > pagesBefore, JSON.stringify(s));
+      site.page = 2;
+      await open(home);
+      check('…and when the page is there, the next look brings it', await until(`!!document.querySelector('#update')`), JSON.stringify(await st()));
+      loaded = new Promise(r => { const h = ev => { const m = JSON.parse(ev.data); if (m.method === 'Page.loadEventFired') { ws.removeEventListener('message', h); r(); } }; ws.addEventListener('message', h); });
+      await click('[data-act="update"]');
+      await loaded;
+      await sleep(300);
+      s = await st();
+      check('…with the button it is played', s.v === '99.0.2' && s.caches === 'pickit /game/ 99.0.2' && !s.toast, JSON.stringify(s));
+
+      // the browser has thrown the copy away, the worker is still there
+      await js(`caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))))`);
+      await open(home);
+      check('a lost copy: the page comes from the network and is kept again', await version() === '99.0.2' && await until(`caches.open('pickit /game/ 99.0.2').then(c => c.match(${JSON.stringify(home)})).then(r => !!r)`), JSON.stringify(await st()));
+      site.offline = true;
+      await open(home);
+      check('…so the game opens without a network again', await screen() === 'start' && await version() === '99.0.2');
+      await click('[data-act="new"]');
+      const typeName = name => js(`(() => { const all = ${live('.inp')}; const el = all[all.length - 1]; el.value = ${JSON.stringify(name)}; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+      await typeName('Ann'); await typeName('Bob');
+      await click('#next');
+      await click('[data-act="go"][data-v="settings"]');
+      await click('[data-act="start-game"]');
+      await click('[data-act="start-turn"]');
+      check('…and a game is played with the dictionaries of the kept page', await screen() === 'turn' && (await text('.word')).trim().length > 0);
+      check('no JavaScript errors on the way', errors.length === before, errors.slice(before).join(' | '));
+    } finally { server.close(); server.closeAllConnections && server.closeAllConnections(); }
   }
   }
 } catch (e) {

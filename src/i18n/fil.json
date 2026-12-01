@@ -55,6 +55,8 @@
  "deletedGame": "Nabura ang hindi natapos na laro",
  "deletedSetup": "Nabura ang setup",
  "undo": "IBALIK",
+ "updateReady": "Handa na ang bagong bersyon",
+ "updateBtn": "I-UPDATE",
  "howTo": "Paano maglaro",
  "playersTitle": "Sino ang maglalaro?",
  "step": "hakbang {a} sa 3",

@@ -1,7 +1,8 @@
 # Checks every pull request: the dictionaries, the tests and the built page. The page is built, every word of every
 # language and every UI text is unpacked from it and compared with dicts/ and src/i18n/ (test/bundle.test.mjs, a part
 # of "npm test"); then the page unpacks its own data in Chrome and that is compared word for word too
-# (the "unpack" part of tools/e2e.mjs). The release does the same with the page it is about to publish.
+# (the "unpack" part of tools/e2e.mjs), and is opened from a site with its worker sw.js: without a network, and with
+# a new version arriving (the "offline" part). The release does the same with the page it is about to publish.
 name: Test
 
 on:
@@ -40,3 +41,5 @@ jobs:
           printf '#!/bin/sh\nexec google-chrome --no-sandbox "$@"\n' > "$RUNNER_TEMP/chrome"
           chmod +x "$RUNNER_TEMP/chrome"
           node tools/e2e.mjs "$RUNNER_TEMP/chrome" --part=unpack
+      - name: The page opens without a network and updates itself in Chrome
+        run: node tools/e2e.mjs "$RUNNER_TEMP/chrome" --part=offline
