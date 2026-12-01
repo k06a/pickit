@@ -54,6 +54,8 @@
  "deletedGame": "Permainan yang belum selesai dihapus",
  "deletedSetup": "Setelan dihapus",
  "undo": "URUNGKAN",
+ "updateReady": "Versi baru sudah siap",
+ "updateBtn": "PERBARUI",
  "howTo": "Cara bermain",
  "playersTitle": "Siapa yang main?",
  "step": "langkah {a} dari 3",

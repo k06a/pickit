@@ -54,6 +54,8 @@
  "deletedGame": "끝나지 않은 게임을 삭제했어요",
  "deletedSetup": "구성을 삭제했어요",
  "undo": "되돌리기",
+ "updateReady": "새 버전이 준비됐어요",
+ "updateBtn": "업데이트",
  "howTo": "게임 방법",
  "playersTitle": "누가 할까요?",
  "step": "단계 {a}/3",

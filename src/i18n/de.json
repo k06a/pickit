@@ -55,6 +55,8 @@
  "deletedGame": "Angefangenes Spiel gelöscht",
  "deletedSetup": "Aufstellung gelöscht",
  "undo": "RÜCKGÄNGIG",
+ "updateReady": "Neue Version ist bereit",
+ "updateBtn": "AKTUALISIEREN",
  "howTo": "Spielregeln",
  "playersTitle": "Wer spielt mit?",
  "step": "Schritt {a} von 3",

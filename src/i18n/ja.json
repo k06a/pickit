@@ -54,6 +54,8 @@
  "deletedGame": "途中のゲームを削除しました",
  "deletedSetup": "セットアップを削除しました",
  "undo": "元に戻す",
+ "updateReady": "新しいバージョンの準備ができました",
+ "updateBtn": "更新",
  "howTo": "遊び方",
  "playersTitle": "だれが遊ぶ？",
  "step": "ステップ {a}/3",

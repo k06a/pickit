@@ -201,6 +201,7 @@ const S = {
   demo: null,      // demo mode keeps its saves in memory and never touches storage
   inputAt: 0,      // taps before this moment belong to the previous screen (double tap) and are ignored
   skipUndo: null,  // the last skipped turn, while it can still be undone
+  update: 0,       // a new version has been downloaded and waits for its button: 1 not shown yet, 2 shown
 };
 if (!TEXT[S.ui.lang]) S.ui.lang = 'en';
 
@@ -873,7 +874,11 @@ const SCREENS = {
       .concat(setups.map(s => item('setup', s.id, '', 'repeat', t('repeatItem'),
         when(s) + t('setupSub', { d: pl(s.sel.map(migrateCell).filter(hasCell).length, 'dictForms'), w: s.words, names: normalizedNames(s.names).join(', ') }))));
     const saves = items.length ? `<div class="lbl">${t('saved')}</div><div class="saves" data-kl="saves">${items.join('')}</div>` : '';
-    const toast = S.undo ? `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>` : '';
+    const undo = S.undo ? `<div class="toast" role="status"><span>${t(S.undo.kind === 'game' ? 'deletedGame' : 'deletedSetup')}</span><button data-act="undo">${t('undo')}</button></div>` : '';
+    // a new version is offered here only, between games, and only when it is already on the phone (Update)
+    const fresh = S.update ? `<div class="toast${S.update > 1 ? ' still' : ''}" role="status" id="update"><span>${t('updateReady')}</span><button data-act="update">${t('updateBtn')}</button></div>` : '';
+    if (S.update) S.update = 2;
+    const toast = fresh + undo;
     // the ratings and "how to play" are two round buttons in the corner, across from the language and the sound
     const corner = `<button class="ic emj" data-act="open-ratings" aria-label="${esc(t('ratings'))}">${emo(E.TROPHY)}</button><button class="ic emj" data-act="go" data-v="rules" aria-label="${esc(t('howTo'))}">${emo('\u2753')}</button>`;
     return `<div class="scr start">
@@ -1921,6 +1926,7 @@ const ACTIONS = {
   },
   'del-save': d => deleteSave(d.kind, d.id),
   undo: () => undoDelete(),
+  update: () => Update.apply(),
   rename: d => { S.renaming = { from: d.n, value: d.n, err: '', focus: true }; render(); },
   'rename-ok': () => finishRename(),
   'rename-cancel': () => { S.renaming = null; render(); },
@@ -2279,9 +2285,65 @@ document.addEventListener('visibilitychange', () => {
     Wake.sync(Wake.want);
     Confetti.sync(S.screen === 'results' && !S.sheet);
     if (S.screen === 'turn') schedule();
+    Update.look();
   }
 });
 window.addEventListener('pagehide', saveGame);
+
+// ---------- playing offline, and new versions ----------
+// On a site the page is kept by a worker (src/sw.js, the file sw.js next to the page): the game then opens without
+// a network, always from the copy on the phone. A new version is downloaded by its own worker in the background;
+// when the whole of it is on the phone that worker is "waiting", and only then does the start screen offer the
+// button. The button lets the waiting worker take over and reloads the page, which now comes from the new copy.
+// Without the button the new version is simply there the next time the game is opened after all its windows were
+// closed. A page opened from a file has no worker and stays as it is.
+const Update = {
+  reg: null, asked: false, at: 0,
+  start() {
+    let sw = null;
+    try { sw = navigator.serviceWorker; } catch (e) { /* a frame that is not allowed one */ }
+    if (!sw || !/^https?:$/.test(location.protocol)) return;
+    let mine = sw.controller; // the worker this page was opened by
+    sw.addEventListener('controllerchange', () => {
+      if (Update.asked) location.reload();
+      else if (mine) Update.offer(); // another window of the game took the new version: this one is behind
+      mine = sw.controller;
+    });
+    const begin = () => sw.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      Update.reg = reg;
+      Update.at = Date.now();
+      const seen = () => { if (reg.waiting && sw.controller) Update.offer(); };
+      const watch = w => { if (w) w.addEventListener('statechange', seen); };
+      watch(reg.installing);
+      reg.addEventListener('updatefound', () => watch(reg.installing));
+      seen(); // downloaded during an earlier visit and still waiting
+    }).catch(() => { /* no sw.js next to the page, private mode: the game runs as it is */ });
+    // after the page itself has arrived: the worker does not compete with it for the network
+    if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin);
+    window.addEventListener('online', () => Update.look(true));
+  },
+  // The browser looks for a new version by itself when the page is opened. A game that stays open for days (an app
+  // on the home screen is rarely closed) asks again when it comes back to the screen, at most every ten minutes,
+  // and when the network comes back
+  look(now) {
+    const reg = Update.reg;
+    if (!reg || navigator.onLine === false || (!now && Date.now() - Update.at < 600e3)) return;
+    Update.at = Date.now();
+    try { reg.update().catch(() => { }); } catch (e) { }
+  },
+  offer() {
+    if (S.update) return;
+    S.update = 1;
+    if (S.screen === 'start' && !S.sheet) render();
+  },
+  apply() {
+    const w = Update.reg && Update.reg.waiting;
+    if (!w) return location.reload(); // another window has let the new version in already
+    Update.asked = true;
+    w.postMessage('update');
+    setTimeout(() => location.reload(), 4000); // should the browser not tell that the new worker took over
+  },
+};
 
 // ---------- startup ----------
 (function boot() {
@@ -2298,6 +2360,7 @@ window.addEventListener('pagehide', saveGame);
   if (Store.get('names', null) === null) Store.set('names', rememberNames([], listSetups().flatMap(s => s.names).filter(n => typeof n === 'string' && !/^(Игрок|Player) \d+$/.test(n.trim()))));
   S.setup = freshSetup();
   if (!restoreView()) render();
+  Update.start();
 })();
 
 // Demo statistics: a dozen earlier games of the family, everybody getting a little faster from game to game

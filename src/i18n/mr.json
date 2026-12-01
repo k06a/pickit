@@ -55,6 +55,8 @@
  "deletedGame": "अपूर्ण खेळ हटवला",
  "deletedSetup": "तयारी हटवली",
  "undo": "पूर्ववत",
+ "updateReady": "नवी आवृत्ती तयार आहे",
+ "updateBtn": "अपडेट करा",
  "howTo": "कसे खेळायचे",
  "playersTitle": "कोण खेळणार?",
  "step": "पायरी {a}/3",

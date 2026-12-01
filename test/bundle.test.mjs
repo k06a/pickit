@@ -15,13 +15,14 @@ import { checkEntry } from '../tools/lint-dict.mjs';
 import { base64ToBytes, cmSplit, cmJoin, cmWasmUse } from '../src/pack.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-let html;
-if (process.env.BUNDLE) html = readFileSync(resolve(process.env.BUNDLE), 'utf8');
+let html, sw; // the page, and the worker the build puts next to it (sw.js)
+if (process.env.BUNDLE) { html = readFileSync(resolve(process.env.BUNDLE), 'utf8'); sw = readFileSync(join(dirname(resolve(process.env.BUNDLE)), 'sw.js'), 'utf8'); }
 else {
   const dir = mkdtempSync(join(tmpdir(), 'pickit-bundle-'));
   try {
     execFileSync(process.execPath, [join(root, 'tools', 'build.mjs'), '--out=' + join(dir, 'index.html')], { stdio: ['ignore', 'ignore', 'inherit'] });
     html = readFileSync(join(dir, 'index.html'), 'utf8');
+    sw = readFileSync(join(dir, 'sw.js'), 'utf8');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 const bundle = readBundle(html);
@@ -38,6 +39,19 @@ const source = new Map(cellIds().map(id => [id, readCell(id).filter(r => !r.ru |
 const rarity = new Map([...source].map(([id, rows]) => [id, cellRarity(rows)]));
 const cuts = rarityCuts([...rarity.values()].flat(), index.rare || 1);
 const bandOf = (id, i) => rarityLevel(cuts, rarity.get(id)[i]);
+
+// The worker takes a page only when it finds the mark of its own version in it and the page is whole (src/sw.js):
+// a page and a worker that disagree would leave everybody with the version they have, for good
+test('the built page and its worker name the same version, the one in VERSION', () => {
+  const version = (/<meta name="version" content="([^"]+)">/.exec(html.slice(0, 2000)) || [])[1];
+  assert.match(String(version), /^\d+\.\d+\.\d+$/);
+  assert.equal(version, readFileSync(join(root, 'VERSION'), 'utf8').trim());
+  assert.equal(html.split('<meta name="version"').length, 2, 'one mark');
+  assert.ok(sw.includes(`"${version}"`) || sw.includes(`'${version}'`), 'sw.js carries the version');
+  assert.ok(!sw.includes('/*VERSION*/'));
+  assert.match(html, /<\/html>\s*$/, 'the worker takes the end of the page for the sign that all of it has arrived');
+  assert.ok(html.includes(`"${version}"`) && html.indexOf(`"${version}"`, 2000) > 0, 'the rules screen shows the same version');
+});
 
 test('the built page: every theme has its block, in the order of the index, and the page is whole', () => {
   assert.deepEqual([...bundle.blocks.keys()], ['ui', ...themes.map(th => 't-' + th.id)]);

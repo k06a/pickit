@@ -10,7 +10,7 @@
 ![Single file](https://img.shields.io/badge/single_file-works_offline-14121A?style=flat-square)
 ![Runtime dependencies](https://img.shields.io/badge/runtime_dependencies-none-14121A?style=flat-square)
 
-A timed word-explaining party game (the classic "Hat" game) for one phone passed around the circle. The whole game is a single `index.html` file: no server, no account, and it works offline once loaded.
+A timed word-explaining party game (the classic "Hat" game) for one phone passed around the circle. The whole game is a single `index.html` file: no server, no account, and once it has been opened it opens again without a network.
 
 - Play: https://k06a.github.io/pickit/
 - Storyboard of every feature (live frames of the real game in demo mode): https://k06a.github.io/pickit/design/sketches.html
@@ -76,7 +76,10 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 
 **Made to be passed around**
 - One file, about 1.6 MB. It starts after the first 250 KB and loads the dictionaries while you type the names.
-- Works offline and from a saved copy; nothing is sent anywhere.
+- Opens without a network after the first visit, and from a saved copy; nothing is sent anywhere.
+- A new version is downloaded in the background while the old one is played; the "update" button appears only
+  when all of it is on the phone. On Android and on a computer the game installs as an app, on iPhone from
+  "Add to Home Screen".
 - Portrait and landscape, phones and tablets; no horizontal scrolling on any screen in any language.
 
 ## How it works
@@ -85,6 +88,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 
 - `src/core.js` — game rules without UI: pair schedule, hat, timer, scoring, statistics, the analytics log
 - `src/app.js`, `src/style.css`, `src/template.html`, `src/flip.js`, `src/i18n.js` — the UI; `src/i18n/<lang>.json` — its texts in 27 languages
+- `src/sw.js` — the worker that keeps the page for playing without a network; the build writes it next to the page as `sw.js`, with the version in it
 - `src/pack.js` — the coder of the data blocks: a context-mixing packer and unpacker of the dictionaries and of the UI texts (no dependency on what the browser offers)
 - `src/unpack.c` — the same unpacker for WebAssembly, about twice as fast; `src/unpack.wasm` is built from it by `tools/wasm.mjs` (clang) and kept here, so a build needs no compiler
 - `dicts/` — the dictionaries, described in [`dicts/README.md`](dicts/README.md):
@@ -107,8 +111,11 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 
 ### The bundle
 
-The whole game is one `index.html` (about 1.6 MB, 1.2 MB over the network with gzip). Nothing else is requested,
-so the page works offline and from a saved copy. Its parts, in the order they sit in the file:
+The whole game is one `index.html` (about 1.6 MB, 1.2 MB over the network with gzip). It needs nothing else to
+run, so it works from a saved copy. On the site two small files lie next to it, and the game does not depend on
+either: `sw.js`, which keeps the page for playing without a network ("Without a network" below), and
+`manifest.webmanifest` with the icons, by which a phone installs the game as an app. The parts of the page, in the
+order they sit in the file:
 
 | Part | Size | Share |
 |---|---|---|
@@ -211,6 +218,31 @@ Languages that lean on others gain more (2 to 2.8 times). It is kept under 4,096
 JavaScript. Both unpackers are checked against each other and against the source on every pull request, in Node
 and in Chrome. A smaller table of counters would be faster still (4 MB instead of 8: 10 to 15%) but packs 1% worse.
 
+**Without a network, and new versions.** A page cannot keep itself for later: the only thing a browser lets do
+that is a service worker, and a worker has to be a file of its own. So the build writes `sw.js` (`src/sw.js`,
+1 KB) next to the page, with the version of the page in it, and that is all it differs by from release to
+release: a browser compares the file byte by byte every time the game is opened, and a changed byte is a new
+worker.
+
+- *Install.* A new worker downloads the page of exactly its own version (the page says it in
+  `<meta name="version">`) and puts it away under that version. A page of another version or half a page is not
+  taken: the site may hand out the old page for a few minutes after a release, and then the installation fails
+  and is tried again at the next look. On a first visit the page comes from the browser's own cache, where it
+  has just been loaded, so it is not downloaded twice.
+- *Waiting.* The game that is open goes on with the old page; the page is always answered from the copy on the
+  phone, with or without a network. Only now, when the whole new version is there, does the start screen show
+  "A new version is ready" with the button.
+- *Activate.* The button lets the new worker take over and reloads the page, which comes from the new copy; the
+  copy of the old version is thrown away. Without the button the same happens by itself the next time the game is
+  opened after all its windows were closed.
+
+The browser looks for a new `sw.js` when the page is opened; a game that stays open (an app on the home screen
+is rarely closed) asks again when it comes back to the screen, at most every ten minutes, and when the network
+returns. The worker answers nothing but the page itself, and a browser never asks a worker for the worker's own
+file: whatever a release does wrong, the next one reaches everybody. A page opened from a file has no worker and
+stays as it is. iPhone keeps the copy of a site that is not on the home screen for a week without visits; the
+game added to the home screen keeps it.
+
 **Storage in the browser.** Everything stays on the phone (`localStorage`): the draft of the settings, saved games,
 remembered names, and the analytics log — an append-only list of finished games, renames and deletions whose format
 never changes (described in `src/core.js`). Ratings, charts and averages are recomputed from the log on every
@@ -220,11 +252,11 @@ start, so a new way of counting applies to all past games.
 
 ```sh
 npm install
-npm test                        # rule, packing and dictionary tests; the built page unpacks into its source
+npm test                        # rule, packing, worker and dictionary tests; the built page unpacks into its source
 npm run lint                    # dictionary checks
-npm run build                   # build index.html
-node tools/e2e.mjs              # end-to-end check in Chrome: 10 parts side by side, a slow network included
-node tools/screens.mjs          # the screenshots of this page and the link preview
+npm run build                   # build index.html and sw.js
+node tools/e2e.mjs              # end-to-end check in Chrome: 11 parts side by side, a slow network and no network included
+node tools/screens.mjs          # the screenshots of this page, the link preview and the icons of the installed app
 node tools/export-dicts.mjs     # the dictionaries with an index, for people who bring words
 ```
 
@@ -233,15 +265,18 @@ node tools/export-dicts.mjs     # the dictionaries with an index, for people who
 `VERSION` holds the published version (from 0.1.0). Every push to `main` that changes the game is published by
 GitHub Actions (`.github/workflows/release.yml`): it checks the dictionaries and the tests, runs
 `node tools/build.mjs --release`, which raises the last number and stamps the build date and time, commits
-`index.html` and `VERSION` to `main` and tags `v<version>`. A release built and committed by hand is only tagged.
+`index.html`, `sw.js` and `VERSION` to `main` and tags `v<version>`. A release built and committed by hand is only tagged.
 The version, the build time (in the player's time zone) and a link to the tag are shown at the bottom of
 "How to play".
 
 The data of the page is packed by a coder of its own, so every build is checked for giving back what went in.
 `test/bundle.test.mjs` (a part of `npm test`) builds the page, unpacks every word of every language and every UI
 text from it and compares them with `dicts/` and `src/i18n/`; the `unpack` part of `tools/e2e.mjs` makes the page
-unpack its own data in Chrome and compares that word for word. Both run on every pull request
-(`.github/workflows/test.yml`) and on the page a release is about to publish: a mismatch stops the release.
+unpack its own data in Chrome and compares that word for word. The `offline` part serves the page and its worker
+as a site does and goes through their life: a first visit, the game without a network, a new version held back
+on its way (no button), arrived (the button) and taken, a worker that is ahead of its page. All of it runs on
+every pull request (`.github/workflows/test.yml`) and on the page a release is about to publish: a mismatch stops
+the release.
 
 ## License
 

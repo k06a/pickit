@@ -59,6 +59,8 @@
  "deletedGame": "حُذفت اللعبة غير المكتملة",
  "deletedSetup": "حُذف الإعداد",
  "undo": "تراجع",
+ "updateReady": "الإصدار الجديد جاهز",
+ "updateBtn": "تحديث",
  "howTo": "طريقة اللعب",
  "playersTitle": "مَن يلعب؟",
  "step": "الخطوة {a} من 3",

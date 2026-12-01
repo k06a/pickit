@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds the whole game into one compact index.html: template + styles + core + unpacker + texts + UI,
 // plus compressed data blocks — UI texts of all languages before the code, one dictionary block per theme after it.
+// Next to it goes sw.js (src/sw.js with the version in it): the worker that keeps the page for playing offline.
 // Run: node tools/build.mjs [--no-minify] [--release] [--out=<file>]     (the file to write instead of index.html)
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -174,8 +175,8 @@ let js = [
   '})();',
 ].join('\n');
 
+const target = ['safari15', 'chrome80', 'firefox78', 'edge80']; // iOS 15+, Android Chrome 80+
 if (esbuild) {
-  const target = ['safari15', 'chrome80', 'firefox78', 'edge80']; // iOS 15+, Android Chrome 80+
   js = (await esbuild.transform(js, { minify: true, target, charset: 'utf8', legalComments: 'none' })).code.trim();
   css = (await esbuild.transform(css, { loader: 'css', minify: true, target, charset: 'utf8' })).code.trim();
 }
@@ -186,12 +187,24 @@ let html = read('src/template.html')
   .replace('/*UI*/', () => uiHtml)
   .replace('/*DATA*/', () => dataHtml)
   .replaceAll('/*URL*/', URL)
+  .replace('/*VERSION*/', version)
   // the favicon: the hat with the name on the background of the game (design/brand/icon.svg), inside the file
   .replace('/*ICON*/', 'data:image/svg+xml,' + encodeURIComponent(read('design/brand/icon.svg').trim()).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/').replace(/%22/g, "'"));
 if (minify) html = html.replace(/\n\s*/g, '\n').replace(/>\n</g, '><');
 
 const out = (process.argv.find(a => a.startsWith('--out=')) || '').slice(6);
-writeFileSync(out ? resolve(out) : join(root, 'index.html'), html);
+const file = out ? resolve(out) : join(root, 'index.html');
+mkdirSync(dirname(file), { recursive: true });
+writeFileSync(file, html);
+
+// ---------- the worker that keeps the page for playing offline ----------
+// sw.js lies next to the page and carries its version: the browser compares the file byte by byte, so a release is a
+// new worker, which downloads the page of its own version (the mark it looks for is <meta name="version">).
+if (!html.includes(`<meta name="version" content="${version}">`)) throw new Error('the page does not say its version: src/sw.js would never take it');
+let sw = read('src/sw.js').replace('/*VERSION*/', version);
+if (sw.includes('/*VERSION*/')) throw new Error('src/sw.js: the version goes in one place');
+if (esbuild) sw = (await esbuild.transform(sw, { minify: true, target, charset: 'utf8', legalComments: 'none' })).code.trim() + '\n';
+writeFileSync(join(dirname(file), 'sw.js'), sw);
 
 const total = Buffer.byteLength(html);
 console.log(`${out || 'index.html'}: ${kb(total)} (over the network with gzip ≈ ${kb(gzipSync(html, { level: 9 }).length)})`);
@@ -201,5 +214,5 @@ console.log(`  dictionaries packed: ${kb(dictText)} of text → ${kb(dictPacked)
 console.log(`  rarity: ${RARE} bands of ${Math.min(...Array.from({ length: RARE }, (_, k) => rare.filter(v => v === k).length))}–${Math.max(...Array.from({ length: RARE }, (_, k) => rare.filter(v => v === k).length))} words, packed into ${(rareCodes.reduce((s, c) => s + c.length, 0) / 1024).toFixed(1)} KB`);
 console.log(`  data: ${Object.entries(blocks).map(([l, b]) => `${l} ${kb(b.length)}`).join(', ')}`);
 console.log(`  UI languages: ${Object.keys(TEXT).join(', ')}`);
-console.log(`  code: ${kb(Buffer.byteLength(js))}, styles: ${kb(Buffer.byteLength(css))}${esbuild ? ' (minified)' : ''}`);
+console.log(`  code: ${kb(Buffer.byteLength(js))}, styles: ${kb(Buffer.byteLength(css))}${esbuild ? ' (minified)' : ''}; sw.js: ${Buffer.byteLength(sw)} bytes`);
 if (problems.length) console.log('Dictionary problems: ' + problems.join(', '));

@@ -55,6 +55,8 @@
  "deletedGame": "Yarım kalan oyun silindi",
  "deletedSetup": "Kadro silindi",
  "undo": "GERİ AL",
+ "updateReady": "Yeni sürüm hazır",
+ "updateBtn": "GÜNCELLE",
  "howTo": "Nasıl oynanır",
  "playersTitle": "Kim oynuyor?",
  "step": "adım {a}/3",
