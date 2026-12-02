@@ -100,7 +100,7 @@ test('reload mid-turn becomes a pause with the remaining time', () => {
   assert.equal(C.phaseOf(saved, 999_999).left, 18_000);
 });
 
-test('turn summary: correcting a mark changes scores and the hat', () => {
+test('turn summary: correcting the last mark changes scores and the hat', () => {
   const g = game(3, 10);
   const rng = C.makeRng(6);
   C.startTurn(g, 0, rng);
@@ -108,13 +108,90 @@ test('turn summary: correcting a mark changes scores and the hat', () => {
   C.guess(g, 2000, rng);
   C.endTurnEarly(g, 3000);
   assert.deepEqual(g.turn.log.map(r => r.ok), [true, true, false]);
-  C.toggleResult(g, 1);
-  assert.equal(C.hatAfterTurn(g), 9);
+  assert.equal(C.hatAfterTurn(g), 8);
+  assert.equal(C.toggleResult(g, 2), true);
+  assert.deepEqual(g.turn.log.map(r => r.ok), [true, true, true], 'the last word was guessed after all');
+  assert.equal(C.hatAfterTurn(g), 7);
+  C.toggleResult(g, 2);
+  assert.deepEqual(g.turn.log[2], { w: g.turn.log[2].w, ok: false, ms: g.turn.log[2].ms }, '…and back: to the hat, no penalty');
+  C.toggleResult(g, 2);
   C.confirmTurn(g);
   const s = C.scores(g);
-  assert.equal(s[g.history[0].e].ex, 1);
-  assert.equal(s[g.history[0].g].gu, 1);
-  assert.equal(g.hat.length, 9);
+  assert.equal(s[g.history[0].e].ex, 3);
+  assert.equal(s[g.history[0].g].gu, 3);
+});
+
+test('turn summary without skipping: only the last word can be corrected', () => {
+  const g = game(3, 10);
+  const rng = C.makeRng(6);
+  assert.equal(C.canFix(g, 0), false, 'no turn, nothing to correct');
+  C.startTurn(g, 0, rng);
+  C.guess(g, 1000, rng);
+  assert.equal(C.canFix(g, 0), false, 'not while the turn goes on');
+  C.guess(g, 2000, rng);
+  C.endTurnEarly(g, 3000);
+  assert.deepEqual([0, 1, 2, 3].map(i => C.canFix(g, i)), [false, false, true, false]);
+  const before = JSON.stringify(g);
+  assert.equal(C.toggleResult(g, 0), false);
+  assert.equal(C.toggleResult(g, 1), false);
+  assert.equal(JSON.stringify(g), before, '"Got it" was the only way past these words: their marks stay');
+  // a turn corrected by an older version of the game may hold such a word not guessed: it can be put right, once
+  g.turn.log[0].ok = false;
+  assert.equal(C.canFix(g, 0), true);
+  assert.equal(C.toggleResult(g, 0), true);
+  assert.equal(g.turn.log[0].ok, true);
+  assert.equal(C.canFix(g, 0), false);
+});
+
+test('turn summary with skipping: any word goes between guessed and skipped, the last one also to the hat', () => {
+  const g = C.newGame({ names: names(3), words: W(10), explainSec: 60, extraSec: 10, seed: 3, skips: true });
+  const rng = C.makeRng(2);
+  C.startTurn(g, 0, rng);
+  C.guess(g, 2000, rng);
+  C.skipWord(g, 4000, rng);
+  C.guess(g, 6000, rng);
+  C.endTurnEarly(g, 8000);
+  const marks = () => g.turn.log.map(r => (r.skip ? 's' : r.ok ? '+' : '-')).join('');
+  assert.equal(marks(), '+s+-');
+  assert.deepEqual([0, 1, 2, 3].map(i => C.canFix(g, i)), [true, true, true, true]);
+  C.toggleResult(g, 0);
+  assert.equal(marks(), 'ss+-', 'guessed → skipped');
+  C.toggleResult(g, 1);
+  assert.equal(marks(), 's++-', 'skipped → guessed');
+  assert.equal('skip' in g.turn.log[1], false, 'a guessed word carries no trace of the skip');
+  assert.equal(g.turn.log[1].ok, true);
+  C.toggleResult(g, 2); C.toggleResult(g, 2);
+  assert.equal(marks(), 's++-', 'twice is where it was');
+  assert.equal(g.turn.log.every(r => !(r.ok && r.skip)), true);
+  C.toggleResult(g, 3);
+  assert.equal(marks(), 's++s', 'the last word: to the hat → skipped');
+  C.toggleResult(g, 3);
+  assert.equal(marks(), 's+++', '…→ guessed');
+  C.toggleResult(g, 3);
+  assert.equal(marks(), 's++-', '…→ to the hat');
+  assert.equal(C.hatAfterTurn(g), 8, 'the skipped word and the last one go back');
+  const e = g.turn.e, gu = g.turn.g, first = g.turn.log[0].w;
+  C.confirmTurn(g);
+  assert.ok(g.hat.includes(first), 'a word marked as skipped is back in the hat');
+  const sc = C.scores(g);
+  assert.equal(sc[e].ex, 1, '2 guessed − 1 skipped');
+  assert.equal(sc[e].sk, 1);
+  assert.equal(sc[gu].gu, 2);
+  assert.deepEqual(C.gameEntry(g, 'x').turns[0].res.map(r => !!r.skip), [true, false, false, false], 'the log keeps the corrected marks');
+});
+
+test('turn summary with skipping: a skip that emptied the hat can become a guess, and the game is over', () => {
+  const g = C.newGame({ names: names(2), words: W(2), explainSec: 60, extraSec: 10, seed: 1, skips: true });
+  const rng = C.makeRng(1);
+  C.startTurn(g, 0, rng);
+  C.guess(g, 2000, rng);
+  assert.equal(C.skipWord(g, 4000, rng), 'ended');
+  assert.equal(C.hatAfterTurn(g), 1);
+  C.toggleResult(g, 1);
+  assert.equal(C.hatAfterTurn(g), 0);
+  C.confirmTurn(g);
+  assert.equal(g.over, true);
+  assert.equal(C.scores(g)[g.history[0].e].ex, 2);
 });
 
 test('a word returned to the hat is not drawn first next turn', () => {
@@ -147,7 +224,7 @@ test('random games: no words are lost, scores add up, the game ends', () => {
         if (C.phaseOf(g, now).phase === 'over') C.answer(g, rng() < 0.5, now);
         else C.guess(g, now, rng);
       }
-      if (rng() < 0.2 && g.turn.log.length) C.toggleResult(g, 0);
+      if (rng() < 0.2 && g.turn.log.length) C.toggleResult(g, Math.floor(rng() * g.turn.log.length)); // refused for some
       const inHand = g.turn.log.length;
       assert.equal(g.hat.length + inHand + C.guessedCount(g), total);
       C.confirmTurn(g);

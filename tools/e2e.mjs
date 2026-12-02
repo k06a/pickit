@@ -225,9 +225,12 @@ try {
   await click('[data-act="guess"]');
   check('guessed in extra time → turn summary', await screen() === 'summary');
   check('2 words in the summary', await count('.row') === 2);
-  await click('[data-act="toggle"][data-i="0"]');
-  check('mark can be corrected', (await text('.role.pts .st')).trim() === '+1');
-  await click('[data-act="toggle"][data-i="0"]');
+  check('without skipping only the last word answers to a tap: the first is plain text, and the hint says so', await count('[data-act="toggle"]') === 1 && await count('.row.fixed') === 1
+    && await js(`document.querySelector('.list').firstElementChild.matches('div.row.fixed')`) && (await text('.fnote')).includes('последнее'), await text('.fnote'));
+  await click('[data-act="toggle"][data-i="1"]');
+  check('the last mark can be corrected', (await text('.role.pts .st')).trim() === '+1' && (await text('[data-act="toggle"] .pill')).includes('в шляпу'));
+  await click('[data-act="toggle"][data-i="1"]');
+  check('…and back', (await text('.role.pts .st')).trim() === '+2' && (await text('[data-act="toggle"] .pill')).includes('угадано'));
   check('no overall leaderboard in the summary', await count('.table') === 0);
   check('the summary does not say who is next (the screen may show the last word)', await count('.round') === 0 && !(await text('.foot')).includes('ПЕРЕДАТЬ'));
   check('…its button says it ends the turn', (await text('[data-act="confirm"]')).includes('ЗАКОНЧИТЬ ХОД'));
@@ -474,6 +477,19 @@ try {
   await click('[data-act="pause"]');
   await click('[data-act="end-turn"]');
   check('the summary marks the skipped word and gives the explainer −1', (await text('.list')).includes('−1') && (await text('.role.pts .st')).trim().startsWith('−1'));
+  const marks = () => js(`[...document.querySelectorAll('.list .row .pill')].map(e => e.textContent.trim()).join('|')`);
+  const pts = () => js(`[...document.querySelectorAll('.role.pts .st')].map(e => e.textContent.trim()).join(' ')`);
+  check('with skipping every word answers to a tap, and the hint is the general one', await count('.list .row') === 2 && await count('[data-act="toggle"]') === 2 && (await text('.fnote')).includes('Нажмите на слово'), await text('.fnote'));
+  await click('[data-act="toggle"][data-i="0"]');
+  check('a skipped word turns into a guessed one: +1 to both', await marks() === '✓ угадано|↩ в шляпу' && await pts() === '+1 +1', `${await marks()} ${await pts()}`);
+  await click('[data-act="toggle"][data-i="0"]');
+  check('…and a guessed one into a skipped one', await marks() === '⏭ −1|↩ в шляпу' && await pts() === '−1 +0', `${await marks()} ${await pts()}`);
+  await click('[data-act="toggle"][data-i="1"]');
+  check('the last word: to the hat → skipped', await marks() === '⏭ −1|⏭ −1' && await pts() === '−2 +0', `${await marks()} ${await pts()}`);
+  await click('[data-act="toggle"][data-i="1"]');
+  check('…→ guessed', await marks() === '⏭ −1|✓ угадано' && await pts() === '+0 +1', `${await marks()} ${await pts()}`);
+  await click('[data-act="toggle"][data-i="1"]');
+  check('…→ to the hat again', await marks() === '⏭ −1|↩ в шляпу' && await pts() === '−1 +0', `${await marks()} ${await pts()}`);
   await open(`${url}?r=hd#demo=handoff&lang=ru`);
   check('the handoff says who takes the phone', (await text('.over')).includes('ТЕЛЕФОН БЕРЁТ'));
   await open(`${url}?r=cd#demo=dicts&lang=ru`);

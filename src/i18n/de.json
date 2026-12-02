@@ -126,6 +126,7 @@
  "okPill": "✓ erraten",
  "backPill": "↩ in den Hut",
  "fixHint": "Vertan? Tippe auf das Wort.",
+ "fixHintLast": "Vertan? Tippe auf das letzte Wort.",
  "noWords": "Keine Wörter in diesem Zug",
  "next": "Als Nächstes:",
  "toResults": "ZUM ERGEBNIS →",

@@ -1,5 +1,37 @@
 [
  {
+  "v": "next",
+  "text": {
+   "en": ["When skipping words is on, any word can be corrected after a turn: tap it to switch between “guessed” and “skipped”.", "Without skipping, only the last word of a turn can be corrected."],
+   "ru": ["Если включён пропуск слов, после хода можно исправить любое слово: нажмите на него, и «угадано» сменится на «пропущено» или обратно.", "Без пропуска слов исправляется только последнее слово хода."],
+   "ar": ["إذا كان تخطي الكلمات مفعّلًا، يمكنك بعد الدور تصحيح أي كلمة: اضغط عليها للتبديل بين «خُمِّنت» و«تم تخطيها».", "بدون التخطي، يمكن تصحيح الكلمة الأخيرة في الدور فقط."],
+   "be": ["Калі ўключаны пропуск слоў, пасля ходу можна выправіць любое слова: націсні на яго, і «адгадана» зменіцца на «прапушчана» або наадварот.", "Без пропуску слоў выпраўляецца толькі апошняе слова ходу."],
+   "bn": ["শব্দ বাদ দেওয়া চালু থাকলে পালার পরে যেকোনো শব্দ ঠিক করা যায়: শব্দে চাপ দিলে “পেরেছে” আর “বাদ” অদলবদল হয়।", "বাদ দেওয়া বন্ধ থাকলে শুধু পালার শেষ শব্দটি ঠিক করা যায়।"],
+   "de": ["Mit Überspringen kannst du nach dem Zug jedes Wort korrigieren: Tippe darauf, um zwischen „erraten“ und „übersprungen“ zu wechseln.", "Ohne Überspringen lässt sich nur das letzte Wort des Zuges korrigieren."],
+   "es": ["Con el salto de palabras activado, tras el turno puedes corregir cualquier palabra: tócala para cambiar entre «adivinada» y «saltada».", "Sin saltos, solo se puede corregir la última palabra del turno."],
+   "fa": ["اگر رد کردن کلمه روشن باشد، بعد از نوبت می‌توانی هر کلمه را اصلاح کنی: رویش بزن تا بین «درست» و «رد شده» جابه‌جا شود.", "بدون رد کردن، فقط آخرین کلمهٔ نوبت را می‌توان اصلاح کرد."],
+   "fil": ["Kapag naka-on ang paglaktaw ng salita, maitatama mo ang kahit anong salita pagkatapos ng turno: pindutin ito para magpalit sa pagitan ng “nahulaan” at “nilaktawan”.", "Kapag walang paglaktaw, ang huling salita lang ng turno ang maitatama."],
+   "fr": ["Quand on peut passer des mots, tu peux corriger n’importe quel mot après le tour : touche-le pour alterner entre « trouvé » et « passé ».", "Sans cette option, seul le dernier mot du tour peut être corrigé."],
+   "hi": ["शब्द छोड़ना चालू हो तो बारी के बाद कोई भी शब्द ठीक किया जा सकता है: उस पर टैप करो, “बूझा” और “छोड़ा” आपस में बदल जाएँगे।", "छोड़ना बंद हो तो बारी का सिर्फ़ आख़िरी शब्द ठीक किया जा सकता है।"],
+   "id": ["Jika lewati kata aktif, setelah giliran kamu bisa memperbaiki kata mana pun: ketuk untuk beralih antara “tertebak” dan “dilewati”.", "Tanpa lewati kata, hanya kata terakhir giliran yang bisa diperbaiki."],
+   "it": ["Se si possono saltare le parole, dopo il turno puoi correggere qualsiasi parola: toccala per passare da «indovinata» a «saltata» e viceversa.", "Senza salti si può correggere solo l’ultima parola del turno."],
+   "ja": ["パスありのゲームでは、ターンのあとでどのお題も直せます。タップすると「正解」と「パス」が切り替わります。", "パスなしのゲームでは、直せるのはターン最後のお題だけです。"],
+   "ko": ["단어 건너뛰기를 켜면 턴이 끝난 뒤 어떤 단어든 고칠 수 있어요. 단어를 누르면 ‘정답’과 ‘건너뜀’이 서로 바뀌어요.", "건너뛰기가 꺼져 있으면 턴의 마지막 단어만 고칠 수 있어요."],
+   "mr": ["शब्द वगळणे चालू असल्यास डावानंतर कोणताही शब्द दुरुस्त करता येतो: त्यावर टॅप करा, “ओळखला” आणि “वगळला” यांची अदलाबदल होते.", "वगळणे बंद असल्यास डावातील फक्त शेवटचा शब्द दुरुस्त करता येतो."],
+   "pa": ["ਜੇ ਸ਼ਬਦ ਛੱਡਣਾ ਚਾਲੂ ਹੈ ਤਾਂ ਵਾਰੀ ਤੋਂ ਬਾਅਦ ਕੋਈ ਵੀ ਸ਼ਬਦ ਠੀਕ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ: ਉਸ ਉੱਤੇ ਟੈਪ ਕਰੋ, “ਬੁੱਝਿਆ” ਅਤੇ “ਛੱਡਿਆ” ਆਪਸ ਵਿੱਚ ਬਦਲ ਜਾਣਗੇ।", "ਛੱਡਣਾ ਬੰਦ ਹੋਵੇ ਤਾਂ ਵਾਰੀ ਦਾ ਸਿਰਫ਼ ਆਖ਼ਰੀ ਸ਼ਬਦ ਠੀਕ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"],
+   "pt": ["Com o pulo de palavras ativado, depois do turno você pode corrigir qualquer palavra: toque nela para alternar entre “acertou” e “pulou”.", "Sem pular, só a última palavra do turno pode ser corrigida."],
+   "sw": ["Kuruka neno kukiwa kumewashwa, baada ya zamu unaweza kurekebisha neno lolote: liguse ili kubadilisha kati ya “limekisiwa” na “limerukwa”.", "Bila kuruka, ni neno la mwisho la zamu tu linaloweza kurekebishwa."],
+   "ta": ["சொல் தவிர்ப்பு இயக்கத்தில் இருந்தால், முறை முடிந்ததும் எந்தச் சொல்லையும் திருத்தலாம்: சொல்லைத் தட்டினால் “சரி”, “தவிர்த்தது” என மாறும்.", "தவிர்ப்பு இல்லாதபோது முறையின் கடைசிச் சொல்லை மட்டுமே திருத்தலாம்."],
+   "te": ["పదం దాటవేయడం ఆన్‌లో ఉంటే, వంతు తర్వాత ఏ పదాన్నైనా సరిదిద్దవచ్చు: దానిపై నొక్కితే “ఊహించారు”, “దాటవేశారు” మధ్య మారుతుంది.", "దాటవేయడం ఆఫ్‌లో ఉంటే వంతులోని చివరి పదాన్ని మాత్రమే సరిదిద్దవచ్చు."],
+   "th": ["ถ้าเปิดการข้ามคำ หลังจบตาจะแก้คำไหนก็ได้ แตะที่คำเพื่อสลับระหว่าง “ทายถูก” กับ “ข้าม”", "ถ้าไม่เปิดการข้ามคำ จะแก้ได้เฉพาะคำสุดท้ายของตา"],
+   "tr": ["Kelime pas geçme açıksa turdan sonra her kelimeyi düzeltebilirsin: dokununca “bilindi” ile “pas geçildi” arasında değişir.", "Pas geçme kapalıysa yalnızca turun son kelimesi düzeltilebilir."],
+   "uk": ["Якщо ввімкнено пропуск слів, після ходу можна виправити будь-яке слово: торкнись його, і «вгадано» зміниться на «пропущено» або навпаки.", "Без пропуску слів виправляється лише останнє слово ходу."],
+   "ur": ["اگر لفظ چھوڑنا آن ہو تو باری کے بعد کوئی بھی لفظ درست کیا جا سکتا ہے: اس پر ٹیپ کرو، ”بوجھ لیا“ اور ”چھوڑ دیا“ آپس میں بدل جائیں گے۔", "چھوڑنا بند ہو تو باری کا صرف آخری لفظ درست کیا جا سکتا ہے۔"],
+   "vi": ["Khi bật bỏ qua từ, sau lượt chơi bạn có thể sửa bất kỳ từ nào: bấm vào từ để đổi giữa “đã đoán” và “bỏ qua”.", "Khi không bật bỏ qua, chỉ sửa được từ cuối cùng của lượt."],
+   "zh": ["开启跳过词后，回合结束时可以更正任何一个词：点一下，就在“猜中”和“跳过”之间切换。", "没有开启跳过时，只能更正回合的最后一个词。"]
+  }
+ },
+ {
   "v": "0.1.27",
   "text": {
    "en": ["The game now tells you what has changed: before an update and after it."],

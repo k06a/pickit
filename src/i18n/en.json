@@ -126,6 +126,7 @@
  "okPill": "✓ guessed",
  "backPill": "↩ to the hat",
  "fixHint": "Mistake? Tap the word.",
+ "fixHintLast": "Mistake? Tap the last word.",
  "noWords": "No words this turn",
  "next": "Next:",
  "toResults": "SEE RESULTS →",

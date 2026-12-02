@@ -243,6 +243,8 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .pill{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap;flex:none}
 .pill.ok{background:var(--green);color:#fff}
 .pill.back{background:var(--wait-bg);border:2px solid var(--ink);padding:4px 10px}
+/* a mark that cannot be corrected is not a button: the same words without the pill around them */
+.row.fixed .pill{background:none;color:var(--green);padding-inline:2px}
 .next{text-align:center;font-size:15px;flex:none;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 .next .e{font-size:20px}
 .next b{text-transform:uppercase}

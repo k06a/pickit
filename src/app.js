@@ -1087,13 +1087,20 @@ const SCREENS = {
     const g = S.game, tr = g.turn, P = g.players, n = P.length;
     const ok = tr.log.filter(r => r.ok).length, sk = tr.log.filter(r => r.skip).length;
     const hatN = hatAfterTurn(g);
-    const rows = tr.log.map((r, i) => r.skip ? `<div class="row"><span>${wordLine(g, g.words[r.w])}</span><span class="pill back">⏭ −1</span></div>`
-      : `<button class="row" data-act="toggle" data-i="${i}"><span>${wordLine(g, g.words[r.w])}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.ok ? t('okPill') : t('backPill')}</span></button>`).join('');
+    // A mark that may be corrected is a button; the others (the words before the last in a game without skipping:
+    // "Got it" was the only way past them) are plain text, so the eye sees what answers to a tap.
+    const fix = tr.log.map((_, i) => canFix(g, i));
+    const rows = tr.log.map((r, i) => {
+      const inner = `<span>${wordLine(g, g.words[r.w])}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.skip ? '⏭ −1' : r.ok ? t('okPill') : t('backPill')}</span>`;
+      return fix[i] ? `<button class="row" data-act="toggle" data-i="${i}">${inner}</button>` : `<div class="row fixed">${inner}</div>`;
+    }).join('');
+    // the hint names what can be tapped: any word, or only the last one
+    const hint = !fix.some(Boolean) ? '' : fix.every(Boolean) ? t('fixHint') : t('fixHintLast');
     // Who is next is not shown here: this screen may still show the last word, so it must not be handed on.
     // The next screen (the handoff) says who takes the phone.
     const btn = hatN === 0 ? `<button class="btn ink" data-act="confirm">${t('toResults')}</button>`
       : `<button class="btn ink" data-act="confirm">${esc(up(t('endTurn')))}<small>${t('leftInHat', { n: hatN })}</small></button>`;
-    const state = hatN === 0 ? `<p class="next"><b>${t('hatEmpty')}</b></p>` : `<p class="fnote">${rows ? t('fixHint') : ''}</p>`;
+    const state = hatN === 0 ? `<p class="next"><b>${t('hatEmpty')}</b></p>` : `<p class="fnote">${hint}</p>`;
     return `<div class="scr turn done">
       ${top(SP, t('summaryTitle', { n: tr.no }), roundSub(g))}
       ${band('ink', E.DONE, t('turnOver'), '', ribbon(g.explainSec, g.extraSec, g.explainSec + g.extraSec, { nocur: true }))}

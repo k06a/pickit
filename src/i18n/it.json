@@ -130,6 +130,7 @@
  "okPill": "✓ indovinata",
  "backPill": "↩ nel cappello",
  "fixHint": "Errore? Tocca la parola.",
+ "fixHintLast": "Errore? Tocca l’ultima parola.",
  "noWords": "Nessuna parola in questo turno",
  "next": "Poi:",
  "toResults": "VEDI I RISULTATI →",

@@ -122,6 +122,7 @@
  "okPill": "✓ 猜中",
  "backPill": "↩ 放回帽子",
  "fixHint": "弄错了？点一下那个词。",
+ "fixHintLast": "弄错了？点一下最后那个词。",
  "noWords": "本回合没有词",
  "next": "下一位：",
  "toResults": "查看结果 →",

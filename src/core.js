@@ -201,11 +201,25 @@ export function endTurnEarly(game, now) {
   return true;
 }
 
-// Correction on the turn summary screen
-export function toggleResult(game, i) {
+// Correction on the turn summary screen. The last word of a turn is decided by the clock and by the "in time?"
+// question, so its mark may always be corrected. A word before it left the card by a button, and without skipping
+// "Got it" is the only button there is: such a word is corrected only in a game with skipping.
+export function canFix(game, i) {
   const tr = game.turn;
   if (!tr || !tr.done || !tr.log[i]) return false;
-  tr.log[i].ok = !tr.log[i].ok;
+  // (a word before the last that is not guessed in a game without skipping can only come from a turn corrected by
+  // an older version of the game: it may be put right)
+  return i === tr.log.length - 1 || game.skips || !tr.log[i].ok;
+}
+
+// The next mark of a word: guessed ↔ skipped for a word before the last; guessed ↔ back to the hat for the last
+// one, and in a game with skipping it may be skipped as well: guessed → to the hat → skipped → guessed
+export function toggleResult(game, i) {
+  if (!canFix(game, i)) return false;
+  const tr = game.turn, r = tr.log[i], last = i === tr.log.length - 1;
+  if (!r.ok && (r.skip || !game.skips || !last)) { r.ok = true; delete r.skip; }
+  else if (r.ok && !(game.skips && !last)) r.ok = false;
+  else { r.ok = false; r.skip = true; }
   return true;
 }
 

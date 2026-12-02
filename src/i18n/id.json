@@ -122,6 +122,7 @@
  "okPill": "✓ tertebak",
  "backPill": "↩ ke topi",
  "fixHint": "Salah? Ketuk katanya.",
+ "fixHintLast": "Salah? Ketuk kata terakhir.",
  "noWords": "Tidak ada kata di giliran ini",
  "next": "Berikutnya:",
  "toResults": "LIHAT HASIL →",

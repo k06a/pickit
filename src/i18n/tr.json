@@ -126,6 +126,7 @@
  "okPill": "✓ bilindi",
  "backPill": "↩ şapkaya",
  "fixHint": "Hata mı var? Kelimeye dokun.",
+ "fixHintLast": "Hata mı var? Son kelimeye dokun.",
  "noWords": "Bu turda kelime yok",
  "next": "Sıradaki:",
  "toResults": "SONUÇLARA →",
