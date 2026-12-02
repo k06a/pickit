@@ -130,6 +130,7 @@
  "okPill": "✓ adivinada",
  "backPill": "↩ al sombrero",
  "fixHint": "¿Error? Toca la palabra.",
+ "fixHintLast": "¿Error? Toca la última palabra.",
  "noWords": "Sin palabras en este turno",
  "next": "Sigue:",
  "toResults": "VER RESULTADOS →",

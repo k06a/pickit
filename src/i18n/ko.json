@@ -122,6 +122,7 @@
  "okPill": "✓ 정답",
  "backPill": "↩ 모자로",
  "fixHint": "실수했나요? 단어를 누르세요.",
+ "fixHintLast": "실수했나요? 마지막 단어를 누르세요.",
  "noWords": "이번 턴에는 단어가 없어요",
  "next": "다음:",
  "toResults": "결과 보기 →",

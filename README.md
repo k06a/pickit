@@ -60,6 +60,8 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 - 2 to 12 players. Everyone explains to everyone: the schedule goes around the circle and changes partners every round.
 - Time to explain, then extra seconds when only the guesser may answer; bells, ticking in the last seconds, a turn bar that shows it all.
 - Any number of words and seconds; an optional "skip a word" for −1.
+- After a turn the marks can be corrected with a tap: the last word always, and in a game with skipping any word,
+  between guessed and skipped.
 - Before the start the game says how many turns and minutes it will take, from how fast these very players were before.
 - Another round with the same words — in words, with gestures, in one word, or by drawing.
 - The four screens of a turn share one frame: the clock, the players and the main button never move, only the colour changes.

@@ -130,6 +130,7 @@
  "okPill": "✓ trouvé",
  "backPill": "↩ au chapeau",
  "fixHint": "Erreur ? Touche le mot.",
+ "fixHintLast": "Erreur ? Touche le dernier mot.",
  "noWords": "Aucun mot pendant ce tour",
  "next": "Ensuite :",
  "toResults": "VOIR LES RÉSULTATS →",

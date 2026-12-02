@@ -130,6 +130,7 @@
  "okPill": "✓ acertou",
  "backPill": "↩ ao chapéu",
  "fixHint": "Marcou errado? Toque na palavra.",
+ "fixHintLast": "Marcou errado? Toque na última palavra.",
  "noWords": "Nenhuma palavra neste turno",
  "next": "A seguir:",
  "toResults": "VER RESULTADOS →",

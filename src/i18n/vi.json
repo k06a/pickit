@@ -122,6 +122,7 @@
  "okPill": "✓ đã đoán",
  "backPill": "↩ về mũ",
  "fixHint": "Nhầm à? Bấm vào từ.",
+ "fixHintLast": "Nhầm à? Bấm vào từ cuối cùng.",
  "noWords": "Lượt này không có từ nào",
  "next": "Tiếp theo:",
  "toResults": "XEM KẾT QUẢ →",

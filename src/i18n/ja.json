@@ -122,6 +122,7 @@
  "okPill": "✓ 正解",
  "backPill": "↩ 帽子へ",
  "fixHint": "まちがえた？お題をタップ。",
+ "fixHintLast": "まちがえた？最後のお題をタップ。",
  "noWords": "このターンのお題はなし",
  "next": "次：",
  "toResults": "結果を見る →",
