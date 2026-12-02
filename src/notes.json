@@ -1,6 +1,6 @@
 [
  {
-  "v": "next",
+  "v": "0.1.28",
   "text": {
    "en": ["When skipping words is on, any word can be corrected after a turn: tap it to switch between “guessed” and “skipped”.", "Without skipping, only the last word of a turn can be corrected."],
    "ru": ["Если включён пропуск слов, после хода можно исправить любое слово: нажмите на него, и «угадано» сменится на «пропущено» или обратно.", "Без пропуска слов исправляется только последнее слово хода."],
