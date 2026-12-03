@@ -32,6 +32,38 @@
   }
  },
  {
+  "v": "0.1.29",
+  "text": {
+   "en": ["A screen that fits on the display now stays in place: it no longer slides or bounces under your finger. Long lists scroll as before.", "The page no longer zooms by accident, with two fingers or a double tap."],
+   "ru": ["Экран, который целиком помещается, теперь стоит на месте: не ездит и не пружинит под пальцем. Длинные списки листаются как раньше.", "Страница больше не увеличивается случайно, ни двумя пальцами, ни двойным касанием."],
+   "ar": ["الشاشة التي تتّسع كاملةً تبقى الآن ثابتة في مكانها: لا تنزلق ولا ترتدّ تحت الإصبع. القوائم الطويلة تُمرَّر كما كانت.", "لم تعد الصفحة تُكبَّر بالخطأ، لا بإصبعين ولا بنقرة مزدوجة."],
+   "be": ["Экран, які змяшчаецца цалкам, цяпер стаіць на месцы: не ездзіць і не спружыніць пад пальцам. Доўгія спісы гартаюцца як раней.", "Старонка больш не павялічваецца выпадкова, ні двума пальцамі, ні падвойным дотыкам."],
+   "bn": ["যে স্ক্রিন পুরোটা এঁটে যায়, তা এখন নিজের জায়গায় স্থির থাকে: আঙুলের নিচে সরে না, লাফায়ও না। লম্বা তালিকা আগের মতোই স্ক্রল হয়।", "দুই আঙুলে বা ডাবল ট্যাপে পাতা আর ভুল করে বড় হয় না।"],
+   "de": ["Ein Bildschirm, der ganz auf das Display passt, bleibt jetzt an seinem Platz: Er rutscht und federt nicht mehr unter dem Finger. Lange Listen lassen sich wie bisher scrollen.", "Die Seite wird nicht mehr versehentlich vergrößert, weder mit zwei Fingern noch durch Doppeltippen."],
+   "es": ["Una pantalla que cabe entera ahora se queda en su sitio: ya no se desliza ni rebota bajo el dedo. Las listas largas se desplazan como antes.", "La página ya no se amplía por accidente, ni con dos dedos ni con un doble toque."],
+   "fa": ["صفحه‌ای که کامل جا می‌شود حالا سر جایش می‌ماند: زیر انگشت نمی‌لغزد و بالا و پایین نمی‌پرد. فهرست‌های بلند مثل قبل پیمایش می‌شوند.", "صفحه دیگر اشتباهی بزرگ نمی‌شود، نه با دو انگشت و نه با دو بار ضربه."],
+   "fil": ["Ang screen na kasya nang buo ay nananatili na sa puwesto: hindi na ito dumudulas o tumatalbog sa ilalim ng daliri. Nai-scroll pa rin ang mahahabang listahan gaya ng dati.", "Hindi na aksidenteng lumalaki ang pahina, sa dalawang daliri man o sa dobleng tap."],
+   "fr": ["Un écran qui tient en entier reste désormais en place : il ne glisse plus et ne rebondit plus sous le doigt. Les longues listes défilent comme avant.", "La page ne s’agrandit plus par accident, ni avec deux doigts ni par un double appui."],
+   "hi": ["जो स्क्रीन पूरी समा जाती है, वह अब अपनी जगह टिकी रहती है: उँगली के नीचे न खिसकती है, न उछलती है। लंबी सूचियाँ पहले की तरह स्क्रॉल होती हैं।", "पेज अब गलती से बड़ा नहीं होता, न दो उँगलियों से, न डबल टैप से।"],
+   "id": ["Layar yang muat seluruhnya kini tetap di tempatnya: tidak lagi bergeser atau memantul di bawah jari. Daftar panjang tetap bisa digulir seperti biasa.", "Halaman tidak lagi membesar tanpa sengaja, baik dengan dua jari maupun ketuk dua kali."],
+   "it": ["Una schermata che ci sta tutta ora resta ferma: non scivola più e non rimbalza sotto il dito. Le liste lunghe scorrono come prima.", "La pagina non si ingrandisce più per sbaglio, né con due dita né con un doppio tocco."],
+   "ja": ["全体が収まる画面は、その場に固定されるようになりました。指で触れても動いたり跳ねたりしません。長いリストはこれまでどおりスクロールできます。", "2本指やダブルタップで、ページがうっかり拡大されることがなくなりました。"],
+   "ko": ["한 화면에 다 들어가는 화면은 이제 제자리에 고정됩니다. 손가락 아래에서 밀리거나 튕기지 않습니다. 긴 목록은 전처럼 스크롤됩니다.", "두 손가락이나 두 번 탭으로 페이지가 실수로 확대되지 않습니다."],
+   "mr": ["जी स्क्रीन पूर्ण मावते, ती आता जागेवर स्थिर राहते: बोटाखाली सरकत नाही आणि उसळत नाही. लांब याद्या पूर्वीप्रमाणेच स्क्रोल होतात.", "पान आता चुकून मोठे होत नाही, दोन बोटांनीही नाही आणि डबल टॅपनेही नाही."],
+   "pa": ["ਜਿਹੜੀ ਸਕਰੀਨ ਪੂਰੀ ਆ ਜਾਂਦੀ ਹੈ, ਉਹ ਹੁਣ ਆਪਣੀ ਥਾਂ ਟਿਕੀ ਰਹਿੰਦੀ ਹੈ: ਉਂਗਲ ਹੇਠ ਨਾ ਖਿਸਕਦੀ ਹੈ, ਨਾ ਉੱਛਲਦੀ ਹੈ। ਲੰਮੀਆਂ ਸੂਚੀਆਂ ਪਹਿਲਾਂ ਵਾਂਗ ਸਕ੍ਰੋਲ ਹੁੰਦੀਆਂ ਹਨ।", "ਪੰਨਾ ਹੁਣ ਗਲਤੀ ਨਾਲ ਵੱਡਾ ਨਹੀਂ ਹੁੰਦਾ, ਨਾ ਦੋ ਉਂਗਲਾਂ ਨਾਲ, ਨਾ ਡਬਲ ਟੈਪ ਨਾਲ।"],
+   "pt": ["Uma tela que cabe inteira agora fica no lugar: não desliza nem balança mais sob o dedo. As listas longas rolam como antes.", "A página não amplia mais por acidente, nem com dois dedos nem com um toque duplo."],
+   "sw": ["Skrini inayotoshea yote sasa hubaki mahali pake: haitelezi wala kudunda tena chini ya kidole. Orodha ndefu husogezwa kama awali.", "Ukurasa haukuzwi tena kwa bahati mbaya, iwe kwa vidole viwili au kwa kugusa mara mbili."],
+   "ta": ["முழுவதும் பொருந்தும் திரை இப்போது அதன் இடத்திலேயே நிற்கும்: விரலுக்குக் கீழ் நகராது, துள்ளாது. நீளமான பட்டியல்கள் முன்பு போலவே உருளும்.", "இரண்டு விரல்களாலோ இருமுறை தட்டுவதாலோ பக்கம் இனி தவறுதலாகப் பெரிதாகாது."],
+   "te": ["పూర్తిగా సరిపోయే స్క్రీన్ ఇప్పుడు తన చోటే నిలిచి ఉంటుంది: వేలి కింద జరగదు, ఎగరదు. పొడవైన జాబితాలు మునుపటిలాగే స్క్రోల్ అవుతాయి.", "రెండు వేళ్లతో గానీ డబుల్ ట్యాప్‌తో గానీ పేజీ ఇక పొరపాటున పెద్దది కాదు."],
+   "th": ["หน้าจอที่แสดงได้ครบทั้งหมดจะอยู่นิ่งกับที่แล้ว ไม่เลื่อนและไม่เด้งตามนิ้วอีก รายการยาว ๆ ยังเลื่อนได้เหมือนเดิม", "หน้าจะไม่ถูกขยายโดยไม่ตั้งใจอีก ไม่ว่าจะใช้สองนิ้วหรือแตะสองครั้ง"],
+   "tr": ["Tamamı sığan ekran artık yerinde duruyor: parmağın altında kaymıyor ve esnemiyor. Uzun listeler eskisi gibi kaydırılıyor.", "Sayfa artık yanlışlıkla büyümüyor, ne iki parmakla ne de çift dokunuşla."],
+   "uk": ["Екран, який уміщується повністю, тепер стоїть на місці: не їздить і не пружинить під пальцем. Довгі списки гортаються як раніше.", "Сторінка більше не збільшується випадково, ні двома пальцями, ні подвійним дотиком."],
+   "ur": ["جو اسکرین پوری سما جاتی ہے وہ اب اپنی جگہ ٹھہری رہتی ہے: انگلی کے نیچے نہ کھسکتی ہے، نہ اچھلتی ہے۔ لمبی فہرستیں پہلے کی طرح اسکرول ہوتی ہیں۔", "صفحہ اب غلطی سے بڑا نہیں ہوتا، نہ دو انگلیوں سے، نہ ڈبل ٹیپ سے۔"],
+   "vi": ["Màn hình nào hiển thị vừa trọn thì giờ đứng yên tại chỗ: không còn trượt hay nảy dưới ngón tay. Các danh sách dài vẫn cuộn như trước.", "Trang không còn bị phóng to do vô ý, dù bằng hai ngón tay hay chạm hai lần."],
+   "zh": ["能完整显示的画面现在固定不动：不会再跟着手指滑动或回弹。较长的列表仍可照常滚动。", "页面不会再因双指或双击而被意外放大。"]
+  }
+ },
+ {
   "v": "0.1.28",
   "text": {
    "en": ["When skipping words is on, any word can be corrected after a turn: tap it to switch between “guessed” and “skipped”.", "Without skipping, only the last word of a turn can be corrected."],

@@ -15,7 +15,7 @@ const ARGS = process.argv.slice(2);
 const CHROME = ARGS.find(a => !a.startsWith('--')) || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 // The checks are independent parts; each runs in its own Chrome, all at once. "--part=<name>" runs one of them.
 const WIDE = 4; // the "nothing is wider than the screen" pass is the longest: it is cut in this many slices
-const PARTS = ['game', 'demo', ...Array.from({ length: WIDE }, (_, i) => 'wide' + i), 'frame', 'slow', 'tenths', 'unpack', 'offline'];
+const PARTS = ['game', 'demo', ...Array.from({ length: WIDE }, (_, i) => 'wide' + i), 'frame', 'still', 'slow', 'tenths', 'unpack', 'offline'];
 const PART = (ARGS.find(a => a.startsWith('--part=')) || '').slice(7);
 if (!PART) {
   const t0 = Date.now();
@@ -727,6 +727,58 @@ try {
     const ends = new Set(Object.values(frames).map(f => f.split(' | ')[4].split(',').slice(1).join()));
     check(`${name}: the main button keeps its height and its right edge`, new Set(Object.values(frames).map(f => f.split(' | ')[4].split(',').slice(1).join())).size === 1, [...ends].join(' / '));
   }
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+
+  }
+  if (PART === 'still') {
+  // A screen that fits stands still: a finger that has nothing to scroll under it does not drag the page (on a phone
+  // it would bounce, or be pulled down to reload), and a list longer than its box still scrolls. Two fingers and a
+  // double tap do not zoom. Real touches go in through the debugger, on a small phone and on a tall one.
+  console.log('A screen that fits stands still, a long list scrolls, nothing zooms');
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  const touch = (type, pts) => send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+  for (const [w, h] of [[320, 568], [390, 844]]) {
+    await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: true });
+    const bad = [];
+    let held = 0, scrolled = 0;
+    for (const scr of ['start', 'players', 'tags', 'dicts', 'settings', 'rules', 'uilang', 'news', 'wordlang', 'handoff', 'interrupt', 'main', 'over', 'pause', 'summary', 'results', 'history', 'ratings']) {
+      await open(`${url}?still=${w}-${scr}#demo=${scr}&lang=ru`);
+      await js(`window.__moves = []; window.addEventListener('touchmove', e => window.__moves.push(e.defaultPrevented)); 0`);
+      for (const fy of [0.04, 0.3, 0.55, 0.8, 0.95]) {
+        const x = Math.round(w / 2), y = Math.round(h * fy);
+        // what the finger is on: the nearest box around it that has more content than height, if there is one
+        const was = await js(`(() => { window.__moves.length = 0; const long = e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY);
+          let box = null; for (let e = document.elementFromPoint(${x}, ${y}); e && e !== document.documentElement; e = e.parentElement) if (long(e)) { box = e; break; }
+          const edge = [...document.querySelectorAll('#app *')].filter(long).some(e => { const r = e.getBoundingClientRect(); return Math.abs(${y} - r.top) < 8 || Math.abs(${y} - r.bottom) < 8; });
+          window.__box = box; return { edge, box: box ? box.className.split(' ')[0] : '', top: box ? box.scrollTop : 0, room: box ? box.scrollHeight - box.clientHeight - box.scrollTop : 0 }; })()`);
+        if (was.edge) continue; // on the very edge of a list Chrome's two hit tests (of the page and of its scrolling) may disagree by a pixel or two
+        await touch('touchStart', [[x, y]]);
+        for (let i = 1; i <= 6; i++) { await touch('touchMove', [[x, y - i * 12]]); await sleep(10); }
+        await touch('touchEnd', []);
+        await sleep(120);
+        const now = await js(`({ prevented: window.__moves.some(Boolean), moves: window.__moves.length, top: window.__box ? window.__box.scrollTop : 0, page: document.documentElement.scrollTop + document.body.scrollTop + window.scrollY, scale: visualViewport.scale })`);
+        if (now.page || now.scale !== 1) bad.push(`${scr} at ${fy}: the page moved (${now.page}, ×${now.scale})`);
+        if (!was.box) { held++; if (!now.prevented) bad.push(`${scr} at ${fy}: nothing to scroll, and the move was not stopped`); }
+        else if (was.room > 4) { scrolled++; if (now.prevented || now.top <= was.top) bad.push(`${scr} at ${fy}: .${was.box} has ${was.room} px below and did not scroll (${was.top} → ${now.top})`); }
+      }
+    }
+    check(`${w}×${h}: where nothing scrolls the page is held (${held} places), a long list scrolls under the finger (${scrolled} places)`, !bad.length && held > 35 && scrolled > 12, bad.slice(0, 6).join('; '));
+  }
+  for (const scr of ['main', 'dicts', 'players']) {
+    await open(`${url}?zoom=${scr}#demo=${scr}&lang=ru`);
+    const two = d => [[195 - d, 400], [195 + d, 400]];
+    await touch('touchStart', two(20));
+    for (let i = 1; i <= 10; i++) { await touch('touchMove', two(20 + i * 12)); await sleep(16); }
+    await touch('touchEnd', []);
+    await sleep(250);
+    const pinch = await js(`visualViewport.scale`);
+    for (let i = 0; i < 2; i++) { await touch('touchStart', [[195, 300]]); await touch('touchEnd', []); await sleep(60); }
+    await sleep(350);
+    const tap = await js(`visualViewport.scale`);
+    check(`${scr}: two fingers moving apart and a double tap leave the page at its size`, pinch === 1 && tap === 1, `×${pinch} after the pinch, ×${tap} after the double tap`);
+  }
+  check('the page asks the phone not to zoom it: the viewport and "touch-action" of the page', await js(`/maximum-scale=1/.test(document.querySelector('meta[name=viewport]').content) && !/auto|manipulation|pinch-zoom/.test(getComputedStyle(document.documentElement).touchAction + getComputedStyle(document.body).touchAction)`));
+  await send('Emulation.setTouchEmulationEnabled', { enabled: false });
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 
   }

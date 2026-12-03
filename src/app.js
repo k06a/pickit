@@ -2228,7 +2228,27 @@ root.addEventListener('pointerdown', e => {
 }, { passive: true });
 const unpress = () => { if (pressed) { const el = pressed; pressed = null; setTimeout(() => el.classList.remove('pressed'), 110); } };
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => root.addEventListener(ev, unpress, { passive: true }));
-document.addEventListener('touchstart', () => { }, { passive: true }); // enables :active in iOS Safari
+// A screen that fits stands still. Where nothing under the finger has anything to scroll, a phone drags the whole
+// page instead: it stretches and bounces back (iOS) or is pulled down to reload (Android). CSS can forbid that only
+// for a box that does scroll ("overscroll-behavior" is ignored on a box whose content fits, WebKit bug 243452), so
+// a move with nothing to scroll is cancelled here. A list longer than its box scrolls, and bounces, as it did.
+// While a name is being typed the page is left alone: the phone moves it to keep the field above the keyboard.
+function scrollsUnder(el) {
+  for (; el && el !== document.documentElement; el = el.parentElement) {
+    if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return true;
+  }
+  return false;
+}
+let still = false;
+document.addEventListener('touchstart', e => { // a listener of "touchstart" also enables :active in iOS Safari
+  const a = document.activeElement;
+  still = e.touches.length === 1 && !(a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) && !scrollsUnder(e.target);
+}, { passive: true });
+// Nor does the page grow under two fingers: a zoomed page would stay zoomed on every screen that follows, with the
+// clock or the main button off the edge. (CSS "touch-action" on the page says the same; iOS Safari does not obey
+// "user-scalable=no" of the viewport, and tells of a pinch with its own "gesturestart".)
+document.addEventListener('touchmove', e => { if ((still || e.touches.length > 1) && e.cancelable) e.preventDefault(); }, { passive: false });
+document.addEventListener('gesturestart', e => e.preventDefault());
 
 root.addEventListener('click', e => {
   if (Date.now() < Swipe.mute) return;

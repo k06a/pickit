@@ -83,6 +83,8 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
   when all of it is on the phone, with the number of the version and what is new in it, in the language of the
   game. A game that updated itself says so once and offers the same notes. On Android and on a computer the game installs as an app, on iPhone from
   "Add to Home Screen".
+- A screen that fits stands still: the page does not bounce under a finger, is not pulled down to reload and does
+  not zoom under two fingers or a double tap. Only a list longer than the display scrolls, inside its own box.
 - Portrait and landscape, phones and tablets; no horizontal scrolling on any screen in any language.
 
 ## How it works
@@ -271,7 +273,7 @@ npm install
 npm test                        # rule, packing, worker and dictionary tests; the built page unpacks into its source
 npm run lint                    # dictionary checks
 npm run build                   # build index.html and sw.js
-node tools/e2e.mjs              # end-to-end check in Chrome: 11 parts side by side, a slow network and no network included
+node tools/e2e.mjs              # end-to-end check in Chrome: 12 parts side by side, a slow network and no network included
 node tools/screens.mjs          # the screenshots of this page, the link preview and the icons of the installed app
 node tools/export-dicts.mjs     # the dictionaries with an index, for people who bring words
 ```
