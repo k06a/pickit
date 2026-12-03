@@ -1,6 +1,6 @@
 [
  {
-  "v": "next",
+  "v": "0.1.29",
   "text": {
    "en": ["A screen that fits on the display now stays in place: it no longer slides or bounces under your finger. Long lists scroll as before.", "The page no longer zooms by accident, with two fingers or a double tap."],
    "ru": ["Экран, который целиком помещается, теперь стоит на месте: не ездит и не пружинит под пальцем. Длинные списки листаются как раньше.", "Страница больше не увеличивается случайно, ни двумя пальцами, ни двойным касанием."],
