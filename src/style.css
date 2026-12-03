@@ -5,8 +5,8 @@
   --side:max(16px, calc((100vw - 520px) / 2));
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.3;position:fixed;inset:0;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%;touch-action:pan-x pan-y} /* a finger scrolls a list; two fingers or a double tap do not zoom the page */
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.3;position:fixed;inset:0;overflow:hidden;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
 input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 .e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;line-height:1;display:inline-block}
@@ -20,7 +20,7 @@ input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 /* nothing ever scrolls sideways: every scroll area scrolls only up and down (tools/e2e.mjs checks every screen
    in several languages and widths, so content that does not fit is found as a layout bug, not hidden) */
 .body,.scr,.sscroll,.llist,.sheet{overflow-x:hidden}
-html,body{overflow-x:hidden;overscroll-behavior-x:none}
+html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never moves: no bounce, no pull to reload (see scrollsUnder in app.js for a screen that fits) */
 .scr.dark{background:var(--ink);color:var(--bg)}
 /* landscape on notched iPhones: never put content under the notch / Dynamic Island */
 .scr,.overlay{padding-inline-start:max(var(--side), env(safe-area-inset-left));padding-inline-end:max(var(--side), env(safe-area-inset-right))}
@@ -105,7 +105,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .toast .tbs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex:0 1 auto;margin-inline-start:auto}
 .toast button.quiet{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 2px rgba(246,238,220,.4)}
 /* what is new: a release, its lines */
-.news{display:flex;flex-direction:column;gap:12px;max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 4px}
+.news{display:flex;flex-direction:column;gap:12px;max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 4px}
 .news h4{font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
 .news ul{list-style:none;display:flex;flex-direction:column;gap:6px}
 .news li{position:relative;padding-inline-start:18px;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}
@@ -421,7 +421,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 }
 /* short screen (phone held sideways): other screens scroll, the hat is smaller */
 @media (orientation:landscape) and (max-height:560px){
-  .scr:not(.turn){overflow-y:auto}
+  .scr:not(.turn){overflow-y:auto;overscroll-behavior:contain}
   .scr:not(.turn)>.grow{flex:none}
   .hat-xl{width:96px;height:72px}
   .logo{font-size:36px;margin-top:4px}
@@ -690,7 +690,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .stage .circle{width:min(46vw,220px,28vh);height:auto;aspect-ratio:1;flex:none}
 .stage .circle svg{width:84%;height:84%}
 .stage .toast{align-self:stretch}
-.stage.words{justify-content:flex-start;align-items:stretch;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.stage.words{justify-content:flex-start;align-items:stretch;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .wordcard.closed .less{position:absolute;inset-inline:10px;bottom:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 /* the lesser actions of a pause, side by side: end the turn (pause), end the game (stop), the main menu (home) */
 .less.three .btn{min-height:74px;padding:8px 4px 7px;gap:5px;font-size:12.5px;line-height:1.15;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;justify-content:flex-start}
