@@ -1,6 +1,6 @@
 [
  {
-  "v": "next",
+  "v": "0.1.30",
   "text": {
    "en": ["Statistics now count words per minute instead of words per turn, so turns of different lengths compare fairly.", "Ratings follow the same rule, points per minute, so some places in the table may have changed."],
    "ru": ["В статистике теперь слова в минуту, а не слова за ход: ходы разной длины сравниваются честно.", "Рейтинг считается так же, по очкам в минуту, поэтому места в таблице могли немного измениться."],
