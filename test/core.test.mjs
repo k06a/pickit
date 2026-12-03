@@ -347,7 +347,7 @@ test('hard words: most attempts first', () => {
   assert.deepEqual(h.map(x => [x.w, x.tries, x.people, x.ok]), [[0, 3, 3, true], [2, 2, 3, true]]);
 });
 
-test('stats and Elo: totals add up, ratings move by points per turn, anon players are skipped', () => {
+test('stats and Elo: totals add up, ratings move by points per minute, anon players are skipped', () => {
   const g = C.newGame({ names: ['Аня', 'Боря', 'Вика', 'Игрок 4'], words: W(20), explainSec: 60, extraSec: 10, wordLang: 'both', seed: 1 });
   g.players[3].anon = true;
   g.history = [
@@ -364,15 +364,31 @@ test('stats and Elo: totals add up, ratings move by points per turn, anon player
   assert.equal(stats.players['боря'].pairs['аня'].w, 3);
   const sum = Object.values(deltas).reduce((a, d) => a + d.after - d.before, 0);
   assert.ok(Math.abs(sum) <= 2, 'Elo is (almost) zero-sum: ' + sum);
-  assert.ok(deltas['аня'].after > deltas['вика'].after, 'more points per turn → higher rating');
+  assert.ok(deltas['аня'].after > deltas['вика'].after, 'more points per minute → higher rating');
   const again = C.addGameToStats(stats, g);
   assert.equal(again.stats.games, 2);
   assert.equal(again.stats.players['аня'].games, 2);
   const table = C.playerTable(again.stats);
-  assert.equal(table[0].name, 'Боря', 'Боря: 4 points in 2 turns beats Аня: 4 points in 3 turns');
+  assert.equal(table[0].name, 'Боря', 'Боря: 4 points in 2 turns beats Аня: 4 points in 3 turns of the same length');
   const forgotten = C.forgetPlayer(again.stats, 'АНЯ');
   assert.equal(forgotten.players['аня'], undefined);
   assert.equal(forgotten.players['боря'].pairs['аня'], undefined);
+});
+
+test('Elo compares points per minute, not points per turn: a short turn is not a lost one', () => {
+  const g = C.newGame({ names: ['Аня', 'Боря', 'Вика'], words: W(20), explainSec: 60, extraSec: 0, wordLang: 'both', seed: 1 });
+  const turn = (no, e, gu, n, sec) => ({ no, e, g: gu, res: Array.from({ length: n }, (_, i) => ({ w: no * 5 + i, ok: true, ms: sec * 1000 / n })) });
+  // Аня and Боря: 4 words in a full minute. Вика explains to Аня as the hat runs out: 2 words in 15 seconds
+  g.history = [turn(0, 0, 1, 4, 60), turn(1, 1, 2, 4, 60), turn(2, 2, 0, 2, 15)];
+  // points and turns: Аня 6 in 2, Боря 8 in 2, Вика 6 in 2; minutes: Аня 1.25, Боря 2, Вика 1.25
+  const { deltas } = C.addGameToStats(null, g);
+  assert.ok(deltas['боря'].after < deltas['аня'].after, 'Боря has the most points per turn, and the fewest per minute');
+  assert.equal(deltas['аня'].after, deltas['вика'].after, 'the same points in the same time: a draw');
+  assert.equal(deltas['аня'].after - 1000, 8, 'a win and a draw: K = 16, +8 and 0');
+  // without word times (older saves) every turn counts as the full time, and the order is the one by turns
+  g.history = g.history.map(h => Object.assign({}, h, { res: h.res.map(r => ({ w: r.w, ok: r.ok })) }));
+  const old = C.addGameToStats(null, g).deltas;
+  assert.ok(old['боря'].after > old['аня'].after);
 });
 
 test('two-player games do not change ratings', () => {

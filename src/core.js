@@ -480,8 +480,9 @@ export const PAIR_MIN_SEC = 60;
 // Adds a finished game to the statistics. Players flagged anon (default "Player N" names) are not tracked.
 // Speed is words per minute of card time, never words per turn: turns differ in length (the settings of the
 // game, the hat running out). It counts rounds with fresh words only: known words would look like progress.
-// Elo: every pair of rated players is a match decided by points per turn played (explaining + guessing turns),
-// K = 32 / (n − 1). Two-player games are cooperative and do not change ratings.
+// Elo: every pair of rated players is a match decided by points per minute of the turns the player took part in
+// (explaining + guessing; rounds with known words too: everybody knows them alike), K = 32 / (n − 1).
+// Two-player games are cooperative and do not change ratings.
 export function addGameToStats(stats, game) {
   const st = stats && stats.v === 1 ? JSON.parse(JSON.stringify(stats)) : emptyStats();
   const sc = scores(game);
@@ -532,10 +533,7 @@ export function addGameToStats(stats, game) {
   const deltas = {};
   const played = new Set(tracked.map(p => statKey(p.name)));
   if (tracked.length >= 3) {
-    const rate = p => {
-      const t = turnsAs[p.id].ex + turnsAs[p.id].gu;
-      return t ? (sc[p.id].ex + sc[p.id].gu) / t : 0;
-    };
+    const rate = p => perMinute(sc[p.id].ex + sc[p.id].gu, time[p.id].exS + time[p.id].guS) || 0;
     const eloWas = Object.fromEntries(tracked.map(p => [statKey(p.name), st.players[statKey(p.name)].elo]));
     const K = 32 / (tracked.length - 1);
     for (const p of tracked) {
