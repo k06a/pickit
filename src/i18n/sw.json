@@ -259,8 +259,7 @@
   "one": "ushindi {n}",
   "other": "ushindi {n}"
  },
- "perTurn": "{n} kwa zamu",
- "bestPair": "mwenza bora: {name} · {n} kwa zamu",
+ "bestPair": "mwenza bora: {name} · {n} kwa dakika",
  "noStats": "Viwango vitaonekana hapa baada ya kumaliza mchezo wa kwanza.",
  "deleteQ": "Futa “{name}”?",
  "renameQ": "Badilisha jina: {name}",

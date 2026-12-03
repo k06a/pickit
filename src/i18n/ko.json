@@ -249,8 +249,7 @@
  "winForms": {
   "other": "승"
  },
- "perTurn": "턴당 {n}",
- "bestPair": "최고의 짝: {name} · 턴당 {n}",
+ "bestPair": "최고의 짝: {name} · 분당 {n}",
  "noStats": "첫 게임을 마치면 여기에 순위가 나와요.",
  "deleteQ": "“{name}” 삭제할까요?",
  "renameQ": "{name} 이름 바꾸기",

@@ -72,8 +72,8 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 - Names are remembered: one tap adds a player.
 
 **Ratings**
-- Elo for games of three or more, wins, points per turn, the best partner.
-- Words per minute, explaining and guessing, game after game, on one chart for everybody.
+- Elo for games of three or more, decided by points per minute of the turns a player took part in; wins, the best partner.
+- Words per minute of card time, explaining and guessing: over all games for every player and pair (never per turn: turns differ in length), and game after game on one chart for everybody.
 - Every finished game is kept in an append-only log on the phone; all numbers are recomputed from it, so new statistics apply to old games.
 
 **Made to be passed around**

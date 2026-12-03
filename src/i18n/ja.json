@@ -249,8 +249,7 @@
  "winForms": {
   "other": "勝"
  },
- "perTurn": "{n}/ターン",
- "bestPair": "ベストパートナー：{name} · {n}/ターン",
+ "bestPair": "ベストパートナー：{name} · {n}/分",
  "noStats": "最初のゲームを終えると、ここにレーティングが表示されます。",
  "deleteQ": "「{name}」を削除する？",
  "renameQ": "{name}の名前を変更",

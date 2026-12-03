@@ -1,5 +1,37 @@
 [
  {
+  "v": "next",
+  "text": {
+   "en": ["Statistics now count words per minute instead of words per turn, so turns of different lengths compare fairly.", "Ratings follow the same rule, points per minute, so some places in the table may have changed."],
+   "ru": ["В статистике теперь слова в минуту, а не слова за ход: ходы разной длины сравниваются честно.", "Рейтинг считается так же, по очкам в минуту, поэтому места в таблице могли немного измениться."],
+   "ar": ["الإحصاءات تحسب الآن الكلمات في الدقيقة بدل الكلمات لكل دور، فتُقارَن الأدوار المختلفة الطول بإنصاف.", "التصنيف يتبع القاعدة نفسها، النقاط في الدقيقة، لذلك قد تتغير بعض المراكز في الجدول."],
+   "be": ["У статыстыцы цяпер словы ў хвіліну, а не словы за ход: хады рознай даўжыні параўноўваюцца сумленна.", "Рэйтынг лічыцца гэтак жа, па ачках у хвіліну, таму месцы ў табліцы маглі крыху змяніцца."],
+   "bn": ["পরিসংখ্যানে এখন পালা-প্রতি শব্দের বদলে মিনিট-প্রতি শব্দ গোনা হয়, তাই ভিন্ন দৈর্ঘ্যের পালার তুলনা ন্যায্য হয়।", "রেটিংও একই নিয়মে, মিনিট-প্রতি পয়েন্টে হিসাব হয়, তাই তালিকার কিছু স্থান বদলে থাকতে পারে।"],
+   "de": ["Die Statistik zählt jetzt Wörter pro Minute statt Wörter pro Zug: So lassen sich unterschiedlich lange Züge fair vergleichen.", "Die Wertung folgt derselben Regel, Punkte pro Minute, daher können sich einige Plätze in der Tabelle geändert haben."],
+   "es": ["Las estadísticas ahora cuentan palabras por minuto en vez de palabras por turno: así los turnos de distinta duración se comparan de forma justa.", "La clasificación sigue la misma regla, puntos por minuto, así que algunos puestos de la tabla pueden haber cambiado."],
+   "fa": ["آمار حالا کلمه در دقیقه را می‌شمارد، نه کلمه در هر نوبت؛ این‌طور نوبت‌های کوتاه و بلند منصفانه مقایسه می‌شوند.", "رتبه‌بندی هم با همین قاعده، امتیاز در دقیقه، حساب می‌شود؛ پس شاید بعضی جایگاه‌های جدول عوض شده باشد."],
+   "fil": ["Mga salita kada minuto na ang binibilang sa estadistika sa halip na mga salita kada turno, kaya patas ang paghahambing ng mga turnong magkaiba ang haba.", "Ganito na rin ang ranggo, mga puntos kada minuto, kaya maaaring nagbago ang ilang puwesto sa talaan."],
+   "fr": ["Les statistiques comptent désormais les mots par minute au lieu des mots par tour : les tours de durées différentes se comparent équitablement.", "Le classement suit la même règle, les points par minute : certaines places du tableau ont pu changer."],
+   "hi": ["आँकड़ों में अब प्रति बारी शब्दों की जगह प्रति मिनट शब्द गिने जाते हैं, ताकि अलग-अलग लंबाई की बारियों की तुलना सही हो।", "रेटिंग भी इसी नियम से, प्रति मिनट अंकों से गिनी जाती है, इसलिए तालिका में कुछ स्थान बदल सकते हैं।"],
+   "id": ["Statistik kini menghitung kata per menit, bukan kata per giliran, sehingga giliran dengan durasi berbeda dibandingkan secara adil.", "Peringkat mengikuti aturan yang sama, poin per menit, sehingga beberapa posisi di tabel mungkin berubah."],
+   "it": ["Le statistiche ora contano le parole al minuto invece delle parole a turno: così i turni di durata diversa si confrontano in modo equo.", "La classifica segue la stessa regola, punti al minuto, quindi alcune posizioni in tabella possono essere cambiate."],
+   "ja": ["統計が「1ターンあたり」ではなく「1分あたり」の語数になりました。長さの違うターンも公平に比べられます。", "レーティングも同じく1分あたりの得点で計算するので、順位が少し変わっているかもしれません。"],
+   "ko": ["통계가 이제 턴당 단어 수가 아니라 분당 단어 수로 계산돼요. 길이가 다른 턴도 공정하게 비교할 수 있어요.", "레이팅도 같은 기준인 분당 점수로 계산하므로 순위가 조금 바뀌었을 수 있어요."],
+   "mr": ["आकडेवारीत आता डावामागे शब्दांऐवजी प्रति मिनिट शब्द मोजले जातात, त्यामुळे वेगवेगळ्या लांबीच्या डावांची तुलना योग्य होते.", "रेटिंगही त्याच नियमाने, प्रति मिनिट गुणांनी मोजले जाते, त्यामुळे तक्त्यातील काही स्थाने बदलली असू शकतात."],
+   "pa": ["ਅੰਕੜਿਆਂ ਵਿੱਚ ਹੁਣ ਪ੍ਰਤੀ ਵਾਰੀ ਸ਼ਬਦਾਂ ਦੀ ਥਾਂ ਪ੍ਰਤੀ ਮਿੰਟ ਸ਼ਬਦ ਗਿਣੇ ਜਾਂਦੇ ਹਨ, ਤਾਂ ਜੋ ਵੱਖ-ਵੱਖ ਲੰਬਾਈ ਦੀਆਂ ਵਾਰੀਆਂ ਦੀ ਤੁਲਨਾ ਸਹੀ ਹੋਵੇ।", "ਰੇਟਿੰਗ ਵੀ ਇਸੇ ਨਿਯਮ ਨਾਲ, ਪ੍ਰਤੀ ਮਿੰਟ ਅੰਕਾਂ ਨਾਲ ਗਿਣੀ ਜਾਂਦੀ ਹੈ, ਇਸ ਲਈ ਸਾਰਣੀ ਵਿੱਚ ਕੁਝ ਥਾਵਾਂ ਬਦਲ ਸਕਦੀਆਂ ਹਨ।"],
+   "pt": ["As estatísticas agora contam palavras por minuto em vez de palavras por turno: assim, turnos de durações diferentes são comparados de forma justa.", "A classificação segue a mesma regra, pontos por minuto, então algumas posições da tabela podem ter mudado."],
+   "sw": ["Takwimu sasa zinahesabu maneno kwa dakika badala ya maneno kwa zamu, ili zamu za urefu tofauti zilinganishwe kwa haki.", "Viwango vinafuata kanuni ileile, pointi kwa dakika, kwa hiyo baadhi ya nafasi kwenye jedwali huenda zimebadilika."],
+   "ta": ["புள்ளிவிவரங்கள் இப்போது முறைக்குச் சொற்கள் அல்ல, நிமிடத்துக்குச் சொற்கள் என்று கணக்கிடுகின்றன; வெவ்வேறு நீள முறைகளை நியாயமாக ஒப்பிடலாம்.", "தரவரிசையும் அதே விதிப்படி, நிமிடத்துக்குப் புள்ளிகள் என்று கணக்கிடப்படுகிறது; அதனால் பட்டியலில் சில இடங்கள் மாறியிருக்கலாம்."],
+   "te": ["గణాంకాలు ఇప్పుడు వంతుకు పదాలు కాకుండా నిమిషానికి పదాలను లెక్కిస్తాయి, కాబట్టి వేర్వేరు నిడివి గల వంతులను న్యాయంగా పోల్చవచ్చు.", "రేటింగ్ కూడా అదే నియమం ప్రకారం, నిమిషానికి పాయింట్లతో లెక్కించబడుతుంది, కాబట్టి పట్టికలో కొన్ని స్థానాలు మారి ఉండవచ్చు."],
+   "th": ["สถิติตอนนี้นับเป็นคำต่อนาทีแทนคำต่อตา ตาที่ยาวไม่เท่ากันจึงเทียบกันได้อย่างยุติธรรม", "อันดับคะแนนก็ใช้กติกาเดียวกัน คือคะแนนต่อนาที อันดับในตารางจึงอาจเปลี่ยนไปบ้าง"],
+   "tr": ["İstatistikler artık tur başına kelime yerine dakika başına kelime sayıyor; böylece farklı uzunluktaki turlar adil biçimde karşılaştırılıyor.", "Sıralama da aynı kurala, dakika başına puana göre hesaplanıyor; bu yüzden tablodaki bazı yerler değişmiş olabilir."],
+   "uk": ["У статистиці тепер слова на хвилину, а не слова за хід: ходи різної тривалості порівнюються чесно.", "Рейтинг рахується так само, за очками на хвилину, тому місця в таблиці могли трохи змінитися."],
+   "ur": ["اعداد و شمار میں اب فی باری الفاظ کے بجائے فی منٹ الفاظ گنے جاتے ہیں، تاکہ مختلف لمبائی کی باریوں کا موازنہ منصفانہ ہو۔", "درجہ بندی بھی اسی اصول سے، فی منٹ پوائنٹس سے گنی جاتی ہے، اس لیے جدول میں کچھ مقامات بدل سکتے ہیں۔"],
+   "vi": ["Thống kê giờ tính số từ mỗi phút thay vì số từ mỗi lượt, nên các lượt dài ngắn khác nhau được so sánh công bằng.", "Xếp hạng cũng theo cùng quy tắc, điểm mỗi phút, nên một vài thứ hạng trong bảng có thể đã thay đổi."],
+   "zh": ["统计现在按每分钟词数计算，而不是每回合词数，长短不同的回合也能公平比较。", "排名也按同样的规则计算，即每分钟得分，所以表中的名次可能略有变化。"]
+  }
+ },
+ {
   "v": "0.1.29",
   "text": {
    "en": ["A screen that fits on the display now stays in place: it no longer slides or bounces under your finger. Long lists scroll as before.", "The page no longer zooms by accident, with two fingers or a double tap."],

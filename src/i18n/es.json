@@ -269,8 +269,7 @@
   "many": "de victorias",
   "other": "victorias"
  },
- "perTurn": "{n} por turno",
- "bestPair": "mejor pareja: {name} · {n} por turno",
+ "bestPair": "mejor pareja: {name} · {n} por minuto",
  "noStats": "El ranking aparecerá aquí después de la primera partida.",
  "deleteQ": "¿Borrar “{name}”?",
  "renameQ": "Cambiar el nombre de {name}",

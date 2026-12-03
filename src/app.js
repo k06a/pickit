@@ -819,10 +819,8 @@ function buildLine() {
   return `<p class="ver">PICKIT <a href="${esc(BUILD.tag)}" target="_blank" rel="noopener">v${esc(BUILD.version)}</a> · ${esc(at)}</p>`;
 }
 
-// The latest average speed of a player, as text in their card
-function speedLine(rows) {
-  const last = key => { for (let i = (rows || []).length - 1; i >= 0; i--) if (rows[i][key + 'T'] != null) return rows[i][key + 'T']; return null; };
-  const ex = last('ex'), gu = last('gu');
+// A player's words per minute over all games, explaining and guessing, as text in their card
+function speedLine(ex, gu) {
   if (ex == null && gu == null) return '';
   return `<p class="mut">${emo(E.SPEAK)} ${ex == null ? '—' : num1(ex)} · ${emo(E.HAND)} ${gu == null ? '—' : num1(gu)} · ${t('wpm')}</p>`;
 }
@@ -1184,8 +1182,8 @@ const SCREENS = {
       : `<div class="prow1">${md(i)}<b>${esc(p.name)}</b><button class="x ed" data-act="rename" data-n="${esc(p.name)}" aria-label="${esc(t('renameQ', { name: p.name }))}">${emo('✏️')}</button>`
         + `<strong>${p.elo}</strong><button class="x" data-act="ask-del-player" data-n="${esc(p.name)}" aria-label="${esc(t('deleteQ', { name: p.name }))}">✕</button></div>`;
     const cards = table.map((p, i) => `<div class="pcard" data-k="${esc(safeKey('r:' + statKey(p.name)))}">${head(p, i)}`
-      + `<p class="mut">${pl(p.games, 'gameForms')} · ${pl(p.wins, 'winForms')} · ${emo(E.SPEAK)} ${t('perTurn', { n: num1(p.exAvg) })} · ${emo(E.HAND)} ${t('perTurn', { n: num1(p.guAvg) })}</p>`
-      + (p.best ? `<p class="mut">${emo(E.HANDS)} ${t('bestPair', { name: esc(p.best.name), n: num1(p.best.avg) })}</p>` : '') + speedLine(p.speed) + `</div>`).join('');
+      + `<p class="mut">${pl(p.games, 'gameForms')} · ${pl(p.wins, 'winForms')}</p>` + speedLine(p.exWpm, p.guWpm)
+      + (p.best ? `<p class="mut">${emo(E.HANDS)} ${t('bestPair', { name: esc(p.best.name), n: num1(p.best.wpm) })}</p>` : '') + `</div>`).join('');
     const sum = stats && stats.games ? t('ratingsSum', { g: pl(stats.games, 'gameForms'), w: pl(stats.words, 'guessedWordsForms') }) : '';
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), S.ratingsFrom || 'start'), t('ratingsTitle'), sum)}

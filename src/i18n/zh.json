@@ -249,8 +249,7 @@
  "winForms": {
   "other": "胜"
  },
- "perTurn": "每回合 {n}",
- "bestPair": "最佳搭档：{name} · 每回合 {n}",
+ "bestPair": "最佳搭档：{name} · 每分钟 {n}",
  "noStats": "玩完第一局后，这里会显示积分。",
  "deleteQ": "删除“{name}”？",
  "renameQ": "重命名 {name}",

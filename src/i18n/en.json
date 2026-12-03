@@ -259,8 +259,7 @@
   "one": "win",
   "other": "wins"
  },
- "perTurn": "{n} per turn",
- "bestPair": "best partner: {name} · {n} per turn",
+ "bestPair": "best partner: {name} · {n} per minute",
  "noStats": "Ratings appear here after you finish your first game.",
  "deleteQ": "Delete “{name}”?",
  "renameQ": "Rename {name}",

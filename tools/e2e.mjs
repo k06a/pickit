@@ -311,6 +311,7 @@ try {
     && await count('#moves .mv') === 3 && await count('#moves .ch.new') === 3 && !/\d{3,}/.test(await text('#moves')));
   await click('#moves [data-act="open-ratings"]');
   check('ratings open from the results', await screen() === 'ratings' && await count('.pcard') === 3);
+  check('a player\'s card counts words per minute, never words per turn', (await js(`[...document.querySelectorAll('.pcard')].every(c => /\\d · слов в минуту/.test(c.textContent) && !c.textContent.includes('за ход'))`)) === true);
   check('one words-per-minute chart for everybody, a tag per person', await count('#tchart svg') === 1 && await count('#tchart .ptag.on') === 3
     && await count('#tchart .dt') === 3 && (await text('.tc-r')).includes('слов в минуту'));
   await click('#tchart .ptag');

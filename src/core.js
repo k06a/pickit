@@ -463,9 +463,26 @@ export function turnSeconds(game, h) {
   return Math.min(ms, cap) / 1000;
 }
 
+// A player's guessed words and seconds of card time over all games, as explainer and as guesser: what the words
+// per minute of the rating table are computed from. Players of versions that did not keep these totals start
+// from their speed history.
+export function speedTotals(p) {
+  const num = v => (Number.isFinite(+v) && +v > 0 ? +v : 0), out = { ex: 0, exS: 0, gu: 0, guS: 0 };
+  const add = h => { for (const k of Object.keys(out)) out[k] += num(h && h[k]); };
+  if (p && p.sp) add(p.sp); else for (const h of (p && Array.isArray(p.hist) ? p.hist : [])) add(h);
+  return out;
+}
+// Words per minute; null when no time was played
+export const perMinute = (words, sec) => (sec > 0 ? words / (sec / 60) : null);
+// A pair shows as somebody's best partner after this many seconds of turns together: one short turn says little
+export const PAIR_MIN_SEC = 60;
+
 // Adds a finished game to the statistics. Players flagged anon (default "Player N" names) are not tracked.
-// Elo: every pair of rated players is a match decided by points per turn played (explaining + guessing turns),
-// K = 32 / (n − 1). Two-player games are cooperative and do not change ratings.
+// Speed is words per minute of card time, never words per turn: turns differ in length (the settings of the
+// game, the hat running out). It counts rounds with fresh words only: known words would look like progress.
+// Elo: every pair of rated players is a match decided by points per minute of the turns the player took part in
+// (explaining + guessing; rounds with known words too: everybody knows them alike), K = 32 / (n − 1).
+// Two-player games are cooperative and do not change ratings.
 export function addGameToStats(stats, game) {
   const st = stats && stats.v === 1 ? JSON.parse(JSON.stringify(stats)) : emptyStats();
   const sc = scores(game);
@@ -484,12 +501,15 @@ export function addGameToStats(stats, game) {
     time[h.g].gu += ok; time[h.g].guS += sec;
   }
   const before = playerTable(st);
+  const fresh = !(game.round > 1);
   for (const p of tracked) {
     const k = statKey(p.name);
     const s = st.players[k] || (st.players[k] = { name: p.name, elo: ELO_START, games: 0, wins: 0, ex: 0, gu: 0, exTurns: 0, guTurns: 0, pairs: {} });
     const tm = time[p.id];
-    if (tm.exS + tm.guS > 0 && !(game.round > 1)) { // a round with known words would look like sudden progress
+    s.sp = speedTotals(s);
+    if (tm.exS + tm.guS > 0 && fresh) {
       s.hist = (s.hist || []).concat({ ex: tm.ex, exS: Math.round(tm.exS), gu: tm.gu, guS: Math.round(tm.guS) }).slice(-HIST_MAX);
+      for (const k of Object.keys(s.sp)) s.sp[k] += tm[k];
     }
     s.name = p.name;
     s.games++;
@@ -501,21 +521,19 @@ export function addGameToStats(stats, game) {
   for (const h of game.history) {
     const a = game.players[h.e], b = game.players[h.g];
     if (a.anon || b.anon) continue;
-    const ok = h.res.filter(r => r.ok).length;
+    const ok = h.res.filter(r => r.ok).length, sec = turnSeconds(game, h);
     for (const [x, y] of [[a, b], [b, a]]) {
       const pairs = st.players[statKey(x.name)].pairs;
       const pk = statKey(y.name);
       const pr = pairs[pk] || (pairs[pk] = { name: y.name, w: 0, t: 0 });
       pr.name = y.name; pr.w += ok; pr.t++;
+      if (fresh) { pr.sw = (pr.sw || 0) + ok; pr.s = (pr.s || 0) + sec; } // words and seconds of the timed turns
     }
   }
   const deltas = {};
   const played = new Set(tracked.map(p => statKey(p.name)));
   if (tracked.length >= 3) {
-    const rate = p => {
-      const t = turnsAs[p.id].ex + turnsAs[p.id].gu;
-      return t ? (sc[p.id].ex + sc[p.id].gu) / t : 0;
-    };
+    const rate = p => perMinute(sc[p.id].ex + sc[p.id].gu, time[p.id].exS + time[p.id].guS) || 0;
     const eloWas = Object.fromEntries(tracked.map(p => [statKey(p.name), st.players[statKey(p.name)].elo]));
     const K = 32 / (tracked.length - 1);
     for (const p of tracked) {
@@ -599,16 +617,18 @@ export function renamePlayer(stats, from, to) {
   return st;
 }
 
-// Rating table for the stats screen: players sorted by Elo, with averages and the best partner
+// Rating table for the stats screen: players sorted by Elo, with their words per minute over all games as
+// explainer and as guesser (null: no such turns yet) and the best partner, the one with the most words per
+// minute of the turns together
 export function playerTable(stats) {
   if (!stats || !stats.players) return [];
   return Object.values(stats.players).filter(p => !isGone(p.name)).map(p => {
-    const best = Object.values(p.pairs || {}).filter(x => x.t >= 2 && !isGone(x.name)).sort((a, b) => b.w / b.t - a.w / a.t)[0] || null;
+    const best = Object.values(p.pairs || {}).filter(x => x.s >= PAIR_MIN_SEC && !isGone(x.name)).sort((a, b) => b.sw / b.s - a.sw / a.s)[0] || null;
+    const sp = speedTotals(p);
     return {
       name: p.name, elo: p.elo, games: p.games, wins: p.wins,
-      exAvg: p.exTurns ? p.ex / p.exTurns : 0, guAvg: p.guTurns ? p.gu / p.guTurns : 0,
-      ex: p.ex, gu: p.gu, best: best && { name: best.name, avg: best.w / best.t },
-      speed: speedSeries(p.hist),
+      exWpm: perMinute(sp.ex, sp.exS), guWpm: perMinute(sp.gu, sp.guS),
+      ex: p.ex, gu: p.gu, best: best && { name: best.name, wpm: perMinute(best.sw, best.s) },
     };
   }).sort((a, b) => b.elo - a.elo || b.games - a.games || a.name.localeCompare(b.name));
 }

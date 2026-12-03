@@ -249,8 +249,7 @@
  "winForms": {
   "other": "kemenangan"
  },
- "perTurn": "{n} per giliran",
- "bestPair": "pasangan terbaik: {name} · {n} per giliran",
+ "bestPair": "pasangan terbaik: {name} · {n} per menit",
  "noStats": "Peringkat akan muncul di sini setelah permainan pertama selesai.",
  "deleteQ": "Hapus “{name}”?",
  "renameQ": "Ganti nama {name}",
