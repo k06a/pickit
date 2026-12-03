@@ -259,8 +259,7 @@
   "one": "panalo",
   "other": "panalo"
  },
- "perTurn": "{n} kada turno",
- "bestPair": "pinakamahusay na kapares: {name} · {n} kada turno",
+ "bestPair": "pinakamahusay na kapares: {name} · {n} kada minuto",
  "noStats": "Lalabas dito ang ranggo kapag natapos ninyo ang unang laro.",
  "deleteQ": "Burahin ang “{name}”?",
  "renameQ": "Palitan ang pangalan: {name}",

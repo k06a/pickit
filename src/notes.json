@@ -1,5 +1,37 @@
 [
  {
+  "v": "next",
+  "text": {
+   "en": ["Statistics now count words per minute instead of words per turn, so turns of different lengths compare fairly."],
+   "ru": ["В статистике теперь слова в минуту, а не слова за ход: ходы разной длины сравниваются честно."],
+   "ar": ["الإحصاءات تحسب الآن الكلمات في الدقيقة بدل الكلمات لكل دور، فتُقارَن الأدوار المختلفة الطول بإنصاف."],
+   "be": ["У статыстыцы цяпер словы ў хвіліну, а не словы за ход: хады рознай даўжыні параўноўваюцца сумленна."],
+   "bn": ["পরিসংখ্যানে এখন পালা-প্রতি শব্দের বদলে মিনিট-প্রতি শব্দ গোনা হয়, তাই ভিন্ন দৈর্ঘ্যের পালার তুলনা ন্যায্য হয়।"],
+   "de": ["Die Statistik zählt jetzt Wörter pro Minute statt Wörter pro Zug: So lassen sich unterschiedlich lange Züge fair vergleichen."],
+   "es": ["Las estadísticas ahora cuentan palabras por minuto en vez de palabras por turno: así los turnos de distinta duración se comparan de forma justa."],
+   "fa": ["آمار حالا کلمه در دقیقه را می‌شمارد، نه کلمه در هر نوبت؛ این‌طور نوبت‌های کوتاه و بلند منصفانه مقایسه می‌شوند."],
+   "fil": ["Mga salita kada minuto na ang binibilang sa estadistika sa halip na mga salita kada turno, kaya patas ang paghahambing ng mga turnong magkaiba ang haba."],
+   "fr": ["Les statistiques comptent désormais les mots par minute au lieu des mots par tour : les tours de durées différentes se comparent équitablement."],
+   "hi": ["आँकड़ों में अब प्रति बारी शब्दों की जगह प्रति मिनट शब्द गिने जाते हैं, ताकि अलग-अलग लंबाई की बारियों की तुलना सही हो।"],
+   "id": ["Statistik kini menghitung kata per menit, bukan kata per giliran, sehingga giliran dengan durasi berbeda dibandingkan secara adil."],
+   "it": ["Le statistiche ora contano le parole al minuto invece delle parole a turno: così i turni di durata diversa si confrontano in modo equo."],
+   "ja": ["統計が「1ターンあたり」ではなく「1分あたり」の語数になりました。長さの違うターンも公平に比べられます。"],
+   "ko": ["통계가 이제 턴당 단어 수가 아니라 분당 단어 수로 계산돼요. 길이가 다른 턴도 공정하게 비교할 수 있어요."],
+   "mr": ["आकडेवारीत आता डावामागे शब्दांऐवजी प्रति मिनिट शब्द मोजले जातात, त्यामुळे वेगवेगळ्या लांबीच्या डावांची तुलना योग्य होते."],
+   "pa": ["ਅੰਕੜਿਆਂ ਵਿੱਚ ਹੁਣ ਪ੍ਰਤੀ ਵਾਰੀ ਸ਼ਬਦਾਂ ਦੀ ਥਾਂ ਪ੍ਰਤੀ ਮਿੰਟ ਸ਼ਬਦ ਗਿਣੇ ਜਾਂਦੇ ਹਨ, ਤਾਂ ਜੋ ਵੱਖ-ਵੱਖ ਲੰਬਾਈ ਦੀਆਂ ਵਾਰੀਆਂ ਦੀ ਤੁਲਨਾ ਸਹੀ ਹੋਵੇ।"],
+   "pt": ["As estatísticas agora contam palavras por minuto em vez de palavras por turno: assim, turnos de durações diferentes são comparados de forma justa."],
+   "sw": ["Takwimu sasa zinahesabu maneno kwa dakika badala ya maneno kwa zamu, ili zamu za urefu tofauti zilinganishwe kwa haki."],
+   "ta": ["புள்ளிவிவரங்கள் இப்போது முறைக்குச் சொற்கள் அல்ல, நிமிடத்துக்குச் சொற்கள் என்று கணக்கிடுகின்றன; வெவ்வேறு நீள முறைகளை நியாயமாக ஒப்பிடலாம்."],
+   "te": ["గణాంకాలు ఇప్పుడు వంతుకు పదాలు కాకుండా నిమిషానికి పదాలను లెక్కిస్తాయి, కాబట్టి వేర్వేరు నిడివి గల వంతులను న్యాయంగా పోల్చవచ్చు."],
+   "th": ["สถิติตอนนี้นับเป็นคำต่อนาทีแทนคำต่อตา ตาที่ยาวไม่เท่ากันจึงเทียบกันได้อย่างยุติธรรม"],
+   "tr": ["İstatistikler artık tur başına kelime yerine dakika başına kelime sayıyor; böylece farklı uzunluktaki turlar adil biçimde karşılaştırılıyor."],
+   "uk": ["У статистиці тепер слова на хвилину, а не слова за хід: ходи різної тривалості порівнюються чесно."],
+   "ur": ["اعداد و شمار میں اب فی باری الفاظ کے بجائے فی منٹ الفاظ گنے جاتے ہیں، تاکہ مختلف لمبائی کی باریوں کا موازنہ منصفانہ ہو۔"],
+   "vi": ["Thống kê giờ tính số từ mỗi phút thay vì số từ mỗi lượt, nên các lượt dài ngắn khác nhau được so sánh công bằng."],
+   "zh": ["统计现在按每分钟词数计算，而不是每回合词数，长短不同的回合也能公平比较。"]
+  }
+ },
+ {
   "v": "0.1.28",
   "text": {
    "en": ["When skipping words is on, any word can be corrected after a turn: tap it to switch between “guessed” and “skipped”.", "Without skipping, only the last word of a turn can be corrected."],

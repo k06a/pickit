@@ -269,8 +269,7 @@
   "many": "de victoires",
   "other": "victoires"
  },
- "perTurn": "{n} par tour",
- "bestPair": "meilleur duo : {name} · {n} par tour",
+ "bestPair": "meilleur duo : {name} · {n} par minute",
  "noStats": "Le classement apparaîtra ici après la première partie terminée.",
  "deleteQ": "Supprimer « {name} » ?",
  "renameQ": "Renommer {name}",

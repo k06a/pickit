@@ -259,8 +259,7 @@
   "one": "galibiyet",
   "other": "galibiyet"
  },
- "perTurn": "tur başına {n}",
- "bestPair": "en iyi ikili: {name} · tur başına {n}",
+ "bestPair": "en iyi ikili: {name} · dakikada {n}",
  "noStats": "İlk oyun bitince sıralama burada görünecek.",
  "deleteQ": "“{name}” silinsin mi?",
  "renameQ": "{name} adını değiştir",

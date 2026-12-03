@@ -259,8 +259,7 @@
   "one": "Sieg",
   "other": "Siege"
  },
- "perTurn": "{n} pro Zug",
- "bestPair": "bestes Duo mit {name} · {n} pro Zug",
+ "bestPair": "bestes Duo mit {name} · {n} pro Minute",
  "noStats": "Hier erscheint die Rangliste, sobald ihr das erste Spiel beendet habt.",
  "deleteQ": "„{name}“ löschen?",
  "renameQ": "{name} umbenennen",

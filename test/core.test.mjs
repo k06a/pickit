@@ -415,7 +415,45 @@ test('statistics keep words per minute of every game, as explainer and as guesse
   let st = stats;
   for (let i = 0; i < C.HIST_MAX + 5; i++) st = C.addGameToStats(st, g).stats;
   assert.equal(st.players['аня'].hist.length, C.HIST_MAX, 'the history is capped');
-  assert.equal(C.playerTable(st)[0].speed.length, C.HIST_MAX);
+  assert.equal(st.players['аня'].sp.exS, 30 * (C.HIST_MAX + 6), 'the totals behind the words per minute are not capped');
+});
+
+test('rating table: words per minute over all games, whatever the length of the turns', () => {
+  const play = (stats, explainSec, history, round = 1) => {
+    const g = C.newGame({ names: ['Аня', 'Боря', 'Вика'], words: W(20), explainSec, extraSec: 0, wordLang: 'both', seed: 1, round });
+    g.history = history;
+    return C.addGameToStats(stats, g).stats;
+  };
+  const row = (stats, name) => C.playerTable(stats).find(p => p.name === name);
+  // a game of 30-second turns, then a game of 2-minute turns: Аня explains 3 words in 30 s, then 6 in 120 s
+  let st = play(null, 30, [
+    { no: 1, e: 0, g: 1, res: [{ w: 0, ok: true, ms: 10000 }, { w: 1, ok: true, ms: 10000 }, { w: 2, ok: true, ms: 10000 }] },
+    { no: 2, e: 1, g: 2, res: [{ w: 3, ok: true, ms: 15000 }, { w: 4, ok: false, ms: 15000 }] },
+  ]);
+  assert.equal(row(st, 'Аня').exWpm, 6);
+  assert.equal(row(st, 'Аня').guWpm, null, 'no guessing turns yet: no value, not zero');
+  assert.equal(row(st, 'Боря').best, null, 'half a minute together says too little');
+  st = play(st, 120, [
+    { no: 1, e: 0, g: 1, res: [0, 1, 2, 3, 4, 5].map(w => ({ w, ok: true, ms: 20000 })) },
+    { no: 2, e: 2, g: 1, res: [{ w: 6, ok: true, ms: 60000 }, { w: 7, ok: false, ms: 60000 }] },
+  ]);
+  assert.equal(row(st, 'Аня').exWpm, 9 / 2.5, '9 words in 150 seconds, not the average of two turns');
+  assert.equal(row(st, 'Боря').guWpm, 10 / 4.5, 'guessing: 3 + 6 + 1 words in 30 + 120 + 120 seconds');
+  assert.deepEqual(row(st, 'Боря').best, { name: 'Аня', wpm: 9 / 2.5 }, 'the partner with the most words per minute together');
+  assert.deepEqual(row(st, 'Вика').best, { name: 'Боря', wpm: 2 / 2.5 }, 'both directions of a pair count: 1 word in 30 s, 1 in 120 s');
+  // a turn without word times (an older save) counts as the full time of the turn
+  const old = play(null, 60, [{ no: 1, e: 0, g: 1, res: [{ w: 0, ok: true }, { w: 1, ok: true }, { w: 2, ok: true }] }]);
+  assert.equal(row(old, 'Аня').exWpm, 3);
+  // a round with the words of the game before does not count: known words are quicker
+  const again = play(st, 30, [{ no: 1, e: 0, g: 1, res: [0, 1, 2, 3, 4].map(w => ({ w, ok: true, ms: 2000 })) }], 2);
+  assert.equal(row(again, 'Аня').exWpm, 9 / 2.5);
+  assert.deepEqual(row(again, 'Боря').best, { name: 'Аня', wpm: 9 / 2.5 });
+  // players of versions that kept no totals start from their speed history, and go on from there
+  const legacy = { v: 1, games: 2, words: 9, players: { 'аня': { name: 'Аня', elo: 1000, games: 2, wins: 0, ex: 9, gu: 0, exTurns: 2, guTurns: 0, pairs: { 'боря': { name: 'Боря', w: 9, t: 2 } }, hist: [{ ex: 3, exS: 30, gu: 0, guS: 0 }, { ex: 6, exS: 120, gu: 0, guS: 0 }] } } };
+  assert.equal(row(legacy, 'Аня').exWpm, 9 / 2.5);
+  assert.equal(row(legacy, 'Аня').best, null, 'turns of a pair without a time: no speed to show');
+  const next = play(legacy, 30, [{ no: 1, e: 0, g: 1, res: [{ w: 0, ok: true, ms: 30000 }] }]);
+  assert.equal(row(next, 'Аня').exWpm, 10 / 3);
 });
 
 test('speed trend: a trailing average over the last games that had a value', () => {

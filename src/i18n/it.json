@@ -269,8 +269,7 @@
   "many": "di vittorie",
   "other": "vittorie"
  },
- "perTurn": "{n} a turno",
- "bestPair": "coppia migliore: {name} · {n} a turno",
+ "bestPair": "coppia migliore: {name} · {n} al minuto",
  "noStats": "La classifica apparirà qui dopo la prima partita finita.",
  "deleteQ": "Eliminare “{name}”?",
  "renameQ": "Rinomina {name}",

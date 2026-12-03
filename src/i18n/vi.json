@@ -249,8 +249,7 @@
  "winForms": {
   "other": "lần thắng"
  },
- "perTurn": "{n} mỗi lượt",
- "bestPair": "bạn ăn ý nhất: {name} · {n} mỗi lượt",
+ "bestPair": "bạn ăn ý nhất: {name} · {n} mỗi phút",
  "noStats": "Xếp hạng sẽ hiện ở đây sau khi bạn chơi xong ván đầu tiên.",
  "deleteQ": "Xóa “{name}”?",
  "renameQ": "Đổi tên {name}",
