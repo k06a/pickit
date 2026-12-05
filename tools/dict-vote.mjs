@@ -14,7 +14,7 @@
 //   status                 per language: final / total words, and what is still pending
 // Translation files: "russian<TAB>translation", one line per word of the chunk.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readAll, writeAll, ruWords, cellIds } from './dict-store.mjs';
 
@@ -26,12 +26,14 @@ const write = (p, rows) => { mkdirSync(dirname(p), { recursive: true }); writeFi
 
 // The script a translation must be written in (a word in Latin letters for Hindi is a wrong answer)
 export const SCRIPT = {
-  zh: /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u,
-  hi: /\p{Script=Devanagari}/u, mr: /\p{Script=Devanagari}/u, bn: /\p{Script=Bengali}/u, ta: /\p{Script=Tamil}/u,
-  te: /\p{Script=Telugu}/u, pa: /\p{Script=Gurmukhi}/u, th: /\p{Script=Thai}/u,
-  ar: /\p{Script=Arabic}/u, fa: /\p{Script=Arabic}/u, ur: /\p{Script=Arabic}/u, uk: /\p{Script=Cyrillic}/u, be: /\p{Script=Cyrillic}/u,
+  zh: /\p{Script=Han}/u, yue: /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u,
+  hi: /\p{Script=Devanagari}/u, mr: /\p{Script=Devanagari}/u, gu: /\p{Script=Gujarati}/u, bn: /\p{Script=Bengali}/u, or: /\p{Script=Oriya}/u,
+  ta: /\p{Script=Tamil}/u, ml: /\p{Script=Malayalam}/u, te: /\p{Script=Telugu}/u, kn: /\p{Script=Kannada}/u, pa: /\p{Script=Gurmukhi}/u,
+  th: /\p{Script=Thai}/u, km: /\p{Script=Khmer}/u, my: /\p{Script=Myanmar}/u, am: /\p{Script=Ethiopic}/u,
+  ar: /\p{Script=Arabic}/u, fa: /\p{Script=Arabic}/u, ur: /\p{Script=Arabic}/u, ps: /\p{Script=Arabic}/u,
+  uk: /\p{Script=Cyrillic}/u, be: /\p{Script=Cyrillic}/u,
 };
-export const LANGS = ['es', 'fr', 'pt', 'it', 'de', 'uk', 'be', 'tr', 'id', 'fil', 'zh', 'ja', 'ko', 'vi', 'th', 'ar', 'fa', 'ur', 'sw', 'bn', 'hi', 'mr', 'pa', 'ta', 'te'];
+export const LANGS = ['es', 'fr', 'pt', 'it', 'de', 'uk', 'be', 'tr', 'id', 'fil', 'zh', 'ja', 'ko', 'vi', 'th', 'ar', 'fa', 'ur', 'sw', 'bn', 'hi', 'mr', 'pa', 'ta', 'te', 'yue', 'ha', 'gu', 'yo', 'kn', 'pl', 'ml', 'uz', 'am', 'my', 'ps', 'om', 'or', 'ms', 'ig', 'nl', 'ku', 'ro', 'az', 'km'];
 
 // "-" = the language has no word for this (the game skips it, the translation counts as done); "∅" meant the same
 // in earlier translation files and is still read
@@ -172,15 +174,16 @@ function status() {
   console.log(rows.map(r => `${r.lang}: ${r.final}/${r.total} (${r.pct}%)  pass a ${r.a}, pass b ${r.b}, to judge ${r.judge}`).join('\n'));
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, ...args] = process.argv.slice(2);
+  const opt = (flag, def) => { const i = args.indexOf(flag); return i >= 0 ? +args[i + 1] || def : def; };
   const id = args[0], langs = args.slice(1);
-  if (cmd === 'split') split(+(args[args.indexOf('--size') + 1]) || 400);
-  else if (cmd === 'split-new') splitNew(+(args[args.indexOf('--size') + 1]) || 400);
+  if (cmd === 'split') split(opt('--size', 400));
+  else if (cmd === 'split-new') splitNew(opt('--size', 400));
   else if (cmd === 'compare' && id && langs.length) compare(id, langs);
   else if (cmd === 'decide' && id && langs.length) decide(id, langs);
   else if (cmd === 'settle' && id && langs.length) settle(id, langs);
   else if (cmd === 'assemble') assemble(args);
   else if (cmd === 'status') status();
-  else { console.log('usage: node tools/dict-vote.mjs split [--size N] | compare|decide|settle NN lang... | assemble | status'); process.exit(2); }
+  else { console.log('usage: node tools/dict-vote.mjs split|split-new [--size N] | compare|decide|settle NN lang... | assemble [lang...] | status'); process.exit(2); }
 }

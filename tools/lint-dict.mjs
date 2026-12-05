@@ -3,9 +3,10 @@
 // The format of the dictionaries is described in tools/dict-store.mjs
 // Candidate files of the generation pipeline may be named <theme>.<age>.<suffix>.tsv
 import { readFileSync } from 'node:fs'
-import { dirname, join, basename } from 'node:path'
+import { dirname, join, basename, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseCsv, cellFiles, HEADER, TODO, NONE, rarityOf } from './dict-store.mjs'
+import { parseCsv, cellFiles, readAll, HEADER, LANGS, TODO, NONE, rarityOf } from './dict-store.mjs'
+import { valid as validTranslation, norm as normTranslation } from './dict-vote.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const meta = JSON.parse(readFileSync(join(root, 'dicts/themes.json'), 'utf8'))
@@ -71,7 +72,13 @@ export function lintFile(path) {
     rows.forEach((r, i) => {
       const n = i + 2
       if (r.length !== HEADER.length) errors.push(`${n}: expected ${HEADER.length} fields, got ${r.length}`)
-      else if (r[r.length - 1] !== TODO && rarityOf(r[r.length - 1]) === undefined) errors.push(`${n}: the rarity must be a whole number from 0 to 100, or ${TODO} until it is counted (node tools/rarity.mjs): «${r[r.length - 1]}»`)
+      else {
+        if (r[r.length - 1] !== TODO && rarityOf(r[r.length - 1]) === undefined) errors.push(`${n}: the rarity must be a whole number from 0 to 100, or ${TODO} until it is counted (node tools/rarity.mjs): «${r[r.length - 1]}»`)
+        for (let c = 2; c < HEADER.length - 1; c++) {
+          const v = r[c]
+          if (v && v !== TODO && !validTranslation(HEADER[c], v)) errors.push(`${n}: invalid ${HEADER[c]} translation: «${v}»`)
+        }
+      }
       if (r.some(v => v !== v.trim() || v === '')) errors.push(`${n}: an empty field or spaces around a value (write ${TODO} for "not translated yet")`)
       const en = (r[0] || '').trim(), ru = (r[1] || '').trim()
       if (!en || en === TODO) errors.push(`${n}: the English word is required`)
@@ -93,8 +100,51 @@ export function lintFile(path) {
   return lintPairs(name, m[1], Number(m[2]), pairs, errors)
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  let files = process.argv.slice(2)
+// Cross-theme concepts with the same English word whose translations into other languages heavily overlap
+// despite unrelated Russian words (a sign that translators followed the wrong sense of a polysemous English word)
+export function findPolysemyClashes(cells = readAll()) {
+  const byEn = new Map(), out = []
+  for (const [id, rows] of cells) {
+    const theme = id.split('.')[0]
+    for (const r of rows) {
+      if (!r.ru) continue
+      const ek = r.en.toLowerCase()
+      if (!byEn.has(ek)) byEn.set(ek, [])
+      byEn.get(ek).push({ id, theme, r })
+    }
+  }
+  for (const [en, list] of byEn) {
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const a = list[i], b = list[j]
+      if (a.theme === b.theme || a.r.ru.slice(0, 3) === b.r.ru.slice(0, 3)) continue
+      let both = 0, same = 0
+      for (const l of LANGS) {
+        const va = a.r.t[l], vb = b.r.t[l]
+        if (va && va !== NONE && vb && vb !== NONE) { both++; if (normTranslation(va) === normTranslation(vb)) same++ }
+      }
+      if (both >= 8 && same / both >= 0.7) out.push({ en, a: `${a.id} (${a.r.ru})`, b: `${b.id} (${b.r.ru})`, same, both })
+    }
+  }
+  return out
+}
+
+export function findRarityOutliers(cells = readAll()) {
+  const out = []
+  for (const [id, rows] of cells) {
+    const age = +id.split('.')[1]
+    for (const r of rows) {
+      if (r.rarity === undefined) continue
+      if (age === 7 && r.rarity >= 75) out.push({ id, en: r.en, ru: r.ru, rarity: r.rarity, kind: '7+ >= 75' })
+      else if (age === 25 && r.rarity <= 25) out.push({ id, en: r.en, ru: r.ru, rarity: r.rarity, kind: '25+ <= 25' })
+    }
+  }
+  return out
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2)
+  const polysemy = args.includes('--polysemy'), rarityAudit = args.includes('--rarity')
+  let files = args.filter(a => a !== '--polysemy' && a !== '--rarity')
   if (!files.length) files = cellFiles().map(c => c.file)
   let bad = 0, total = 0
   const byTheme = new Map()
@@ -113,6 +163,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (seen.has(e.key) && seen.get(e.key) !== r.age) { console.log(`DUPLICATE in theme ${theme}: «${e.ru}» is in both ${seen.get(e.key)}+ and ${r.age}+ (line ${e.line} of ${r.name})`); bad++ }
       else if (!seen.has(e.key)) seen.set(e.key, r.age)
     }
+  }
+  if (polysemy) {
+    const clashes = findPolysemyClashes()
+    clashes.forEach(c => console.log(`OVERLAP "${c.en}": ${c.a} <-> ${c.b} (${c.same}/${c.both})`))
+    console.log(`Polysemy / synonym overlaps: ${clashes.length}`)
+  }
+  if (rarityAudit) {
+    const outliers = findRarityOutliers()
+    outliers.forEach(o => console.log(`RARITY ${o.kind}: ${o.id} "${o.en}" (${o.ru || '-'}) = ${o.rarity}`))
+    console.log(`Rarity outliers: ${outliers.length}`)
   }
   console.log(`Total: ${total} words in ${files.length} files${bad ? `, problems: ${bad}` : ', no errors'}`)
   process.exit(bad ? 1 : 0)

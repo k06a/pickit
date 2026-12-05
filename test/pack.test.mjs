@@ -71,6 +71,8 @@ test('rarity: a number from how often the word is met, Russian lowering it freel
   // no Russian word: the other languages alone; nothing known: no number
   assert.equal(rarityScore({ en: 4, es: 4 }), rarityScore({ en: 4, es: 4, ru: 4 - 0.67 }));
   assert.equal(rarityScore({}), undefined);
+  // 7+ age prior caps spoken household words known in corpora below the 75 exotic threshold, and expanded SCALE works
+  assert.equal(rarityScore({ en: 1.8, ru: 1.5, tr: 2.0, ko: 2.0, pl: 1.9 }, 7), 74);
 });
 
 test('rarity bands: about the same number of concepts in each, one rarity never split, new words in the middle', () => {

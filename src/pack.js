@@ -71,7 +71,7 @@ export function cmStart(m, n, par, own, code) {
   const dec = !own;
   if (!dec && own.length > CM_LINE * n + 65536) throw new Error('cm: a column too long');
   if (!m.x && !m.t) {
-    if (dec && cmWasm) m.x = cmWasmModel(m.np, m.bits);
+    if (dec && cmWasm && !m.js) m.x = cmWasmModel(m.np, m.bits);
     if (!m.x) Object.assign(m, { t: new Uint16Array(1 << m.bits), w: new Int32Array(4 * 16 * 256 * (m.n + 1)).fill(1 << 14), w2: new Int32Array(256 * 8 * (m.n + 1)), h: new Int32Array(m.n), st: new Int32Array(m.n + 1), bs: new Int32Array(m.n) });
   }
   if (m.x) {

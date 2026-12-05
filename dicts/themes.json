@@ -106,7 +106,7 @@
     {
       "id": "body",
       "group": "world",
-      "title": "Тело и здоровье",
+      "title": "Тело и внешность",
       "short": "Тело",
       "emoji": "💪",
       "ages": [
@@ -117,7 +117,23 @@
         25
       ],
       "level": "beige",
-      "scope": "body parts, senses, health, medicine, hygiene, movement"
+      "scope": "body parts, senses, appearance, hygiene, movement and fitness (medicine has its own theme)"
+    },
+    {
+      "id": "medicine",
+      "group": "world",
+      "title": "Здоровье и медицина",
+      "short": "Медицина",
+      "emoji": "🩺",
+      "ages": [
+        7,
+        10,
+        13,
+        16,
+        25
+      ],
+      "level": "beige",
+      "scope": "health, illnesses, symptoms, doctors, hospitals, medicines, first aid and medical science"
     },
     {
       "id": "space",
@@ -221,6 +237,7 @@
       "short": "Чувства",
       "emoji": "💞",
       "ages": [
+        7,
         10,
         13,
         16,
@@ -236,6 +253,7 @@
       "short": "Люди",
       "emoji": "👥",
       "ages": [
+        7,
         10,
         13,
         16,
@@ -354,7 +372,23 @@
         25
       ],
       "level": "green",
-      "scope": "drawing and painting, theatre, film, literature, crafts, creativity (music has its own theme)"
+      "scope": "drawing and painting, sculpture, theatre, literature, crafts, creativity (cinema and music have their own themes)"
+    },
+    {
+      "id": "cinema",
+      "group": "play",
+      "title": "Кино и мультфильмы",
+      "short": "Кино",
+      "emoji": "🎬",
+      "ages": [
+        7,
+        10,
+        13,
+        16,
+        25
+      ],
+      "level": "green",
+      "scope": "movies, cartoons, animation, series, filmmaking, actors, directors, camera work and special effects"
     },
     {
       "id": "music",
@@ -486,6 +520,7 @@
       "short": "Математика",
       "emoji": "📐",
       "ages": [
+        7,
         10,
         13,
         16,
@@ -501,6 +536,7 @@
       "short": "Техника",
       "emoji": "💻",
       "ages": [
+        7,
         10,
         13,
         16,

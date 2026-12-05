@@ -33,7 +33,6 @@
  "saved": "ذخیره‌شده‌ها",
  "repeatItem": "↻ بازی دوباره",
  "continueItem": "▶ ادامه",
- "continue": "ادامه",
  "continueSub": "نوبت {n} · {h} کلمه در کلاه · {names}",
  "repeat": "بازی دوباره",
  "sameWords": "همان کلمه‌ها",
@@ -128,7 +127,6 @@
  "fixHint": "اشتباه شد؟ روی کلمه بزن.",
  "fixHintLast": "اشتباه شد؟ روی آخرین کلمه بزن.",
  "noWords": "در این نوبت کلمه‌ای نبود",
- "next": "بعدی:",
  "toResults": "دیدن نتایج →",
  "hatEmpty": "کلاه خالی شد!",
  "paused": "مکث",
@@ -198,7 +196,9 @@
   "systems": "سیستم‌ها",
   "mind": "تفکر",
   "values": "ارزش‌ها",
-  "language": "زبان"
+  "language": "زبان",
+  "medicine": "پزشکی",
+  "cinema": "سینما"
  },
  "groups": {
   "world": "دنیای اطراف ما",
@@ -233,11 +233,6 @@
  "historyTurn": "نوبت {n}",
  "secs": "{s} ثانیه",
  "hardWords": "کلمه‌های سخت",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "تلاش",
-  "other": "تلاش"
- },
  "ratings": "رتبه‌بندی",
  "ratingsTitle": "رتبه‌بندی بازیکنان",
  "ratingPlaces": "جایگاه‌ها در رتبه‌بندی بازیکنان",
@@ -277,5 +272,9 @@
  "skipWord": "رد کن",
  "customGroup": "فرهنگ‌های خودم",
  "uploadDict": "بارگذاری فرهنگ از فایل",
- "customEmpty": "در فایل کلمه‌ای پیدا نشد"
+ "customEmpty": "در فایل کلمه‌ای پیدا نشد",
+ "exportBtn": "ذخیرهٔ پشتیبان",
+ "importBtn": "بازیابی پشتیبان",
+ "backupOk": "پشتیبان بازیابی شد",
+ "backupErr": "فایل پشتیبان خوانده نشد"
 }

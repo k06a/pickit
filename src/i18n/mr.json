@@ -33,7 +33,6 @@
  "saved": "जतन केलेले",
  "repeatItem": "↻ पुन्हा खेळ",
  "continueItem": "▶ सुरू ठेव",
- "continue": "सुरू ठेव",
  "continueSub": "डाव {n} · टोपीत {h} · {names}",
  "repeat": "पुन्हा खेळ",
  "sameWords": "तेच शब्द",
@@ -128,7 +127,6 @@
  "fixHint": "चूक झाली? शब्दावर टॅप करा.",
  "fixHintLast": "चूक झाली? शेवटच्या शब्दावर टॅप करा.",
  "noWords": "या डावात शब्द नव्हते",
- "next": "पुढे:",
  "toResults": "निकाल बघ →",
  "hatEmpty": "टोपी रिकामी!",
  "paused": "विराम",
@@ -198,7 +196,9 @@
   "systems": "प्रणाली",
   "mind": "विचार",
   "values": "मूल्ये",
-  "language": "भाषा"
+  "language": "भाषा",
+  "medicine": "वैद्यकशास्त्र",
+  "cinema": "चित्रपट"
  },
  "groups": {
   "world": "आजूबाजूचे जग",
@@ -233,11 +233,6 @@
  "historyTurn": "डाव {n}",
  "secs": "{s} से.",
  "hardWords": "अवघड शब्द",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "प्रयत्न",
-  "other": "प्रयत्न"
- },
  "ratings": "रेटिंग",
  "ratingsTitle": "खेळाडूंचे रेटिंग",
  "ratingPlaces": "खेळाडूंच्या रेटिंगमधील क्रमांक",
@@ -277,5 +272,9 @@
  "skipWord": "सोडा",
  "customGroup": "माझे शब्दकोश",
  "uploadDict": "फाइलमधून शब्दकोश लोड करा",
- "customEmpty": "फाइलमध्ये शब्द सापडले नाहीत"
+ "customEmpty": "फाइलमध्ये शब्द सापडले नाहीत",
+ "exportBtn": "बॅकअप जतन करा",
+ "importBtn": "बॅकअप लोड करा",
+ "backupOk": "बॅकअप परत आला",
+ "backupErr": "बॅकअप फाइल वाचता आली नाही"
 }

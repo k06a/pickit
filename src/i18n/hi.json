@@ -33,7 +33,6 @@
  "saved": "सहेजे हुए",
  "repeatItem": "↻ फिर खेलो",
  "continueItem": "▶ जारी रखो",
- "continue": "जारी रखो",
  "continueSub": "बारी {n} · टोपी में {h} · {names}",
  "repeat": "फिर खेलो",
  "sameWords": "वही शब्द",
@@ -128,7 +127,6 @@
  "fixHint": "ग़लती हुई? शब्द पर टैप करो।",
  "fixHintLast": "ग़लती हुई? आख़िरी शब्द पर टैप करो।",
  "noWords": "इस बारी कोई शब्द नहीं",
- "next": "अगला:",
  "toResults": "नतीजे देखो →",
  "hatEmpty": "टोपी ख़ाली है!",
  "paused": "खेल रुका है",
@@ -198,7 +196,9 @@
   "systems": "सिस्टम",
   "mind": "सोच",
   "values": "जीवन-मूल्य",
-  "language": "भाषा"
+  "language": "भाषा",
+  "medicine": "चिकित्सा",
+  "cinema": "सिनेमा"
  },
  "groups": {
   "world": "आसपास की दुनिया",
@@ -233,11 +233,6 @@
  "historyTurn": "बारी {n}",
  "secs": "{s} सेकंड",
  "hardWords": "मुश्किल शब्द",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "कोशिश",
-  "other": "कोशिशें"
- },
  "ratings": "रेटिंग",
  "ratingsTitle": "खिलाड़ियों की रेटिंग",
  "ratingPlaces": "खिलाड़ियों की रेटिंग में स्थान",
@@ -277,5 +272,9 @@
  "skipWord": "छोड़ो",
  "customGroup": "मेरे शब्दकोश",
  "uploadDict": "फ़ाइल से शब्दकोश लोड करो",
- "customEmpty": "फ़ाइल में कोई शब्द नहीं मिला"
+ "customEmpty": "फ़ाइल में कोई शब्द नहीं मिला",
+ "exportBtn": "बैकअप सहेजें",
+ "importBtn": "बैकअप लोड करें",
+ "backupOk": "बैकअप बहाल हुआ",
+ "backupErr": "बैकअप फ़ाइल पढ़ी नहीं जा सकी"
 }

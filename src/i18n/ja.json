@@ -32,7 +32,6 @@
  "saved": "保存済み",
  "repeatItem": "↻ もう一度",
  "continueItem": "▶ 続ける",
- "continue": "続ける",
  "continueSub": "{n}ターン目 · 帽子に {h} · {names}",
  "repeat": "もう一度",
  "sameWords": "同じ言葉",
@@ -124,7 +123,6 @@
  "fixHint": "まちがえた？お題をタップ。",
  "fixHintLast": "まちがえた？最後のお題をタップ。",
  "noWords": "このターンのお題はなし",
- "next": "次：",
  "toResults": "結果を見る →",
  "hatEmpty": "帽子が空になった！",
  "paused": "一時停止中",
@@ -193,7 +191,9 @@
   "systems": "仕組み",
   "mind": "思考",
   "values": "価値観",
-  "language": "ことば"
+  "language": "ことば",
+  "medicine": "医療",
+  "cinema": "映画"
  },
  "groups": {
   "world": "身のまわりの世界",
@@ -227,10 +227,6 @@
  "historyTurn": "ターン {n}",
  "secs": "{s}秒",
  "hardWords": "難しかったお題",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "other": "回挑戦"
- },
  "ratings": "レーティング",
  "ratingsTitle": "プレイヤーのレーティング",
  "ratingPlaces": "レーティングの順位",
@@ -267,5 +263,9 @@
  "skipWord": "スキップ",
  "customGroup": "自分の辞書",
  "uploadDict": "ファイルから辞書を読み込む",
- "customEmpty": "ファイルに単語が見つかりません"
+ "customEmpty": "ファイルに単語が見つかりません",
+ "exportBtn": "バックアップ保存",
+ "importBtn": "バックアップ復元",
+ "backupOk": "バックアップを復元しました",
+ "backupErr": "ファイルを読み込めませんでした"
 }

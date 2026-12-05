@@ -33,7 +33,6 @@
  "saved": "Naka-save",
  "repeatItem": "↻ MAGLARO ULIT",
  "continueItem": "▶ ITULOY",
- "continue": "ITULOY",
  "continueSub": "turno {n} · {h} sa sumbrero · {names}",
  "repeat": "MAGLARO ULIT",
  "sameWords": "parehong mga salita",
@@ -128,7 +127,6 @@
  "fixHint": "Nagkamali? Pindutin ang salita.",
  "fixHintLast": "Nagkamali? Pindutin ang huling salita.",
  "noWords": "Walang salita sa turnong ito",
- "next": "Susunod:",
  "toResults": "TINGNAN ANG RESULTA →",
  "hatEmpty": "Wala nang laman ang sumbrero!",
  "paused": "NAKA-PAUSE",
@@ -198,7 +196,9 @@
   "systems": "Mga sistema",
   "mind": "Pag-iisip",
   "values": "Pagpapahalaga",
-  "language": "Wika"
+  "language": "Wika",
+  "medicine": "Medisina",
+  "cinema": "Sine"
  },
  "groups": {
   "world": "Mundo sa paligid",
@@ -233,11 +233,6 @@
  "historyTurn": "Turno {n}",
  "secs": "{s} s",
  "hardWords": "Mahihirap na salita",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "subok",
-  "other": "subok"
- },
  "ratings": "Ranggo",
  "ratingsTitle": "Ranggo ng mga manlalaro",
  "ratingPlaces": "Puwesto sa ranggo ng mga manlalaro",
@@ -277,5 +272,9 @@
  "skipWord": "Laktawan",
  "customGroup": "Sariling diksiyonaryo",
  "uploadDict": "Mag-load ng diksiyonaryo mula sa file",
- "customEmpty": "Walang salitang nakita sa file"
+ "customEmpty": "Walang salitang nakita sa file",
+ "exportBtn": "I-export ang backup",
+ "importBtn": "Ibalik ang backup",
+ "backupOk": "Naibalik ang backup",
+ "backupErr": "Hindi mabasa ang backup file"
 }

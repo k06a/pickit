@@ -32,7 +32,6 @@
  "saved": "저장된 게임",
  "repeatItem": "↻ 다시 하기",
  "continueItem": "▶ 이어하기",
- "continue": "이어하기",
  "continueSub": "{n}번째 턴 · 모자에 {h}개 · {names}",
  "repeat": "다시 하기",
  "sameWords": "같은 단어",
@@ -124,7 +123,6 @@
  "fixHint": "실수했나요? 단어를 누르세요.",
  "fixHintLast": "실수했나요? 마지막 단어를 누르세요.",
  "noWords": "이번 턴에는 단어가 없어요",
- "next": "다음:",
  "toResults": "결과 보기 →",
  "hatEmpty": "모자가 비었어요!",
  "paused": "일시정지",
@@ -193,7 +191,9 @@
   "systems": "시스템",
   "mind": "생각",
   "values": "가치관",
-  "language": "언어"
+  "language": "언어",
+  "medicine": "의학",
+  "cinema": "영화"
  },
  "groups": {
   "world": "우리 주변 세상",
@@ -227,10 +227,6 @@
  "historyTurn": "{n}번째 턴",
  "secs": "{s}초",
  "hardWords": "어려운 단어",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "other": "번 시도"
- },
  "ratings": "순위",
  "ratingsTitle": "플레이어 순위",
  "ratingPlaces": "플레이어 순위 변동",
@@ -267,5 +263,9 @@
  "skipWord": "건너뛰기",
  "customGroup": "내 사전",
  "uploadDict": "파일에서 사전 불러오기",
- "customEmpty": "파일에서 단어를 찾지 못했어요"
+ "customEmpty": "파일에서 단어를 찾지 못했어요",
+ "exportBtn": "백업 내보내기",
+ "importBtn": "백업 불러오기",
+ "backupOk": "백업을 복원했어요",
+ "backupErr": "백업 파일을 읽을 수 없어요"
 }

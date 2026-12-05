@@ -34,7 +34,6 @@
  "saved": "Guardados",
  "repeatItem": "↻ JUGAR DE NUEVO",
  "continueItem": "▶ CONTINUAR",
- "continue": "CONTINUAR",
  "continueSub": "turno {n} · {h} en el sombrero · {names}",
  "repeat": "JUGAR DE NUEVO",
  "sameWords": "mismas palabras",
@@ -132,7 +131,6 @@
  "fixHint": "¿Error? Toca la palabra.",
  "fixHintLast": "¿Error? Toca la última palabra.",
  "noWords": "Sin palabras en este turno",
- "next": "Sigue:",
  "toResults": "VER RESULTADOS →",
  "hatEmpty": "¡El sombrero está vacío!",
  "paused": "EN PAUSA",
@@ -203,7 +201,9 @@
   "systems": "Sistemas",
   "mind": "Pensamiento",
   "values": "Valores",
-  "language": "Lenguaje"
+  "language": "Lenguaje",
+  "medicine": "Medicina",
+  "cinema": "Cine"
  },
  "groups": {
   "world": "El mundo que nos rodea",
@@ -239,12 +239,6 @@
  "historyTurn": "Turno {n}",
  "secs": "{s} s",
  "hardWords": "Palabras difíciles",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "intento",
-  "many": "de intentos",
-  "other": "intentos"
- },
  "ratings": "Ranking",
  "ratingsTitle": "Ranking de jugadores",
  "ratingPlaces": "Lugares en el ranking",
@@ -287,5 +281,9 @@
  "skipWord": "Saltar",
  "customGroup": "Mis diccionarios",
  "uploadDict": "Cargar un diccionario desde un archivo",
- "customEmpty": "No se encontraron palabras en el archivo"
+ "customEmpty": "No se encontraron palabras en el archivo",
+ "exportBtn": "Exportar copia",
+ "importBtn": "Restaurar copia",
+ "backupOk": "Copia restaurada",
+ "backupErr": "No se pudo leer el archivo"
 }

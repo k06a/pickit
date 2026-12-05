@@ -1,162 +1,880 @@
 [
  {
+  "v": "0.1.31",
+  "text": {
+   "en": [
+    "Twenty new languages for the interface and the cards — 47 in all, covering nearly four fifths of the world.",
+    "New Cinema and Medicine topics, new 7+ children’s decks, expanded adult decks, and JSON backup export and import on the ratings screen."
+   ],
+   "ru": [
+    "Двадцать новых языков интерфейса и карточек — теперь их 47 (почти четыре пятых населения Земли).",
+    "Новые темы «Кино» и «Медицина», детские колоды 7+, расширенные взрослые колоды, а также экспорт и импорт бэкапа на экране рейтингов."
+   ],
+   "ar": [
+    "عشرون لغة جديدة للواجهة والبطاقات — 47 لغة في المجموع تغطي قرابة أربعة أخماس سكان العالم.",
+    "موضوعان جديدان للسينما والطب، ومجموعات جديدة لعمر 7+، وتوسيع مجموعات الكبار، وتصدير واستيراد نسخة احتياطية للتصنيف."
+   ],
+   "be": [
+    "Дваццаць новых моў інтэрфейсу і картак — цяпер іх 47 (амаль чатыры пятыя насельніцтва Зямлі).",
+    "Новыя тэмы «Кіно» і «Медыцына», дзіцячыя калоды 7+, пашыраныя дарослыя калоды, а таксама экспарт і імпарт рэзервовай копіі рэйтынгу."
+   ],
+   "bn": [
+    "ইন্টারফেস ও কার্ডে বিশটি নতুন ভাষা যুক্ত হয়েছে — মোট ৪৭টি ভাষা।",
+    "নতুন সিনেমা ও চিকিৎসা বিষয়, ৭+ ছোটদের ডেক, বড়দের ডেক সম্প্রসারণ এবং রেটিং ব্যাকআপ এক্সপোর্ট ও ইমপোর্ট।"
+   ],
+   "de": [
+    "Zwanzig neue Sprachen für Oberfläche und Karten — insgesamt 47 Sprachen für fast vier Fünftel der Welt.",
+    "Neue Themen Kino und Medizin, neue Kinderstapel ab 7+, ausgebaute Erwachsenenstapel sowie Backup-Export und -Import in der Rangliste."
+   ],
+   "es": [
+    "Veinte idiomas nuevos para la interfaz y las tarjetas: ya son 47 en total.",
+    "Nuevos temas de Cine y Medicina, nuevos mazos infantiles 7+, mazos adultos ampliados y copia de seguridad en la clasificación."
+   ],
+   "fa": [
+    "بیست زبان تازه برای رابط و کارت‌ها — اکنون در مجموع ۴۷ زبان.",
+    "موضوع‌های تازهٔ سینما و پزشکی، بسته‌های جدید ۷+، گسترش بسته‌های بزرگسالان و پشتیبان‌گیری از رتبه‌بندی."
+   ],
+   "fil": [
+    "Dalawampung bagong wika sa interface at mga card — 47 na lahat.",
+    "Mga bagong paksang Pelikula at Medisina, mga bagong deck na 7+, pinalawak na deck ng matatanda, at backup sa ranggo."
+   ],
+   "fr": [
+    "Vingt nouvelles langues pour l’interface et les cartes — 47 au total.",
+    "Nouveaux thèmes Cinéma et Médecine, nouveaux paquets 7+, paquets adultes enrichis et sauvegarde du classement en JSON."
+   ],
+   "hi": [
+    "इंटरफ़ेस और कार्डों के लिए बीस नई भाषाएँ — अब कुल 47 भाषाएँ।",
+    "सिनेमा और चिकित्सा के नए विषय, 7+ बच्चों के नए डेक, विस्तृत वयस्क डेक और रेटिंग स्क्रीन पर बैकअप निर्यात व आयात।"
+   ],
+   "id": [
+    "Dua puluh bahasa baru untuk antarmuka dan kartu — kini total 47 bahasa.",
+    "Topik baru Sinema dan Kedokteran, dek anak 7+ baru, dek dewasa diperluas, serta ekspor dan impor cadangan peringkat."
+   ],
+   "it": [
+    "Venti nuove lingue per interfaccia e carte — 47 in tutto.",
+    "Nuovi temi Cinema e Medicina, nuovi mazzi 7+ per bambini, mazzi adulti ampliati ed esportazione e importazione del backup in classifica."
+   ],
+   "ja": [
+    "画面とカードに20言語を追加し、合計47言語になりました。",
+    "新テーマ「映画」「医学」、7+向けデッキの追加、大人向けデッキの拡充、ランキングのバックアップ書き出し・読み込みに対応しました。"
+   ],
+   "ko": [
+    "화면과 카드에 20개 언어가 추가되어 총 47개 언어를 지원합니다.",
+    "새로운 영화·의학 주제, 7+ 어린이 덱 추가, 성인 덱 확충, 레이팅 백업 내보내기와 가져오기를 지원합니다."
+   ],
+   "mr": [
+    "इंटरफेस आणि कार्डांसाठी वीस नवीन भाषा — आता एकूण ४७ भाषा.",
+    "चित्रपट आणि वैद्यक हे नवे विषय, ७+ मुलांचे नवे संच, विस्तारित प्रौढ संच आणि रेटिंग बॅकअप सुविधा."
+   ],
+   "pa": [
+    "ਇੰਟਰਫੇਸ ਅਤੇ ਕਾਰਡਾਂ ਲਈ ਵੀਹ ਨਵੀਆਂ ਭਾਸ਼ਾਵਾਂ — ਹੁਣ ਕੁੱਲ 47 ਭਾਸ਼ਾਵਾਂ।",
+    "ਸਿਨੇਮਾ ਅਤੇ ਚਿਕਿਤਸਾ ਦੇ ਨਵੇਂ ਵਿਸ਼ੇ, 7+ ਬੱਚਿਆਂ ਦੇ ਨਵੇਂ ਡੈੱਕ, ਵਧਾਏ ਗਏ ਵੱਡਿਆਂ ਦੇ ਡੈੱਕ ਅਤੇ ਰੇਟਿੰਗ ਬੈਕਅੱਪ।"
+   ],
+   "pt": [
+    "Vinte novos idiomas na interface e nas cartas — 47 ao todo.",
+    "Novos temas Cinema e Medicina, novos baralhos infantis 7+, baralhos adultos ampliados e backup na classificação."
+   ],
+   "sw": [
+    "Lugha ishirini mpya za programu na kadi — sasa ni 47 kwa jumla.",
+    "Mada mpya za Sinema na Tiba, seti mpya za 7+, seti za watu wazima zilizopanuliwa na nakala rudufu ya viwango."
+   ],
+   "ta": [
+    "இடைமுகம் மற்றும் அட்டைகளில் இருபது புதிய மொழிகள் — மொத்தம் 47 மொழிகள்.",
+    "புதிய சினிமா மற்றும் மருத்துவத் தலைப்புகள், புதிய 7+ தொகுப்புகள், விரிவாக்கப்பட்ட பெரியோர் தொகுப்புகள் மற்றும் தரவரிசை காப்புப் பிரதி."
+   ],
+   "te": [
+    "ఇంటర్‌ఫేస్ మరియు కార్డుల కోసం ఇరవై కొత్త భాషలు — ఇప్పుడు మొత్తం 47 భాషలు.",
+    "కొత్త సినిమా మరియు వైద్యం అంశాలు, కొత్త 7+ పిల్లల జాబితాలు, విస్తరించిన పెద్దల జాబితాలు మరియు రేటింగ్ బ్యాకప్."
+   ],
+   "th": [
+    "เพิ่มอีก 20 ภาษาทั้งในหน้าจอและในการ์ด รวมเป็น 47 ภาษา",
+    "หมวดใหม่ ภาพยนตร์และการแพทย์ ชุดคำ 7+ สำหรับเด็ก ขยายชุดคำผู้ใหญ่ และสำรองข้อมูลอันดับคะแนนได้"
+   ],
+   "tr": [
+    "Arayüz ve kartlar için yirmi yeni dil — toplam 47 dil.",
+    "Yeni Sinema ve Tıp konuları, yeni 7+ çocuk desteleri, genişletilmiş yetişkin desteleri ve sıralama yedekleme özelliği."
+   ],
+   "uk": [
+    "Двадцять нових мов інтерфейсу та карток — тепер їх 47.",
+    "Нові теми «Кіно» та «Медицина», дитячі колоди 7+, розширені дорослі колоди, а також експорт та імпорт резервної копії рейтингу."
+   ],
+   "ur": [
+    "انٹرفیس اور کارڈز کے لیے بیس نئی زبانیں — اب کل 47 زبانیں۔",
+    "سنیما اور طب کے نئے موضوعات، 7+ بچوں کے نئے ڈیک، وسیع کردہ بڑوں کے ڈیک اور درجہ بندی کا بیک اپ۔"
+   ],
+   "vi": [
+    "Thêm hai mươi ngôn ngữ cho giao diện và thẻ từ — tổng cộng 47 ngôn ngữ.",
+    "Chủ đề Điện ảnh và Y học mới, bộ từ 7+ mới cho trẻ em, mở rộng bộ từ người lớn và sao lưu bảng xếp hạng."
+   ],
+   "zh": [
+    "界面和词卡新增二十种语言，总数达到47种，覆盖全球近八成人口。",
+    "新增“电影”和“医学”主题、儿童7+词库，扩充成人词库，并支持排行榜备份导出与导入。"
+   ],
+   "yue": [
+    "介面同詞卡新增二十種語言，總數去到 47 種，覆蓋全球近八成人口。",
+    "新增「電影」同「醫學」主題、7+ 小朋友詞庫，擴充大人詞庫，並支援積分榜備份匯出同匯入。"
+   ],
+   "ha": [
+    "Sabbin harsuna ashirin don manhaja da kati — yanzu sun kai 47 duka.",
+    "Sabbin jigo na Sinima da Magani, sabbin tarukan yara 7+, ƙarin kalmomin manya da ajiyar bayanan matsayi."
+   ],
+   "gu": [
+    "એપ અને કાર્ડ માટે વીસ નવી ભાષાઓ ઉમેરાઈ — હવે કુલ 47 ભાષાઓ.",
+    "સિનેમા અને તબીબી વિજ્ઞાનના નવા વિષયો, નવા 7+ બાળકોના સંચ, વિસ્તારેલા મોટેરાંના સંચ અને રેટિંગ બેકઅપ."
+   ],
+   "yo": [
+    "Èdè ogún tuntun fún ojú-ìwé àti káàdì — ó ti di 47 lápapọ̀.",
+    "Àkọlé Sinimá àti Ìṣègùn tuntun, àkójọ ọmọdé 7+ tuntun, àkójọ àgbàlagbà tó gbòòrò àti àfẹkọ ipò."
+   ],
+   "kn": [
+    "ಆ್ಯಪ್ ಮತ್ತು ಕಾರ್ಡ್‌ಗಳಿಗೆ ಇಪ್ಪತ್ತು ಹೊಸ ಭಾಷೆಗಳು — ಈಗ ಒಟ್ಟು 47 ಭಾಷೆಗಳು.",
+    "ಹೊಸ ಸಿನಿಮಾ ಮತ್ತು ವೈದ್ಯಕೀಯ ವಿಷಯಗಳು, ಹೊಸ 7+ ಮಕ್ಕಳ ಸಂಗ್ರಹಗಳು, ವಿಸ್ತರಿಸಿದ ವಯಸ್ಕರ ಸಂಗ್ರಹಗಳು ಮತ್ತು ರೇಟಿಂಗ್ ಬ್ಯಾಕಪ್."
+   ],
+   "pl": [
+    "Dwadzieścia nowych języków interfejsu i kart — łącznie już 47 języków.",
+    "Nowe tematy Kino i Medycyna, nowe talie dziecięce 7+, rozbudowane talie dorosłych oraz kopia zapasowa rankingu."
+   ],
+   "ml": [
+    "ആപ്പിനും കാർഡുകൾക്കുമായി ഇരുപത് പുതിയ ഭാഷകൾ — ആകെ 47 ഭാഷകൾ.",
+    "സിനിമ, വൈദ്യശാസ്ത്രം എന്നീ പുതിയ വിഷയങ്ങൾ, 7+ കുട്ടികളുടെ ശേഖരങ്ങൾ, വിപുലീകരിച്ച മുതിർന്നവരുടെ ശേഖരങ്ങൾ, റേറ്റിംഗ് ബാക്കപ്പ്."
+   ],
+   "uz": [
+    "Interfeys va kartochkalar uchun yigirmata yangi til — endi jami 47 ta til.",
+    "Yangi «Kino» va «Tibbiyot» mavzulari, 7+ bolalar toʻplamlari, kengaytirilgan kattalar toʻplamlari hamda reyting zaxira nusxasi."
+   ],
+   "am": [
+    "ለመተግበሪያውና ለካርዶቹ ሃያ አዳዲስ ቋንቋዎች — በድምሩ 47 ቋንቋዎች።",
+    "አዳዲስ የሲኒማ እና የሕክምና ርዕሶች፣ የ7+ የልጆች ጥቅሎች፣ የሰፉ የአዋቂዎች ጥቅሎች እና የደረጃ ተጠባባቂ ቅጂ።"
+   ],
+   "my": [
+    "မျက်နှာပြင်နှင့် ကတ်ပြားများအတွက် ဘာသာစကားအသစ် ၂၀ မျိုး — စုစုပေါင်း ၄၇ မျိုး ရှိပြီဖြစ်သည်။",
+    "ရုပ်ရှင်နှင့် ဆေးပညာ ခေါင်းစဉ်သစ်များ၊ 7+ ကလေးစာလုံးတွဲများ၊ တိုးချဲ့ထားသော လူကြီးစာလုံးတွဲများနှင့် အဆင့်သတ်မှတ်ချက် အရန်သိမ်းဆည်းမှု။"
+   ],
+   "ps": [
+    "د کاریال او کارتونو لپاره شل نوې ژبې — اوس ټولې ۴۷ ژبې شوې.",
+    "د سینما او طب نوې برخې، د ۷+ ماشومانو نوې ټولګې، پراخې شوې د لویانو ټولګې او د درجه بندۍ شاتړ ساتل او راګرځول."
+   ],
+   "om": [
+    "Afaanota haaraa digdama dabalataa — walumaagalatti afaanota 47.",
+    "Mata dureewwan Siinimaa fi Yaalaa haaraa, kuusaa ijoollee 7+, kuusaa ga'eessotaa bal'ate fi waraabbii sadarkaa olkaa'uu fi deebisuu."
+   ],
+   "or": [
+    "ଆପ୍ ଓ କାର୍ଡ ପାଇଁ କୋଡ଼ିଏଟି ନୂଆ ଭାଷା — ଏବେ ମୋଟ ୪୭ଟି ଭାଷା।",
+    "ନୂଆ ସିନେମା ଓ ଚିକିତ୍ସା ବିଷୟ, 7+ ପିଲାଙ୍କ ଡେକ୍, ବିସ୍ତାରিত ବଡ଼ମାନଙ୍କ ଡେକ୍ ଏବଂ ରେଟିଂ ବ୍ୟାକଅପ୍ ସୁବିଧା।"
+   ],
+   "ms": [
+    "Dua puluh bahasa baharu untuk antara muka dan kad — kini 47 bahasa kesemuanya.",
+    "Topik baharu Filem dan Perubatan, dek kanak-kanak 7+ baharu, dek dewasa diperluas serta eksport dan import sandaran kedudukan."
+   ],
+   "ig": [
+    "Asụsụ iri abụọ ọhụrụ maka ngwa na kaadị — dị 47 ugbu a.",
+    "Isiokwu Sinima na Ọgwụ ọhụrụ, ngwugwu ụmụaka 7+ ọhụrụ, ngwugwu ndị okenye agbasawanyere na nchekwa ndabere ọkwa."
+   ],
+   "nl": [
+    "Twintig nieuwe talen voor interface en kaarten — nu 47 talen in totaal.",
+    "Nieuwe thema’s Film en Geneeskunde, nieuwe 7+-kindersets, uitgebreide volwassenensets en back-up van de ranglijst."
+   ],
+   "ku": [
+    "Bîst zimanên nû ji bo sepan û kartan — bi giştî bûn 47 ziman.",
+    "Mijarên nû yên Sînema û Bijîşkî, desteyên nû yên 7+, desteyên mezinan ên firehkirî û kopiya yedek a rêzê."
+   ],
+   "ro": [
+    "Douăzeci de limbi noi pentru interfață și cartonașe — 47 în total.",
+    "Temele noi Cinema și Medicină, pachete noi 7+ pentru copii, pachete extinse pentru adulți și copie de rezervă pentru clasament."
+   ],
+   "az": [
+    "İnterfeys və kartlar üçün iyirmi yeni dil — indi cəmi 47 dil.",
+    "Yeni Kino və Tibb mövzuları, yeni 7+ uşaq dəstləri, genişləndirilmiş böyüklər dəstləri və reytinqin ehtiyat nüsxəsi."
+   ],
+   "km": [
+    "ភាសាថ្មីចំនួនម្ភៃសម្រាប់កម្មវិធីនិងកាត — សរុបទាំងអស់ ៤៧ ភាសា។",
+    "ប្រធានបទភាពយន្តនិងវេជ្ជសាស្ត្រថ្មី សំណុំពាក្យកុមារ 7+ ថ្មី សំណុំពាក្យមនុស្សពេញវ័យដែលពង្រីក និងការរក្សាទុកឯកសារបម្រុងចំណាត់ថ្នាក់។"
+   ]
+  }
+ },
+ {
   "v": "0.1.30",
   "text": {
-   "en": ["Statistics now count words per minute instead of words per turn, so turns of different lengths compare fairly.", "Ratings follow the same rule, points per minute, so some places in the table may have changed."],
-   "ru": ["В статистике теперь слова в минуту, а не слова за ход: ходы разной длины сравниваются честно.", "Рейтинг считается так же, по очкам в минуту, поэтому места в таблице могли немного измениться."],
-   "ar": ["الإحصاءات تحسب الآن الكلمات في الدقيقة بدل الكلمات لكل دور، فتُقارَن الأدوار المختلفة الطول بإنصاف.", "التصنيف يتبع القاعدة نفسها، النقاط في الدقيقة، لذلك قد تتغير بعض المراكز في الجدول."],
-   "be": ["У статыстыцы цяпер словы ў хвіліну, а не словы за ход: хады рознай даўжыні параўноўваюцца сумленна.", "Рэйтынг лічыцца гэтак жа, па ачках у хвіліну, таму месцы ў табліцы маглі крыху змяніцца."],
-   "bn": ["পরিসংখ্যানে এখন পালা-প্রতি শব্দের বদলে মিনিট-প্রতি শব্দ গোনা হয়, তাই ভিন্ন দৈর্ঘ্যের পালার তুলনা ন্যায্য হয়।", "রেটিংও একই নিয়মে, মিনিট-প্রতি পয়েন্টে হিসাব হয়, তাই তালিকার কিছু স্থান বদলে থাকতে পারে।"],
-   "de": ["Die Statistik zählt jetzt Wörter pro Minute statt Wörter pro Zug: So lassen sich unterschiedlich lange Züge fair vergleichen.", "Die Wertung folgt derselben Regel, Punkte pro Minute, daher können sich einige Plätze in der Tabelle geändert haben."],
-   "es": ["Las estadísticas ahora cuentan palabras por minuto en vez de palabras por turno: así los turnos de distinta duración se comparan de forma justa.", "La clasificación sigue la misma regla, puntos por minuto, así que algunos puestos de la tabla pueden haber cambiado."],
-   "fa": ["آمار حالا کلمه در دقیقه را می‌شمارد، نه کلمه در هر نوبت؛ این‌طور نوبت‌های کوتاه و بلند منصفانه مقایسه می‌شوند.", "رتبه‌بندی هم با همین قاعده، امتیاز در دقیقه، حساب می‌شود؛ پس شاید بعضی جایگاه‌های جدول عوض شده باشد."],
-   "fil": ["Mga salita kada minuto na ang binibilang sa estadistika sa halip na mga salita kada turno, kaya patas ang paghahambing ng mga turnong magkaiba ang haba.", "Ganito na rin ang ranggo, mga puntos kada minuto, kaya maaaring nagbago ang ilang puwesto sa talaan."],
-   "fr": ["Les statistiques comptent désormais les mots par minute au lieu des mots par tour : les tours de durées différentes se comparent équitablement.", "Le classement suit la même règle, les points par minute : certaines places du tableau ont pu changer."],
-   "hi": ["आँकड़ों में अब प्रति बारी शब्दों की जगह प्रति मिनट शब्द गिने जाते हैं, ताकि अलग-अलग लंबाई की बारियों की तुलना सही हो।", "रेटिंग भी इसी नियम से, प्रति मिनट अंकों से गिनी जाती है, इसलिए तालिका में कुछ स्थान बदल सकते हैं।"],
-   "id": ["Statistik kini menghitung kata per menit, bukan kata per giliran, sehingga giliran dengan durasi berbeda dibandingkan secara adil.", "Peringkat mengikuti aturan yang sama, poin per menit, sehingga beberapa posisi di tabel mungkin berubah."],
-   "it": ["Le statistiche ora contano le parole al minuto invece delle parole a turno: così i turni di durata diversa si confrontano in modo equo.", "La classifica segue la stessa regola, punti al minuto, quindi alcune posizioni in tabella possono essere cambiate."],
-   "ja": ["統計が「1ターンあたり」ではなく「1分あたり」の語数になりました。長さの違うターンも公平に比べられます。", "レーティングも同じく1分あたりの得点で計算するので、順位が少し変わっているかもしれません。"],
-   "ko": ["통계가 이제 턴당 단어 수가 아니라 분당 단어 수로 계산돼요. 길이가 다른 턴도 공정하게 비교할 수 있어요.", "레이팅도 같은 기준인 분당 점수로 계산하므로 순위가 조금 바뀌었을 수 있어요."],
-   "mr": ["आकडेवारीत आता डावामागे शब्दांऐवजी प्रति मिनिट शब्द मोजले जातात, त्यामुळे वेगवेगळ्या लांबीच्या डावांची तुलना योग्य होते.", "रेटिंगही त्याच नियमाने, प्रति मिनिट गुणांनी मोजले जाते, त्यामुळे तक्त्यातील काही स्थाने बदलली असू शकतात."],
-   "pa": ["ਅੰਕੜਿਆਂ ਵਿੱਚ ਹੁਣ ਪ੍ਰਤੀ ਵਾਰੀ ਸ਼ਬਦਾਂ ਦੀ ਥਾਂ ਪ੍ਰਤੀ ਮਿੰਟ ਸ਼ਬਦ ਗਿਣੇ ਜਾਂਦੇ ਹਨ, ਤਾਂ ਜੋ ਵੱਖ-ਵੱਖ ਲੰਬਾਈ ਦੀਆਂ ਵਾਰੀਆਂ ਦੀ ਤੁਲਨਾ ਸਹੀ ਹੋਵੇ।", "ਰੇਟਿੰਗ ਵੀ ਇਸੇ ਨਿਯਮ ਨਾਲ, ਪ੍ਰਤੀ ਮਿੰਟ ਅੰਕਾਂ ਨਾਲ ਗਿਣੀ ਜਾਂਦੀ ਹੈ, ਇਸ ਲਈ ਸਾਰਣੀ ਵਿੱਚ ਕੁਝ ਥਾਵਾਂ ਬਦਲ ਸਕਦੀਆਂ ਹਨ।"],
-   "pt": ["As estatísticas agora contam palavras por minuto em vez de palavras por turno: assim, turnos de durações diferentes são comparados de forma justa.", "A classificação segue a mesma regra, pontos por minuto, então algumas posições da tabela podem ter mudado."],
-   "sw": ["Takwimu sasa zinahesabu maneno kwa dakika badala ya maneno kwa zamu, ili zamu za urefu tofauti zilinganishwe kwa haki.", "Viwango vinafuata kanuni ileile, pointi kwa dakika, kwa hiyo baadhi ya nafasi kwenye jedwali huenda zimebadilika."],
-   "ta": ["புள்ளிவிவரங்கள் இப்போது முறைக்குச் சொற்கள் அல்ல, நிமிடத்துக்குச் சொற்கள் என்று கணக்கிடுகின்றன; வெவ்வேறு நீள முறைகளை நியாயமாக ஒப்பிடலாம்.", "தரவரிசையும் அதே விதிப்படி, நிமிடத்துக்குப் புள்ளிகள் என்று கணக்கிடப்படுகிறது; அதனால் பட்டியலில் சில இடங்கள் மாறியிருக்கலாம்."],
-   "te": ["గణాంకాలు ఇప్పుడు వంతుకు పదాలు కాకుండా నిమిషానికి పదాలను లెక్కిస్తాయి, కాబట్టి వేర్వేరు నిడివి గల వంతులను న్యాయంగా పోల్చవచ్చు.", "రేటింగ్ కూడా అదే నియమం ప్రకారం, నిమిషానికి పాయింట్లతో లెక్కించబడుతుంది, కాబట్టి పట్టికలో కొన్ని స్థానాలు మారి ఉండవచ్చు."],
-   "th": ["สถิติตอนนี้นับเป็นคำต่อนาทีแทนคำต่อตา ตาที่ยาวไม่เท่ากันจึงเทียบกันได้อย่างยุติธรรม", "อันดับคะแนนก็ใช้กติกาเดียวกัน คือคะแนนต่อนาที อันดับในตารางจึงอาจเปลี่ยนไปบ้าง"],
-   "tr": ["İstatistikler artık tur başına kelime yerine dakika başına kelime sayıyor; böylece farklı uzunluktaki turlar adil biçimde karşılaştırılıyor.", "Sıralama da aynı kurala, dakika başına puana göre hesaplanıyor; bu yüzden tablodaki bazı yerler değişmiş olabilir."],
-   "uk": ["У статистиці тепер слова на хвилину, а не слова за хід: ходи різної тривалості порівнюються чесно.", "Рейтинг рахується так само, за очками на хвилину, тому місця в таблиці могли трохи змінитися."],
-   "ur": ["اعداد و شمار میں اب فی باری الفاظ کے بجائے فی منٹ الفاظ گنے جاتے ہیں، تاکہ مختلف لمبائی کی باریوں کا موازنہ منصفانہ ہو۔", "درجہ بندی بھی اسی اصول سے، فی منٹ پوائنٹس سے گنی جاتی ہے، اس لیے جدول میں کچھ مقامات بدل سکتے ہیں۔"],
-   "vi": ["Thống kê giờ tính số từ mỗi phút thay vì số từ mỗi lượt, nên các lượt dài ngắn khác nhau được so sánh công bằng.", "Xếp hạng cũng theo cùng quy tắc, điểm mỗi phút, nên một vài thứ hạng trong bảng có thể đã thay đổi."],
-   "zh": ["统计现在按每分钟词数计算，而不是每回合词数，长短不同的回合也能公平比较。", "排名也按同样的规则计算，即每分钟得分，所以表中的名次可能略有变化。"]
+   "en": [
+    "Statistics now count words per minute instead of words per turn, so turns of different lengths compare fairly.",
+    "Ratings follow the same rule, points per minute, so some places in the table may have changed."
+   ],
+   "ru": [
+    "В статистике теперь слова в минуту, а не слова за ход: ходы разной длины сравниваются честно.",
+    "Рейтинг считается так же, по очкам в минуту, поэтому места в таблице могли немного измениться."
+   ],
+   "ar": [
+    "الإحصاءات تحسب الآن الكلمات في الدقيقة بدل الكلمات لكل دور، فتُقارَن الأدوار المختلفة الطول بإنصاف.",
+    "التصنيف يتبع القاعدة نفسها، النقاط في الدقيقة، لذلك قد تتغير بعض المراكز في الجدول."
+   ],
+   "be": [
+    "У статыстыцы цяпер словы ў хвіліну, а не словы за ход: хады рознай даўжыні параўноўваюцца сумленна.",
+    "Рэйтынг лічыцца гэтак жа, па ачках у хвіліну, таму месцы ў табліцы маглі крыху змяніцца."
+   ],
+   "bn": [
+    "পরিসংখ্যানে এখন পালা-প্রতি শব্দের বদলে মিনিট-প্রতি শব্দ গোনা হয়, তাই ভিন্ন দৈর্ঘ্যের পালার তুলনা ন্যায্য হয়।",
+    "রেটিংও একই নিয়মে, মিনিট-প্রতি পয়েন্টে হিসাব হয়, তাই তালিকার কিছু স্থান বদলে থাকতে পারে।"
+   ],
+   "de": [
+    "Die Statistik zählt jetzt Wörter pro Minute statt Wörter pro Zug: So lassen sich unterschiedlich lange Züge fair vergleichen.",
+    "Die Wertung folgt derselben Regel, Punkte pro Minute, daher können sich einige Plätze in der Tabelle geändert haben."
+   ],
+   "es": [
+    "Las estadísticas ahora cuentan palabras por minuto en vez de palabras por turno: así los turnos de distinta duración se comparan de forma justa.",
+    "La clasificación sigue la misma regla, puntos por minuto, así que algunos puestos de la tabla pueden haber cambiado."
+   ],
+   "fa": [
+    "آمار حالا کلمه در دقیقه را می‌شمارد، نه کلمه در هر نوبت؛ این‌طور نوبت‌های کوتاه و بلند منصفانه مقایسه می‌شوند.",
+    "رتبه‌بندی هم با همین قاعده، امتیاز در دقیقه، حساب می‌شود؛ پس شاید بعضی جایگاه‌های جدول عوض شده باشد."
+   ],
+   "fil": [
+    "Mga salita kada minuto na ang binibilang sa estadistika sa halip na mga salita kada turno, kaya patas ang paghahambing ng mga turnong magkaiba ang haba.",
+    "Ganito na rin ang ranggo, mga puntos kada minuto, kaya maaaring nagbago ang ilang puwesto sa talaan."
+   ],
+   "fr": [
+    "Les statistiques comptent désormais les mots par minute au lieu des mots par tour : les tours de durées différentes se comparent équitablement.",
+    "Le classement suit la même règle, les points par minute : certaines places du tableau ont pu changer."
+   ],
+   "hi": [
+    "आँकड़ों में अब प्रति बारी शब्दों की जगह प्रति मिनट शब्द गिने जाते हैं, ताकि अलग-अलग लंबाई की बारियों की तुलना सही हो।",
+    "रेटिंग भी इसी नियम से, प्रति मिनट अंकों से गिनी जाती है, इसलिए तालिका में कुछ स्थान बदल सकते हैं।"
+   ],
+   "id": [
+    "Statistik kini menghitung kata per menit, bukan kata per giliran, sehingga giliran dengan durasi berbeda dibandingkan secara adil.",
+    "Peringkat mengikuti aturan yang sama, poin per menit, sehingga beberapa posisi di tabel mungkin berubah."
+   ],
+   "it": [
+    "Le statistiche ora contano le parole al minuto invece delle parole a turno: così i turni di durata diversa si confrontano in modo equo.",
+    "La classifica segue la stessa regola, punti al minuto, quindi alcune posizioni in tabella possono essere cambiate."
+   ],
+   "ja": [
+    "統計が「1ターンあたり」ではなく「1分あたり」の語数になりました。長さの違うターンも公平に比べられます。",
+    "レーティングも同じく1分あたりの得点で計算するので、順位が少し変わっているかもしれません。"
+   ],
+   "ko": [
+    "통계가 이제 턴당 단어 수가 아니라 분당 단어 수로 계산돼요. 길이가 다른 턴도 공정하게 비교할 수 있어요.",
+    "레이팅도 같은 기준인 분당 점수로 계산하므로 순위가 조금 바뀌었을 수 있어요."
+   ],
+   "mr": [
+    "आकडेवारीत आता डावामागे शब्दांऐवजी प्रति मिनिट शब्द मोजले जातात, त्यामुळे वेगवेगळ्या लांबीच्या डावांची तुलना योग्य होते.",
+    "रेटिंगही त्याच नियमाने, प्रति मिनिट गुणांनी मोजले जाते, त्यामुळे तक्त्यातील काही स्थाने बदलली असू शकतात."
+   ],
+   "pa": [
+    "ਅੰਕੜਿਆਂ ਵਿੱਚ ਹੁਣ ਪ੍ਰਤੀ ਵਾਰੀ ਸ਼ਬਦਾਂ ਦੀ ਥਾਂ ਪ੍ਰਤੀ ਮਿੰਟ ਸ਼ਬਦ ਗਿਣੇ ਜਾਂਦੇ ਹਨ, ਤਾਂ ਜੋ ਵੱਖ-ਵੱਖ ਲੰਬਾਈ ਦੀਆਂ ਵਾਰੀਆਂ ਦੀ ਤੁਲਨਾ ਸਹੀ ਹੋਵੇ।",
+    "ਰੇਟਿੰਗ ਵੀ ਇਸੇ ਨਿਯਮ ਨਾਲ, ਪ੍ਰਤੀ ਮਿੰਟ ਅੰਕਾਂ ਨਾਲ ਗਿਣੀ ਜਾਂਦੀ ਹੈ, ਇਸ ਲਈ ਸਾਰਣੀ ਵਿੱਚ ਕੁਝ ਥਾਵਾਂ ਬਦਲ ਸਕਦੀਆਂ ਹਨ।"
+   ],
+   "pt": [
+    "As estatísticas agora contam palavras por minuto em vez de palavras por turno: assim, turnos de durações diferentes são comparados de forma justa.",
+    "A classificação segue a mesma regra, pontos por minuto, então algumas posições da tabela podem ter mudado."
+   ],
+   "sw": [
+    "Takwimu sasa zinahesabu maneno kwa dakika badala ya maneno kwa zamu, ili zamu za urefu tofauti zilinganishwe kwa haki.",
+    "Viwango vinafuata kanuni ileile, pointi kwa dakika, kwa hiyo baadhi ya nafasi kwenye jedwali huenda zimebadilika."
+   ],
+   "ta": [
+    "புள்ளிவிவரங்கள் இப்போது முறைக்குச் சொற்கள் அல்ல, நிமிடத்துக்குச் சொற்கள் என்று கணக்கிடுகின்றன; வெவ்வேறு நீள முறைகளை நியாயமாக ஒப்பிடலாம்.",
+    "தரவரிசையும் அதே விதிப்படி, நிமிடத்துக்குப் புள்ளிகள் என்று கணக்கிடப்படுகிறது; அதனால் பட்டியலில் சில இடங்கள் மாறியிருக்கலாம்."
+   ],
+   "te": [
+    "గణాంకాలు ఇప్పుడు వంతుకు పదాలు కాకుండా నిమిషానికి పదాలను లెక్కిస్తాయి, కాబట్టి వేర్వేరు నిడివి గల వంతులను న్యాయంగా పోల్చవచ్చు.",
+    "రేటింగ్ కూడా అదే నియమం ప్రకారం, నిమిషానికి పాయింట్లతో లెక్కించబడుతుంది, కాబట్టి పట్టికలో కొన్ని స్థానాలు మారి ఉండవచ్చు."
+   ],
+   "th": [
+    "สถิติตอนนี้นับเป็นคำต่อนาทีแทนคำต่อตา ตาที่ยาวไม่เท่ากันจึงเทียบกันได้อย่างยุติธรรม",
+    "อันดับคะแนนก็ใช้กติกาเดียวกัน คือคะแนนต่อนาที อันดับในตารางจึงอาจเปลี่ยนไปบ้าง"
+   ],
+   "tr": [
+    "İstatistikler artık tur başına kelime yerine dakika başına kelime sayıyor; böylece farklı uzunluktaki turlar adil biçimde karşılaştırılıyor.",
+    "Sıralama da aynı kurala, dakika başına puana göre hesaplanıyor; bu yüzden tablodaki bazı yerler değişmiş olabilir."
+   ],
+   "uk": [
+    "У статистиці тепер слова на хвилину, а не слова за хід: ходи різної тривалості порівнюються чесно.",
+    "Рейтинг рахується так само, за очками на хвилину, тому місця в таблиці могли трохи змінитися."
+   ],
+   "ur": [
+    "اعداد و شمار میں اب فی باری الفاظ کے بجائے فی منٹ الفاظ گنے جاتے ہیں، تاکہ مختلف لمبائی کی باریوں کا موازنہ منصفانہ ہو۔",
+    "درجہ بندی بھی اسی اصول سے، فی منٹ پوائنٹس سے گنی جاتی ہے، اس لیے جدول میں کچھ مقامات بدل سکتے ہیں۔"
+   ],
+   "vi": [
+    "Thống kê giờ tính số từ mỗi phút thay vì số từ mỗi lượt, nên các lượt dài ngắn khác nhau được so sánh công bằng.",
+    "Xếp hạng cũng theo cùng quy tắc, điểm mỗi phút, nên một vài thứ hạng trong bảng có thể đã thay đổi."
+   ],
+   "zh": [
+    "统计现在按每分钟词数计算，而不是每回合词数，长短不同的回合也能公平比较。",
+    "排名也按同样的规则计算，即每分钟得分，所以表中的名次可能略有变化。"
+   ],
+   "yue": [
+    "統計而家改用每分鐘詞數而唔係每回合詞數，長短唔同嘅回合都可以公平比較。",
+    "積分榜亦都跟同一規則按每分鐘分數計算，所以榜上名次可能會少少變動。"
+   ],
+   "ha": [
+    "Ƙididdiga yanzu tana ƙirga kalmomi a minti maimakon kalmomi a zagaye, don a kwatanta zagaye masu tsayi daban cikin adalci.",
+    "Matsayi ma yana bin wannan doka, maki a minti, don haka wasu wurare a tebur na iya canzawa."
+   ],
+   "gu": [
+    "આંકડા હવે દરેક દાવના શબ્દોને બદલે પ્રતિ મિનિટ શબ્દો ગણે છે, જેથી અલગ લંબાઈના દાવની સરખામણી યોગ્ય રીતે થાય.",
+    "રેટિંગ પણ આ જ નિયમ મુજબ પ્રતિ મિનિટ ગુણથી ગણાય છે, તેથી કોષ્ટકમાં કેટલાક સ્થાન બદલાયા હોઈ શકે છે."
+   ],
+   "yo": [
+    "Ìṣirò báyìí ń ka ọ̀rọ̀ ní ìṣẹ́jú dípò ọ̀rọ̀ ní ìgbà, kí ìgbà tó yàtọ̀ ní gígùn lè jẹ́ kí a fi wé ara wọn ní òdodo.",
+    "Ipò náà ń tẹ̀lé òfin kan náà, àmì ní ìṣẹ́jú, nítorí náà àwọn ipò kan nínú àtẹ lè ti yípadà."
+   ],
+   "kn": [
+    "ಅಂಕಿಅಂಶಗಳು ಈಗ ಪ್ರತಿ ಸರದಿಯ ಪದಗಳ ಬದಲು ಪ್ರತಿ ನಿಮಿಷದ ಪದಗಳನ್ನು ಎಣಿಸುತ್ತವೆ, ಆದ್ದರಿಂದ ವಿಭಿನ್ನ ಅವಧಿಯ ಸರದಿಗಳನ್ನು ನ್ಯಾಯವಾಗಿ ಹೋಲಿಸಬಹುದು.",
+    "ರೇಟಿಂಗ್ ಕೂಡ ಇದೇ ನಿಯಮದಂತೆ ಪ್ರತಿ ನಿಮಿಷದ ಅಂಕಗಳಿಂದ ಲೆಕ್ಕವಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಪಟ್ಟಿಯಲ್ಲಿ ಕೆಲವು ಸ್ಥಾನಗಳು ಬದಲಾಗಿರಬಹುದು."
+   ],
+   "pl": [
+    "Statystyki liczą teraz słowa na minutę zamiast słów na turę, dzięki czemu tury o różnej długości są porównywane sprawiedliwie.",
+    "Ranking działa według tej samej zasady, punktów na minutę, więc niektóre miejsca w tabeli mogły się zmienić."
+   ],
+   "ml": [
+    "സ്ഥിതിവിവരക്കണക്കുകൾ ഇപ്പോൾ ഓരോ ഊഴത്തിലെയും വാക്കുകൾക്ക് പകരം മിനിറ്റിലെ വാക്കുകൾ എണ്ണുന്നു, അതിനാൽ വ്യത്യസ്ത ദൈർഘ്യമുള്ള ഊഴങ്ങൾ ന്യായമായി താരതമ്യം ചെയ്യാം.",
+    "റേറ്റിംഗും ഇതേ നിയമപ്രകാരം മിനിറ്റിലെ പോയിന്റുകളായി കണക്കാക്കുന്നു, അതിനാൽ പട്ടികയിലെ ചില സ്ഥാനങ്ങൾ മാറിയിരിക്കാം."
+   ],
+   "uz": [
+    "Statistika endi har bir yurishdagi emas, balki daqiqasiga topilgan soʻzlarni hisoblaydi — turli uzunlikdagi yurishlar adolatli solishtiriladi.",
+    "Reyting ham xuddi shu qoida boʻyicha, daqiqasiga ochkolar bilan hisoblanadi, shuning uchun jadvaldagi baʼzi oʻrinlar oʻzgargan boʻlishi mumkin."
+   ],
+   "am": [
+    "ስታቲስቲክስ አሁን በተራ ቃላት ፋንታ በደቂቃ ቃላትን ይቆጥራል፤ ስለዚህ የተለያየ ርዝመት ያላቸው ተራዎች በፍትሐዊነት ይነጻጸራሉ።",
+    "ደረጃውም በዚሁ ሕግ በደቂቃ ነጥቦች ይሰላል፤ ስለዚህ በሰንጠረዡ ውስጥ አንዳንድ ቦታዎች ተቀይረው ሊሆን ይችላል።"
+   ],
+   "my": [
+    "စာရင်းအင်းများတွင် တစ်လှည့်စာလုံးရေအစား တစ်မိနစ်စာလုံးရေဖြင့် တွက်ချက်သောကြောင့် အချိန်မတူသော အလှည့်များကို မျှတစွာ နှိုင်းယှဉ်နိုင်ပါသည်။",
+    "အဆင့်သတ်မှတ်ချက်လည်း တစ်မိနစ်အမှတ်နှုန်းဖြင့် တွက်ချက်သဖြင့် ဇယားအတွင်း အချို့နေရာများ ပြောင်းလဲနိုင်ပါသည်။"
+   ],
+   "ps": [
+    "شمېرې اوس د نوبت پر ځای په دقیقه کې کلیمې شمېري، نو د بېلابېل اوږدوالي نوبتونه عادلانه پرتله کېږي.",
+    "درجه بندي هم په دقیقه کې د نمرو له مخې حسابېږي، نو په جدول کې ځینې ځایونه بدل شوي وي."
+   ],
+   "om": [
+    "Istaatistiksiin amma dabaree osoo hin taane daqiiqaatti jechoota lakkaa'a, kanaaf dabareen dheerinni adda ta'e haqaan walbira qabama.",
+    "Sadarkaanis qabxii daqiiqaatiin shallagama, kanaaf iddoon tokko tokko jijjiiramuu danda'a."
+   ],
+   "or": [
+    "ପରିସଂଖ୍ୟାନ ଏବେ ପାଳି ବଦଳରେ ମିନିଟ୍ ପିଛା ଶବ୍ଦ ଗଣନା କରେ, ତେଣୁ ଭିନ୍ନ ସମୟର ପାଳି ସଠିକ୍ ତୁଳନା ହୁଏ।",
+    "ରେଟିଂ ମଧ୍ୟ ମିନିଟ୍ ପିଛା ପଏଣ୍ଟରେ ହିସାବ ହୁଏ, ତେଣୁ ତାଲିକାରେ କିଛି ସ୍ଥାନ ବଦଳିପାରେ।"
+   ],
+   "ms": [
+    "Statistik kini mengira perkataan seminit bukannya setiap giliran, jadi giliran berbeza tempoh dibandingkan secara adil.",
+    "Kedudukan mengikut peraturan sama, mata seminit, jadi beberapa tempat dalam senarai mungkin berubah."
+   ],
+   "ig": [
+    "Ọnụọgụgụ ugbu a na-agụ okwu kwa nkeji kama okwu kwa oge, yabụ a na-atụnyere oge dị iche n’ogologo n’ụzọ ziri ezi.",
+    "Ọkwa na-esokwa otu iwu ahụ, akara kwa nkeji, yabụ ọnọdụ ụfọdụ nwere ike ịgbanwe."
+   ],
+   "nl": [
+    "Statistieken tellen nu woorden per minuut in plaats van per beurt, zodat ongelijke beurten eerlijk vergelijken.",
+    "De ranglijst telt ook punten per minuut, waardoor sommige plaatsen kunnen zijn verschoven."
+   ],
+   "ku": [
+    "Amar niha li şûna peyvên her dorê peyvên di deqîqeyê de dihejmirîne, da ku dorên bi dirêjahiya cuda bi dadperwerî bên berawirdkirin.",
+    "Rêz jî bi heman rêgezê, xalên di deqîqeyê de tê hesibandin."
+   ],
+   "ro": [
+    "Statisticile numără acum cuvintele pe minut în loc de cuvinte pe tură, astfel încât turele de durate diferite se compară corect.",
+    "Clasamentul urmează aceeași regulă, puncte pe minut, deci unele locuri se pot schimba."
+   ],
+   "az": [
+    "Statistika indi hər gedişdə yox, dəqiqədə tapılan sözləri sayır, beləliklə fərqli uzunluqlu gedişlər ədalətli müqayisə olunur.",
+    "Reytinq də dəqiqədə xallarla hesablanır, ona görə cədvəldə bəzi yerlər dəyişə bilər."
+   ],
+   "km": [
+    "ស្ថិតិឥឡូវរាប់ចំនួនពាក្យក្នុងមួយនាទីជំនួសឱ្យក្នុងមួយវេន ដូច្នេះវេនដែលមានរយៈពេលខុសគ្នាអាចប្រៀបធៀបដោយយុត្តិធម៌។",
+    "ចំណាត់ថ្នាក់ក៏គិតតាមពិន្ទុក្នុងមួយនាទីដែរ ដូច្នេះលេខរៀងខ្លះអាចប្រែប្រួល។"
+   ]
   }
  },
  {
   "v": "0.1.29",
   "text": {
-   "en": ["A screen that fits on the display now stays in place: it no longer slides or bounces under your finger. Long lists scroll as before.", "The page no longer zooms by accident, with two fingers or a double tap."],
-   "ru": ["Экран, который целиком помещается, теперь стоит на месте: не ездит и не пружинит под пальцем. Длинные списки листаются как раньше.", "Страница больше не увеличивается случайно, ни двумя пальцами, ни двойным касанием."],
-   "ar": ["الشاشة التي تتّسع كاملةً تبقى الآن ثابتة في مكانها: لا تنزلق ولا ترتدّ تحت الإصبع. القوائم الطويلة تُمرَّر كما كانت.", "لم تعد الصفحة تُكبَّر بالخطأ، لا بإصبعين ولا بنقرة مزدوجة."],
-   "be": ["Экран, які змяшчаецца цалкам, цяпер стаіць на месцы: не ездзіць і не спружыніць пад пальцам. Доўгія спісы гартаюцца як раней.", "Старонка больш не павялічваецца выпадкова, ні двума пальцамі, ні падвойным дотыкам."],
-   "bn": ["যে স্ক্রিন পুরোটা এঁটে যায়, তা এখন নিজের জায়গায় স্থির থাকে: আঙুলের নিচে সরে না, লাফায়ও না। লম্বা তালিকা আগের মতোই স্ক্রল হয়।", "দুই আঙুলে বা ডাবল ট্যাপে পাতা আর ভুল করে বড় হয় না।"],
-   "de": ["Ein Bildschirm, der ganz auf das Display passt, bleibt jetzt an seinem Platz: Er rutscht und federt nicht mehr unter dem Finger. Lange Listen lassen sich wie bisher scrollen.", "Die Seite wird nicht mehr versehentlich vergrößert, weder mit zwei Fingern noch durch Doppeltippen."],
-   "es": ["Una pantalla que cabe entera ahora se queda en su sitio: ya no se desliza ni rebota bajo el dedo. Las listas largas se desplazan como antes.", "La página ya no se amplía por accidente, ni con dos dedos ni con un doble toque."],
-   "fa": ["صفحه‌ای که کامل جا می‌شود حالا سر جایش می‌ماند: زیر انگشت نمی‌لغزد و بالا و پایین نمی‌پرد. فهرست‌های بلند مثل قبل پیمایش می‌شوند.", "صفحه دیگر اشتباهی بزرگ نمی‌شود، نه با دو انگشت و نه با دو بار ضربه."],
-   "fil": ["Ang screen na kasya nang buo ay nananatili na sa puwesto: hindi na ito dumudulas o tumatalbog sa ilalim ng daliri. Nai-scroll pa rin ang mahahabang listahan gaya ng dati.", "Hindi na aksidenteng lumalaki ang pahina, sa dalawang daliri man o sa dobleng tap."],
-   "fr": ["Un écran qui tient en entier reste désormais en place : il ne glisse plus et ne rebondit plus sous le doigt. Les longues listes défilent comme avant.", "La page ne s’agrandit plus par accident, ni avec deux doigts ni par un double appui."],
-   "hi": ["जो स्क्रीन पूरी समा जाती है, वह अब अपनी जगह टिकी रहती है: उँगली के नीचे न खिसकती है, न उछलती है। लंबी सूचियाँ पहले की तरह स्क्रॉल होती हैं।", "पेज अब गलती से बड़ा नहीं होता, न दो उँगलियों से, न डबल टैप से।"],
-   "id": ["Layar yang muat seluruhnya kini tetap di tempatnya: tidak lagi bergeser atau memantul di bawah jari. Daftar panjang tetap bisa digulir seperti biasa.", "Halaman tidak lagi membesar tanpa sengaja, baik dengan dua jari maupun ketuk dua kali."],
-   "it": ["Una schermata che ci sta tutta ora resta ferma: non scivola più e non rimbalza sotto il dito. Le liste lunghe scorrono come prima.", "La pagina non si ingrandisce più per sbaglio, né con due dita né con un doppio tocco."],
-   "ja": ["全体が収まる画面は、その場に固定されるようになりました。指で触れても動いたり跳ねたりしません。長いリストはこれまでどおりスクロールできます。", "2本指やダブルタップで、ページがうっかり拡大されることがなくなりました。"],
-   "ko": ["한 화면에 다 들어가는 화면은 이제 제자리에 고정됩니다. 손가락 아래에서 밀리거나 튕기지 않습니다. 긴 목록은 전처럼 스크롤됩니다.", "두 손가락이나 두 번 탭으로 페이지가 실수로 확대되지 않습니다."],
-   "mr": ["जी स्क्रीन पूर्ण मावते, ती आता जागेवर स्थिर राहते: बोटाखाली सरकत नाही आणि उसळत नाही. लांब याद्या पूर्वीप्रमाणेच स्क्रोल होतात.", "पान आता चुकून मोठे होत नाही, दोन बोटांनीही नाही आणि डबल टॅपनेही नाही."],
-   "pa": ["ਜਿਹੜੀ ਸਕਰੀਨ ਪੂਰੀ ਆ ਜਾਂਦੀ ਹੈ, ਉਹ ਹੁਣ ਆਪਣੀ ਥਾਂ ਟਿਕੀ ਰਹਿੰਦੀ ਹੈ: ਉਂਗਲ ਹੇਠ ਨਾ ਖਿਸਕਦੀ ਹੈ, ਨਾ ਉੱਛਲਦੀ ਹੈ। ਲੰਮੀਆਂ ਸੂਚੀਆਂ ਪਹਿਲਾਂ ਵਾਂਗ ਸਕ੍ਰੋਲ ਹੁੰਦੀਆਂ ਹਨ।", "ਪੰਨਾ ਹੁਣ ਗਲਤੀ ਨਾਲ ਵੱਡਾ ਨਹੀਂ ਹੁੰਦਾ, ਨਾ ਦੋ ਉਂਗਲਾਂ ਨਾਲ, ਨਾ ਡਬਲ ਟੈਪ ਨਾਲ।"],
-   "pt": ["Uma tela que cabe inteira agora fica no lugar: não desliza nem balança mais sob o dedo. As listas longas rolam como antes.", "A página não amplia mais por acidente, nem com dois dedos nem com um toque duplo."],
-   "sw": ["Skrini inayotoshea yote sasa hubaki mahali pake: haitelezi wala kudunda tena chini ya kidole. Orodha ndefu husogezwa kama awali.", "Ukurasa haukuzwi tena kwa bahati mbaya, iwe kwa vidole viwili au kwa kugusa mara mbili."],
-   "ta": ["முழுவதும் பொருந்தும் திரை இப்போது அதன் இடத்திலேயே நிற்கும்: விரலுக்குக் கீழ் நகராது, துள்ளாது. நீளமான பட்டியல்கள் முன்பு போலவே உருளும்.", "இரண்டு விரல்களாலோ இருமுறை தட்டுவதாலோ பக்கம் இனி தவறுதலாகப் பெரிதாகாது."],
-   "te": ["పూర్తిగా సరిపోయే స్క్రీన్ ఇప్పుడు తన చోటే నిలిచి ఉంటుంది: వేలి కింద జరగదు, ఎగరదు. పొడవైన జాబితాలు మునుపటిలాగే స్క్రోల్ అవుతాయి.", "రెండు వేళ్లతో గానీ డబుల్ ట్యాప్‌తో గానీ పేజీ ఇక పొరపాటున పెద్దది కాదు."],
-   "th": ["หน้าจอที่แสดงได้ครบทั้งหมดจะอยู่นิ่งกับที่แล้ว ไม่เลื่อนและไม่เด้งตามนิ้วอีก รายการยาว ๆ ยังเลื่อนได้เหมือนเดิม", "หน้าจะไม่ถูกขยายโดยไม่ตั้งใจอีก ไม่ว่าจะใช้สองนิ้วหรือแตะสองครั้ง"],
-   "tr": ["Tamamı sığan ekran artık yerinde duruyor: parmağın altında kaymıyor ve esnemiyor. Uzun listeler eskisi gibi kaydırılıyor.", "Sayfa artık yanlışlıkla büyümüyor, ne iki parmakla ne de çift dokunuşla."],
-   "uk": ["Екран, який уміщується повністю, тепер стоїть на місці: не їздить і не пружинить під пальцем. Довгі списки гортаються як раніше.", "Сторінка більше не збільшується випадково, ні двома пальцями, ні подвійним дотиком."],
-   "ur": ["جو اسکرین پوری سما جاتی ہے وہ اب اپنی جگہ ٹھہری رہتی ہے: انگلی کے نیچے نہ کھسکتی ہے، نہ اچھلتی ہے۔ لمبی فہرستیں پہلے کی طرح اسکرول ہوتی ہیں۔", "صفحہ اب غلطی سے بڑا نہیں ہوتا، نہ دو انگلیوں سے، نہ ڈبل ٹیپ سے۔"],
-   "vi": ["Màn hình nào hiển thị vừa trọn thì giờ đứng yên tại chỗ: không còn trượt hay nảy dưới ngón tay. Các danh sách dài vẫn cuộn như trước.", "Trang không còn bị phóng to do vô ý, dù bằng hai ngón tay hay chạm hai lần."],
-   "zh": ["能完整显示的画面现在固定不动：不会再跟着手指滑动或回弹。较长的列表仍可照常滚动。", "页面不会再因双指或双击而被意外放大。"]
+   "en": [
+    "A screen that fits on the display now stays in place: it no longer slides or bounces under your finger. Long lists scroll as before.",
+    "The page no longer zooms by accident, with two fingers or a double tap."
+   ],
+   "ru": [
+    "Экран, который целиком помещается, теперь стоит на месте: не ездит и не пружинит под пальцем. Длинные списки листаются как раньше.",
+    "Страница больше не увеличивается случайно, ни двумя пальцами, ни двойным касанием."
+   ],
+   "ar": [
+    "الشاشة التي تتّسع كاملةً تبقى الآن ثابتة في مكانها: لا تنزلق ولا ترتدّ تحت الإصبع. القوائم الطويلة تُمرَّر كما كانت.",
+    "لم تعد الصفحة تُكبَّر بالخطأ، لا بإصبعين ولا بنقرة مزدوجة."
+   ],
+   "be": [
+    "Экран, які змяшчаецца цалкам, цяпер стаіць на месцы: не ездзіць і не спружыніць пад пальцам. Доўгія спісы гартаюцца як раней.",
+    "Старонка больш не павялічваецца выпадкова, ні двума пальцамі, ні падвойным дотыкам."
+   ],
+   "bn": [
+    "যে স্ক্রিন পুরোটা এঁটে যায়, তা এখন নিজের জায়গায় স্থির থাকে: আঙুলের নিচে সরে না, লাফায়ও না। লম্বা তালিকা আগের মতোই স্ক্রল হয়।",
+    "দুই আঙুলে বা ডাবল ট্যাপে পাতা আর ভুল করে বড় হয় না।"
+   ],
+   "de": [
+    "Ein Bildschirm, der ganz auf das Display passt, bleibt jetzt an seinem Platz: Er rutscht und federt nicht mehr unter dem Finger. Lange Listen lassen sich wie bisher scrollen.",
+    "Die Seite wird nicht mehr versehentlich vergrößert, weder mit zwei Fingern noch durch Doppeltippen."
+   ],
+   "es": [
+    "Una pantalla que cabe entera ahora se queda en su sitio: ya no se desliza ni rebota bajo el dedo. Las listas largas se desplazan como antes.",
+    "La página ya no se amplía por accidente, ni con dos dedos ni con un doble toque."
+   ],
+   "fa": [
+    "صفحه‌ای که کامل جا می‌شود حالا سر جایش می‌ماند: زیر انگشت نمی‌لغزد و بالا و پایین نمی‌پرد. فهرست‌های بلند مثل قبل پیمایش می‌شوند.",
+    "صفحه دیگر اشتباهی بزرگ نمی‌شود، نه با دو انگشت و نه با دو بار ضربه."
+   ],
+   "fil": [
+    "Ang screen na kasya nang buo ay nananatili na sa puwesto: hindi na ito dumudulas o tumatalbog sa ilalim ng daliri. Nai-scroll pa rin ang mahahabang listahan gaya ng dati.",
+    "Hindi na aksidenteng lumalaki ang pahina, sa dalawang daliri man o sa dobleng tap."
+   ],
+   "fr": [
+    "Un écran qui tient en entier reste désormais en place : il ne glisse plus et ne rebondit plus sous le doigt. Les longues listes défilent comme avant.",
+    "La page ne s’agrandit plus par accident, ni avec deux doigts ni par un double appui."
+   ],
+   "hi": [
+    "जो स्क्रीन पूरी समा जाती है, वह अब अपनी जगह टिकी रहती है: उँगली के नीचे न खिसकती है, न उछलती है। लंबी सूचियाँ पहले की तरह स्क्रॉल होती हैं।",
+    "पेज अब गलती से बड़ा नहीं होता, न दो उँगलियों से, न डबल टैप से।"
+   ],
+   "id": [
+    "Layar yang muat seluruhnya kini tetap di tempatnya: tidak lagi bergeser atau memantul di bawah jari. Daftar panjang tetap bisa digulir seperti biasa.",
+    "Halaman tidak lagi membesar tanpa sengaja, baik dengan dua jari maupun ketuk dua kali."
+   ],
+   "it": [
+    "Una schermata che ci sta tutta ora resta ferma: non scivola più e non rimbalza sotto il dito. Le liste lunghe scorrono come prima.",
+    "La pagina non si ingrandisce più per sbaglio, né con due dita né con un doppio tocco."
+   ],
+   "ja": [
+    "全体が収まる画面は、その場に固定されるようになりました。指で触れても動いたり跳ねたりしません。長いリストはこれまでどおりスクロールできます。",
+    "2本指やダブルタップで、ページがうっかり拡大されることがなくなりました。"
+   ],
+   "ko": [
+    "한 화면에 다 들어가는 화면은 이제 제자리에 고정됩니다. 손가락 아래에서 밀리거나 튕기지 않습니다. 긴 목록은 전처럼 스크롤됩니다.",
+    "두 손가락이나 두 번 탭으로 페이지가 실수로 확대되지 않습니다."
+   ],
+   "mr": [
+    "जी स्क्रीन पूर्ण मावते, ती आता जागेवर स्थिर राहते: बोटाखाली सरकत नाही आणि उसळत नाही. लांब याद्या पूर्वीप्रमाणेच स्क्रोल होतात.",
+    "पान आता चुकून मोठे होत नाही, दोन बोटांनीही नाही आणि डबल टॅपनेही नाही."
+   ],
+   "pa": [
+    "ਜਿਹੜੀ ਸਕਰੀਨ ਪੂਰੀ ਆ ਜਾਂਦੀ ਹੈ, ਉਹ ਹੁਣ ਆਪਣੀ ਥਾਂ ਟਿਕੀ ਰਹਿੰਦੀ ਹੈ: ਉਂਗਲ ਹੇਠ ਨਾ ਖਿਸਕਦੀ ਹੈ, ਨਾ ਉੱਛਲਦੀ ਹੈ। ਲੰਮੀਆਂ ਸੂਚੀਆਂ ਪਹਿਲਾਂ ਵਾਂਗ ਸਕ੍ਰੋਲ ਹੁੰਦੀਆਂ ਹਨ।",
+    "ਪੰਨਾ ਹੁਣ ਗਲਤੀ ਨਾਲ ਵੱਡਾ ਨਹੀਂ ਹੁੰਦਾ, ਨਾ ਦੋ ਉਂਗਲਾਂ ਨਾਲ, ਨਾ ਡਬਲ ਟੈਪ ਨਾਲ।"
+   ],
+   "pt": [
+    "Uma tela que cabe inteira agora fica no lugar: não desliza nem balança mais sob o dedo. As listas longas rolam como antes.",
+    "A página não amplia mais por acidente, nem com dois dedos nem com um toque duplo."
+   ],
+   "sw": [
+    "Skrini inayotoshea yote sasa hubaki mahali pake: haitelezi wala kudunda tena chini ya kidole. Orodha ndefu husogezwa kama awali.",
+    "Ukurasa haukuzwi tena kwa bahati mbaya, iwe kwa vidole viwili au kwa kugusa mara mbili."
+   ],
+   "ta": [
+    "முழுவதும் பொருந்தும் திரை இப்போது அதன் இடத்திலேயே நிற்கும்: விரலுக்குக் கீழ் நகராது, துள்ளாது. நீளமான பட்டியல்கள் முன்பு போலவே உருளும்.",
+    "இரண்டு விரல்களாலோ இருமுறை தட்டுவதாலோ பக்கம் இனி தவறுதலாகப் பெரிதாகாது."
+   ],
+   "te": [
+    "పూర్తిగా సరిపోయే స్క్రీన్ ఇప్పుడు తన చోటే నిలిచి ఉంటుంది: వేలి కింద జరగదు, ఎగరదు. పొడవైన జాబితాలు మునుపటిలాగే స్క్రోల్ అవుతాయి.",
+    "రెండు వేళ్లతో గానీ డబుల్ ట్యాప్‌తో గానీ పేజీ ఇక పొరపాటున పెద్దది కాదు."
+   ],
+   "th": [
+    "หน้าจอที่แสดงได้ครบทั้งหมดจะอยู่นิ่งกับที่แล้ว ไม่เลื่อนและไม่เด้งตามนิ้วอีก รายการยาว ๆ ยังเลื่อนได้เหมือนเดิม",
+    "หน้าจะไม่ถูกขยายโดยไม่ตั้งใจอีก ไม่ว่าจะใช้สองนิ้วหรือแตะสองครั้ง"
+   ],
+   "tr": [
+    "Tamamı sığan ekran artık yerinde duruyor: parmağın altında kaymıyor ve esnemiyor. Uzun listeler eskisi gibi kaydırılıyor.",
+    "Sayfa artık yanlışlıkla büyümüyor, ne iki parmakla ne de çift dokunuşla."
+   ],
+   "uk": [
+    "Екран, який уміщується повністю, тепер стоїть на місці: не їздить і не пружинить під пальцем. Довгі списки гортаються як раніше.",
+    "Сторінка більше не збільшується випадково, ні двома пальцями, ні подвійним дотиком."
+   ],
+   "ur": [
+    "جو اسکرین پوری سما جاتی ہے وہ اب اپنی جگہ ٹھہری رہتی ہے: انگلی کے نیچے نہ کھسکتی ہے، نہ اچھلتی ہے۔ لمبی فہرستیں پہلے کی طرح اسکرول ہوتی ہیں۔",
+    "صفحہ اب غلطی سے بڑا نہیں ہوتا، نہ دو انگلیوں سے، نہ ڈبل ٹیپ سے۔"
+   ],
+   "vi": [
+    "Màn hình nào hiển thị vừa trọn thì giờ đứng yên tại chỗ: không còn trượt hay nảy dưới ngón tay. Các danh sách dài vẫn cuộn như trước.",
+    "Trang không còn bị phóng to do vô ý, dù bằng hai ngón tay hay chạm hai lần."
+   ],
+   "zh": [
+    "能完整显示的画面现在固定不动：不会再跟着手指滑动或回弹。较长的列表仍可照常滚动。",
+    "页面不会再因双指或双击而被意外放大。"
+   ],
+   "yue": [
+    "成版擺得落嘅畫面而家會定住唔郁：唔會再跟住隻手指滑動或者彈返轉頭。長清單照舊可以碌。",
+    "版面唔會再因為兩隻手指或者連撳兩下而不小心放大。"
+   ],
+   "ha": [
+    "Allon da ya cika daidai yanzu yana tsayawa wuri ɗaya: ba ya zamewa ko tsalle ƙarƙashin yatsa. Dogayen jeruka suna gungurawa kamar da.",
+    "Shafin ba ya ƙara girma bisa kuskure, ko da yatsu biyu ko danna sau biyu."
+   ],
+   "gu": [
+    "જે સ્ક્રીન પૂરી સમાઈ જાય છે તે હવે પોતાની જગ્યાએ સ્થિર રહે છે: આંગળી નીચે ખસતી કે ઊછળતી નથી. લાંબી યાદીઓ પહેલાંની જેમ સ્ક્રોલ થાય છે.",
+    "બે આંગળીઓથી કે ડબલ ટૅપથી પાનું હવે ભૂલથી મોટું થતું નથી."
+   ],
+   "yo": [
+    "Ojú-ìwé tó bá wọ̀ dáadáa yóò dúró síbì kan báyìí: kì í yọ̀ tàbí fò lábẹ́ ìka mọ́. Àtòjọ gígùn ṣì ń yí bíi ti tẹ́lẹ̀.",
+    "Ojú-ìwé kì í fẹ̀ ní àṣìṣe mọ́, bóyá pẹ̀lú ìka méjì tàbí fífọwọ́ kan lẹ́ẹ̀mejì."
+   ],
+   "kn": [
+    "ಪೂರ್ತಿಯಾಗಿ ಹಿಡಿಸುವ ಪರದೆಯು ಈಗ ತನ್ನ ಜಾಗದಲ್ಲೇ ನಿಲ್ಲುತ್ತದೆ: ಬೆರಳಿನ ಕೆಳಗೆ ಜಾರುವುದಿಲ್ಲ ಅಥವಾ ಚಿಮ್ಮುವುದಿಲ್ಲ. ಉದ್ದನೆಯ ಪಟ್ಟಿಗಳು ಮೊದಲಿನಂತೆಯೇ ಸ್ಕ್ರಾಲ್ ಆಗುತ್ತವೆ.",
+    "ಎರಡು ಬೆರಳುಗಳಿಂದ ಅಥವಾ ಡಬಲ್ ಟ್ಯಾಪ್‌ನಿಂದ ಪುಟವು ಇನ್ನು ಆಕಸ್ಮಿಕವಾಗಿ ಹಿಗ್ಗುವುದಿಲ್ಲ."
+   ],
+   "pl": [
+    "Ekran, który mieści się w całości, pozostaje teraz w miejscu: nie przesuwa się ani nie sprężynuje pod palcem. Długie listy przewijają się jak dawniej.",
+    "Strona nie powiększa się już przypadkiem ani dwoma palcami, ani podwójnym stuknięciem."
+   ],
+   "ml": [
+    "മുഴുവനായി ഒതുങ്ങുന്ന സ്ക്രീൻ ഇപ്പോൾ തൽസ്ഥാനത്ത് ഉറച്ചുനിൽക്കും: വിരലിനടിയിൽ തെന്നുകയോ കുതിക്കുകയോ ഇല്ല. നീളമുള്ള പട്ടികകൾ പഴയതുപോലെ സ്ക്രോൾ ചെയ്യാം.",
+    "രണ്ട് വിരലുകളാലോ ഡബിൾ ടാപ്പാലോ പേജ് ഇനി അബദ്ധത്തിൽ വലുതാകില്ല."
+   ],
+   "uz": [
+    "Ekranga toʻliq sigʻadigan sahifa endi joyida turadi: barmoq ostida sirpanmaydi va sakramaydi. Uzun roʻyxatlar avvalgidek aylanadi.",
+    "Sahifa endi ikki barmoq yoki ikki marta bosish bilan tasodifan kattalashib ketmaydi."
+   ],
+   "am": [
+    "ሙሉ ለሙሉ የሚበቃ ማያ ገጽ አሁን በቦታው ይቆማል፦ በጣት ስር አይንሸራተትም ወይም አይነጥርም። ረጃጅም ዝርዝሮች እንደበፊቱ ይሸበለላሉ።",
+    "ገጹ በሁለት ጣቶች ወይም በድርብ መታ በስህተት አይጎላም።"
+   ],
+   "my": [
+    "မျက်နှာပြင်အပြည့် ဆံ့သော စာမျက်နှာသည် ယခု နေရာတွင် တည်ငြိမ်နေမည်ဖြစ်ပြီး လက်အောက်တွင် ရွေ့လျားခုန်ထွက်တော့မည် မဟုတ်ပါ။ စာရင်းရှည်များကိုမူ ယခင်အတိုင်း ဆွဲကြည့်နိုင်သည်။",
+    "လက်နှစ်ချောင်းဖြင့်ဖြစ်စေ နှစ်ချက်တို့၍ဖြစ်စေ စာမျက်နှာ မတော်တဆ ချဲ့မိတော့မည် မဟုတ်ပါ။"
+   ]
   }
  },
  {
   "v": "0.1.28",
   "text": {
-   "en": ["When skipping words is on, any word can be corrected after a turn: tap it to switch between “guessed” and “skipped”.", "Without skipping, only the last word of a turn can be corrected."],
-   "ru": ["Если включён пропуск слов, после хода можно исправить любое слово: нажмите на него, и «угадано» сменится на «пропущено» или обратно.", "Без пропуска слов исправляется только последнее слово хода."],
-   "ar": ["إذا كان تخطي الكلمات مفعّلًا، يمكنك بعد الدور تصحيح أي كلمة: اضغط عليها للتبديل بين «خُمِّنت» و«تم تخطيها».", "بدون التخطي، يمكن تصحيح الكلمة الأخيرة في الدور فقط."],
-   "be": ["Калі ўключаны пропуск слоў, пасля ходу можна выправіць любое слова: націсні на яго, і «адгадана» зменіцца на «прапушчана» або наадварот.", "Без пропуску слоў выпраўляецца толькі апошняе слова ходу."],
-   "bn": ["শব্দ বাদ দেওয়া চালু থাকলে পালার পরে যেকোনো শব্দ ঠিক করা যায়: শব্দে চাপ দিলে “পেরেছে” আর “বাদ” অদলবদল হয়।", "বাদ দেওয়া বন্ধ থাকলে শুধু পালার শেষ শব্দটি ঠিক করা যায়।"],
-   "de": ["Mit Überspringen kannst du nach dem Zug jedes Wort korrigieren: Tippe darauf, um zwischen „erraten“ und „übersprungen“ zu wechseln.", "Ohne Überspringen lässt sich nur das letzte Wort des Zuges korrigieren."],
-   "es": ["Con el salto de palabras activado, tras el turno puedes corregir cualquier palabra: tócala para cambiar entre «adivinada» y «saltada».", "Sin saltos, solo se puede corregir la última palabra del turno."],
-   "fa": ["اگر رد کردن کلمه روشن باشد، بعد از نوبت می‌توانی هر کلمه را اصلاح کنی: رویش بزن تا بین «درست» و «رد شده» جابه‌جا شود.", "بدون رد کردن، فقط آخرین کلمهٔ نوبت را می‌توان اصلاح کرد."],
-   "fil": ["Kapag naka-on ang paglaktaw ng salita, maitatama mo ang kahit anong salita pagkatapos ng turno: pindutin ito para magpalit sa pagitan ng “nahulaan” at “nilaktawan”.", "Kapag walang paglaktaw, ang huling salita lang ng turno ang maitatama."],
-   "fr": ["Quand on peut passer des mots, tu peux corriger n’importe quel mot après le tour : touche-le pour alterner entre « trouvé » et « passé ».", "Sans cette option, seul le dernier mot du tour peut être corrigé."],
-   "hi": ["शब्द छोड़ना चालू हो तो बारी के बाद कोई भी शब्द ठीक किया जा सकता है: उस पर टैप करो, “बूझा” और “छोड़ा” आपस में बदल जाएँगे।", "छोड़ना बंद हो तो बारी का सिर्फ़ आख़िरी शब्द ठीक किया जा सकता है।"],
-   "id": ["Jika lewati kata aktif, setelah giliran kamu bisa memperbaiki kata mana pun: ketuk untuk beralih antara “tertebak” dan “dilewati”.", "Tanpa lewati kata, hanya kata terakhir giliran yang bisa diperbaiki."],
-   "it": ["Se si possono saltare le parole, dopo il turno puoi correggere qualsiasi parola: toccala per passare da «indovinata» a «saltata» e viceversa.", "Senza salti si può correggere solo l’ultima parola del turno."],
-   "ja": ["パスありのゲームでは、ターンのあとでどのお題も直せます。タップすると「正解」と「パス」が切り替わります。", "パスなしのゲームでは、直せるのはターン最後のお題だけです。"],
-   "ko": ["단어 건너뛰기를 켜면 턴이 끝난 뒤 어떤 단어든 고칠 수 있어요. 단어를 누르면 ‘정답’과 ‘건너뜀’이 서로 바뀌어요.", "건너뛰기가 꺼져 있으면 턴의 마지막 단어만 고칠 수 있어요."],
-   "mr": ["शब्द वगळणे चालू असल्यास डावानंतर कोणताही शब्द दुरुस्त करता येतो: त्यावर टॅप करा, “ओळखला” आणि “वगळला” यांची अदलाबदल होते.", "वगळणे बंद असल्यास डावातील फक्त शेवटचा शब्द दुरुस्त करता येतो."],
-   "pa": ["ਜੇ ਸ਼ਬਦ ਛੱਡਣਾ ਚਾਲੂ ਹੈ ਤਾਂ ਵਾਰੀ ਤੋਂ ਬਾਅਦ ਕੋਈ ਵੀ ਸ਼ਬਦ ਠੀਕ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ: ਉਸ ਉੱਤੇ ਟੈਪ ਕਰੋ, “ਬੁੱਝਿਆ” ਅਤੇ “ਛੱਡਿਆ” ਆਪਸ ਵਿੱਚ ਬਦਲ ਜਾਣਗੇ।", "ਛੱਡਣਾ ਬੰਦ ਹੋਵੇ ਤਾਂ ਵਾਰੀ ਦਾ ਸਿਰਫ਼ ਆਖ਼ਰੀ ਸ਼ਬਦ ਠੀਕ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"],
-   "pt": ["Com o pulo de palavras ativado, depois do turno você pode corrigir qualquer palavra: toque nela para alternar entre “acertou” e “pulou”.", "Sem pular, só a última palavra do turno pode ser corrigida."],
-   "sw": ["Kuruka neno kukiwa kumewashwa, baada ya zamu unaweza kurekebisha neno lolote: liguse ili kubadilisha kati ya “limekisiwa” na “limerukwa”.", "Bila kuruka, ni neno la mwisho la zamu tu linaloweza kurekebishwa."],
-   "ta": ["சொல் தவிர்ப்பு இயக்கத்தில் இருந்தால், முறை முடிந்ததும் எந்தச் சொல்லையும் திருத்தலாம்: சொல்லைத் தட்டினால் “சரி”, “தவிர்த்தது” என மாறும்.", "தவிர்ப்பு இல்லாதபோது முறையின் கடைசிச் சொல்லை மட்டுமே திருத்தலாம்."],
-   "te": ["పదం దాటవేయడం ఆన్‌లో ఉంటే, వంతు తర్వాత ఏ పదాన్నైనా సరిదిద్దవచ్చు: దానిపై నొక్కితే “ఊహించారు”, “దాటవేశారు” మధ్య మారుతుంది.", "దాటవేయడం ఆఫ్‌లో ఉంటే వంతులోని చివరి పదాన్ని మాత్రమే సరిదిద్దవచ్చు."],
-   "th": ["ถ้าเปิดการข้ามคำ หลังจบตาจะแก้คำไหนก็ได้ แตะที่คำเพื่อสลับระหว่าง “ทายถูก” กับ “ข้าม”", "ถ้าไม่เปิดการข้ามคำ จะแก้ได้เฉพาะคำสุดท้ายของตา"],
-   "tr": ["Kelime pas geçme açıksa turdan sonra her kelimeyi düzeltebilirsin: dokununca “bilindi” ile “pas geçildi” arasında değişir.", "Pas geçme kapalıysa yalnızca turun son kelimesi düzeltilebilir."],
-   "uk": ["Якщо ввімкнено пропуск слів, після ходу можна виправити будь-яке слово: торкнись його, і «вгадано» зміниться на «пропущено» або навпаки.", "Без пропуску слів виправляється лише останнє слово ходу."],
-   "ur": ["اگر لفظ چھوڑنا آن ہو تو باری کے بعد کوئی بھی لفظ درست کیا جا سکتا ہے: اس پر ٹیپ کرو، ”بوجھ لیا“ اور ”چھوڑ دیا“ آپس میں بدل جائیں گے۔", "چھوڑنا بند ہو تو باری کا صرف آخری لفظ درست کیا جا سکتا ہے۔"],
-   "vi": ["Khi bật bỏ qua từ, sau lượt chơi bạn có thể sửa bất kỳ từ nào: bấm vào từ để đổi giữa “đã đoán” và “bỏ qua”.", "Khi không bật bỏ qua, chỉ sửa được từ cuối cùng của lượt."],
-   "zh": ["开启跳过词后，回合结束时可以更正任何一个词：点一下，就在“猜中”和“跳过”之间切换。", "没有开启跳过时，只能更正回合的最后一个词。"]
+   "en": [
+    "When skipping words is on, any word can be corrected after a turn: tap it to switch between “guessed” and “skipped”.",
+    "Without skipping, only the last word of a turn can be corrected."
+   ],
+   "ru": [
+    "Если включён пропуск слов, после хода можно исправить любое слово: нажмите на него, и «угадано» сменится на «пропущено» или обратно.",
+    "Без пропуска слов исправляется только последнее слово хода."
+   ],
+   "ar": [
+    "إذا كان تخطي الكلمات مفعّلًا، يمكنك بعد الدور تصحيح أي كلمة: اضغط عليها للتبديل بين «خُمِّنت» و«تم تخطيها».",
+    "بدون التخطي، يمكن تصحيح الكلمة الأخيرة في الدور فقط."
+   ],
+   "be": [
+    "Калі ўключаны пропуск слоў, пасля ходу можна выправіць любое слова: націсні на яго, і «адгадана» зменіцца на «прапушчана» або наадварот.",
+    "Без пропуску слоў выпраўляецца толькі апошняе слова ходу."
+   ],
+   "bn": [
+    "শব্দ বাদ দেওয়া চালু থাকলে পালার পরে যেকোনো শব্দ ঠিক করা যায়: শব্দে চাপ দিলে “পেরেছে” আর “বাদ” অদলবদল হয়।",
+    "বাদ দেওয়া বন্ধ থাকলে শুধু পালার শেষ শব্দটি ঠিক করা যায়।"
+   ],
+   "de": [
+    "Mit Überspringen kannst du nach dem Zug jedes Wort korrigieren: Tippe darauf, um zwischen „erraten“ und „übersprungen“ zu wechseln.",
+    "Ohne Überspringen lässt sich nur das letzte Wort des Zuges korrigieren."
+   ],
+   "es": [
+    "Con el salto de palabras activado, tras el turno puedes corregir cualquier palabra: tócala para cambiar entre «adivinada» y «saltada».",
+    "Sin saltos, solo se puede corregir la última palabra del turno."
+   ],
+   "fa": [
+    "اگر رد کردن کلمه روشن باشد، بعد از نوبت می‌توانی هر کلمه را اصلاح کنی: رویش بزن تا بین «درست» و «رد شده» جابه‌جا شود.",
+    "بدون رد کردن، فقط آخرین کلمهٔ نوبت را می‌توان اصلاح کرد."
+   ],
+   "fil": [
+    "Kapag naka-on ang paglaktaw ng salita, maitatama mo ang kahit anong salita pagkatapos ng turno: pindutin ito para magpalit sa pagitan ng “nahulaan” at “nilaktawan”.",
+    "Kapag walang paglaktaw, ang huling salita lang ng turno ang maitatama."
+   ],
+   "fr": [
+    "Quand on peut passer des mots, tu peux corriger n’importe quel mot après le tour : touche-le pour alterner entre « trouvé » et « passé ».",
+    "Sans cette option, seul le dernier mot du tour peut être corrigé."
+   ],
+   "hi": [
+    "शब्द छोड़ना चालू हो तो बारी के बाद कोई भी शब्द ठीक किया जा सकता है: उस पर टैप करो, “बूझा” और “छोड़ा” आपस में बदल जाएँगे।",
+    "छोड़ना बंद हो तो बारी का सिर्फ़ आख़िरी शब्द ठीक किया जा सकता है।"
+   ],
+   "id": [
+    "Jika lewati kata aktif, setelah giliran kamu bisa memperbaiki kata mana pun: ketuk untuk beralih antara “tertebak” dan “dilewati”.",
+    "Tanpa lewati kata, hanya kata terakhir giliran yang bisa diperbaiki."
+   ],
+   "it": [
+    "Se si possono saltare le parole, dopo il turno puoi correggere qualsiasi parola: toccala per passare da «indovinata» a «saltata» e viceversa.",
+    "Senza salti si può correggere solo l’ultima parola del turno."
+   ],
+   "ja": [
+    "パスありのゲームでは、ターンのあとでどのお題も直せます。タップすると「正解」と「パス」が切り替わります。",
+    "パスなしのゲームでは、直せるのはターン最後のお題だけです。"
+   ],
+   "ko": [
+    "단어 건너뛰기를 켜면 턴이 끝난 뒤 어떤 단어든 고칠 수 있어요. 단어를 누르면 ‘정답’과 ‘건너뜀’이 서로 바뀌어요.",
+    "건너뛰기가 꺼져 있으면 턴의 마지막 단어만 고칠 수 있어요."
+   ],
+   "mr": [
+    "शब्द वगळणे चालू असल्यास डावानंतर कोणताही शब्द दुरुस्त करता येतो: त्यावर टॅप करा, “ओळखला” आणि “वगळला” यांची अदलाबदल होते.",
+    "वगळणे बंद असल्यास डावातील फक्त शेवटचा शब्द दुरुस्त करता येतो."
+   ],
+   "pa": [
+    "ਜੇ ਸ਼ਬਦ ਛੱਡਣਾ ਚਾਲੂ ਹੈ ਤਾਂ ਵਾਰੀ ਤੋਂ ਬਾਅਦ ਕੋਈ ਵੀ ਸ਼ਬਦ ਠੀਕ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ: ਉਸ ਉੱਤੇ ਟੈਪ ਕਰੋ, “ਬੁੱਝਿਆ” ਅਤੇ “ਛੱਡਿਆ” ਆਪਸ ਵਿੱਚ ਬਦਲ ਜਾਣਗੇ।",
+    "ਛੱਡਣਾ ਬੰਦ ਹੋਵੇ ਤਾਂ ਵਾਰੀ ਦਾ ਸਿਰਫ਼ ਆਖ਼ਰੀ ਸ਼ਬਦ ਠੀਕ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"
+   ],
+   "pt": [
+    "Com o pulo de palavras ativado, depois do turno você pode corrigir qualquer palavra: toque nela para alternar entre “acertou” e “pulou”.",
+    "Sem pular, só a última palavra do turno pode ser corrigida."
+   ],
+   "sw": [
+    "Kuruka neno kukiwa kumewashwa, baada ya zamu unaweza kurekebisha neno lolote: liguse ili kubadilisha kati ya “limekisiwa” na “limerukwa”.",
+    "Bila kuruka, ni neno la mwisho la zamu tu linaloweza kurekebishwa."
+   ],
+   "ta": [
+    "சொல் தவிர்ப்பு இயக்கத்தில் இருந்தால், முறை முடிந்ததும் எந்தச் சொல்லையும் திருத்தலாம்: சொல்லைத் தட்டினால் “சரி”, “தவிர்த்தது” என மாறும்.",
+    "தவிர்ப்பு இல்லாதபோது முறையின் கடைசிச் சொல்லை மட்டுமே திருத்தலாம்."
+   ],
+   "te": [
+    "పదం దాటవేయడం ఆన్‌లో ఉంటే, వంతు తర్వాత ఏ పదాన్నైనా సరిదిద్దవచ్చు: దానిపై నొక్కితే “ఊహించారు”, “దాటవేశారు” మధ్య మారుతుంది.",
+    "దాటవేయడం ఆఫ్‌లో ఉంటే వంతులోని చివరి పదాన్ని మాత్రమే సరిదిద్దవచ్చు."
+   ],
+   "th": [
+    "ถ้าเปิดการข้ามคำ หลังจบตาจะแก้คำไหนก็ได้ แตะที่คำเพื่อสลับระหว่าง “ทายถูก” กับ “ข้าม”",
+    "ถ้าไม่เปิดการข้ามคำ จะแก้ได้เฉพาะคำสุดท้ายของตา"
+   ],
+   "tr": [
+    "Kelime pas geçme açıksa turdan sonra her kelimeyi düzeltebilirsin: dokununca “bilindi” ile “pas geçildi” arasında değişir.",
+    "Pas geçme kapalıysa yalnızca turun son kelimesi düzeltilebilir."
+   ],
+   "uk": [
+    "Якщо ввімкнено пропуск слів, після ходу можна виправити будь-яке слово: торкнись його, і «вгадано» зміниться на «пропущено» або навпаки.",
+    "Без пропуску слів виправляється лише останнє слово ходу."
+   ],
+   "ur": [
+    "اگر لفظ چھوڑنا آن ہو تو باری کے بعد کوئی بھی لفظ درست کیا جا سکتا ہے: اس پر ٹیپ کرو، ”بوجھ لیا“ اور ”چھوڑ دیا“ آپس میں بدل جائیں گے۔",
+    "چھوڑنا بند ہو تو باری کا صرف آخری لفظ درست کیا جا سکتا ہے۔"
+   ],
+   "vi": [
+    "Khi bật bỏ qua từ, sau lượt chơi bạn có thể sửa bất kỳ từ nào: bấm vào từ để đổi giữa “đã đoán” và “bỏ qua”.",
+    "Khi không bật bỏ qua, chỉ sửa được từ cuối cùng của lượt."
+   ],
+   "zh": [
+    "开启跳过词后，回合结束时可以更正任何一个词：点一下，就在“猜中”和“跳过”之间切换。",
+    "没有开启跳过时，只能更正回合的最后一个词。"
+   ]
   }
  },
  {
   "v": "0.1.27",
   "text": {
-   "en": ["The game now tells you what has changed: before an update and after it."],
-   "ru": ["Игра теперь сама рассказывает, что изменилось: перед обновлением и после него."],
-   "ar": ["اللعبة تخبرك الآن بما تغيّر: قبل التحديث وبعده."],
-   "be": ["Гульня цяпер сама расказвае, што змянілася: перад абнаўленнем і пасля яго."],
-   "bn": ["এখন খেলা নিজেই জানায় কী বদলেছে: আপডেটের আগে ও পরে।"],
-   "de": ["Das Spiel zeigt jetzt selbst, was sich geändert hat: vor einem Update und danach."],
-   "es": ["El juego ahora cuenta qué ha cambiado: antes de una actualización y después."],
-   "fa": ["بازی حالا خودش می‌گوید چه چیزی تغییر کرده است: پیش از به‌روزرسانی و پس از آن."],
-   "fil": ["Sinasabi na ngayon ng laro kung ano ang nagbago: bago at pagkatapos ng update."],
-   "fr": ["Le jeu indique désormais ce qui a changé : avant une mise à jour et après."],
-   "hi": ["अब खेल खुद बताता है कि क्या बदला है: अपडेट से पहले भी और बाद में भी।"],
-   "id": ["Permainan kini memberi tahu apa yang berubah: sebelum dan sesudah pembaruan."],
-   "it": ["Ora il gioco racconta che cosa è cambiato: prima di un aggiornamento e dopo."],
-   "ja": ["ゲームが変更点を知らせるようになりました。更新の前にも後にも確認できます。"],
-   "ko": ["이제 게임이 무엇이 바뀌었는지 알려 줍니다. 업데이트 전에도 후에도 볼 수 있어요."],
-   "mr": ["आता खेळ स्वतः सांगतो की काय बदलले आहे: अपडेटच्या आधी आणि नंतरही."],
-   "pa": ["ਹੁਣ ਖੇਡ ਆਪ ਦੱਸਦੀ ਹੈ ਕਿ ਕੀ ਬਦਲਿਆ ਹੈ: ਅੱਪਡੇਟ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਅਤੇ ਬਾਅਦ ਵਿੱਚ ਵੀ।"],
-   "pt": ["O jogo agora mostra o que mudou: antes de uma atualização e depois dela."],
-   "sw": ["Sasa mchezo unakueleza kilichobadilika: kabla ya sasisho na baada yake."],
-   "ta": ["என்ன மாறியுள்ளது என்பதை இப்போது ஆட்டமே சொல்கிறது: புதுப்பிப்புக்கு முன்னும் பின்னும்."],
-   "te": ["ఏమి మారిందో ఇప్పుడు ఆటే చెబుతుంది: అప్‌డేట్‌కు ముందు, తర్వాత కూడా."],
-   "th": ["ตอนนี้เกมจะบอกเองว่ามีอะไรเปลี่ยนไป ทั้งก่อนและหลังการอัปเดต"],
-   "tr": ["Oyun artık nelerin değiştiğini kendisi anlatıyor: güncellemeden önce ve sonra."],
-   "uk": ["Гра тепер сама розповідає, що змінилося: перед оновленням і після нього."],
-   "ur": ["اب کھیل خود بتاتا ہے کہ کیا بدلا ہے: اپ ڈیٹ سے پہلے بھی اور بعد میں بھی۔"],
-   "vi": ["Giờ trò chơi tự cho biết có gì thay đổi: trước và sau khi cập nhật."],
-   "zh": ["游戏现在会告诉你有哪些变化：更新前和更新后都能看到。"]
+   "en": [
+    "The game now tells you what has changed: before an update and after it."
+   ],
+   "ru": [
+    "Игра теперь сама рассказывает, что изменилось: перед обновлением и после него."
+   ],
+   "ar": [
+    "اللعبة تخبرك الآن بما تغيّر: قبل التحديث وبعده."
+   ],
+   "be": [
+    "Гульня цяпер сама расказвае, што змянілася: перад абнаўленнем і пасля яго."
+   ],
+   "bn": [
+    "এখন খেলা নিজেই জানায় কী বদলেছে: আপডেটের আগে ও পরে।"
+   ],
+   "de": [
+    "Das Spiel zeigt jetzt selbst, was sich geändert hat: vor einem Update und danach."
+   ],
+   "es": [
+    "El juego ahora cuenta qué ha cambiado: antes de una actualización y después."
+   ],
+   "fa": [
+    "بازی حالا خودش می‌گوید چه چیزی تغییر کرده است: پیش از به‌روزرسانی و پس از آن."
+   ],
+   "fil": [
+    "Sinasabi na ngayon ng laro kung ano ang nagbago: bago at pagkatapos ng update."
+   ],
+   "fr": [
+    "Le jeu indique désormais ce qui a changé : avant une mise à jour et après."
+   ],
+   "hi": [
+    "अब खेल खुद बताता है कि क्या बदला है: अपडेट से पहले भी और बाद में भी।"
+   ],
+   "id": [
+    "Permainan kini memberi tahu apa yang berubah: sebelum dan sesudah pembaruan."
+   ],
+   "it": [
+    "Ora il gioco racconta che cosa è cambiato: prima di un aggiornamento e dopo."
+   ],
+   "ja": [
+    "ゲームが変更点を知らせるようになりました。更新の前にも後にも確認できます。"
+   ],
+   "ko": [
+    "이제 게임이 무엇이 바뀌었는지 알려 줍니다. 업데이트 전에도 후에도 볼 수 있어요."
+   ],
+   "mr": [
+    "आता खेळ स्वतः सांगतो की काय बदलले आहे: अपडेटच्या आधी आणि नंतरही."
+   ],
+   "pa": [
+    "ਹੁਣ ਖੇਡ ਆਪ ਦੱਸਦੀ ਹੈ ਕਿ ਕੀ ਬਦਲਿਆ ਹੈ: ਅੱਪਡੇਟ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਅਤੇ ਬਾਅਦ ਵਿੱਚ ਵੀ।"
+   ],
+   "pt": [
+    "O jogo agora mostra o que mudou: antes de uma atualização e depois dela."
+   ],
+   "sw": [
+    "Sasa mchezo unakueleza kilichobadilika: kabla ya sasisho na baada yake."
+   ],
+   "ta": [
+    "என்ன மாறியுள்ளது என்பதை இப்போது ஆட்டமே சொல்கிறது: புதுப்பிப்புக்கு முன்னும் பின்னும்."
+   ],
+   "te": [
+    "ఏమి మారిందో ఇప్పుడు ఆటే చెబుతుంది: అప్‌డేట్‌కు ముందు, తర్వాత కూడా."
+   ],
+   "th": [
+    "ตอนนี้เกมจะบอกเองว่ามีอะไรเปลี่ยนไป ทั้งก่อนและหลังการอัปเดต"
+   ],
+   "tr": [
+    "Oyun artık nelerin değiştiğini kendisi anlatıyor: güncellemeden önce ve sonra."
+   ],
+   "uk": [
+    "Гра тепер сама розповідає, що змінилося: перед оновленням і після нього."
+   ],
+   "ur": [
+    "اب کھیل خود بتاتا ہے کہ کیا بدلا ہے: اپ ڈیٹ سے پہلے بھی اور بعد میں بھی۔"
+   ],
+   "vi": [
+    "Giờ trò chơi tự cho biết có gì thay đổi: trước và sau khi cập nhật."
+   ],
+   "zh": [
+    "游戏现在会告诉你有哪些变化：更新前和更新后都能看到。"
+   ]
   }
  },
  {
   "v": "0.1.26",
   "text": {
-   "en": ["The game opens without the internet: open it once online and it stays on your phone.", "A new version downloads in the background. The update button appears when it is ready.", "On Android and on a computer the game can be installed as an app."],
-   "ru": ["Игра открывается без интернета: достаточно один раз открыть её с сетью.", "Новая версия скачивается в фоне. Кнопка обновления появляется, когда всё готово.", "На Android и на компьютере игру можно установить как приложение."],
-   "ar": ["اللعبة تفتح بلا إنترنت: افتحها مرة واحدة وأنت متصل فتبقى على الهاتف.", "الإصدار الجديد يُنزَّل في الخلفية، ويظهر زر التحديث عندما يصبح جاهزًا.", "على أندرويد وعلى الحاسوب يمكن تثبيت اللعبة كتطبيق."],
-   "be": ["Гульня адкрываецца без інтэрнэту: дастаткова адзін раз адкрыць яе з сеткай.", "Новая версія спампоўваецца ў фоне. Кнопка абнаўлення з’яўляецца, калі ўсё гатова.", "На Android і на камп’ютары гульню можна ўсталяваць як праграму."],
-   "bn": ["ইন্টারনেট ছাড়াই খেলা খোলে: একবার অনলাইনে খোলো, তারপর এটি ফোনেই থাকে।", "নতুন সংস্করণ পেছনে ডাউনলোড হয়। তৈরি হলে তবেই আপডেট বোতাম দেখা যায়।", "Android ও কম্পিউটারে খেলাটি অ্যাপ হিসেবে ইনস্টল করা যায়।"],
-   "de": ["Das Spiel startet ohne Internet: einmal online öffnen, dann bleibt es auf dem Handy.", "Eine neue Version wird im Hintergrund geladen. Der Update-Knopf erscheint, wenn sie bereit ist.", "Auf Android und am Computer lässt sich das Spiel als App installieren."],
-   "es": ["El juego se abre sin internet: ábrelo una vez con conexión y se queda en el teléfono.", "La nueva versión se descarga en segundo plano. El botón de actualizar aparece cuando está lista.", "En Android y en el ordenador el juego se puede instalar como una aplicación."],
-   "fa": ["بازی بدون اینترنت باز می‌شود: کافی است یک بار آنلاین بازش کنید تا روی گوشی بماند.", "نسخهٔ جدید در پس‌زمینه دانلود می‌شود. دکمهٔ به‌روزرسانی وقتی ظاهر می‌شود که آماده باشد.", "در اندروید و رایانه می‌توان بازی را مثل یک برنامه نصب کرد."],
-   "fil": ["Nabubuksan ang laro kahit walang internet: buksan ito nang isang beses online at mananatili ito sa telepono.", "Dina-download ang bagong bersyon sa background. Lalabas ang button ng update kapag handa na ito.", "Sa Android at sa computer, puwedeng i-install ang laro bilang app."],
-   "fr": ["Le jeu s’ouvre sans Internet : ouvrez-le une fois en ligne et il reste sur le téléphone.", "Une nouvelle version se télécharge en arrière-plan. Le bouton de mise à jour apparaît quand elle est prête.", "Sur Android et sur ordinateur, le jeu s’installe comme une application."],
-   "hi": ["खेल बिना इंटरनेट के खुलता है: एक बार ऑनलाइन खोलो, फिर यह फ़ोन में रहता है।", "नया संस्करण पीछे-पीछे डाउनलोड होता है। अपडेट का बटन तब दिखता है जब वह तैयार हो।", "Android और कंप्यूटर पर खेल को ऐप की तरह इंस्टॉल किया जा सकता है।"],
-   "id": ["Permainan bisa dibuka tanpa internet: buka sekali saat online, lalu tersimpan di ponsel.", "Versi baru diunduh di latar belakang. Tombol pembaruan muncul saat versi itu siap.", "Di Android dan komputer, permainan bisa dipasang sebagai aplikasi."],
-   "it": ["Il gioco si apre senza internet: aprilo una volta online e resta sul telefono.", "La nuova versione si scarica in background. Il pulsante di aggiornamento appare quando è pronta.", "Su Android e sul computer il gioco si può installare come un’app."],
-   "ja": ["インターネットがなくても開けます。一度オンラインで開けば、ゲームは端末に残ります。", "新しいバージョンはバックグラウンドでダウンロードされ、準備ができると更新ボタンが表示されます。", "Android とパソコンでは、ゲームをアプリとしてインストールできます。"],
-   "ko": ["인터넷 없이도 게임이 열립니다. 온라인에서 한 번만 열면 휴대폰에 저장돼요.", "새 버전은 백그라운드에서 내려받고, 준비되면 업데이트 버튼이 나타납니다.", "Android와 컴퓨터에서는 게임을 앱으로 설치할 수 있어요."],
-   "mr": ["खेळ इंटरनेटशिवाय उघडतो: एकदा ऑनलाइन उघडा, मग तो फोनमध्ये राहतो.", "नवी आवृत्ती पार्श्वभूमीत डाउनलोड होते. ती तयार झाल्यावर अपडेटचे बटण दिसते.", "Android आणि संगणकावर खेळ ॲपप्रमाणे इंस्टॉल करता येतो."],
-   "pa": ["ਖੇਡ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਖੁੱਲ੍ਹਦੀ ਹੈ: ਇੱਕ ਵਾਰ ਆਨਲਾਈਨ ਖੋਲ੍ਹੋ, ਫਿਰ ਇਹ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।", "ਨਵਾਂ ਵਰਜਨ ਪਿਛੋਕੜ ਵਿੱਚ ਡਾਊਨਲੋਡ ਹੁੰਦਾ ਹੈ। ਅੱਪਡੇਟ ਦਾ ਬਟਨ ਉਦੋਂ ਦਿਸਦਾ ਹੈ ਜਦੋਂ ਉਹ ਤਿਆਰ ਹੋਵੇ।", "Android ਅਤੇ ਕੰਪਿਊਟਰ ਉੱਤੇ ਖੇਡ ਨੂੰ ਐਪ ਵਾਂਗ ਇੰਸਟਾਲ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"],
-   "pt": ["O jogo abre sem internet: abra uma vez online e ele fica no telefone.", "A nova versão é baixada em segundo plano. O botão de atualizar aparece quando ela está pronta.", "No Android e no computador o jogo pode ser instalado como um aplicativo."],
-   "sw": ["Mchezo unafunguka bila intaneti: ufungue mara moja ukiwa mtandaoni, nao utabaki kwenye simu.", "Toleo jipya hupakuliwa chinichini. Kitufe cha kusasisha huonekana likiwa tayari.", "Kwenye Android na kompyuta, mchezo unaweza kusakinishwa kama programu."],
-   "ta": ["இணையம் இல்லாமலும் ஆட்டம் திறக்கும்: ஒருமுறை ஆன்லைனில் திறந்தால் அது போனிலேயே இருக்கும்.", "புதிய பதிப்பு பின்னணியில் பதிவிறங்கும். அது தயாரானதும் புதுப்பிப்பு பொத்தான் தோன்றும்.", "Android-இலும் கணினியிலும் ஆட்டத்தை ஒரு செயலியாக நிறுவலாம்."],
-   "te": ["ఇంటర్నెట్ లేకుండానే ఆట తెరుచుకుంటుంది: ఒకసారి ఆన్‌లైన్‌లో తెరిస్తే అది ఫోన్‌లోనే ఉంటుంది.", "కొత్త వెర్షన్ నేపథ్యంలో డౌన్‌లోడ్ అవుతుంది. అది సిద్ధమైనప్పుడు అప్‌డేట్ బటన్ కనిపిస్తుంది.", "Android లో, కంప్యూటర్‌లో ఆటను యాప్‌గా ఇన్‌స్టాల్ చేయవచ్చు."],
-   "th": ["เปิดเกมได้โดยไม่ต้องใช้อินเทอร์เน็ต แค่เปิดครั้งเดียวตอนออนไลน์ เกมก็จะอยู่ในโทรศัพท์", "เวอร์ชันใหม่จะดาวน์โหลดอยู่เบื้องหลัง ปุ่มอัปเดตจะปรากฏเมื่อพร้อมแล้ว", "บน Android และคอมพิวเตอร์ ติดตั้งเกมเป็นแอปได้"],
-   "tr": ["Oyun internetsiz açılıyor: bir kez çevrimiçi açın, telefonda kalır.", "Yeni sürüm arka planda indirilir. Güncelleme düğmesi sürüm hazır olunca görünür.", "Android’de ve bilgisayarda oyun bir uygulama olarak kurulabilir."],
-   "uk": ["Гра відкривається без інтернету: досить один раз відкрити її з мережею.", "Нова версія завантажується у фоні. Кнопка оновлення з’являється, коли все готово.", "На Android і на комп’ютері гру можна встановити як застосунок."],
-   "ur": ["کھیل انٹرنیٹ کے بغیر کھلتا ہے: ایک بار آن لائن کھولیں، پھر یہ فون میں رہتا ہے۔", "نیا ورژن پس منظر میں ڈاؤن لوڈ ہوتا ہے۔ اپ ڈیٹ کا بٹن تب آتا ہے جب وہ تیار ہو۔", "اینڈرائیڈ اور کمپیوٹر پر کھیل کو ایپ کی طرح انسٹال کیا جا سکتا ہے۔"],
-   "vi": ["Trò chơi mở được khi không có mạng: chỉ cần mở một lần khi có mạng là trò chơi được lưu trên máy.", "Phiên bản mới được tải ngầm. Nút cập nhật hiện ra khi phiên bản đã sẵn sàng.", "Trên Android và máy tính, có thể cài trò chơi như một ứng dụng."],
-   "zh": ["没有网络也能打开游戏：联网打开一次后，游戏就保存在手机上。", "新版本在后台下载，准备好后才会出现更新按钮。", "在 Android 和电脑上，可以把游戏安装成应用。"]
+   "en": [
+    "The game opens without the internet: open it once online and it stays on your phone.",
+    "A new version downloads in the background. The update button appears when it is ready.",
+    "On Android and on a computer the game can be installed as an app."
+   ],
+   "ru": [
+    "Игра открывается без интернета: достаточно один раз открыть её с сетью.",
+    "Новая версия скачивается в фоне. Кнопка обновления появляется, когда всё готово.",
+    "На Android и на компьютере игру можно установить как приложение."
+   ],
+   "ar": [
+    "اللعبة تفتح بلا إنترنت: افتحها مرة واحدة وأنت متصل فتبقى على الهاتف.",
+    "الإصدار الجديد يُنزَّل في الخلفية، ويظهر زر التحديث عندما يصبح جاهزًا.",
+    "على أندرويد وعلى الحاسوب يمكن تثبيت اللعبة كتطبيق."
+   ],
+   "be": [
+    "Гульня адкрываецца без інтэрнэту: дастаткова адзін раз адкрыць яе з сеткай.",
+    "Новая версія спампоўваецца ў фоне. Кнопка абнаўлення з’яўляецца, калі ўсё гатова.",
+    "На Android і на камп’ютары гульню можна ўсталяваць як праграму."
+   ],
+   "bn": [
+    "ইন্টারনেট ছাড়াই খেলা খোলে: একবার অনলাইনে খোলো, তারপর এটি ফোনেই থাকে।",
+    "নতুন সংস্করণ পেছনে ডাউনলোড হয়। তৈরি হলে তবেই আপডেট বোতাম দেখা যায়।",
+    "Android ও কম্পিউটারে খেলাটি অ্যাপ হিসেবে ইনস্টল করা যায়।"
+   ],
+   "de": [
+    "Das Spiel startet ohne Internet: einmal online öffnen, dann bleibt es auf dem Handy.",
+    "Eine neue Version wird im Hintergrund geladen. Der Update-Knopf erscheint, wenn sie bereit ist.",
+    "Auf Android und am Computer lässt sich das Spiel als App installieren."
+   ],
+   "es": [
+    "El juego se abre sin internet: ábrelo una vez con conexión y se queda en el teléfono.",
+    "La nueva versión se descarga en segundo plano. El botón de actualizar aparece cuando está lista.",
+    "En Android y en el ordenador el juego se puede instalar como una aplicación."
+   ],
+   "fa": [
+    "بازی بدون اینترنت باز می‌شود: کافی است یک بار آنلاین بازش کنید تا روی گوشی بماند.",
+    "نسخهٔ جدید در پس‌زمینه دانلود می‌شود. دکمهٔ به‌روزرسانی وقتی ظاهر می‌شود که آماده باشد.",
+    "در اندروید و رایانه می‌توان بازی را مثل یک برنامه نصب کرد."
+   ],
+   "fil": [
+    "Nabubuksan ang laro kahit walang internet: buksan ito nang isang beses online at mananatili ito sa telepono.",
+    "Dina-download ang bagong bersyon sa background. Lalabas ang button ng update kapag handa na ito.",
+    "Sa Android at sa computer, puwedeng i-install ang laro bilang app."
+   ],
+   "fr": [
+    "Le jeu s’ouvre sans Internet : ouvrez-le une fois en ligne et il reste sur le téléphone.",
+    "Une nouvelle version se télécharge en arrière-plan. Le bouton de mise à jour apparaît quand elle est prête.",
+    "Sur Android et sur ordinateur, le jeu s’installe comme une application."
+   ],
+   "hi": [
+    "खेल बिना इंटरनेट के खुलता है: एक बार ऑनलाइन खोलो, फिर यह फ़ोन में रहता है।",
+    "नया संस्करण पीछे-पीछे डाउनलोड होता है। अपडेट का बटन तब दिखता है जब वह तैयार हो।",
+    "Android और कंप्यूटर पर खेल को ऐप की तरह इंस्टॉल किया जा सकता है।"
+   ],
+   "id": [
+    "Permainan bisa dibuka tanpa internet: buka sekali saat online, lalu tersimpan di ponsel.",
+    "Versi baru diunduh di latar belakang. Tombol pembaruan muncul saat versi itu siap.",
+    "Di Android dan komputer, permainan bisa dipasang sebagai aplikasi."
+   ],
+   "it": [
+    "Il gioco si apre senza internet: aprilo una volta online e resta sul telefono.",
+    "La nuova versione si scarica in background. Il pulsante di aggiornamento appare quando è pronta.",
+    "Su Android e sul computer il gioco si può installare come un’app."
+   ],
+   "ja": [
+    "インターネットがなくても開けます。一度オンラインで開けば、ゲームは端末に残ります。",
+    "新しいバージョンはバックグラウンドでダウンロードされ、準備ができると更新ボタンが表示されます。",
+    "Android とパソコンでは、ゲームをアプリとしてインストールできます。"
+   ],
+   "ko": [
+    "인터넷 없이도 게임이 열립니다. 온라인에서 한 번만 열면 휴대폰에 저장돼요.",
+    "새 버전은 백그라운드에서 내려받고, 준비되면 업데이트 버튼이 나타납니다.",
+    "Android와 컴퓨터에서는 게임을 앱으로 설치할 수 있어요."
+   ],
+   "mr": [
+    "खेळ इंटरनेटशिवाय उघडतो: एकदा ऑनलाइन उघडा, मग तो फोनमध्ये राहतो.",
+    "नवी आवृत्ती पार्श्वभूमीत डाउनलोड होते. ती तयार झाल्यावर अपडेटचे बटण दिसते.",
+    "Android आणि संगणकावर खेळ ॲपप्रमाणे इंस्टॉल करता येतो."
+   ],
+   "pa": [
+    "ਖੇਡ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਖੁੱਲ੍ਹਦੀ ਹੈ: ਇੱਕ ਵਾਰ ਆਨਲਾਈਨ ਖੋਲ੍ਹੋ, ਫਿਰ ਇਹ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।",
+    "ਨਵਾਂ ਵਰਜਨ ਪਿਛੋਕੜ ਵਿੱਚ ਡਾਊਨਲੋਡ ਹੁੰਦਾ ਹੈ। ਅੱਪਡੇਟ ਦਾ ਬਟਨ ਉਦੋਂ ਦਿਸਦਾ ਹੈ ਜਦੋਂ ਉਹ ਤਿਆਰ ਹੋਵੇ।",
+    "Android ਅਤੇ ਕੰਪਿਊਟਰ ਉੱਤੇ ਖੇਡ ਨੂੰ ਐਪ ਵਾਂਗ ਇੰਸਟਾਲ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"
+   ],
+   "pt": [
+    "O jogo abre sem internet: abra uma vez online e ele fica no telefone.",
+    "A nova versão é baixada em segundo plano. O botão de atualizar aparece quando ela está pronta.",
+    "No Android e no computador o jogo pode ser instalado como um aplicativo."
+   ],
+   "sw": [
+    "Mchezo unafunguka bila intaneti: ufungue mara moja ukiwa mtandaoni, nao utabaki kwenye simu.",
+    "Toleo jipya hupakuliwa chinichini. Kitufe cha kusasisha huonekana likiwa tayari.",
+    "Kwenye Android na kompyuta, mchezo unaweza kusakinishwa kama programu."
+   ],
+   "ta": [
+    "இணையம் இல்லாமலும் ஆட்டம் திறக்கும்: ஒருமுறை ஆன்லைனில் திறந்தால் அது போனிலேயே இருக்கும்.",
+    "புதிய பதிப்பு பின்னணியில் பதிவிறங்கும். அது தயாரானதும் புதுப்பிப்பு பொத்தான் தோன்றும்.",
+    "Android-இலும் கணினியிலும் ஆட்டத்தை ஒரு செயலியாக நிறுவலாம்."
+   ],
+   "te": [
+    "ఇంటర్నెట్ లేకుండానే ఆట తెరుచుకుంటుంది: ఒకసారి ఆన్‌లైన్‌లో తెరిస్తే అది ఫోన్‌లోనే ఉంటుంది.",
+    "కొత్త వెర్షన్ నేపథ్యంలో డౌన్‌లోడ్ అవుతుంది. అది సిద్ధమైనప్పుడు అప్‌డేట్ బటన్ కనిపిస్తుంది.",
+    "Android లో, కంప్యూటర్‌లో ఆటను యాప్‌గా ఇన్‌స్టాల్ చేయవచ్చు."
+   ],
+   "th": [
+    "เปิดเกมได้โดยไม่ต้องใช้อินเทอร์เน็ต แค่เปิดครั้งเดียวตอนออนไลน์ เกมก็จะอยู่ในโทรศัพท์",
+    "เวอร์ชันใหม่จะดาวน์โหลดอยู่เบื้องหลัง ปุ่มอัปเดตจะปรากฏเมื่อพร้อมแล้ว",
+    "บน Android และคอมพิวเตอร์ ติดตั้งเกมเป็นแอปได้"
+   ],
+   "tr": [
+    "Oyun internetsiz açılıyor: bir kez çevrimiçi açın, telefonda kalır.",
+    "Yeni sürüm arka planda indirilir. Güncelleme düğmesi sürüm hazır olunca görünür.",
+    "Android’de ve bilgisayarda oyun bir uygulama olarak kurulabilir."
+   ],
+   "uk": [
+    "Гра відкривається без інтернету: досить один раз відкрити її з мережею.",
+    "Нова версія завантажується у фоні. Кнопка оновлення з’являється, коли все готово.",
+    "На Android і на комп’ютері гру можна встановити як застосунок."
+   ],
+   "ur": [
+    "کھیل انٹرنیٹ کے بغیر کھلتا ہے: ایک بار آن لائن کھولیں، پھر یہ فون میں رہتا ہے۔",
+    "نیا ورژن پس منظر میں ڈاؤن لوڈ ہوتا ہے۔ اپ ڈیٹ کا بٹن تب آتا ہے جب وہ تیار ہو۔",
+    "اینڈرائیڈ اور کمپیوٹر پر کھیل کو ایپ کی طرح انسٹال کیا جا سکتا ہے۔"
+   ],
+   "vi": [
+    "Trò chơi mở được khi không có mạng: chỉ cần mở một lần khi có mạng là trò chơi được lưu trên máy.",
+    "Phiên bản mới được tải ngầm. Nút cập nhật hiện ra khi phiên bản đã sẵn sàng.",
+    "Trên Android và máy tính, có thể cài trò chơi như một ứng dụng."
+   ],
+   "zh": [
+    "没有网络也能打开游戏：联网打开一次后，游戏就保存在手机上。",
+    "新版本在后台下载，准备好后才会出现更新按钮。",
+    "在 Android 和电脑上，可以把游戏安装成应用。"
+   ]
   }
  }
 ]

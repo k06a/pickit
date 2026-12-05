@@ -6,7 +6,7 @@
 [![Version](https://img.shields.io/github/v/tag/k06a/pickit?label=version&sort=semver&style=flat-square)](https://github.com/k06a/pickit/tags)
 [![Last commit](https://img.shields.io/github/last-commit/k06a/pickit?style=flat-square)](https://github.com/k06a/pickit/commits/main)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1B8046?style=flat-square)](LICENSE)
-![Languages](https://img.shields.io/badge/languages-27-1B8046?style=flat-square)
+![Languages](https://img.shields.io/badge/languages-47-1B8046?style=flat-square)
 ![Single file](https://img.shields.io/badge/single_file-works_offline-14121A?style=flat-square)
 ![Runtime dependencies](https://img.shields.io/badge/runtime_dependencies-none-14121A?style=flat-square)
 
@@ -42,13 +42,13 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 ## Features
 
 **Languages**
-- The interface in 27 languages, right-to-left ones mirrored as a whole.
-- Dictionaries in 27 languages: one concept per card, the same word in every language.
+- The interface in 47 languages (~78.5% of the world's population), right-to-left ones mirrored as a whole.
+- Dictionaries in 47 languages: one concept per card, the same word in every language.
 - Up to 3 languages on a card at once — play across languages, or learn one while playing.
 - A language may be played while its translation is still growing: a word appears only when every chosen language has it.
 
 **Words**
-- 16,600 concepts in 34 topics and 5 groups, sorted by age: 7+, 10+, 13+, 16+ and 25+.
+- 17,000 concepts in 36 topics and 5 groups, sorted by age: 7+, 10+, 13+, 16+ and 25+.
 - Pick single decks, a whole topic, an age, a group, or a group for one age.
 - A difficulty slider over all the chosen decks: every word has a rarity, and the words fall into five levels, from
   everyday to exotic. The track shows how many words of each level the chosen decks have; two knobs leave out the
@@ -75,9 +75,10 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 - Elo for games of three or more, decided by points per minute of the turns a player took part in; wins, the best partner.
 - Words per minute of card time, explaining and guessing: over all games for every player and pair (never per turn: turns differ in length), and game after game on one chart for everybody.
 - Every finished game is kept in an append-only log on the phone; all numbers are recomputed from it, so new statistics apply to old games.
+- Export and import a JSON backup of ratings, game history, remembered names and custom dictionaries to carry statistics to another phone without duplicates.
 
 **Made to be passed around**
-- One file, about 1.6 MB. It starts after the first 250 KB and loads the dictionaries while you type the names.
+- One file, about 1.8 MB (1.3 MB over the network with gzip). It starts after the first 280 KB and loads the dictionaries while you type the names.
 - Opens without a network after the first visit, and from a saved copy; nothing is sent anywhere.
 - A new version is downloaded in the background while the old one is played; the "update" button appears only
   when all of it is on the phone, with the number of the version and what is new in it, in the language of the
@@ -92,8 +93,8 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 ### Sources
 
 - `src/core.js` — game rules without UI: pair schedule, hat, timer, scoring, statistics, the analytics log
-- `src/app.js`, `src/style.css`, `src/template.html`, `src/flip.js`, `src/i18n.js` — the UI; `src/i18n/<lang>.json` — its texts in 27 languages
-- `src/notes.json` — what is new in every release, for the players, in all 27 languages (`tools/notes.mjs` reads and checks it)
+- `src/app.js`, `src/style.css`, `src/template.html`, `src/flip.js`, `src/i18n.js` — the UI; `src/i18n/<lang>.json` — its texts in 47 languages
+- `src/notes.json` — what is new in every release, for the players, in all 47 languages (`tools/notes.mjs` reads and checks it)
 - `src/sw.js` — the worker that keeps the page for playing without a network; the build writes it next to the page as `sw.js`, with the version in it
 - `src/pack.js` — the coder of the data blocks: a context-mixing packer and unpacker of the dictionaries and of the UI texts (no dependency on what the browser offers)
 - `src/unpack.c` — the same unpacker for WebAssembly, about twice as fast; `src/unpack.wasm` is built from it by `tools/wasm.mjs` (clang) and kept here, so a build needs no compiler
@@ -117,7 +118,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 
 ### The bundle
 
-The whole game is one `index.html` (about 1.6 MB, 1.2 MB over the network with gzip). It needs nothing else to
+The whole game is one `index.html` (about 1.8 MB, 1.3 MB over the network with gzip). It needs nothing else to
 run, so it works from a saved copy. On the site two small files lie next to it, and the game does not depend on
 either: `sw.js`, which keeps the page for playing without a network ("Without a network" below), and
 `manifest.webmanifest` with the icons, by which a phone installs the game as an app. The parts of the page, in the
@@ -126,10 +127,10 @@ order they sit in the file:
 | Part | Size | Share |
 |---|---|---|
 | Markup, meta tags, the icon | 4 KB | — |
-| Styles (minified, all sizes in rem) | 45 KB | 3% |
-| UI texts, 27 languages | 74 KB | 5% |
-| Code (minified), the WebAssembly unpacker inside | 122 KB | 7% |
-| Dictionaries, 34 themes × 27 languages | 1,396 KB | 85% |
+| Styles (minified, all sizes in rem) | 46 KB | 3% |
+| UI texts, 47 languages | 135 KB | 7% |
+| Code (minified), the WebAssembly unpacker inside | 140 KB | 8% |
+| Dictionaries, 36 themes × 47 languages | 1,475 KB | 82% |
 
 **The game runs while the page is still loading.** The code comes before the dictionaries, so the game is on the
 screen after the first 250 KB, 9% of the file; the dictionaries follow, one block per theme, in the order of the
@@ -250,7 +251,7 @@ stays as it is. iPhone keeps the copy of a site that is not on the home screen f
 game added to the home screen keeps it.
 
 **What is new.** `src/notes.json` holds a few lines for every release that changes something a player can see,
-each in all 27 languages of the interface; the page carries the two newest entries as plain JSON (14 KB, 7 KB
+each in all 47 languages of the interface; the page carries the two newest entries as plain JSON (37 KB, 17.6 KB
 over the network). The page of the old version cannot know what is new in the next one, so it asks: when a new
 worker is waiting, the page sends it `about`, and the worker reads the notes out of its own page, the one it has
 just downloaded, and answers with its version and the notes. The line on the start screen then names the version

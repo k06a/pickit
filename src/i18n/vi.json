@@ -32,7 +32,6 @@
  "saved": "Đã lưu",
  "repeatItem": "↻ CHƠI LẠI",
  "continueItem": "▶ CHƠI TIẾP",
- "continue": "CHƠI TIẾP",
  "continueSub": "lượt {n} · {h} trong mũ · {names}",
  "repeat": "CHƠI LẠI",
  "sameWords": "các từ cũ",
@@ -124,7 +123,6 @@
  "fixHint": "Nhầm à? Bấm vào từ.",
  "fixHintLast": "Nhầm à? Bấm vào từ cuối cùng.",
  "noWords": "Lượt này không có từ nào",
- "next": "Tiếp theo:",
  "toResults": "XEM KẾT QUẢ →",
  "hatEmpty": "Mũ trống rồi!",
  "paused": "TẠM DỪNG",
@@ -193,7 +191,9 @@
   "systems": "Hệ thống",
   "mind": "Tư duy",
   "values": "Giá trị",
-  "language": "Ngôn ngữ"
+  "language": "Ngôn ngữ",
+  "medicine": "Y học",
+  "cinema": "Điện ảnh"
  },
  "groups": {
   "world": "Thế giới quanh ta",
@@ -227,10 +227,6 @@
  "historyTurn": "Lượt {n}",
  "secs": "{s} giây",
  "hardWords": "Từ khó",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "other": "lần thử"
- },
  "ratings": "Xếp hạng",
  "ratingsTitle": "Xếp hạng người chơi",
  "ratingPlaces": "Vị trí trên bảng xếp hạng",
@@ -267,5 +263,9 @@
  "skipWord": "Bỏ qua",
  "customGroup": "Từ điển của tôi",
  "uploadDict": "Tải từ điển từ tệp",
- "customEmpty": "Không tìm thấy từ nào trong tệp"
+ "customEmpty": "Không tìm thấy từ nào trong tệp",
+ "exportBtn": "Xuất bản sao lưu",
+ "importBtn": "Khôi phục sao lưu",
+ "backupOk": "Đã khôi phục sao lưu",
+ "backupErr": "Không đọc được tệp sao lưu"
 }

@@ -37,7 +37,6 @@
  "saved": "المحفوظة",
  "repeatItem": "↻ إعادة اللعب",
  "continueItem": "▶ متابعة",
- "continue": "متابعة",
  "continueSub": "الدور {n} · {h} في القبعة · {names}",
  "repeat": "إعادة اللعب",
  "sameWords": "الكلمات نفسها",
@@ -144,7 +143,6 @@
  "fixHint": "خطأ؟ اضغط على الكلمة.",
  "fixHintLast": "خطأ؟ اضغط على الكلمة الأخيرة.",
  "noWords": "لا كلمات في هذا الدور",
- "next": "التالي:",
  "toResults": "إلى النتائج →",
  "hatEmpty": "القبعة فارغة!",
  "paused": "إيقاف مؤقت",
@@ -218,7 +216,9 @@
   "systems": "الأنظمة",
   "mind": "التفكير",
   "values": "القيم",
-  "language": "اللغة"
+  "language": "اللغة",
+  "medicine": "الطب",
+  "cinema": "السينما"
  },
  "groups": {
   "world": "العالم من حولنا",
@@ -257,15 +257,6 @@
  "historyTurn": "الدور {n}",
  "secs": "{s} ث",
  "hardWords": "كلمات صعبة",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "zero": "محاولة",
-  "one": "محاولة",
-  "two": "محاولتان",
-  "few": "محاولات",
-  "many": "محاولة",
-  "other": "محاولة"
- },
  "ratings": "التصنيفات",
  "ratingsTitle": "تصنيف اللاعبين",
  "ratingPlaces": "المراكز في تصنيف اللاعبين",
@@ -317,5 +308,9 @@
  "skipWord": "تخطَّ",
  "customGroup": "قواميسي",
  "uploadDict": "تحميل قاموس من ملف",
- "customEmpty": "لم يُعثر على كلمات في الملف"
+ "customEmpty": "لم يُعثر على كلمات في الملف",
+ "exportBtn": "تصدير نسخة",
+ "importBtn": "استعادة نسخة",
+ "backupOk": "تمت استعادة النسخة",
+ "backupErr": "تعذّر قراءة ملف النسخة"
 }

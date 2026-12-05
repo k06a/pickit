@@ -33,7 +33,6 @@
  "saved": "সংরক্ষিত",
  "repeatItem": "↻ আবার খেলো",
  "continueItem": "▶ চালিয়ে যাও",
- "continue": "চালিয়ে যাও",
  "continueSub": "পালা {n} · টুপিতে {h} · {names}",
  "repeat": "আবার খেলো",
  "sameWords": "একই শব্দ",
@@ -128,7 +127,6 @@
  "fixHint": "ভুল হয়েছে? শব্দে চাপ দাও।",
  "fixHintLast": "ভুল হয়েছে? শেষ শব্দে চাপ দাও।",
  "noWords": "এই পালায় কোনো শব্দ নেই",
- "next": "এরপর:",
  "toResults": "ফলাফল দেখো →",
  "hatEmpty": "টুপি খালি!",
  "paused": "বিরতি",
@@ -198,7 +196,9 @@
   "systems": "সিস্টেম",
   "mind": "চিন্তাভাবনা",
   "values": "মূল্যবোধ",
-  "language": "ভাষা"
+  "language": "ভাষা",
+  "medicine": "চিকিৎসা",
+  "cinema": "সিনেমা"
  },
  "groups": {
   "world": "চারপাশের জগৎ",
@@ -233,11 +233,6 @@
  "historyTurn": "পালা {n}",
  "secs": "{s} সে.",
  "hardWords": "কঠিন শব্দ",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "বার চেষ্টা",
-  "other": "বার চেষ্টা"
- },
  "ratings": "রেটিং",
  "ratingsTitle": "খেলোয়াড়দের রেটিং",
  "ratingPlaces": "খেলোয়াড়দের রেটিংয়ে স্থান",
@@ -277,5 +272,9 @@
  "skipWord": "বাদ দাও",
  "customGroup": "আমার অভিধান",
  "uploadDict": "ফাইল থেকে অভিধান লোড করো",
- "customEmpty": "ফাইলে কোনো শব্দ পাওয়া যায়নি"
+ "customEmpty": "ফাইলে কোনো শব্দ পাওয়া যায়নি",
+ "exportBtn": "ব্যাকআপ নামান",
+ "importBtn": "ব্যাকআপ তুলুন",
+ "backupOk": "ব্যাকআপ ফিরে এসেছে",
+ "backupErr": "ব্যাকআপ ফাইল পড়া যায়নি"
 }

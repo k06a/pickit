@@ -37,6 +37,7 @@ const BELL2 = '<span class="b2"><i>\u{1F514}</i><i>\u{1F514}</i></span>';
 // The last column of a block is not a language: it says how rare every word is, as one of DICT_INDEX.rare bands of
 // about the same number of words (0: the most common). It is unpacked like a language, under the name RARE.
 const RARE = '#';
+const PARENTS = new Set(Object.values(DICT_INDEX.lean || {}).flat());
 const Dict = {
   cells: new Map(), themes: new Map(), order: [], langs: DICT_INDEX.langs, total: 0, arrived: 0,
   models: new Map(), // language → { m: its model while it is being unpacked, at: how many themes are done }
@@ -63,25 +64,32 @@ const Dict = {
     const at = rare ? DICT_INDEX.cols.length : DICT_INDEX.cols.indexOf(lang), lean = (!rare && DICT_INDEX.lean[lang]) || [];
     if (at < 0) return false;
     let st = this.models.get(lang);
-    if (!st) this.models.set(lang, st = { m: null, at: 0, job: null });
+    if (!st) this.models.set(lang, st = { m: null, at: 0, job: null, js: false });
     const th = this.order[st.at];
     if (!th || th.bad || !this.here(th)) return false;
     try {
       if (!st.job) {
         const behind = lean.find(l => !th.bytes[l]);
         if (behind) return this.advance(behind, lines);
-        st.job = cmStart(st.m || (st.m = rare ? rareModel() : cmModel(lean.length)), th.n, lean.map(l => th.bytes[l]), null, this.codes(th)[at]);
+        if (!st.m) st.m = Object.assign(rare ? rareModel() : cmModel(lean.length), st.js ? { js: true } : null);
+        st.job = cmStart(st.m, th.n, lean.map(l => th.bytes[l]), null, this.codes(th)[at]);
       }
       if (!cmRun(st.job, lines)) return true;
       if (rare) th.rare = rareLevels(st.job.out, th.n, DICT_INDEX.rare); // not a band a line: damaged
       else {
         th.words[lang] = new TextDecoder('utf-8', { fatal: true }).decode(st.job.out).split('\n').slice(0, th.n); // not UTF-8: damaged
-        th.bytes[lang] = st.job.out;
+        if (PARENTS.has(lang)) th.bytes[lang] = st.job.out;
       }
       st.job = null;
       if (++st.at === this.order.length) st.m = null; // the whole language is unpacked: its model is not needed any more
       return true;
     } catch (e) {
+      st.m = st.job = null;
+      if (e && e.message === 'cm: no memory' && !st.js) {
+        for (const [, other] of this.models) if (!other.job) other.m = null;
+        st.at = 0; st.js = true;
+        return this.advance(lang, lines);
+      }
       // a damaged block: a language cannot go past it, so this theme and those after it stay unavailable, the game goes on
       for (const x of this.order.slice(st.at)) { x.here = false; x.bad = true; }
       return false;
@@ -135,14 +143,26 @@ function customDicts() {
 }
 const customOf = id => customDicts().find(d => MY + d.id === id);
 const hasCell = id => (String(id).startsWith(MY) ? !!customOf(id) : Dict.cells.has(id));
-// All the words of a text: runs of letters (any alphabet; inner apostrophes and hyphens allowed), each word once
+// All the words of a text: line-per-entry lists keep 1–3 word phrases intact; free text extracts unique words
+// (any alphabet; 1-char CJK words, ZWNJ/ZWJ, inner apostrophes and hyphens allowed)
+const CJK_CHAR = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+const WORD_TOKEN = /\p{L}[\p{L}\p{M}\u200c\u200d'’-]*/gu;
+const PHRASE_LINE = /^\p{L}[\p{L}\p{M}\u200c\u200d'’-]*(?:\s+\p{L}[\p{L}\p{M}\u200c\u200d'’-]*){0,2}$/u;
 function wordsOfText(text) {
   const seen = new Set(), out = [];
-  for (const m of String(text).matchAll(/\p{L}[\p{L}\p{M}'’-]*/gu)) {
-    const w = m[0].replace(/['’-]+$/, '');
+  const add = raw => {
+    const w = raw.replace(/\s+/g, ' ').replace(/['’-]+(?=\s|$)/g, '').trim();
     const k = w.toLocaleLowerCase();
-    if (w.length < 2 || w.length > 30 || seen.has(k)) continue;
+    if ((!CJK_CHAR.test(w) && w.length < 2) || w.length > 30 || seen.has(k)) return;
     seen.add(k); out.push(w);
+  };
+  const lines = String(text).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (lines.length >= 2 && lines.every(l => l.length <= 30 && PHRASE_LINE.test(l))) {
+    for (const l of lines) { add(l); if (out.length >= 20000) break; }
+    return out;
+  }
+  for (const m of String(text).matchAll(WORD_TOKEN)) {
+    add(m[0]);
     if (out.length >= 20000) break;
   }
   return out;
@@ -215,10 +235,16 @@ function pinnedLangs() {
   return list.filter(l => Dict.langs.includes(l));
 }
 
-function defaultSel() {
+function defaultSel(langs) {
   const have = [...Dict.cells.keys()];
   const mid = have.filter(id => id.endsWith('.13'));
-  return mid.length ? mid : have;
+  const need = langs || defaultWordLangs();
+  if (!mid.length) return have;
+  if (Dict.done() && poolSize(mid, need, DEFAULT_RARE) < LIMITS.minWords) {
+    const avail = have.filter(id => poolSize([id], need, DEFAULT_RARE) > 0);
+    if (avail.length) return avail;
+  }
+  return mid;
 }
 // Earlier versions had the age columns 6+ 8+ 12+ 16+; they became 7+ 10+ 13+ 16+
 const OLD_AGE = { 6: 7, 8: 10, 12: 13 };
@@ -304,12 +330,14 @@ function migrateSaves() {
   if (s && Array.isArray(s.names) && Array.isArray(s.sel)) { const n = normalizeSetup(s); Store.set('setups', [Object.assign(n, { id: setupSig(n), savedAt: Date.now() })].concat(listSetups())); }
   Store.del('game'); Store.del('setup');
 }
-const setupOfGame = g => g.setup || { names: g.players.filter(p => !p.anon).map(p => p.name), wordLangs: gameLangs(g), words: g.words.length, explain: g.explainSec, extra: g.extraSec };
+const setupOfGame = g => g.setup || { names: g.players.filter(p => !p.anon).map(p => p.name), wordLangs: gameLangs(g), words: g.words.length, explain: g.explainSec, extra: g.extraSec, skips: !!g.skips };
 
 // ---------- texts ----------
+const isRtl = () => !!(LANG[S.ui.lang] && LANG[S.ui.lang].rtl);
 function t(key, vars) {
   const L = TEXT[S.ui.lang] || TEXT.en;
   let s = L[key] !== undefined ? L[key] : TEXT.en[key] !== undefined ? TEXT.en[key] : key;
+  if (isRtl()) s = String(s).replace(/→/g, '←').replace(/↩/g, '↪');
   if (vars) s = String(s).replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
   return s;
 }
@@ -407,9 +435,10 @@ function estimate(st) {
   return t('cons', { t: pl(turns, 'turnForms'), m: minutes, e: each });
 }
 function learnPace(g) {
-  const turns = g.history.length, guessed = guessedCount(g);
-  if (S.demo || turns < 2 || !g.explainSec || g.round > 1) return; // known words are guessed faster
-  const pace = guessed / turns * 60 / g.explainSec;
+  if (S.demo || g.history.length < 2 || !g.explainSec || g.round > 1) return; // known words are guessed faster
+  const sec = g.history.reduce((s, h) => s + turnSeconds(g, h), 0), guessed = guessedCount(g);
+  if (sec <= 0) return;
+  const pace = guessed / (sec / 60);
   const old = Number(Store.get('pace', pace)) || pace;
   Store.set('pace', Math.round((old * 0.5 + pace * 0.5) * 10) / 10);
 }
@@ -441,7 +470,7 @@ function migrateLog() {
 }
 // A finished game goes into the log once; the rating moves of the results screen come from the same numbers
 function recordStats(g) {
-  if (S.demo || g.statsDone) return;
+  if (S.demo || g.statsDone || !g.history.length) return;
   const log = readLog(), entry = gameEntry(g, nowIso());
   const r = addGameToStats(foldLog(log), gameOfEntry(entry));
   g.elo = r.deltas;
@@ -627,7 +656,7 @@ const Confetti = {
 
 // ---------- markup snippets ----------
 const HAT = cls => `<svg class="${cls || ''}" aria-hidden="true"><use href="#hat"/></svg>`;
-const soundBtn = () => `<button class="ic" data-act="sound" aria-label="${t('sound')}"><svg><use href="#${S.ui.sound ? 'snd' : 'sndoff'}"/></svg></button>`;
+const soundBtn = () => `<button class="ic" data-act="sound" aria-label="${esc(t('sound'))}"><svg><use href="#${S.ui.sound ? 'snd' : 'sndoff'}"/></svg></button>`;
 // The flag of the language button is drawn once into a picture cropped to its visible pixels. Centred as a
 // picture, it sits exactly in the middle of the circle whatever the emoji font, its baseline and line height,
 // and the scale of the screen. Without canvas (or if nothing was drawn) the emoji is shown as text.
@@ -889,7 +918,7 @@ const SCREENS = {
       ${top(corner, '')}
       ${/* The hat stands still; "new game" and the saves are one list that starts at the bottom and scrolls up over
             the hat, fading out before it reaches the buttons of the top row */''}
-      <div class="stack" style="--lst:${[78, 184, 258, 292][Math.min(items.length, 3)]}px">
+      <div class="stack" style="--lst:${[4.875, 11.5, 16.125, 18.25][Math.min(items.length, 3)]}rem">
         <div class="hero col">${HAT('hat-xl')}<h1 class="logo">${t('appName')}</h1><p class="tag">${t('tagline')}</p></div>
         <div class="sscroll ${items.length > 2 ? 'more' : ''}" id="sscroll"><div class="lift"></div><button class="btn ink" data-act="new">${t('newGame')}</button>${saves}</div>
       </div>
@@ -945,12 +974,11 @@ const SCREENS = {
       }).join('');
       return `<div class="grp"><div class="gr gh"><button class="th" data-act="group" data-group="${gr.id}"${themes.some(th => themeHere(th.id)) ? '' : ' disabled'}>${emo(gr.emoji)}<span class="tn">${esc(groupName(gr))}</span></button>${boxes}</div>${rows}</div>`;
     }).join('');
-    const myCol = cols.includes(25) ? 25 : cols[cols.length - 1];
     const mine = customDicts().map((d, i, all) => {
       const id = MY + d.id, ren = S.renamingDict && S.renamingDict.id === d.id;
       const name = ren ? `<input class="rn" id="rnd" value="${esc(S.renamingDict.value)}" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="${esc(t('renameQ', { name: d.name }))}">`
         : `<span class="tn">${esc(d.name)}</span><small class="mut">${d.words.length}</small>`;
-      const tools = ren ? `<button class="x ok" data-act="rename-dict-ok" aria-label="${esc(t('saveName'))}">✓</button>`
+      const tools = ren ? `<button class="x ok" data-act="rename-dict-ok" aria-label="${esc(t('saveName'))}">✓</button><button class="x" data-act="rename-dict-cancel" aria-label="${esc(t('cancel'))}">✕</button>`
         : `<button class="x ed" data-act="rename-dict" data-id="${esc(d.id)}" aria-label="${esc(t('renameQ', { name: d.name }))}">${emo('✏️')}</button><button class="x" data-act="ask-del-dict" data-id="${esc(d.id)}" aria-label="${esc(t('deleteQ', { name: d.name }))}">✕</button>`;
       // the name spreads over the empty age columns: the only box is the last one (25+)
       const cells = `<button class="bx ${sel.has(id) ? 'on' : ''}" data-act="cell" data-id="${esc(id)}" aria-label="${esc(d.name)}"></button>`;
@@ -990,7 +1018,7 @@ const SCREENS = {
         <div class="lchips" data-kl="lchips">${langChips}</div>
         <div class="lbl">${emo(E.HAT)}${t('wordsInHat')}</div>
         ${chips('words')}
-        ${st.words > size ? `<p class="hint">${t('onlyWords', { n: pl(size, 'wordForms') })}</p>` : ''}
+        ${size > 0 && st.words > size ? `<p class="hint">${t('onlyWords', { n: pl(size, 'wordForms') })}</p>` : ''}
         <div class="lbl"><span class="dot g"></span>${emo(E.SPEAK)}${t('explainTime')}</div>
         ${chips('explain')}
         <div class="lbl"><span class="dot o"></span>${emo(E.BELL)}${t('extraTime')}</div>
@@ -1135,7 +1163,7 @@ const SCREENS = {
     const hmax = k => Math.max(...hard.map(h => hval(h, k)));
     const hcell = (h, k, text) => `<span class="n">${hval(h, k) > 0 && hval(h, k) === hmax(k) ? `<span class="mx">${text}</span>` : text}</span>`;
     const hardHtml = hard.length ? `<div class="card${g.skips ? ' sk' : ''}" id="hard"><div class="hw h"><h4>${t('hardWords')}</h4><span class="n">${emo('\u{1F465}')}</span><span class="n">${emo(E.LOOP)}</span><span class="n">${emo('\u23F1\uFE0F')}</span>${g.skips ? '<span></span>' : ''}</div>${hard.map(h =>
-      `<div class="hw"><span class="hw1">${wordLine(g, g.words[h.w])}</span>${hcell(h, 'people', h.people)}${hcell(h, 'tries', h.tries)}${hcell(h, 'ms', h.ms > 0 ? t('secs', { s: hval(h, 'ms') }) : '—')}${g.skips ? `<span class="pill ${h.ok ? 'ok' : 'back'}">${h.ok ? '✓' : '↩'}</span>` : ''}</div>`).join('')}</div>` : '';
+      `<div class="hw"><span class="hw1">${wordLine(g, g.words[h.w])}</span>${hcell(h, 'people', h.people)}${hcell(h, 'tries', h.tries)}${hcell(h, 'ms', h.ms > 0 ? t('secs', { s: hval(h, 'ms') }) : '—')}${g.skips ? `<span class="pill ${h.ok ? 'ok' : 'back'}">${h.ok ? '✓' : isRtl() ? '↪' : '↩'}</span>` : ''}</div>`).join('')}</div>` : '';
     const sub = [roundSub(g), t('gameSub', { w: pl(guessed, 'wordForms'), t: pl(g.history.length, 'turnForms') })].filter(Boolean).join(' · ');
     return `<div class="scr">
       ${top(iconBtn('go', '<svg><use href="#home"/></svg>', t('toMenu'), 'start'), t('gameOver'), sub)}
@@ -1161,8 +1189,8 @@ const SCREENS = {
     const g = S.game, P = g.players;
     const turns = g.history.map(h => {
       const ok = h.res.filter(r => r.ok).length;
-      const rows = h.res.map(r => `<div class="hrow"><span class="hw1">${wordLine(g, g.words[r.w])}</span><span class="hs">${r.ms != null ? t('secs', { s: Math.max(1, Math.round(r.ms / 1000)) }) : '—'}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.ok ? '✓' : r.skip ? '⏭' : '↩'}</span></div>`).join('');
-      return `<div class="hturn"><div class="hhead"><b>${t('historyTurn', { n: h.no })}</b><span>${emo(exE(g))} ${esc(P[h.e].name)} → ${emo(E.HAND)} ${esc(P[h.g].name)}</span><strong>+${ok}</strong></div>${rows || `<p class="fnote">${t('noWords')}</p>`}</div>`;
+      const rows = h.res.map(r => `<div class="hrow"><span class="hw1">${wordLine(g, g.words[r.w])}</span><span class="hs">${r.ms != null ? t('secs', { s: Math.max(1, Math.round(r.ms / 1000)) }) : '—'}</span><span class="pill ${r.ok ? 'ok' : 'back'}">${r.ok ? '✓' : r.skip ? '⏭' : isRtl() ? '↪' : '↩'}</span></div>`).join('');
+      return `<div class="hturn"><div class="hhead"><b>${t('historyTurn', { n: h.no })}</b><span>${emo(exE(g))} ${esc(P[h.e].name)} ${isRtl() ? '←' : '→'} ${emo(E.HAND)} ${esc(P[h.g].name)}</span><strong>+${ok}</strong></div>${rows || `<p class="fnote">${t('noWords')}</p>`}</div>`;
     }).join('');
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), 'results'), t('historyTitle'), t('gameSub', { w: pl(guessedCount(g), 'wordForms'), t: pl(g.history.length, 'turnForms') }))}
@@ -1185,9 +1213,13 @@ const SCREENS = {
       + `<p class="mut">${pl(p.games, 'gameForms')} · ${pl(p.wins, 'winForms')}</p>` + speedLine(p.exWpm, p.guWpm)
       + (p.best ? `<p class="mut">${emo(E.HANDS)} ${t('bestPair', { name: esc(p.best.name), n: num1(p.best.wpm) })}</p>` : '') + `</div>`).join('');
     const sum = stats && stats.games ? t('ratingsSum', { g: pl(stats.games, 'gameForms'), w: pl(stats.words, 'guessedWordsForms') }) : '';
+    const bkp = `<div class="bkp">${cards || customDicts().length ? `<button class="link" data-act="export-backup">${t('exportBtn')}</button>` : ''}`
+      + `<button class="link" data-act="import-backup">${t('importBtn')}</button></div>`
+      + (S.backupMsg ? `<p class="${S.backupErr ? 'err' : 'fnote'}" id="bkpmsg">${t(S.backupErr ? 'backupErr' : 'backupOk')}</p>` : '')
+      + '<input type="file" id="backupfile" accept=".json,application/json" hidden>';
     return `<div class="scr">
       ${top(iconBtn('go', BACK, t('back'), S.ratingsFrom || 'start'), t('ratingsTitle'), sum)}
-      <div class="body" data-kl="ratings">${cards ? teamChart() + cards : `<p class="fnote">${t('noStats')}</p>`}</div>
+      <div class="body" data-kl="ratings">${cards ? teamChart() + cards : `<p class="fnote">${t('noStats')}</p>`}${bkp}</div>
     </div>`;
   },
 
@@ -1522,22 +1554,21 @@ function render() {
   document.documentElement.dir = L && L.rtl ? 'rtl' : 'ltr';
   const flip = same ? Flip.take() : null; // where list items were, to animate their moves
   const html = fn() + sheetHtml();
-  // right-to-left languages: arrows in texts point the other way
-  root.innerHTML = L && L.rtl ? html.replace(/→/g, '←').replace(/↩/g, '↪') : html;
+  root.innerHTML = html;
   root.dataset.screen = S.screen;
   root.dataset.sheet = S.sheet ? S.sheet.type : '';
   saveDraft();
   saveView();
-  const body = root.querySelector('.body'), scr = root.querySelector('.scr'), list = root.querySelector('#llist');
+  const body = root.querySelector('.body'), scr = root.querySelector('.scr'), list = root.querySelector('#llist'), sscroll = root.querySelector('#sscroll');
   if (body && keepBody) body.scrollTop = keepBody;
   if (scr && keepScr) scr.scrollTop = keepScr; // phones held sideways scroll the whole screen
   if (list) { list.scrollTop = keepList; filterLangs(S.sheet && S.sheet.q); }
+  if (sscroll) sscroll.classList.toggle('more', sscroll.scrollTop + sscroll.clientHeight < sscroll.scrollHeight - 4);
   const rnd = S.renamingDict && S.renamingDict.focus && root.querySelector('#rnd');
   if (rnd) { S.renamingDict.focus = false; rnd.focus(); rnd.select(); }
   const rn = S.renaming && root.querySelector('#rn');
   if (rn && S.renaming.focus) { S.renaming.focus = false; rn.focus(); rn.setSelectionRange(rn.value.length, rn.value.length); }
   fitWords();
-  fitName();
   fitSummary();
   rarityDraw();
   if (flip) Flip.play(flip);
@@ -1558,6 +1589,8 @@ function go(screen) {
   S.chartN = null;
   S.renamingDict = null;
   S.renaming = null;
+  S.backupMsg = false;
+  S.backupErr = false;
   if (screen !== 'handoff') S.skipUndo = null;
   S.screen = screen;
   S.sheet = null;
@@ -1594,18 +1627,6 @@ function fitWord(el) {
   el.style.fontSize = lo + 'px';
   if (!fits()) el.style.overflowWrap = 'anywhere';
 }
-// Shrink the names beside the hat until the longest word fits its side instead of being cut
-function fitName() {
-  for (const el of root.querySelectorAll('.side .nm')) {
-    el.style.fontSize = '';
-    let fs = parseFloat(getComputedStyle(el).fontSize);
-    el.style.overflowWrap = '';
-    if (el.scrollWidth > el.clientWidth + 1) fs = Math.max(12, Math.floor(fs * el.clientWidth / el.scrollWidth));
-    el.style.fontSize = fs + 'px';
-    while (el.scrollWidth > el.clientWidth + 1 && fs > 12) { fs -= 1; el.style.fontSize = fs + 'px'; }
-    if (el.scrollWidth > el.clientWidth + 1) el.style.overflowWrap = 'anywhere'; // a very long name breaks rather than runs into the hat
-  }
-}
 function fitWords() {
   const els = [...root.querySelectorAll('.lang .word')];
   els.forEach(fitWord);
@@ -1629,10 +1650,12 @@ window.addEventListener('resize', () => {
     const typing = document.activeElement && document.activeElement.tagName === 'INPUT';
     if (!(typing && window.innerWidth === lastW)) applyScale();
     lastW = window.innerWidth;
-    fitWords(); fitName(); fitSummary();
+    fitWords(); fitSummary();
+    const sscroll = root.querySelector('#sscroll');
+    if (sscroll) sscroll.classList.toggle('more', sscroll.scrollTop + sscroll.clientHeight < sscroll.scrollHeight - 4);
   }, 80);
 });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitWords(); fitName(); fitSummary(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitWords(); fitSummary(); });
 
 // ---------- turn timer ----------
 const hurryMs = g => Math.min(5000, mainMs(g) / 3);
@@ -1668,14 +1691,14 @@ function loop() {
 
 // ---------- phone "back" button ----------
 const Guard = {
-  armed: false,
+  armed: !!(window.history && history.state && history.state.hat),
   arm() { if (this.armed) return; try { history.pushState({ hat: 1 }, ''); this.armed = true; } catch (e) { } },
 };
 window.addEventListener('popstate', () => {
   Guard.armed = false;
   if (S.sheet) { S.sheet = null; render(); Guard.arm(); return; } // "back" closes a sheet
   const g = S.game;
-  if (S.screen === 'turn' && g && g.turn && !g.turn.done && !g.turn.paused) { if (pause(g, Date.now())) { S.autoPause = 'back'; Snd.pause(); } saveGame(); render(); }
+  if (S.screen === 'turn' && g && g.turn && !g.turn.done && !g.turn.paused && pause(g, Date.now())) { S.autoPause = 'back'; Snd.pause(); saveGame(); render(); }
   else if (S.screen === 'handoff') { ACTIONS['back-setup'](); return; }
   else if (GAME_SCREENS.has(S.screen)) { S.sheet = { type: 'interrupt' }; render(); }
   else if (S.screen === 'ratings') { go(S.ratingsFrom || 'start'); return; }
@@ -1800,7 +1823,9 @@ function startGame() {
   const names = normalizedNames(st.names);
   if (dupIndexes(names).size || filled.length < LIMITS.minPlayers) { go('players'); return; } // one player is not a game
   if (decksOnTheWay(st.sel)) { render(); return; } // the chosen dictionaries are still loading
-  const picked = pool(st.sel, st.wordLangs, st.rare);
+  const picked = pool(st.sel, st.wordLangs, st.rare).map(p => Object.assign({}, p, {
+    f: p.own ? p.own.toLocaleLowerCase() : st.wordLangs.map(l => Dict.text(l, p.i).toLocaleLowerCase()).join('\0'),
+  }));
   if (!picked.length) { go('dicts'); return; }
   const recent = Store.get('recent', []);
   const chosen = pickWords(picked, Math.min(st.words, picked.length), Array.isArray(recent) ? recent : [], RNG);
@@ -1907,13 +1932,52 @@ async function loadDictFile(file) {
   S.custErr = false;
   render();
 }
-root.addEventListener('change', e => { if (e.target.id === 'dictfile' && e.target.files && e.target.files[0]) loadDictFile(e.target.files[0]); });
+async function loadBackupFile(file) {
+  let parsed = null;
+  try { parsed = JSON.parse(await file.text()); } catch (e) { parsed = null; }
+  const merged = mergeBackup({ log: readLog(), names: nameMemory(), custom: customDicts() }, parsed);
+  if (!merged) { S.backupMsg = true; S.backupErr = true; return render(); }
+  writeLog(merged.log);
+  if (S.demo) S.demo.names = merged.names; else Store.set('names', merged.names);
+  putCustom(merged.custom);
+  S.backupMsg = true;
+  S.backupErr = false;
+  render();
+}
+function downloadBackup() {
+  const data = makeBackup({ log: readLog(), names: nameMemory(), custom: customDicts(), version: typeof BUILD !== 'undefined' ? BUILD.version : '', at: nowIso() });
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url;
+  a.download = `pickit-backup-${nowIso().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+root.addEventListener('change', e => {
+  if (e.target.id === 'dictfile' && e.target.files && e.target.files[0]) loadDictFile(e.target.files[0]);
+  else if (e.target.id === 'backupfile' && e.target.files && e.target.files[0]) loadBackupFile(e.target.files[0]);
+});
 
 function forgetPlayerEverywhere(name) {
-  writeLog(forgetInLog(readLog(), name, GONE + ':' + Date.now()));
+  const k = statKey(name);
+  writeLog(forgetInLog(readLog(), name, GONE + ':' + Date.now() + ':' + k));
   chartKey(name, null);
+  const dropMoves = g => {
+    if (!g || !Array.isArray(g.moves)) return g;
+    const now = new Map(playerTable(currentStats()).map((p, i) => [statKey(p.name), i + 1]));
+    g.moves = g.moves.filter(m => statKey(m.name) !== k && now.has(statKey(m.name)))
+      .map(m => Object.assign({}, m, { place: now.get(statKey(m.name)) }));
+    return g;
+  };
+  dropMoves(S.game);
   if (S.demo) S.demo.names = forgetName(S.demo.names, name);
-  else Store.set('names', forgetName(nameMemory(), name));
+  else {
+    Store.set('names', forgetName(nameMemory(), name));
+    const fin = Store.get('finished', null);
+    if (fin) Store.set('finished', dropMoves(fin));
+  }
 }
 
 const ACTIONS = {
@@ -1999,6 +2063,8 @@ const ACTIONS = {
     go('handoff');
   },
   'open-ratings': () => { S.ratingsFrom = S.screen === 'results' ? 'results' : 'start'; go('ratings'); },
+  'export-backup': () => downloadBackup(),
+  'import-backup': () => { S.backupMsg = false; const f = document.getElementById('backupfile'); if (f) f.click(); },
   tag: d => { S.setup.names = withTrailingRow(toggleName(S.setup.names, d.n)); render(); },
   'ask-del-player': d => openSheet({ type: 'delplayer', name: d.n }),
   'del-player-yes': () => { const n = S.sheet && S.sheet.name; S.sheet = null; if (n) forgetPlayerEverywhere(n); render(); },
@@ -2055,7 +2121,8 @@ const ACTIONS = {
     const g = S.game;
     if (!g || g.turn || g.over) return resumeGame();
     if (!startTurn(g, Date.now(), RNG)) return resumeGame();
-    tickSec = -1;
+    tickSec = '';
+    S.popWord = null;
     Snd.start();
     saveGame();
     go('turn');
@@ -2107,6 +2174,7 @@ const ACTIONS = {
   'upload-dict': () => { S.custErr = false; const f = document.getElementById('dictfile'); if (f) f.click(); },
   'rename-dict': d => { const c = customOf(MY + d.id); if (c) { S.renamingDict = { id: c.id, value: c.name, focus: true }; render(); } },
   'rename-dict-ok': () => finishDictRename(),
+  'rename-dict-cancel': () => { S.renamingDict = null; render(); },
   'ask-del-dict': d => { const c = customOf(MY + d.id); if (c) openSheet({ type: 'deldict', id: c.id, name: c.name }); },
   'del-dict-yes': () => {
     const id = S.sheet && S.sheet.id;
@@ -2115,7 +2183,7 @@ const ACTIONS = {
     render();
   },
   pause: () => { if (pause(S.game, Date.now())) { S.autoPause = ''; Snd.pause(); saveGame(); render(); } },
-  resume: () => { if (resume(S.game, Date.now())) { S.autoPause = ''; tickSec = -1; Snd.go(); saveGame(); render(); } },
+  resume: () => { if (resume(S.game, Date.now())) { S.autoPause = ''; tickSec = ''; Snd.go(); saveGame(); render(); } },
   'end-turn': () => { if (endTurnEarly(S.game, Date.now())) { Snd.over(); saveGame(); go('summary'); } },
   toggle: d => { if (toggleResult(S.game, +d.i)) { saveGame(); render(); } },
   confirm: () => {
@@ -2287,11 +2355,11 @@ root.addEventListener('input', e => {
   }
   if (plist) { // the rows are keyed by their names: keep the keys in step with what is typed
     const keys = listKeys(names, 'p', true);
-    plist.querySelectorAll(':scope > .prow').forEach((row, j) => { if (keys[j]) row.dataset.k = safeKey(keys[j]); });
+    plist.querySelectorAll(':scope > .prow:not(.flip-out)').forEach((row, j) => { if (keys[j]) row.dataset.k = safeKey(keys[j]); });
   }
   saveDraft();
   const dups = dupIndexes(names);
-  root.querySelectorAll('.inp').forEach(inp => inp.classList.toggle('bad', dups.has(+inp.dataset.i)));
+  root.querySelectorAll('.prow:not(.flip-out) .inp').forEach(inp => inp.classList.toggle('bad', dups.has(+inp.dataset.i)));
   const err = document.getElementById('dup'), next = document.getElementById('next'), count = document.getElementById('pcount');
   if (err) err.hidden = !dups.size;
   if (next) next.disabled = !!dups.size || filledNames(names).length < LIMITS.minPlayers; // one player is not a game
@@ -2336,7 +2404,7 @@ root.addEventListener('keydown', e => {
   const el = e.target;
   if (e.key !== 'Enter' || !el.classList.contains('inp')) return;
   e.preventDefault();
-  const inputs = [...root.querySelectorAll('.inp')];
+  const inputs = [...root.querySelectorAll('.prow:not(.flip-out) .inp')];
   const i = inputs.indexOf(el);
   if (i < inputs.length - 1) inputs[i + 1].focus(); else el.blur();
 });
@@ -2362,7 +2430,7 @@ window.addEventListener('pagehide', saveGame);
 // Without the button the new version is simply there the next time the game is opened after all its windows were
 // closed. A page opened from a file has no worker and stays as it is.
 const Update = {
-  reg: null, asked: false, asking: false, at: 0,
+  reg: null, asked: false, worker: null, at: 0,
   start() {
     let sw = null;
     try { sw = navigator.serviceWorker; } catch (e) { /* a frame that is not allowed one */ }
@@ -2404,11 +2472,11 @@ const Update = {
   // A new version is on the phone. Its worker is asked what it is; the button waits for the answer a moment, and
   // comes without a number and without notes if there is none (a worker that does not know the question)
   offer() {
-    if (S.update || Update.asking) return;
-    Update.asking = true;
     const w = (Update.reg && Update.reg.waiting) || navigator.serviceWorker.controller;
+    if (!w || w === Update.worker) return;
+    Update.worker = w;
     try { w.postMessage('about'); } catch (e) { }
-    setTimeout(() => { if (!S.update) Update.show('', []); }, 3000);
+    setTimeout(() => { if (!S.update && Update.worker === w) Update.show('', []); }, 3000);
   },
   show(v, notes) {
     const had = S.update;

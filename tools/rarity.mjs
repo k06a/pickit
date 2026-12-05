@@ -21,7 +21,7 @@
 //    common where Russian is spoken, but «том», «пора», «смог» are common only because they are other words too.
 // 5. 6.5 on that scale is 0, 1.0 is 100.
 import { spawnSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readAll, writeAll, NONE } from './dict-store.mjs';
 
@@ -30,18 +30,19 @@ import { readAll, writeAll, NONE } from './dict-store.mjs';
 export const SCALE = {
   en: [3.47, 1.37], ru: [2.80, 1.20], es: [3.36, 1.42], fr: [3.46, 1.38], pt: [3.40, 1.46], it: [3.35, 1.37],
   de: [2.99, 1.35], uk: [2.68, 1.64], ar: [3.57, 1.24], zh: [3.32, 1.42], ja: [3.38, 1.28],
+  tr: [3.10, 1.40], id: [3.35, 1.38], ko: [3.12, 1.35], pl: [2.85, 1.32],
 };
 const FLOOR = 1; // the rarest a list holds; what it does not know is no more common than that
 const UP = 0.75; // how far Russian may raise a concept above what the other languages say
 const PHRASE = 0.4; // how much rarer a name of several words is than its words say
-const onEnglish = (lang, z) => SCALE.en[0] + (Math.max(FLOOR, z) - SCALE[lang][0]) * SCALE.en[1] / SCALE[lang][1];
+const onEnglish = (lang, z) => SCALE.en[0] + (Math.max(FLOOR, z) - SCALE[lang][0]) * SCALE.en.slice(1)[0] / SCALE[lang][1];
 
 // the Zipf frequency of a word as it is counted: what wordfreq says, less for a name of several words
 export const zipfOf = (word, z) => (/[\s-]/.test(word.trim()) ? z - PHRASE : z);
 
 // zipf: { <language>: the Zipf frequency of the word of the concept in that language }, only the languages that
 // have a word and an answer. The rarity, or undefined when nothing is known.
-export function rarityScore(zipf) {
+export function rarityScore(zipf, age) {
   const others = Object.keys(zipf).filter(l => l !== 'ru' && SCALE[l]).map(l => ({ v: onEnglish(l, zipf[l]), w: l === 'en' ? 2 : 1 })).sort((a, b) => a.v - b.v);
   const kept = others.length >= 5 ? others.slice(1, -1) : others;
   const ru = zipf.ru === undefined ? undefined : onEnglish('ru', zipf.ru);
@@ -51,10 +52,13 @@ export function rarityScore(zipf) {
     score = ru === undefined ? concept : concept + Math.min(UP, (ru - concept) / 2);
   } else score = ru;
   if (score === undefined) return undefined;
-  return Math.min(100, Math.max(0, Math.round((6.5 - score) / 5.5 * 100)));
+  const raw = Math.min(100, Math.max(0, Math.round((6.5 - score) / 5.5 * 100)));
+  // household 7+ words known in corpora should not be pushed into the excluded "exotic" decile (>=75) by written-text bias
+  if (age === 7 && Object.values(zipf).filter(z => z > FLOOR).length >= 2) return Math.min(74, raw);
+  return raw;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const all = process.argv.includes('--all'), show = process.argv.includes('--show');
   const cells = readAll(), todo = [];
   for (const [id, rows] of cells) for (const r of rows) if (all || r.rarity === undefined) todo.push({ id, r });
@@ -71,7 +75,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const { id, r } of todo) {
     const zipf = {};
     for (const l of Object.keys(SCALE)) { const w = word(r, l), z = w ? known[l].get(w) : null; if (z !== null && z !== undefined) zipf[l] = zipfOf(w, z); }
-    const n = rarityScore(zipf);
+    const n = rarityScore(zipf, +id.split('.')[1]);
     if (n === undefined) { unknown++; continue; }
     if (n !== r.rarity) { changed++; if (show) console.log(`${id}\t${r.ru || r.en}\t${r.rarity === undefined ? '?' : r.rarity} → ${n}`); r.rarity = n; }
   }

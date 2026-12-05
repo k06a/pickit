@@ -26,13 +26,19 @@ export function shuffle(arr, rng) {
 // ---------- words ----------
 export const wordKey = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я]/g, '');
 
-// n words: least recently seen first (recent: keys, oldest to newest)
+// n words: least recently seen first (recent: keys, oldest to newest); duplicate card faces (w.f) are skipped
 export function pickWords(pool, n, recent, rng) {
   const rank = new Map(recent.map((k, i) => [k, i + 1]));
   const fresh = shuffle(pool.filter(w => !rank.has(w.k)), rng);
-  if (fresh.length >= n) return fresh.slice(0, n);
   const old = shuffle(pool.filter(w => rank.has(w.k)), rng).sort((a, b) => rank.get(a.k) - rank.get(b.k));
-  return fresh.concat(old.slice(0, n - fresh.length));
+  const out = [], faces = new Set();
+  for (const w of fresh.concat(old)) {
+    if (w.f && faces.has(w.f)) continue;
+    if (w.f) faces.add(w.f);
+    out.push(w);
+    if (out.length >= n) break;
+  }
+  return out;
 }
 
 export function rememberWords(recent, words, cap = 4000) {
@@ -124,15 +130,15 @@ function freeze(turn, now) {
   turn.since = null;
 }
 
-// How long the current word has been on the card (paused time does not count)
-function wordMs(tr, now) {
-  return Math.max(0, Math.round(elapsed(tr, now) - (tr.wordAt || 0)));
+// How long the current word has been on the card (paused time does not count; capped when time runs out)
+function wordMs(game, tr, now) {
+  return Math.max(0, Math.round(Math.min(elapsed(tr, now), mainMs(game) + extraMs(game)) - (tr.wordAt || 0)));
 }
 
 function finishTurn(game, now) {
   const tr = game.turn;
   freeze(tr, now);
-  if (tr.word != null) { tr.log.push({ w: tr.word, ok: false, ms: wordMs(tr, now) }); tr.word = null; }
+  if (tr.word != null) { tr.log.push({ w: tr.word, ok: false, ms: wordMs(game, tr, now) }); tr.word = null; }
   tr.paused = false;
   tr.done = true;
 }
@@ -144,7 +150,7 @@ export function guess(game, now, rng) {
   if (now - tr.shownAt < GUARD_MS) return 'ignored';
   const { phase } = phaseOf(game, now);
   if (phase === 'over') return 'ignored';
-  tr.log.push({ w: tr.word, ok: true, ms: wordMs(tr, now) });
+  tr.log.push({ w: tr.word, ok: true, ms: wordMs(game, tr, now) });
   tr.word = null;
   if (phase === 'extra' || !game.hat.length) { finishTurn(game, now); return 'ended'; }
   drawWord(game, now, rng);
@@ -157,7 +163,7 @@ export function skipWord(game, now, rng) {
   const tr = game.turn;
   if (!game.skips || !tr || tr.done || tr.paused || tr.word == null) return 'ignored';
   if (now - tr.shownAt < GUARD_MS || phaseOf(game, now).phase !== 'main') return 'ignored';
-  tr.log.push({ w: tr.word, ok: false, skip: true, ms: wordMs(tr, now) });
+  tr.log.push({ w: tr.word, ok: false, skip: true, ms: wordMs(game, tr, now) });
   tr.word = null;
   if (!game.hat.length) { finishTurn(game, now); return 'ended'; }
   drawWord(game, now, rng);
@@ -169,7 +175,7 @@ export function answer(game, ok, now) {
   const tr = game.turn;
   if (!tr || tr.done || tr.word == null) return false;
   if (phaseOf(game, now).phase !== 'over') return false;
-  tr.log.push({ w: tr.word, ok: !!ok, ms: wordMs(tr, now) });
+  tr.log.push({ w: tr.word, ok: !!ok, ms: wordMs(game, tr, now) });
   tr.word = null;
   finishTurn(game, now);
   return true;
@@ -319,10 +325,8 @@ export function replayGame(prev, mode, seed) {
 export const PRIOR_MIN = 3;
 export function playerPace(stats, name, role, pace) {
   const p = name && stats && stats.players ? stats.players[statKey(name)] : null;
-  let w = 0, s = 0;
-  const num = v => (Number.isFinite(+v) && +v > 0 ? +v : 0);
-  for (const h of (p && Array.isArray(p.hist) ? p.hist : [])) { w += num(h && h[role]); s += num(h && h[role + 'S']); }
-  return (w + pace * PRIOR_MIN) / (s / 60 + PRIOR_MIN);
+  const sp = speedTotals(p);
+  return (sp[role] + pace * PRIOR_MIN) / (sp[role + 'S'] / 60 + PRIOR_MIN);
 }
 
 // Expected turns of a game before it starts. names: seating order, null for players without a name (no
@@ -485,12 +489,15 @@ export const PAIR_MIN_SEC = 60;
 // Two-player games are cooperative and do not change ratings.
 export function addGameToStats(stats, game) {
   const st = stats && stats.v === 1 ? JSON.parse(JSON.stringify(stats)) : emptyStats();
+  if (!game || !Array.isArray(game.history) || !game.history.length) return { stats: st, deltas: {}, moves: [] };
   const sc = scores(game);
   const turnsAs = game.players.map(() => ({ ex: 0, gu: 0 }));
   for (const h of game.history) { turnsAs[h.e].ex++; turnsAs[h.g].gu++; }
-  const tracked = game.players.filter(p => !p.anon);
+  const seatsPlayed = game.players.filter(p => turnsAs[p.id].ex + turnsAs[p.id].gu > 0).length;
+  const active = game.players.filter(p => !p.anon && turnsAs[p.id].ex + turnsAs[p.id].gu > 0);
   const rank = ranking(game);
   const topPlace = Math.min(...rank.map(p => p.place));
+  const topTotal = rank.length ? rank[0].total : 0;
   st.games++;
   st.words += guessedCount(game);
   // seconds and guessed words of this game per player, as explainer and as guesser
@@ -502,7 +509,7 @@ export function addGameToStats(stats, game) {
   }
   const before = playerTable(st);
   const fresh = !(game.round > 1);
-  for (const p of tracked) {
+  for (const p of active) {
     const k = statKey(p.name);
     const s = st.players[k] || (st.players[k] = { name: p.name, elo: ELO_START, games: 0, wins: 0, ex: 0, gu: 0, exTurns: 0, guTurns: 0, pairs: {} });
     const tm = time[p.id];
@@ -516,7 +523,7 @@ export function addGameToStats(stats, game) {
     s.ex += sc[p.id].ex + sc[p.id].sk; s.gu += sc[p.id].gu; // averages without the skip penalty
     s.skips = (s.skips || 0) + sc[p.id].sk;
     s.exTurns += turnsAs[p.id].ex; s.guTurns += turnsAs[p.id].gu;
-    if (rank.find(r => r.id === p.id).place === topPlace && game.players.length > 2) s.wins++;
+    if (topTotal > 0 && rank.find(r => r.id === p.id).place === topPlace && seatsPlayed > 2) s.wins++;
   }
   for (const h of game.history) {
     const a = game.players[h.e], b = game.players[h.g];
@@ -531,15 +538,16 @@ export function addGameToStats(stats, game) {
     }
   }
   const deltas = {};
-  const played = new Set(tracked.map(p => statKey(p.name)));
-  if (tracked.length >= 3) {
+  const rated = active.filter(p => time[p.id].exS + time[p.id].guS > 0);
+  const played = new Set(active.map(p => statKey(p.name)));
+  if (rated.length >= 3) {
     const rate = p => perMinute(sc[p.id].ex + sc[p.id].gu, time[p.id].exS + time[p.id].guS) || 0;
-    const eloWas = Object.fromEntries(tracked.map(p => [statKey(p.name), st.players[statKey(p.name)].elo]));
-    const K = 32 / (tracked.length - 1);
-    for (const p of tracked) {
+    const eloWas = Object.fromEntries(rated.map(p => [statKey(p.name), st.players[statKey(p.name)].elo]));
+    const K = 32 / (rated.length - 1);
+    for (const p of rated) {
       const kp = statKey(p.name);
       let d = 0;
-      for (const q of tracked) {
+      for (const q of rated) {
         if (q === p) continue;
         const kq = statKey(q.name);
         const expected = 1 / (1 + Math.pow(10, (eloWas[kq] - eloWas[kp]) / 400));
@@ -739,16 +747,17 @@ export function logTimeline(log) {
       if (p && (same || !people.has(statKey(e.to)))) { people.delete(statKey(e.from)); p.name = e.to; p.key = statKey(e.to); people.set(p.key, p); }
       continue;
     }
-    if (e.t !== 'game' || !e.players.some(Boolean) || e.round > 1) continue; // speed: rounds with fresh words only
-    n++;
+    if (e.t !== 'game' || !(e.turns && e.turns.length) || !e.players.some(p => p && !isGone(p)) || e.round > 1) continue; // speed: rounds with fresh words only
     const g = gameOfEntry(e), time = e.players.map(() => ({ ex: 0, exS: 0, gu: 0, guS: 0 }));
     for (const h of g.history) {
       const sec = turnSeconds(g, h), ok = h.res.filter(r => r.ok).length;
       time[h.e].ex += ok; time[h.e].exS += sec;
       time[h.g].gu += ok; time[h.g].guS += sec;
     }
+    if (!e.players.some((name, i) => name && !isGone(name) && time[i].exS + time[i].guS > 0)) continue;
+    n++;
     e.players.forEach((name, i) => {
-      if (!name || isGone(name)) return;
+      if (!name || isGone(name) || !(time[i].exS + time[i].guS > 0)) return;
       const k = statKey(name);
       if (!people.has(k)) { const np = { name, key: k, points: [] }; people.set(k, np); order.push(np); }
       const p = people.get(k);
@@ -758,3 +767,48 @@ export function logTimeline(log) {
   }
   return order.filter(p => !isGone(p.name));
 }
+
+// ---------- backup: exporting and restoring statistics, names and custom dictionaries ----------
+export function makeBackup({ log, names, custom, version, at }) {
+  return {
+    pickit: 1,
+    version: version || '',
+    at: at || new Date().toISOString(),
+    log: Array.isArray(log) ? log : [],
+    names: Array.isArray(names) ? names.filter(n => typeof n === 'string' && n.trim()) : [],
+    custom: Array.isArray(custom) ? custom.filter(d => d && d.id && typeof d.name === 'string' && Array.isArray(d.words) && d.words.length) : [],
+  };
+}
+
+export function mergeBackup(current, incoming) {
+  if (!incoming || typeof incoming !== 'object' || incoming.pickit !== 1 || !Array.isArray(incoming.log)) return null;
+  const curLog = Array.isArray(current && current.log) ? current.log : [];
+  const seen = new Set(), games = [], rest = [];
+  let base = null;
+  for (const e of curLog.concat(incoming.log)) {
+    if (!e || e.v !== LOG_V) continue;
+    if (e.t === 'baseline' && e.stats) { if (!base) base = e; continue; }
+    if (e.t === 'game' && Array.isArray(e.players) && Array.isArray(e.turns) && Array.isArray(e.words)) {
+      const k = `g:${e.id}|${e.at || ''}`;
+      if (!seen.has(k)) { seen.add(k); games.push(e); }
+    } else if (e.t === 'rename' && typeof e.from === 'string' && typeof e.to === 'string') {
+      const k = `r:${e.at || ''}|${statKey(e.from)}|${statKey(e.to)}`;
+      if (!seen.has(k)) { seen.add(k); rest.push(e); }
+    }
+  }
+  const merged = games.concat(rest).sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
+  const log = base ? [base, ...merged] : merged;
+  const names = rememberNames(Array.isArray(current && current.names) ? current.names : [], Array.isArray(incoming.names) ? incoming.names : []);
+  const curCustom = Array.isArray(current && current.custom) ? current.custom : [];
+  const haveIds = new Set(curCustom.map(d => String(d.id)));
+  const custom = curCustom.slice();
+  for (const d of (Array.isArray(incoming.custom) ? incoming.custom : [])) {
+    if (!d || !d.id || haveIds.has(String(d.id)) || !Array.isArray(d.words)) continue;
+    const words = d.words.filter(w => typeof w === 'string' && w.trim() && w.length <= 30).slice(0, 20000);
+    if (!words.length) continue;
+    haveIds.add(String(d.id));
+    custom.push({ id: String(d.id).slice(0, 24), name: String(d.name || 'dictionary').trim().slice(0, 40) || 'dictionary', words });
+  }
+  return { log, stats: foldLog(log), names, custom };
+}
+

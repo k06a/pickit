@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COLUMNS } from '../tools/dict-store.mjs';
+import { LANGS as VOTE_LANGS } from '../tools/dict-vote.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const app = readFileSync(join(root, 'src/app.js'), 'utf8');
@@ -13,17 +15,20 @@ const TEXT = Object.fromEntries(readdirSync(join(root, 'src/i18n')).filter(f => 
 const themes = JSON.parse(readFileSync(join(root, 'dicts/themes.json'), 'utf8'));
 
 function usedKeys() {
-  const keys = new Set();
+  const keys = new Set(['themes', 'groups']);
   for (const m of app.matchAll(/\bt\('(\w+)'/g)) keys.add(m[1]);
-  for (const m of app.matchAll(/\bt\([^'()]*\?\s*'(\w+)'\s*:\s*'(\w+)'/g)) { keys.add(m[1]); keys.add(m[2]); }
+  for (const m of app.matchAll(/\bt\([^()]*\?\s*'(\w+)'\s*:\s*'(\w+)'/g)) { keys.add(m[1]); keys.add(m[2]); }
   for (const m of app.matchAll(/\bpl\([^,]+,\s*'(\w+)'\)/g)) keys.add(m[1]);
+  for (const m of app.matchAll(/(?:name|st|rule):\s*'(\w+)'/g)) keys.add(m[1]);
+  for (const k of JSON.parse(app.match(/const RARE_NAMES = (\[[^\]]+\]);/)[1].replace(/'/g, '"'))) keys.add(k);
   return [...keys];
 }
 
-test('every UI text key exists in English and Russian', () => {
-  const keys = usedKeys();
+test('every UI text key exists in English and Russian, with no unused keys', () => {
+  const keys = usedKeys(), used = new Set(keys);
   assert.ok(keys.length > 50, 'found the keys in app.js');
   for (const lang of ['en', 'ru']) assert.deepEqual(keys.filter(k => TEXT[lang][k] === undefined), [], `missing in ${lang}`);
+  assert.deepEqual(Object.keys(TEXT.en).filter(k => !used.has(k)), [], 'unused keys in en.json');
 });
 
 test('the five levels of difficulty have a name in every language', () => {
@@ -67,4 +72,12 @@ test('plural forms: the number goes where a form puts {n}, otherwise in front', 
       assert.ok(marks.every(m => m === marks[0] && m <= 1), `${lang}.${k}: {n} at most once, in every form or in none`);
     }
   }
+});
+
+test('interface languages and dictionary languages stay in sync', () => {
+  const uiList = [...readFileSync(join(root, 'src/i18n.js'), 'utf8').matchAll(/\{\s*id:\s*'(\w+)'/g)].map(m => m[1]);
+  assert.equal(new Set(uiList).size, uiList.length, 'no duplicate entries in src/i18n.js');
+  assert.deepEqual(uiList.slice().sort(), Object.keys(TEXT).sort(), 'src/i18n.js matches src/i18n/*.json');
+  assert.deepEqual(COLUMNS.slice().sort(), Object.keys(TEXT).sort(), 'tools/dict-store.mjs COLUMNS matches src/i18n/*.json');
+  assert.deepEqual(['en', 'ru', ...VOTE_LANGS].sort(), Object.keys(TEXT).sort(), 'tools/dict-vote.mjs LANGS matches src/i18n/*.json');
 });

@@ -33,7 +33,6 @@
  "saved": "Gespeichert",
  "repeatItem": "↻ NOCHMAL",
  "continueItem": "▶ WEITER",
- "continue": "WEITERSPIELEN",
  "continueSub": "Zug {n} · {h} im Hut · {names}",
  "repeat": "NOCHMAL SPIELEN",
  "sameWords": "dieselben Wörter",
@@ -128,7 +127,6 @@
  "fixHint": "Vertan? Tippe auf das Wort.",
  "fixHintLast": "Vertan? Tippe auf das letzte Wort.",
  "noWords": "Keine Wörter in diesem Zug",
- "next": "Als Nächstes:",
  "toResults": "ZUM ERGEBNIS →",
  "hatEmpty": "Der Hut ist leer!",
  "paused": "PAUSE",
@@ -198,7 +196,9 @@
   "systems": "Systeme",
   "mind": "Denken",
   "values": "Werte",
-  "language": "Sprache"
+  "language": "Sprache",
+  "medicine": "Medizin",
+  "cinema": "Kino"
  },
  "groups": {
   "world": "Die Welt um uns herum",
@@ -233,11 +233,6 @@
  "historyTurn": "Zug {n}",
  "secs": "{s} s",
  "hardWords": "Knifflige Wörter",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "Versuch",
-  "other": "Versuche"
- },
  "ratings": "Rangliste",
  "ratingsTitle": "Rangliste der Spieler",
  "ratingPlaces": "Plätze in der Rangliste",
@@ -277,5 +272,9 @@
  "skipWord": "Überspringen",
  "customGroup": "Eigene Wörterbücher",
  "uploadDict": "Wörterbuch aus Datei laden",
- "customEmpty": "In der Datei wurden keine Wörter gefunden"
+ "customEmpty": "In der Datei wurden keine Wörter gefunden",
+ "exportBtn": "Backup speichern",
+ "importBtn": "Backup laden",
+ "backupOk": "Backup wiederhergestellt",
+ "backupErr": "Backup-Datei unlesbar"
 }

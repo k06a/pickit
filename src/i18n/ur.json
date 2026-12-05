@@ -33,7 +33,6 @@
  "saved": "محفوظ شدہ",
  "repeatItem": "↻ پھر کھیلو",
  "continueItem": "▶ جاری رکھو",
- "continue": "جاری رکھو",
  "continueSub": "باری {n} · ٹوپی میں {h} · {names}",
  "repeat": "پھر کھیلو",
  "sameWords": "وہی الفاظ",
@@ -128,7 +127,6 @@
  "fixHint": "غلطی ہوئی؟ لفظ پر ٹیپ کرو۔",
  "fixHintLast": "غلطی ہوئی؟ آخری لفظ پر ٹیپ کرو۔",
  "noWords": "اس باری میں کوئی لفظ نہیں",
- "next": "اگلی باری:",
  "toResults": "نتائج دیکھو →",
  "hatEmpty": "ٹوپی خالی ہو گئی!",
  "paused": "وقفہ",
@@ -198,7 +196,9 @@
   "systems": "نظام",
   "mind": "سوچ",
   "values": "اقدار",
-  "language": "زبان"
+  "language": "زبان",
+  "medicine": "طب",
+  "cinema": "سنیما"
  },
  "groups": {
   "world": "آس پاس کی دنیا",
@@ -233,11 +233,6 @@
  "historyTurn": "باری {n}",
  "secs": "{s} سیکنڈ",
  "hardWords": "مشکل الفاظ",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "کوشش",
-  "other": "کوششیں"
- },
  "ratings": "ریٹنگ",
  "ratingsTitle": "کھلاڑیوں کی ریٹنگ",
  "ratingPlaces": "ریٹنگ میں کھلاڑیوں کی پوزیشن",
@@ -277,5 +272,9 @@
  "skipWord": "چھوڑیں",
  "customGroup": "میری لغات",
  "uploadDict": "فائل سے لغت لوڈ کریں",
- "customEmpty": "فائل میں کوئی لفظ نہیں ملا"
+ "customEmpty": "فائل میں کوئی لفظ نہیں ملا",
+ "exportBtn": "بیک اپ محفوظ کریں",
+ "importBtn": "بیک اپ بحال کریں",
+ "backupOk": "بیک اپ بحال ہو گیا",
+ "backupErr": "بیک اپ فائل پڑھی نہ جا سکی"
 }

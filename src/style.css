@@ -64,10 +64,8 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 .btn.pressed,.btn:active{transform:translateY(5px);box-shadow:0 0 0 transparent!important;filter:brightness(.88)}
 .btn.ok.pressed,.btn.ok:active,.btn.no.pressed,.btn.no:active{transform:translateY(7px)}
 .ic.pressed,.ic:active,.chip.pressed,.chip:active,.bx.pressed,.th.pressed,.agecol.pressed,.row.pressed,.x.pressed,.link.pressed,.clr.pressed,.ntag .tx.pressed,.ntag .xx.pressed,.del.pressed,.toast button.pressed,.lrow.pressed{transform:scale(.9);filter:brightness(.85)}
-.ic.pressed,.ic:active{background:rgba(127,127,127,.18)}
-.lrow.pressed{transform:scale(.98)}
-.ic.pressed,.ic:active,.chip.pressed,.chip:active,.ic.pressed,.ic:active{background:rgba(127,127,127,.18)}
-.row.pressed{transform:scale(.98)}
+.ic.pressed,.ic:active,.chip.pressed,.chip:active{background:rgba(127,127,127,.18)}
+.lrow.pressed,.row.pressed{transform:scale(.98)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 /* another round with the same words: one button per way to explain */
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -203,17 +201,12 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 /* the box of a group when only some of its topics are chosen: a pale fill and a minus, the third state of a
    checkbox */
 .bx.part::before{background:linear-gradient(var(--ink),var(--ink)) center/50% 3px no-repeat,linear-gradient(rgba(245,184,46,.38),rgba(245,184,46,.38)),#fff;border-color:var(--ink)}
-.bx.na{pointer-events:none}
-.bx.na::before{content:"—";border:0;background:none;color:#CDBF9F}
-.sum{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;flex:none;padding:0 4px;gap:8px}
-.sum b{font-size:16px}
 .hint{font-size:13.5px;color:var(--muted);flex:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
 /* ---------- settings ---------- */
 .lbl{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;flex:none;margin-top:4px;display:flex;align-items:center;gap:7px}
 .lbl .e{font-size:18px}
 .chips{display:grid;grid-template-columns:repeat(5,1fr) 1.35fr;gap:6px;flex:none}
-.chips.c3{grid-template-columns:repeat(3,1fr)}
 .chip{height:46px;min-width:0;padding:0 4px;border-radius:23px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;transition:transform .08s,background .1s}
 .chip.on{background:var(--gold);border:2.5px solid var(--ink);font-weight:800}
 .stepper{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center;flex:none}
@@ -298,11 +291,7 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 .b2 i:first-child{transform:rotate(-10deg)}
 .b2 i+i{margin-left:-.55em;transform:translateY(.04em) rotate(10deg)}
 
-/* ---------- handoff: the explainer and the guesser on both sides of the hat ---------- */
-
 /* ---------- handoff and pause ---------- */
-.hatn{position:relative;width:74%;height:56%}
-.hatn svg{width:100%;height:100%}
 .ruleline{text-align:center;font-size:14px;color:#C4BAA6;flex:none}
 .ruleline .e{font-size:16px;vertical-align:-2px}
 .dark .wordcard.closed,.dark .btn.ghost{color:var(--ink)}
@@ -312,20 +301,7 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 .cons{text-align:center;font-size:14.5px;font-weight:700;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px;flex:none}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%}
 .dot.g{background:var(--green)} .dot.o{background:var(--orange)}
-
-/* ---------- players in a circle ---------- */
-
-/* ---------- turn summary: next turn and the round ---------- */
-.round{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;flex:none;display:flex;flex-direction:column;gap:8px}
-.round h4{font-size:12.5px;letter-spacing:.08em;color:var(--muted);font-weight:800}
 .role.nx{background:#FCEBC0;border-color:var(--gold-d)} .role.nx .st{color:var(--ink)}
-.role.na{background:var(--green-bg);border-color:var(--green)} .role.na .st{color:var(--green)}
-.track{display:flex;align-items:center;gap:3px;flex-wrap:wrap;font-size:13px;font-weight:800}
-.track b{font-weight:900}
-.tk{padding:3px 8px;border-radius:999px;border:2px solid var(--ink);background:#fff}
-.tk.done{border-color:var(--green);color:var(--green);background:var(--green-bg)}
-.tk.next{background:var(--gold)}
-.trk{font-size:12.5px;color:var(--muted);font-weight:700}
 
 /* ---------- start: saves list, 2.5 items visible ---------- */
 .saves{display:flex;flex-direction:column;gap:8px;flex:none}
@@ -349,7 +325,6 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 .swipe>.btn.sv{flex:none}
 
 /* ---------- decks grid groups ---------- */
-.sum.top{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
 .dsum.top{margin-bottom:2px}
 .gr.gh{background:#F3EAD3;min-height:40px;border-top:0;position:sticky;top:36px;z-index:1} /* sticks under the ages row while its group scrolls */
 .grp:first-child .gr.gh{border-radius:16px 16px 0 0} /* follows the rounded corners of the table */
@@ -419,10 +394,14 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
   .scr.turn>.actions{grid-area:act}
   .scr.turn>.ruleline,.scr.turn>.fnote,.scr.turn>.next{grid-area:meta}
 }
-/* short screen (phone held sideways): other screens scroll, the hat is smaller */
+/* short screen (phone held sideways): other screens scroll as a whole, the selection summaries stay on top */
 @media (orientation:landscape) and (max-height:560px){
-  .scr:not(.turn){overflow-y:auto;overscroll-behavior:contain}
+  .scr:not(.turn){overflow-y:auto;overscroll-behavior:contain;padding-top:0}
+  .scr:not(.turn)>.top{margin-top:max(12px, env(safe-area-inset-top))}
   .scr:not(.turn)>.grow{flex:none}
+  .scr:not(.turn)>.body{flex:none;overflow:visible}
+  .scr:not(.turn)>.dsum.top{position:sticky;top:0;z-index:3;box-shadow:0 0 0 6px var(--bg)}
+  .scr:not(.turn) .gr.h{top:52px}
   .hat-xl{width:96px;height:72px}
   .logo{font-size:36px;margin-top:4px}
   .tag{margin-top:4px}
@@ -438,15 +417,6 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-
-/* phones held sideways: other screens scroll as a whole, the selection summaries stay on top */
-@media (orientation:landscape) and (max-height:560px){
-  .scr:not(.turn){padding-top:0}
-  .scr:not(.turn)>.top{margin-top:max(12px, env(safe-area-inset-top))}
-  .scr:not(.turn)>.body{flex:none;overflow:visible}
-  .scr:not(.turn)>.sum.top,.scr:not(.turn)>.dsum.top{position:sticky;top:0;z-index:3;box-shadow:0 0 0 6px var(--bg)}
-  .scr:not(.turn) .gr.h{top:52px}
 }
 /* small phones held sideways: equal columns and a smaller band so the title never runs into the clock */
 @media (orientation:landscape) and (max-height:560px) and (max-width:740px){
@@ -582,6 +552,8 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 .tc-tags{display:flex;flex-wrap:wrap;gap:6px}
 .ptag{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--muted);font-size:14px;font-weight:700}
 .ptag.on{color:var(--ink);border-color:var(--ink)}
+.bkp{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;margin-top:4px;flex:none}
+.bkp .link{margin:0;font-size:14px;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
 
 
 /* ---------- flags ---------- */
@@ -698,7 +670,6 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 .gi svg{width:24px;height:24px}
 .gi.pause i{display:block;width:5px;height:18px;background:currentColor;border-radius:1.5px}
 .gi.stop i{display:block;width:17px;height:17px;background:currentColor;border-radius:3px}
-.dark .wordcard .link{color:var(--ink)}
 
 /* no scroll bars anywhere: lists scroll under the finger (or the wheel), and say there is more by fading out or by
    showing half a row at the edge */

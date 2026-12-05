@@ -111,7 +111,7 @@ try {
   check('"failed to start" placeholder removed', await count('#nojs') === 0);
   const uiLang = async l => { await click('[data-act="open-uilang"]'); await click(`[data-act="set-uilang"][data-v="${l}"]`); };
   await click('[data-act="open-uilang"]');
-  check('the language button opens a list with search', await count('#lsearch') === 1 && await count('.lrow') === 27);
+  check('the language button opens a list with search', await count('#lsearch') === 1 && await count('.lrow') === 47);
   await js(`(() => { const el = document.getElementById('lsearch'); el.value = 'русск'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   check('search filters the languages', await count('.lrow:not([hidden])') === 1);
   await click('[data-act="set-uilang"][data-v="ru"]');
@@ -188,7 +188,7 @@ try {
   check('no extra time → the orange part disappears', await count('#flow .fc') === 1 && await count('#flow .rib .o') === 0);
   check('card languages: Russian and English selected', await count('.chip.lc.on') === 2);
   await click('[data-act="open-wordlang"]');
-  check('"+" opens the language list to pin', await count('.sheet .lrow.chk') === 27);
+  check('"+" opens the language list to pin', await count('.sheet .lrow.chk') === 47);
   await click('.sheet [data-act="sheet-close"]');
   await click('[data-act="set"][data-k="extra"][data-v="10"]');
   await click('[data-act="start-game"]');
@@ -251,8 +251,9 @@ try {
   await adv(5000);
   await click('[data-act="pause"]');
   check('pause: word hidden', await count('.wordcard.closed') === 1);
+  const pausedClock = await text('#clock');
   await adv(100_000);
-  check('clock stops while paused', (await text('#clock')).startsWith('0:25'), await text('#clock'));
+  check('clock stops while paused', /^0:2[0-5]/.test(pausedClock) && (await text('#clock')) === pausedClock, await text('#clock'));
   await click('[data-act="end-game"]');
   check('ending the game asks in the app, not in a system dialog', await count('.sheet [data-act="end-yes"]') === 1);
   await click('.sheet [data-act="sheet-close"]');
@@ -434,7 +435,7 @@ try {
   }
   if (PART === 'demo') {
   console.log('Right to left: the time bar runs from right to left');
-  for (const lang of ['ar', 'fa']) {
+  for (const lang of ['ar', 'fa', 'ps']) {
     await open(`${url}?r=rtl${lang}#demo=main&lang=${lang}`);
     const bar = await js(`(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const g = r('.rib .g'), o = r('.rib .o'), c = r('#cur'), b = [...document.querySelectorAll('.rib .mk')].map(m => m.getBoundingClientRect());
       return { extraLeftOfMain: o.right <= g.left + 1, cursorOnMain: c.left + c.width / 2 >= g.left && c.left + c.width / 2 <= g.right, bellAtBorder: Math.abs((b[0].left + b[0].width / 2) - (o.right + g.left) / 2) < 12 }; })()`);
@@ -499,8 +500,47 @@ try {
   check('a text file becomes a custom dictionary named after the file, words found by letters, chosen at once', await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Мои слова')`)
     && await count('.gr.my .bx.on') >= 1 && await js(`[...document.querySelectorAll('.gr.my')].some(r => r.textContent.includes('Мои слова') && r.textContent.includes('4'))`));
   await click('[data-act="rename-dict"]');
+  await js(`(() => { const el = document.getElementById('rnd'); el.value = 'Черновик'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await click('[data-act="rename-dict-cancel"]');
+  check('✕ cancels renaming a custom dictionary', await count('#rnd') === 0 && !await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Черновик')`));
+  await click('[data-act="rename-dict"]');
   await js(`(() => { const el = document.getElementById('rnd'); el.value = 'Наши'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); })()`);
   check('✏️ renames a custom dictionary', await js(`[...document.querySelectorAll('.gr.my .tn')].map(e => e.textContent).includes('Наши')`));
+  await js(`(() => { const dt = new DataTransfer(); dt.items.add(new File(['зубная щётка\\nДед Мороз\\n猫\\nکتاب\\u200cخانه'], 'Фразы.txt', { type: 'text/plain' })); const i = document.getElementById('dictfile'); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await sleep(300);
+  check('line-per-entry custom file keeps two-word phrases, 1-char CJK and ZWNJ intact', await js(`(() => { const d = window.__pickit.S.demo.custom.find(x => x.name === 'Фразы'); return d && JSON.stringify(d.words) === JSON.stringify(['зубная щётка', 'Дед Мороз', '猫', 'کتاب\\u200cخانه']); })()`));
+  await open(`${url}?r=ovback#demo=over&lang=ru`);
+  await js(`window.dispatchEvent(new PopStateEvent('popstate'))`);
+  check('pressing back on the "time is up" prompt opens the interrupt sheet', await count('.sheet [data-act="pause-game"]') === 1);
+  await open(`${url}?r=rtln#demo=players&lang=ar`);
+  await js(`(() => { const { S, render } = window.__pickit; S.setup.names = ['A→B', 'C', '']; render(); })()`);
+  check('RTL arrow mirroring does not corrupt player input values', await js(`document.querySelector('.inp').value`) === 'A→B');
+  await open(`${url}?r=bkp#lang=ru`);
+  await js(`localStorage.clear()`);
+  await open(`${url}?r=bkp2#lang=ru`);
+  await click('[data-act="open-ratings"]');
+  check('an empty phone offers "Import" on the ratings screen', await count('[data-act="export-backup"]') === 0 && await count('[data-act="import-backup"]') === 1);
+  const feedBackup = () => js(`(() => {
+    const data = JSON.stringify({
+      pickit: 1, version: '0.1.31', at: '2026-12-05T12:00:00Z',
+      log: [{ t: 'game', v: 1, id: 77, at: '2026-12-05T10:00:00Z', explainSec: 30, extraSec: 10, langs: ['ru', 'en'], players: ['Оля', 'Петя', 'Соня'], words: [{ k: 'nature.7:0', t: { ru: 'облако', en: 'cloud' } }, { k: 'nature.7:1', t: { ru: 'дождь', en: 'rain' } }], turns: [{ e: 0, g: 1, res: [{ w: 0, ok: true, ms: 4000 }] }, { e: 1, g: 2, res: [{ w: 1, ok: true, ms: 5000 }] }], left: [], mode: 'words', round: 1, skips: false }],
+      names: ['Оля', 'Петя', 'Соня'],
+      custom: [{ id: 'bkp1', name: 'Из бэкапа', words: ['слон', 'жираф'] }]
+    });
+    const dt = new DataTransfer();
+    dt.items.add(new File([data], 'pickit.json', { type: 'application/json' }));
+    const i = document.getElementById('backupfile');
+    i.files = dt.files;
+    i.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`);
+  await feedBackup();
+  await sleep(300);
+  await feedBackup();
+  await sleep(300);
+  check('importing a JSON backup restores players, ratings and custom dictionaries without duplicates, and enables "Export"',
+    await count('.pcard') === 3 && await count('[data-act="export-backup"]') === 1
+    && await count('#bkpmsg:not(.err)') === 1
+    && await js(`JSON.parse(localStorage.getItem('hat.v1.stats')).games === 1 && JSON.parse(localStorage.getItem('hat.v1.custom')).some(d => d.name === 'Из бэкапа')`));
 
   console.log('The difficulty slider of the decks screen');
   await open(`${url}?r=rar#demo=dicts&lang=ru`);
@@ -680,7 +720,7 @@ try {
   console.log('Nothing is wider than the screen');
   const SCREENS = ['start', 'update', 'news', 'updated', 'uilang', 'players', 'tags', 'dicts', 'settings', 'wordlang', 'handoff', 'interrupt', 'main', 'hurry',
     'extra', 'over', 'long', 'pause', 'summary', 'results', 'history', 'ratings', 'rename', 'rules', 'replay'];
-  const PASSES = [[320, 640, ['ru', 'en', 'de', 'ta', 'ar', 'fa', 'fil']], [390, 844, ['ru', 'de', 'ta']], [844, 390, ['ru', 'de']]];
+  const PASSES = [[320, 640, ['ru', 'en', 'de', 'ta', 'ar', 'fa', 'ps', 'fil', 'ml', 'my', 'pl', 'am', 'yue', 'km', 'or', 'nl', 'ro']], [390, 844, ['ru', 'de', 'ta']], [844, 390, ['ru', 'de']]];
   const wide = [];
   let n = 0;
   // every size × language is one job; this slice takes its share of them
@@ -1129,9 +1169,9 @@ try {
   if (errors.length) console.log('    page errors: ' + errors.join(' | '));
 } finally {
   try { ws && ws.close(); } catch (e) { }
-  chrome.kill();
-  await sleep(200);
-  rmSync(profile, { recursive: true, force: true });
+  if (chrome.exitCode === null) { const dead = new Promise(r => chrome.once('exit', r)); chrome.kill(); await Promise.race([dead, sleep(2000)]); }
+  await sleep(150);
+  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 }
 console.log(`\nChecks: ${passed + failed}, passed: ${passed}, failed: ${failed}`);
 process.exit(failed ? 1 : 0);

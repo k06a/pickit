@@ -321,11 +321,12 @@ function interim(minVotes) {
 }
 
 const [cmd, ...args] = process.argv.slice(2);
+const opt = (flag, def) => { const i = args.indexOf(flag); return i >= 0 ? +args[i + 1] || def : def; };
 if (cmd === 'merge') merge();
-else if (cmd === 'split') split(+(args[args.indexOf('--size') + 1]) || 350);
+else if (cmd === 'split') split(opt('--size', 350));
 else if (cmd === 'assemble') assemble(args.includes('--allow-missing'));
 else if (cmd === 'append') append();
 else if (cmd === 'apply') applyReview();
-else if (cmd === 'split-new') splitNew(+(args[args.indexOf('--size') + 1]) || 400);
-else if (cmd === 'interim') interim(+(args[args.indexOf('--min-votes') + 1]) || 1);
-else { console.log('usage: node tools/dict-pipeline.mjs merge | split [--size N] | assemble [--allow-missing] | interim [--min-votes N]'); process.exit(2); }
+else if (cmd === 'split-new') splitNew(opt('--size', 400));
+else if (cmd === 'interim') interim(opt('--min-votes', 1));
+else { console.log('usage: node tools/dict-pipeline.mjs merge | split [--size N] | split-new [--size N] | assemble [--allow-missing] | append | apply | interim [--min-votes N]'); process.exit(2); }

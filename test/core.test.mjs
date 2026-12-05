@@ -260,6 +260,11 @@ test('word selection: least recently played first', () => {
   assert.equal(fresh.length, 5, 'all five fresh words are taken');
   const old = got.filter(w => recent.includes(w.k)).map(w => recent.indexOf(w.k));
   assert.deepEqual(old.sort((a, b) => a - b), [0, 1, 2], 'the rest are the oldest');
+  // duplicate card faces (e.g. two Russian concepts that share one English word) never enter the same hat
+  const dupPool = [{ k: 'поклон', f: 'bow' }, { k: 'смычок', f: 'bow' }, { k: 'ключ', f: 'key' }, { k: 'тональность', f: 'key' }, { k: 'кот', f: 'cat' }];
+  const dedup = C.pickWords(dupPool, 5, [], C.makeRng(2));
+  assert.equal(dedup.length, 3);
+  assert.equal(new Set(dedup.map(w => w.f)).size, 3);
 });
 
 test('places: tied scores share a place', () => {
@@ -788,7 +793,7 @@ test('"ago": the time of a saved game in the words of the language', () => {
   assert.equal(en(-10 * min), ''); assert.equal(C.ago(undefined, now, 'en'), ''); assert.equal(C.ago(NaN, now, 'en'), '');
   assert.equal(C.ago(now - 2 * min, now, 'not a language!'), '');
   // every UI language gives something for every step
-  for (const lang of ['ar', 'be', 'bn', 'de', 'es', 'fa', 'fil', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'mr', 'pa', 'pt', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh']) {
+  for (const lang of ['ar', 'be', 'bn', 'de', 'es', 'fa', 'fil', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'mr', 'pa', 'pt', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh', 'yue', 'ha', 'gu', 'yo', 'kn', 'pl', 'ml', 'uz', 'am', 'my']) {
     for (const ms of [0, 2 * min, 3 * h, 2 * d, 60 * d, 800 * d]) assert.ok(C.ago(now - ms, now, lang).length > 0, `${lang} ${ms}`);
   }
 });
@@ -800,7 +805,7 @@ test('long numbers are grouped the way the language does it, with the usual digi
   assert.ok(!/ /.test(C.fmtNum(12629, 'ru')), 'the gap inside a number never breaks the line');
   assert.equal(C.fmtNum(14016, 'fr').replace(/\s/g, ' '), '14 016');
   for (const n of [0, 7, 40, 999, -5]) assert.equal(C.fmtNum(n, 'en'), String(n), 'short numbers stay as they are');
-  for (const lang of ['ar', 'fa', 'bn', 'hi', 'mr', 'ur', 'ta', 'te', 'pa', 'th', 'zh', 'ja', 'ko']) {
+  for (const lang of ['ar', 'fa', 'bn', 'hi', 'mr', 'ur', 'ta', 'te', 'pa', 'th', 'zh', 'ja', 'ko', 'yue', 'ha', 'gu', 'yo', 'kn', 'pl', 'ml', 'uz', 'am', 'my']) {
     const s = C.fmtNum(1234567, lang);
     assert.match(s, /^[0-9][0-9.,\s'’]*[0-9]$/, `${lang}: ${s}`);
     assert.equal(s.replace(/\D/g, ''), '1234567', lang);
@@ -819,4 +824,75 @@ test('sound: a dead engine is resumed, then replaced', () => {
   }
   assert.equal(C.audioHealth('running'), 'ok');
   assert.equal(C.audioHealth('running', 3), 'ok', 'it runs again: nothing to do');
+});
+
+test('wordMs caps at main + extra time even when the "guessed in time?" question waits', () => {
+  const g = game(3, 10, 10); // 30s + 10s = 40s
+  const rng = C.makeRng(31);
+  C.startTurn(g, 0, rng);
+  C.guess(g, 15_000, rng);
+  // wait 50 seconds past the 40s turn limit before answering
+  assert.equal(C.answer(g, true, 90_000), true);
+  assert.deepEqual(g.turn.log.map(r => r.ms), [15_000, 25_000]);
+});
+
+test('stats: empty games, 0-score ties and 0-turn bystanders do not skew wins or Elo', () => {
+  // 0-turn game does nothing
+  const empty = game(3, 10, 10);
+  const r0 = C.addGameToStats(null, empty);
+  assert.equal(r0.stats.games, 0);
+  assert.deepEqual(r0.deltas, {});
+
+  // 0-point game (all 3 played a turn, 0 guessed): no wins awarded
+  const zero = C.newGame({ names: ['Аня', 'Боря', 'Вика'], words: W(10), explainSec: 60, extraSec: 0, seed: 1 });
+  zero.history = [
+    { no: 1, e: 0, g: 1, res: [{ w: 0, ok: false, ms: 60_000 }] },
+    { no: 2, e: 1, g: 2, res: [{ w: 1, ok: false, ms: 60_000 }] },
+    { no: 3, e: 2, g: 0, res: [{ w: 2, ok: false, ms: 60_000 }] },
+  ];
+  const rz = C.addGameToStats(null, zero).stats;
+  assert.ok(Object.values(rz.players).every(p => p.wins === 0), 'nobody wins with 0 points');
+
+  // 4-player game stopped after 1 turn: 2 bystanders (Вика, Гена) had 0 turns and are untouched
+  const early = C.newGame({ names: ['Аня', 'Боря', 'Вика', 'Гена'], words: W(10), explainSec: 60, extraSec: 0, seed: 1 });
+  early.history = [{ no: 1, e: 0, g: 1, res: [{ w: 0, ok: true, ms: 30_000 }, { w: 1, ok: false, ms: 30_000 }] }];
+  const re = C.addGameToStats(null, early);
+  assert.equal(re.stats.players['вика'], undefined, 'bystander with 0 turns is not added');
+  assert.equal(re.stats.players['гена'], undefined);
+  assert.deepEqual(re.deltas, {}, 'only 2 seats played: cooperative turn does not change Elo');
+  assert.equal(re.stats.players['аня'].wins, 0, 'only 2 seats played: no multiplayer win');
+});
+
+test('logTimeline skips games where all players were deleted', () => {
+  const g1 = logGame(['Вика', 'Гена', 'Дима'], [[0, 1, [true]], [1, 2, [true]], [2, 0, [true]]], 1);
+  const g2 = logGame(['Аня', 'Боря', 'Оля'], [[0, 1, [true]], [1, 2, [true]], [2, 0, [true]]], 2);
+  let log = [C.gameEntry(g1, 'a'), C.gameEntry(g2, 'b')];
+  for (const nm of ['Вика', 'Гена', 'Дима']) log = C.forgetInLog(log, nm, C.GONE + ':' + nm);
+  const tl = C.logTimeline(log);
+  assert.deepEqual(tl[0].points.map(p => p.n), [1], 'deleted game does not leave a phantom gap before game 1');
+});
+
+test('backup: exports and merges logs, names and custom dictionaries without duplicates', () => {
+  const g1 = logGame(['Аня', 'Боря', 'Вика'], [[0, 1, [true, true]], [1, 2, [true]], [2, 0, [false]]], 1);
+  const g2 = logGame(['Аня', 'Боря', 'Вика'], [[0, 1, [true]], [1, 2, [true, true]], [2, 0, [true]]], 2);
+  const b1 = C.makeBackup({
+    log: [C.gameEntry(g1, '2026-01-01T10:00:00.000Z')],
+    names: ['Аня', 'Боря', 'Вика'],
+    custom: [{ id: 'c1', name: 'Семья', words: ['дача', 'самовар'] }],
+    version: '0.1.30',
+    at: '2026-01-01T12:00:00.000Z',
+  });
+  assert.equal(b1.pickit, 1);
+  // restoring into an empty phone
+  const empty = C.mergeBackup({ log: [], names: [], custom: [] }, b1);
+  assert.equal(empty.stats.games, 1);
+  assert.deepEqual(empty.names, ['Аня', 'Боря', 'Вика']);
+  assert.equal(empty.custom.length, 1);
+  // merging a second phone's game + re-importing the same backup is idempotent
+  const m1 = C.mergeBackup({ log: [C.gameEntry(g2, '2026-01-02T10:00:00.000Z')], names: ['Гена'], custom: [] }, b1);
+  assert.equal(m1.stats.games, 2);
+  assert.deepEqual(m1.log.map(e => e.id), [1, 2], 'sorted chronologically');
+  const m2 = C.mergeBackup(m1, b1);
+  assert.deepEqual(m2.stats, m1.stats, 're-importing the same backup adds no duplicates');
+  assert.equal(C.mergeBackup(m1, { notPickit: true }), null, 'invalid files are rejected');
 });

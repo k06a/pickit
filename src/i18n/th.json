@@ -32,7 +32,6 @@
  "saved": "ที่บันทึกไว้",
  "repeatItem": "↻ เล่นอีกครั้ง",
  "continueItem": "▶ เล่นต่อ",
- "continue": "เล่นต่อ",
  "continueSub": "ตาที่ {n} · ในหมวก {h} · {names}",
  "repeat": "เล่นอีกครั้ง",
  "sameWords": "คำเดิม",
@@ -124,7 +123,6 @@
  "fixHint": "กดผิด? แตะที่คำเพื่อแก้",
  "fixHintLast": "กดผิด? แตะที่คำสุดท้ายเพื่อแก้",
  "noWords": "ตานี้ไม่มีคำ",
- "next": "ถัดไป:",
  "toResults": "ดูผล →",
  "hatEmpty": "หมวกว่างแล้ว!",
  "paused": "พักเกมอยู่",
@@ -193,7 +191,9 @@
   "systems": "ระบบ",
   "mind": "การคิด",
   "values": "คุณธรรม",
-  "language": "ภาษา"
+  "language": "ภาษา",
+  "medicine": "การแพทย์",
+  "cinema": "ภาพยนตร์"
  },
  "groups": {
   "world": "โลกรอบตัว",
@@ -227,10 +227,6 @@
  "historyTurn": "ตาที่ {n}",
  "secs": "{s} วิ",
  "hardWords": "คำยาก",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "other": "ครั้ง"
- },
  "ratings": "อันดับ",
  "ratingsTitle": "อันดับผู้เล่น",
  "ratingPlaces": "ตำแหน่งในอันดับผู้เล่น",
@@ -267,5 +263,9 @@
  "skipWord": "ข้าม",
  "customGroup": "พจนานุกรมของฉัน",
  "uploadDict": "โหลดพจนานุกรมจากไฟล์",
- "customEmpty": "ไม่พบคำในไฟล์"
+ "customEmpty": "ไม่พบคำในไฟล์",
+ "exportBtn": "ส่งออกข้อมูลสำรอง",
+ "importBtn": "กู้คืนข้อมูลสำรอง",
+ "backupOk": "กู้คืนข้อมูลแล้ว",
+ "backupErr": "อ่านไฟล์สำรองไม่ได้"
 }

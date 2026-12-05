@@ -34,7 +34,6 @@
  "saved": "Sauvegardes",
  "repeatItem": "↻ REJOUER",
  "continueItem": "▶ CONTINUER",
- "continue": "CONTINUER",
  "continueSub": "tour {n} · {h} dans le chapeau · {names}",
  "repeat": "REJOUER",
  "sameWords": "mêmes mots",
@@ -132,7 +131,6 @@
  "fixHint": "Erreur ? Touche le mot.",
  "fixHintLast": "Erreur ? Touche le dernier mot.",
  "noWords": "Aucun mot pendant ce tour",
- "next": "Ensuite :",
  "toResults": "VOIR LES RÉSULTATS →",
  "hatEmpty": "Le chapeau est vide !",
  "paused": "EN PAUSE",
@@ -203,7 +201,9 @@
   "systems": "Systèmes",
   "mind": "Réflexion",
   "values": "Valeurs",
-  "language": "Langage"
+  "language": "Langage",
+  "medicine": "Médecine",
+  "cinema": "Cinéma"
  },
  "groups": {
   "world": "Le monde qui nous entoure",
@@ -239,12 +239,6 @@
  "historyTurn": "Tour {n}",
  "secs": "{s} s",
  "hardWords": "Mots difficiles",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "essai",
-  "many": "d’essais",
-  "other": "essais"
- },
  "ratings": "Classement",
  "ratingsTitle": "Classement des joueurs",
  "ratingPlaces": "Places au classement",
@@ -287,5 +281,9 @@
  "skipWord": "Passer",
  "customGroup": "Mes dictionnaires",
  "uploadDict": "Charger un dictionnaire depuis un fichier",
- "customEmpty": "Aucun mot trouvé dans le fichier"
+ "customEmpty": "Aucun mot trouvé dans le fichier",
+ "exportBtn": "Exporter une copie",
+ "importBtn": "Importer une copie",
+ "backupOk": "Copie restaurée",
+ "backupErr": "Fichier de copie illisible"
 }

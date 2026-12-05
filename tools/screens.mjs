@@ -68,7 +68,7 @@ try {
     console.log(`${f.slice(root.length + 1)}  ${statSync(f).size} bytes`); // as they are: a palette would notch the round corners
   }
 } finally {
-  chrome.kill();
-  await sleep(200);
-  rmSync(profile, { recursive: true, force: true });
+  if (chrome.exitCode === null) { const dead = new Promise(r => chrome.once('exit', r)); chrome.kill(); await Promise.race([dead, sleep(2000)]); }
+  await sleep(150);
+  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 }

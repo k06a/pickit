@@ -44,18 +44,18 @@
 const BOARD = [
   ['Home', 'One button to start, saved games and setups below; the ratings 🏆 and "how to play" ❓ in one corner, the language and the sound in the other.', [
     ['start', 'Home screen', 'New game on top of one list that scrolls up over the hat and fades out under the top row; below it unfinished games ("Continue") and earlier setups ("Play again"), each with how long ago it was saved, about 2.5 visible so the list says it scrolls. Swipe a save to delete it (with undo); a mouse gets a ✕. The flag and the speaker are on every screen.'],
-    ['uilang', 'Interface language', '27 languages with flags and a search. The chosen one, English and the languages of the system stay on top; the rest below a line. Right-to-left languages mirror the whole interface.'],
+    ['uilang', 'Interface language', '47 languages with flags and a search. The chosen one, English and the languages of the system stay on top; the rest below a line. Right-to-left languages mirror the whole interface.'],
     ['rules', 'How to play', 'The turn told as steps with the same icons, colors and signals as the game itself.'],
   ]],
   ['New versions', 'The game is kept on the phone and opens without a network. A new version is downloaded behind the game that goes on, and is spoken of only between games, on the home screen.', [
     ['update', 'A new version has arrived', 'The line appears when the whole new version is already on the phone: its number, "What\'s new" and the button, which works at once and without a network.'],
-    ['news', 'What is new', 'The notes of the version that waits, read from that version itself, in the language of the game; a release writes them in all 27 languages.'],
+    ['news', 'What is new', 'The notes of the version that waits, read from that version itself, in the language of the game; a release writes them in all 47 languages.'],
     ['updated', 'Updated by itself', 'Without the button the new version is simply there the next time the game is opened. It says so once and offers the same notes.'],
   ]],
   ['Setup: who plays and what', 'Three steps. Everything chosen is remembered, and a reload comes back to the same step.', [
     ['players', 'Who is playing?', 'Names in any order; typing a name opens the next empty row, marked "+". Two to twelve players: "Next" wakes up with the second name. Known names wait below as tags.'],
     ['tags', 'Known names', 'Every name ever typed is a tag: tap to add or remove. A tag keeps its size whether chosen or not, so the other names never jump aside. ✕ deletes a person after a confirmation — with their statistics.'],
-    ['dicts', 'Decks: topics × ages', '30 topics in 5 groups drawn as a tree, ages 7+ 10+ 13+ 16+ 25+ by developmental stages. Tap a cell, a topic, an age, a whole group, or a group\'s box for one age. The age row and the group rows stick on top. Your own dictionaries from a text file sit at the end. A difficulty slider above the summary has five levels, from everyday to exotic: its segments are as long as the levels have words in the chosen decks, and two knobs leave out the rare words, the common ones, or both. A group\'s box is half filled when only some of its topics are chosen. The choice — topics, the oldest age, words — is framed on one line above "Next" with a cross that clears it. On a slow network the topics wake up as their words arrive, with a bar counting them.'],
+    ['dicts', 'Decks: topics × ages', '36 topics in 5 groups drawn as a tree, ages 7+ 10+ 13+ 16+ 25+ by developmental stages. Tap a cell, a topic, an age, a whole group, or a group\'s box for one age. The age row and the group rows stick on top. Your own dictionaries from a text file sit at the end. A difficulty slider above the summary has five levels, from everyday to exotic: its segments are as long as the levels have words in the chosen decks, and two knobs leave out the rare words, the common ones, or both. A group\'s box is half filled when only some of its topics are chosen. The choice — topics, the oldest age, words — is framed on one line above "Next" with a cross that clears it. On a slow network the topics wake up as their words arrive, with a bar counting them.'],
     ['settings', 'Settings and the turn bar', 'Card languages (up to 3, the chosen ones first), words in the hat, seconds to explain and extra seconds to answer, and whether a word may be skipped for −1. "How a turn goes" is the turn bar itself: 🗣️🙋 both may talk, then 🔔 and 🤐🙋 only the guesser answers, then 🔔🔔. Below: how many turns and minutes the game will take, counted from the speed of these players when they have played before.'],
     ['wordlang', 'Card languages', 'The "+" opens all languages to pin as buttons; the pinned ones move to the top. A language needs translated words before it can be chosen.'],
   ]],
@@ -77,11 +77,11 @@ const BOARD = [
     ['history', 'History', 'Every turn: who explained what to whom, seconds per word, guessed or back to the hat.'],
     ['replay', 'Another round', 'The same words back in the hat, explained another way: the round, the words and the way are named under the title, the explainer’s icon and the rules follow the way.'],
   ]],
-  ['Ratings', 'Across all games on this phone, computed from an append-only log, so new ways of showing them apply to the past too.', [
-    ['ratings', 'Player ratings', 'Elo for games of three or more, wins, words per minute over all games, the best partner, and words per minute game after game — a dot per game and a trailing average for the progress.'],
+  ['Ratings', 'Across all games on this phone, computed from an append-only log, so new ways of showing them apply to the past too. Export and import JSON backups carry ratings and custom decks between phones.', [
+    ['ratings', 'Player ratings', 'Elo for games of three or more, wins, words per minute over all games, the best partner, and words per minute game after game — a dot per game and a trailing average for the progress. Export and import buttons sit at the foot.'],
     ['rename', 'Renaming', '✏️ renames a player everywhere: ratings, history, tags, saved games. A name that belongs to someone else is refused.'],
   ]],
-  ['Every language, right to left too', 'The interface in 27 languages; Arabic, Urdu and Persian mirror everything — the turn bar, arrows, swipes and lists.', [
+  ['Every language, right to left too', 'The interface in 47 languages; Arabic, Urdu, Persian and Pashto mirror everything — the turn bar, arrows, swipes and lists.', [
     ['handoff', 'Arabic', 'The explainer\'s card is on the right, the bar runs right to left.', { lang: 'ar' }],
     ['results', 'Urdu', 'Tables, chips and buttons mirrored.', { lang: 'ur' }],
     ['settings', 'Tamil', 'Long words wrap instead of running out of the screen.', { lang: 'ta' }],

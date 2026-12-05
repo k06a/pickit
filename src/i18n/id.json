@@ -32,7 +32,6 @@
  "saved": "Tersimpan",
  "repeatItem": "↻ MAIN LAGI",
  "continueItem": "▶ LANJUTKAN",
- "continue": "LANJUTKAN",
  "continueSub": "giliran {n} · {h} di topi · {names}",
  "repeat": "MAIN LAGI",
  "sameWords": "kata yang sama",
@@ -124,7 +123,6 @@
  "fixHint": "Salah? Ketuk katanya.",
  "fixHintLast": "Salah? Ketuk kata terakhir.",
  "noWords": "Tidak ada kata di giliran ini",
- "next": "Berikutnya:",
  "toResults": "LIHAT HASIL →",
  "hatEmpty": "Topinya kosong!",
  "paused": "DIJEDA",
@@ -193,7 +191,9 @@
   "systems": "Sistem",
   "mind": "Berpikir",
   "values": "Nilai hidup",
-  "language": "Bahasa"
+  "language": "Bahasa",
+  "medicine": "Kedokteran",
+  "cinema": "Sinema"
  },
  "groups": {
   "world": "Dunia sekitar kita",
@@ -227,10 +227,6 @@
  "historyTurn": "Giliran {n}",
  "secs": "{s} dtk",
  "hardWords": "Kata sulit",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "other": "percobaan"
- },
  "ratings": "Peringkat",
  "ratingsTitle": "Peringkat pemain",
  "ratingPlaces": "Posisi di peringkat pemain",
@@ -267,5 +263,9 @@
  "skipWord": "Lewati",
  "customGroup": "Kamus saya",
  "uploadDict": "Muat kamus dari berkas",
- "customEmpty": "Tidak ada kata di berkas ini"
+ "customEmpty": "Tidak ada kata di berkas ini",
+ "exportBtn": "Ekspor cadangan",
+ "importBtn": "Pulihkan cadangan",
+ "backupOk": "Cadangan dipulihkan",
+ "backupErr": "Gagal membaca file cadangan"
 }

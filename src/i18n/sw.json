@@ -33,7 +33,6 @@
  "saved": "Vilivyohifadhiwa",
  "repeatItem": "↻ CHEZA TENA",
  "continueItem": "▶ ENDELEA",
- "continue": "ENDELEA",
  "continueSub": "zamu {n} · {h} kofiani · {names}",
  "repeat": "CHEZA TENA",
  "sameWords": "maneno yale yale",
@@ -128,7 +127,6 @@
  "fixHint": "Umekosea? Gusa neno.",
  "fixHintLast": "Umekosea? Gusa neno la mwisho.",
  "noWords": "Hakuna maneno zamu hii",
- "next": "Zamu ijayo:",
  "toResults": "ONA MATOKEO →",
  "hatEmpty": "Kofia iko tupu!",
  "paused": "IMESITISHWA",
@@ -198,7 +196,9 @@
   "systems": "Mifumo",
   "mind": "Kufikiri",
   "values": "Maadili",
-  "language": "Lugha"
+  "language": "Lugha",
+  "medicine": "Tiba",
+  "cinema": "Sinema"
  },
  "groups": {
   "world": "Dunia inayotuzunguka",
@@ -233,11 +233,6 @@
  "historyTurn": "Zamu {n}",
  "secs": "{s} sek",
  "hardWords": "Maneno magumu",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "jaribio {n}",
-  "other": "majaribio {n}"
- },
  "ratings": "Viwango",
  "ratingsTitle": "Viwango vya wachezaji",
  "ratingPlaces": "Nafasi katika viwango vya wachezaji",
@@ -277,5 +272,9 @@
  "skipWord": "Ruka",
  "customGroup": "Kamusi zangu",
  "uploadDict": "Pakia kamusi kutoka faili",
- "customEmpty": "Hakuna maneno kwenye faili"
+ "customEmpty": "Hakuna maneno kwenye faili",
+ "exportBtn": "Hifadhi nakala",
+ "importBtn": "Rejesha nakala",
+ "backupOk": "Nakala imerejeshwa",
+ "backupErr": "Faili ya nakala haikusomeka"
 }

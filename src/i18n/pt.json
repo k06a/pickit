@@ -34,7 +34,6 @@
  "saved": "Salvos",
  "repeatItem": "↻ JOGAR DE NOVO",
  "continueItem": "▶ CONTINUAR",
- "continue": "CONTINUAR",
  "continueSub": "turno {n} · {h} no chapéu · {names}",
  "repeat": "JOGAR DE NOVO",
  "sameWords": "mesmas palavras",
@@ -132,7 +131,6 @@
  "fixHint": "Marcou errado? Toque na palavra.",
  "fixHintLast": "Marcou errado? Toque na última palavra.",
  "noWords": "Nenhuma palavra neste turno",
- "next": "A seguir:",
  "toResults": "VER RESULTADOS →",
  "hatEmpty": "O chapéu está vazio!",
  "paused": "PAUSADO",
@@ -203,7 +201,9 @@
   "systems": "Sistemas",
   "mind": "Pensamento",
   "values": "Valores",
-  "language": "Linguagem"
+  "language": "Linguagem",
+  "medicine": "Medicina",
+  "cinema": "Cinema"
  },
  "groups": {
   "world": "O mundo ao redor",
@@ -239,12 +239,6 @@
  "historyTurn": "Turno {n}",
  "secs": "{s} s",
  "hardWords": "Palavras difíceis",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "tentativa",
-  "many": "tentativas",
-  "other": "tentativas"
- },
  "ratings": "Ranking",
  "ratingsTitle": "Ranking dos jogadores",
  "ratingPlaces": "Lugares no ranking",
@@ -287,5 +281,9 @@
  "skipWord": "Pular",
  "customGroup": "Meus dicionários",
  "uploadDict": "Carregar um dicionário de um arquivo",
- "customEmpty": "Nenhuma palavra encontrada no arquivo"
+ "customEmpty": "Nenhuma palavra encontrada no arquivo",
+ "exportBtn": "Exportar cópia",
+ "importBtn": "Restaurar cópia",
+ "backupOk": "Cópia restaurada",
+ "backupErr": "Não foi possível ler o arquivo"
 }

@@ -34,7 +34,6 @@
  "saved": "Salvataggi",
  "repeatItem": "↻ GIOCA ANCORA",
  "continueItem": "▶ CONTINUA",
- "continue": "CONTINUA",
  "continueSub": "turno {n} · {h} nel cappello · {names}",
  "repeat": "GIOCA ANCORA",
  "sameWords": "stesse parole",
@@ -132,7 +131,6 @@
  "fixHint": "Errore? Tocca la parola.",
  "fixHintLast": "Errore? Tocca l’ultima parola.",
  "noWords": "Nessuna parola in questo turno",
- "next": "Poi:",
  "toResults": "VEDI I RISULTATI →",
  "hatEmpty": "Il cappello è vuoto!",
  "paused": "IN PAUSA",
@@ -203,7 +201,9 @@
   "systems": "Sistemi",
   "mind": "Pensiero",
   "values": "Valori",
-  "language": "Lingua"
+  "language": "Lingua",
+  "medicine": "Medicina",
+  "cinema": "Cinema"
  },
  "groups": {
   "world": "Il mondo intorno a noi",
@@ -239,12 +239,6 @@
  "historyTurn": "Turno {n}",
  "secs": "{s} s",
  "hardWords": "Parole difficili",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "tentativo",
-  "many": "di tentativi",
-  "other": "tentativi"
- },
  "ratings": "Classifica",
  "ratingsTitle": "Classifica giocatori",
  "ratingPlaces": "Posti in classifica",
@@ -287,5 +281,9 @@
  "skipWord": "Salta",
  "customGroup": "I miei dizionari",
  "uploadDict": "Carica un dizionario da un file",
- "customEmpty": "Nessuna parola trovata nel file"
+ "customEmpty": "Nessuna parola trovata nel file",
+ "exportBtn": "Esporta backup",
+ "importBtn": "Ripristina backup",
+ "backupOk": "Backup ripristinato",
+ "backupErr": "Impossibile leggere il file"
 }

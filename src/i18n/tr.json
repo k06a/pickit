@@ -33,7 +33,6 @@
  "saved": "Kaydedilenler",
  "repeatItem": "↻ TEKRAR OYNA",
  "continueItem": "▶ DEVAM ET",
- "continue": "DEVAM ET",
  "continueSub": "{n}. tur · şapkada {h} · {names}",
  "repeat": "TEKRAR OYNA",
  "sameWords": "aynı kelimeler",
@@ -128,7 +127,6 @@
  "fixHint": "Hata mı var? Kelimeye dokun.",
  "fixHintLast": "Hata mı var? Son kelimeye dokun.",
  "noWords": "Bu turda kelime yok",
- "next": "Sıradaki:",
  "toResults": "SONUÇLARA →",
  "hatEmpty": "Şapka boşaldı!",
  "paused": "DURAKLATILDI",
@@ -198,7 +196,9 @@
   "systems": "Sistemler",
   "mind": "Düşünce",
   "values": "Değerler",
-  "language": "Dil"
+  "language": "Dil",
+  "medicine": "Tıp",
+  "cinema": "Sinema"
  },
  "groups": {
   "world": "Çevremizdeki dünya",
@@ -233,11 +233,6 @@
  "historyTurn": "Tur {n}",
  "secs": "{s} sn",
  "hardWords": "Zor kelimeler",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "deneme",
-  "other": "deneme"
- },
  "ratings": "Sıralama",
  "ratingsTitle": "Oyuncu sıralaması",
  "ratingPlaces": "Oyuncu sıralamasındaki yerler",
@@ -277,5 +272,9 @@
  "skipWord": "Geç",
  "customGroup": "Kendi sözlüklerim",
  "uploadDict": "Dosyadan sözlük yükle",
- "customEmpty": "Dosyada kelime bulunamadı"
+ "customEmpty": "Dosyada kelime bulunamadı",
+ "exportBtn": "Yedeği indir",
+ "importBtn": "Yedeği yükle",
+ "backupOk": "Yedek yüklendi",
+ "backupErr": "Yedek dosyası okunamadı"
 }

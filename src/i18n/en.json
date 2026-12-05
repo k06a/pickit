@@ -33,7 +33,6 @@
  "saved": "Saved",
  "repeatItem": "↻ PLAY AGAIN",
  "continueItem": "▶ CONTINUE",
- "continue": "CONTINUE",
  "continueSub": "turn {n} · {h} in the hat · {names}",
  "repeat": "PLAY AGAIN",
  "sameWords": "same words",
@@ -128,7 +127,6 @@
  "fixHint": "Mistake? Tap the word.",
  "fixHintLast": "Mistake? Tap the last word.",
  "noWords": "No words this turn",
- "next": "Next:",
  "toResults": "SEE RESULTS →",
  "hatEmpty": "The hat is empty!",
  "paused": "PAUSED",
@@ -198,7 +196,9 @@
   "systems": "Systems",
   "mind": "Thinking",
   "values": "Values",
-  "language": "Language"
+  "language": "Language",
+  "medicine": "Medicine",
+  "cinema": "Cinema"
  },
  "groups": {
   "world": "The world around us",
@@ -233,11 +233,6 @@
  "historyTurn": "Turn {n}",
  "secs": "{s} s",
  "hardWords": "Hard words",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "one": "try",
-  "other": "tries"
- },
  "ratings": "Ratings",
  "ratingsTitle": "Player ratings",
  "ratingPlaces": "Places in the player ratings",
@@ -277,5 +272,9 @@
  "skipWord": "Skip",
  "customGroup": "My dictionaries",
  "uploadDict": "Load a dictionary from a file",
- "customEmpty": "No words found in the file"
+ "customEmpty": "No words found in the file",
+ "exportBtn": "Export backup",
+ "importBtn": "Restore backup",
+ "backupOk": "Backup restored",
+ "backupErr": "Could not read backup file"
 }

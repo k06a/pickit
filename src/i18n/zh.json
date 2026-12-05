@@ -32,7 +32,6 @@
  "saved": "存档",
  "repeatItem": "↻ 再玩一次",
  "continueItem": "▶ 继续",
- "continue": "继续",
  "continueSub": "第 {n} 回合 · 帽子里 {h} 个 · {names}",
  "repeat": "再玩一次",
  "sameWords": "同样的词",
@@ -124,7 +123,6 @@
  "fixHint": "弄错了？点一下那个词。",
  "fixHintLast": "弄错了？点一下最后那个词。",
  "noWords": "本回合没有词",
- "next": "下一位：",
  "toResults": "查看结果 →",
  "hatEmpty": "帽子空了！",
  "paused": "已暂停",
@@ -193,7 +191,9 @@
   "systems": "系统",
   "mind": "思维",
   "values": "价值观",
-  "language": "语言"
+  "language": "语言",
+  "medicine": "医学",
+  "cinema": "电影"
  },
  "groups": {
   "world": "身边的世界",
@@ -227,10 +227,6 @@
  "historyTurn": "第 {n} 回合",
  "secs": "{s} 秒",
  "hardWords": "难词",
- "hardLine": "{t} · {p}",
- "triesForms": {
-  "other": "次尝试"
- },
  "ratings": "积分榜",
  "ratingsTitle": "玩家积分",
  "ratingPlaces": "玩家积分榜名次",
@@ -267,5 +263,9 @@
  "skipWord": "跳过",
  "customGroup": "我的词库",
  "uploadDict": "从文件导入词库",
- "customEmpty": "文件中没有找到词"
+ "customEmpty": "文件中没有找到词",
+ "exportBtn": "导出备份",
+ "importBtn": "恢复备份",
+ "backupOk": "备份已恢复",
+ "backupErr": "无法读取备份文件"
 }

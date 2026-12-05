@@ -14,7 +14,7 @@ Everything is UTF-8.
 
 CSV with a header; fields with a comma or a quote are quoted the usual way ("" for a quote). Columns:
 
-`en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te,rarity`
+`en,ru,es,fr,pt,it,de,uk,be,tr,id,fil,zh,ja,ko,vi,th,ar,fa,ur,sw,bn,hi,mr,pa,ta,te,yue,ha,gu,yo,kn,pl,ml,uz,am,my,ps,om,or,ms,ig,nl,ku,ro,az,km,rarity`
 
 One row is one concept, the same thing named in every language. A cell of a language holds:
 
@@ -70,7 +70,8 @@ played as if it were as rare as the middle of its file.
 - `animals` — Животные; ages 7+ 10+ 13+ 16+ 25+. animals, birds, fish, insects, their bodies, homes, behaviour and life
 - `plants` — Растения и сад; ages 7+ 10+ 13+ 16+ 25+. trees, flowers, grasses, mushrooms, parts of plants, how plants grow, gardens, fields and growing crops (fruit and vegetables as food stay in food)
 - `food` — Еда; ages 7+ 10+ 13+ 16+ 25+. foods, dishes, drinks, cooking, tastes, kitchen
-- `body` — Тело и здоровье; ages 7+ 10+ 13+ 16+ 25+. body parts, senses, health, medicine, hygiene, movement
+- `body` — Тело и здоровье; ages 7+ 10+ 13+ 16+ 25+. body parts, organs, senses, hygiene, sleep, physical states, movement (illnesses, doctors and medicines have their own theme)
+- `medicine` — Медицина; ages 7+ 10+ 13+ 16+ 25+. doctors, hospitals, symptoms, illnesses, treatments, medicines, vaccines, surgery, medical devices and care
 - `space` — Космос и мироздание; ages 7+ 10+ 13+ 16+ 25+. sky, planets, stars, the universe, time, life, the big questions
 - `earth` — Земля и климат; ages 10+ 13+ 16+ 25+. geography without proper names, landforms, geology, oceans, climate and weather systems, the planet as a whole
 - `materials` — Материалы и вещества; ages 7+ 10+ 13+ 16+ 25+. what things are made of: wood, metals, stone, glass, plastics, leather, fibres; building materials, minerals and gems, fuels, chemical elements and substances (fabrics stay in clothes)
@@ -80,8 +81,8 @@ played as if it were as rare as the middle of its file.
 - `home` — Дом и вещи; ages 7+ 10+ 13+ 16+ 25+. housing, furniture, dishes, clothes, tools, household items and chores
 - `clothes` — Одежда и мода; ages 7+ 10+ 13+ 16+ 25+. clothes, shoes, accessories, fabrics, sewing, fashion and style
 - `family` — Семья и праздники; ages 7+ 10+ 13+ 16+ 25+. family members and roles, generations, holidays, traditions, rituals, celebrations
-- `feelings` — Чувства и отношения; ages 10+ 13+ 16+ 25+. emotions, moods, friendship, relationships, care, conflicts and reconciliation (characters have their own theme)
-- `people` — Люди и характеры; ages 10+ 13+ 16+ 25+. kinds of people by character, behaviour and looks (chatterbox, slowpoke, show-off, dreamer), temperaments, character traits
+- `feelings` — Чувства и отношения; ages 7+ 10+ 13+ 16+ 25+. emotions, moods, friendship, relationships, care, conflicts and reconciliation (characters have their own theme)
+- `people` — Люди и характеры; ages 7+ 10+ 13+ 16+ 25+. kinds of people by character, behaviour and looks (chatterbox, slowpoke, show-off, dreamer), temperaments, character traits
 - `fairy` — Сказки и магия; ages 7+ 10+ 13+ 16+ 25+. fairy-tale creatures and characters, magic objects, spells, myths and legends
 
 ### play — Play and adventure (Игра и приключения)
@@ -91,7 +92,8 @@ played as if it were as rare as the middle of its file.
 - `adventure` — Приключения и герои; ages 7+ 10+ 13+ 16+ 25+. heroes, explorers, pirates, knights, treasure, expeditions, quests, survival, courage
 - `city` — Город и путешествия; ages 7+ 10+ 13+ 16+ 25+. the city, streets and squares, buildings, shops, travel and tourism, geography without proper names (transport has its own theme)
 - `transport` — Транспорт; ages 7+ 10+ 13+ 16+ 25+. vehicles of every kind (cars, trains, ships, aircraft, bikes), their parts, drivers and passengers, roads and traffic, stations, ports and airports
-- `art` — Искусство и творчество; ages 7+ 10+ 13+ 16+ 25+. drawing and painting, theatre, film, literature, crafts, creativity (music has its own theme)
+- `art` — Искусство и творчество; ages 7+ 10+ 13+ 16+ 25+. drawing and painting, theatre, literature, crafts, creativity (cinema and music have their own themes)
+- `cinema` — Кино; ages 7+ 10+ 13+ 16+ 25+. cinema, movies, animation, cartoons, actors, directors, shooting, editing, genres, cinema halls
 - `music` — Музыка; ages 7+ 10+ 13+ 16+ 25+. musical instruments, sounds, singing, dance, genres without names, concerts, music theory
 
 ### society — Society (Общество)
@@ -106,8 +108,8 @@ played as if it were as rare as the middle of its file.
 ### mind — Knowledge and thinking (Знания и мышление)
 
 - `science` — Наука; ages 10+ 13+ 16+ 25+. physics, chemistry, biology, mathematics, the scientific method
-- `math` — Математика; ages 10+ 13+ 16+ 25+. numbers, shapes, measurement, operations, geometry, probability, mathematical ideas
-- `tech` — Техника и цифровой мир; ages 10+ 13+ 16+ 25+. machines, devices, inventions, computers, the internet, software, robots
+- `math` — Математика; ages 7+ 10+ 13+ 16+ 25+. numbers, shapes, measurement, operations, geometry, probability, mathematical ideas
+- `tech` — Техника и цифровой мир; ages 7+ 10+ 13+ 16+ 25+. machines, devices, inventions, computers, the internet, software, robots
 - `systems` — Системы и связи; ages 10+ 13+ 16+ 25+. how things are connected: causes and effects, cycles, feedback, constraints, trade-offs, risk, incentives, resilience, growth and limits
 - `mind` — Мышление и логика; ages 10+ 13+ 16+ 25+. logic, proof, memory and attention, thinking errors, debate and arguments, ideas of philosophy and of the scientific method
 - `values` — Ценности и этика; ages 10+ 13+ 16+ 25+. virtues and values, ethics, justice, freedom, responsibility, dignity, ideas of the good life
@@ -144,12 +146,32 @@ played as if it were as rare as the middle of its file.
 | pa | Punjabi (Gurmukhi) |
 | ta | Tamil |
 | te | Telugu |
+| yue | Cantonese (Traditional) |
+| ha | Hausa |
+| gu | Gujarati |
+| yo | Yoruba |
+| kn | Kannada |
+| pl | Polish |
+| ml | Malayalam |
+| uz | Uzbek |
+| am | Amharic |
+| my | Burmese |
+| ps | Pashto |
+| om | Oromo |
+| or | Odia |
+| ms | Malay |
+| ig | Igbo |
+| nl | Dutch |
+| ku | Kurdish (Kurmanji) |
+| ro | Romanian |
+| az | Azerbaijani |
+| km | Khmer |
 
 ## Editing
 
 - Add rows for new concepts and fill `?` cells in the existing rows. A new concept needs at least `en`; put `?` in
   the languages you do not have and in `rarity`. Never leave a cell empty.
-- Keep the header and all 28 columns in every row, the folder and file names, UTF-8 and the comma as the separator
+- Keep the header and all 48 columns in every row, the folder and file names, UTF-8 and the comma as the separator
   (Excel tends to change both when saving).
 - To move a concept to another theme or age, move its whole row: the translations and the rarity travel with it.
 - Check the result: `npm run lint`, then `node tools/build.mjs`.

@@ -15,7 +15,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DICTS = join(ROOT, 'dicts');
 export const NONE = '-', TODO = '?';
 const OLD_NONE = '∅'; // how "no word" was written before; still read
-export const LANGS = ['es', 'fr', 'pt', 'it', 'de', 'uk', 'be', 'tr', 'id', 'fil', 'zh', 'ja', 'ko', 'vi', 'th', 'ar', 'fa', 'ur', 'sw', 'bn', 'hi', 'mr', 'pa', 'ta', 'te'];
+export const LANGS = ['es', 'fr', 'pt', 'it', 'de', 'uk', 'be', 'tr', 'id', 'fil', 'zh', 'ja', 'ko', 'vi', 'th', 'ar', 'fa', 'ur', 'sw', 'bn', 'hi', 'mr', 'pa', 'ta', 'te', 'yue', 'ha', 'gu', 'yo', 'kn', 'pl', 'ml', 'uz', 'am', 'my', 'ps', 'om', 'or', 'ms', 'ig', 'nl', 'ku', 'ro', 'az', 'km'];
 export const COLUMNS = ['en', 'ru', ...LANGS];
 export const RARITY = 'rarity'; // the column after the languages
 export const HEADER = [...COLUMNS, RARITY];

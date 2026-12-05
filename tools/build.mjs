@@ -3,7 +3,7 @@
 // plus compressed data blocks — UI texts of all languages before the code, one dictionary block per theme after it.
 // Next to it goes sw.js (src/sw.js with the version in it): the worker that keeps the page for playing offline.
 // Run: node tools/build.mjs [--no-minify] [--release] [--out=<file>]     (the file to write instead of index.html)
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,12 +26,8 @@ if (release) {
   version = `${v[0]}.${v[1]}.${v[2] + 1}`;
 }
 // What is new, for the players (src/notes.json, tools/notes.mjs): the newest entries go into the page as they are,
-// in every language. The entry of the coming release says "next"; a release writes its number there.
+// in every language. The entry of the coming release says "next"; a release writes its number there at the end.
 const NOTES = pageNotes(version, release);
-if (release) {
-  writeFileSync(join(root, 'VERSION'), version + '\n');
-  stampNotes(version);
-}
 const BUILD = { version, at: new Date().toISOString(), tag: `${REPO}/releases/tag/v${version}` };
 const minify = !process.argv.includes('--no-minify');
 const kb = n => (n / 1024).toFixed(0) + ' KB';
@@ -81,13 +77,22 @@ const counts = Object.fromEntries(Object.entries(columns).map(([l, c]) => [l, c.
 const coverage = Object.fromEntries(Object.entries(counts).map(([l, n]) => [l, n / Math.max(1, all.length)]));
 const langs = Object.keys(columns).filter(l => counts[l] >= MIN_WORDS);
 // Inside a block the languages that share words sit next to each other, which packs about 3% better
-const NEAR = ['ru', 'uk', 'be', 'en', 'de', 'fr', 'es', 'pt', 'it', 'tr', 'id', 'fil', 'sw', 'vi', 'zh', 'ja', 'ko', 'th', 'ar', 'fa', 'ur', 'hi', 'mr', 'pa', 'bn', 'ta', 'te'];
+const NEAR = ['ru', 'uk', 'be', 'pl', 'en', 'nl', 'de', 'fr', 'es', 'pt', 'it', 'ro', 'tr', 'az', 'uz', 'ku', 'id', 'ms', 'fil', 'sw', 'om', 'ha', 'yo', 'ig', 'vi', 'zh', 'yue', 'ja', 'ko', 'my', 'th', 'km', 'am', 'ar', 'fa', 'ps', 'ur', 'hi', 'gu', 'mr', 'pa', 'bn', 'or', 'ta', 'ml', 'te', 'kn'];
 const cols = langs.slice().sort((a, b) => (NEAR.indexOf(a) + 1 || 99) - (NEAR.indexOf(b) + 1 || 99));
 // The languages a language leans on when its words are packed (cmColumn in src/pack.js): the same word in a close
 // language is the best hint of how it is spelled, and the game has to unpack those languages first. Russian and
 // English lean on nothing: every game needs them anyway (a word is known by its Russian or English spelling).
 // Measured pair by pair on the dictionaries of 0.1.22; a new language leans on English until it is measured.
-const LEAN = { ru: [], en: [], th: [], ar: [], hi: [], uk: ['ru'], be: ['ru'], fr: ['en', 'es'], pt: ['es', 'en'], it: ['es', 'en'], ja: ['zh'], ko: ['ja', 'zh'], fa: ['ar'], ur: ['fa'], mr: ['hi'], pa: ['hi'], bn: ['hi'], te: ['hi'], ta: ['hi'] };
+const LEAN = {
+  ru: [], en: [], th: [], ar: [], hi: [], am: [], my: [], km: [],
+  uk: ['ru'], be: ['ru'], pl: ['uk', 'en'], nl: ['de', 'en'],
+  fr: ['en', 'es'], pt: ['es', 'en'], it: ['es', 'en'], ro: ['it', 'fr'],
+  az: ['tr'], uz: ['tr'], ku: ['tr'], ms: ['id'],
+  ha: ['en'], yo: ['en'], ig: ['en'], om: ['en'],
+  yue: ['zh'], ja: ['zh'], ko: ['ja', 'zh'],
+  fa: ['ar'], ur: ['fa'], ps: ['fa', 'ur'],
+  gu: ['hi'], mr: ['hi'], pa: ['hi'], bn: ['hi'], or: ['bn', 'hi'], te: ['hi'], kn: ['te'], ta: ['hi'], ml: ['ta'],
+};
 const lean = Object.fromEntries(cols.map(l => [l, (LEAN[l] || ['en']).filter(p => cols.includes(p))]));
 {
   const depth = (l, seen = []) => { if (seen.includes(l)) throw new Error('languages lean on each other in a circle: ' + [...seen, l].join(' → ')); return Math.max(0, ...lean[l].map(p => 1 + depth(p, [...seen, l]))); };
@@ -120,21 +125,25 @@ const themeBlocks = [];
 // The columns of a language, theme by theme: packed, unpacked again and compared with the source. A few seconds for
 // all the languages; kept in build/zcache by what went in (the words, the languages leaned on and the coder itself).
 const packSrc = read('src/pack.js');
+const zcacheDir = join(root, 'build', 'zcache');
+const usedCache = new Set();
 let cmCached = 0;
 function packLanguage(l) {
   const par = lean[l], key = createHash('sha256').update(packSrc).update('\0' + l + '\0' + par.join());
   for (const b of themeBlocks) { key.update('\0' + b.n + '\0'); for (const x of [l, ...par]) key.update(b.col[x]); }
-  const dir = join(root, 'build', 'zcache'), f = join(dir, key.digest('hex') + '.cm');
+  const name = key.digest('hex') + '.cm', f = join(zcacheDir, name);
+  usedCache.add(name);
   if (existsSync(f)) { try { const got = cmSplit(readFileSync(f), themeBlocks.length); cmCached++; return got; } catch (e) { /* a damaged file: pack again */ } }
   let m = cmModel(par.length);
   const codes = themeBlocks.map(b => cmColumn(m, b.n, par.map(p => b.col[p]), b.col[l], null));
   m = cmModel(par.length);
   themeBlocks.forEach((b, i) => { if (!Buffer.from(cmColumn(m, b.n, par.map(p => b.col[p]), null, codes[i])).equals(b.col[l])) throw new Error(`the words of ${l} in ${b.id} do not survive packing`); });
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(zcacheDir, { recursive: true });
   writeFileSync(f, cmJoin(codes));
   return codes;
 }
 const cmCodes = cols.map(packLanguage); // [language][theme]
+if (existsSync(zcacheDir)) for (const f of readdirSync(zcacheDir)) if (f.endsWith('.cm') && !usedCache.has(f)) rmSync(join(zcacheDir, f), { force: true });
 // The rarity bands, theme by theme with one small model: packed, unpacked again and compared
 let rareCodes;
 {
@@ -217,6 +226,10 @@ let sw = read('src/sw.js').replace('/*VERSION*/', version);
 if (sw.includes('/*VERSION*/')) throw new Error('src/sw.js: the version goes in one place');
 if (esbuild) sw = (await esbuild.transform(sw, { minify: true, target, charset: 'utf8', legalComments: 'none' })).code.trim() + '\n';
 writeFileSync(join(dirname(file), 'sw.js'), sw);
+if (release) {
+  writeFileSync(join(root, 'VERSION'), version + '\n');
+  stampNotes(version);
+}
 
 const total = Buffer.byteLength(html);
 console.log(`${out || 'index.html'}: ${kb(total)} (over the network with gzip ≈ ${kb(gzipSync(html, { level: 9 }).length)})`);
