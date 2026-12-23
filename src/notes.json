@@ -1,6 +1,6 @@
 [
  {
-  "v": "next",
+  "v": "0.1.32",
   "text": {
    "en": [
     "A button now works even if your finger moves a little while you press it. Before, such a press was sometimes lost."
