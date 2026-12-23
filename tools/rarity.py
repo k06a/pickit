@@ -17,12 +17,22 @@ import wordfreq
 
 WHOLE = {'zh', 'ja'}  # no spaces between words: an entry of the list or nothing
 PLURAL_PENALTY = 0.15  # a word met mostly in the plural ("пинетки", "тефтели") is nearly as familiar as that plural
+# Russian words whose guessed plural is a form of another, more common word («веко» → «века» of «век», «шест» →
+# «шести» of «шесть», «техник» → «техники» of «техника»): they are counted by their own form only
+OTHER_WORD = frozenset("""
+    веко темя семя кров шест казан вол чум сет суша поло диско степ графин гало легато плато бэттер пыл погон мука
+    мим трус забрало йог троп карьер туша супруг страж
+    техник статистик логик тактик энергетик электротехник робототехник генетик динамик эклектик догматик физик
+    хиропрактик критик пиротехник математик политик
+""".split())
 
 
 def inflected_forms(w, lang):
     if ' ' in w or '-' in w or len(w) < 3:
         return ()
     if lang == 'ru':
+        if w in OTHER_WORD:
+            return ()
         if w.endswith(('ка', 'га', 'ха', 'жа', 'ша', 'ща', 'ча')):
             return (w[:-1] + 'и',)
         if w.endswith('а'):

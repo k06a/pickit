@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { readAll, parseCsv, formatCsv, cellFile, HEADER, rarityCuts, rarityLevel, cellRarity } from '../tools/dict-store.mjs';
 import { lintFile } from '../tools/lint-dict.mjs';
 import { base64ToBytes, cmModel, cmColumn, cmStart, cmRun, cmJoin, cmSplit, uiPack, uiTexts, rareModel, rareColumn, rareLevels } from '../src/pack.js';
-import { rarityScore } from '../tools/rarity.mjs';
+import { rarityScore, byHand } from '../tools/rarity.mjs';
 import { readCell } from '../tools/dict-store.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -51,6 +51,27 @@ test('dictionary files: the rarity column holds a whole number from 0 to 100 or 
 });
 
 // ---------- the rarity of the words ----------
+test('rarity: a number set by hand stands in its row and in dicts/rarity-by-hand.csv alike, so a recount keeps it', () => {
+  const cells = readAll(), hand = byHand();
+  assert.ok(hand.size > 0);
+  for (const [key, h] of hand) {
+    const [id, en] = key.split('\t'), row = (cells.get(id) || []).find(r => r.en === en);
+    assert.ok(row, `dicts/rarity-by-hand.csv: there is no "${en}" in ${id}`);
+    assert.equal(row.ru, h.ru, `${id}, "${en}": the Russian word`);
+    assert.equal(row.rarity, h.rarity, `${id}, "${en}" (${h.ru}): the number of the row and the number set by hand`);
+  }
+  // a file that is not such a list is refused, not half read
+  const dir = mkdtempSync(join(tmpdir(), 'pickit-hand-'));
+  try {
+    const f = join(dir, 'h.csv'), read = text => { writeFileSync(f, text); return byHand(f); };
+    assert.deepEqual([...read('cell,en,ru,rarity\nhome.7,clothespin,прищепка,52\n')], [['home.7\tclothespin', { ru: 'прищепка', rarity: 52 }]]);
+    assert.throws(() => read('en,ru,rarity\nclothespin,прищепка,52\n'), /header/);
+    assert.throws(() => read('cell,en,ru,rarity\nhome.7,clothespin,прищепка,many\n'), /whole number/);
+    assert.throws(() => read('cell,en,ru,rarity\nhome.7,clothespin,прищепка,52\nhome.7,clothespin,прищепка,60\n'), /twice/);
+    assert.equal(byHand(join(dir, 'none.csv')).size, 0);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('rarity: a number from how often the word is met, Russian lowering it freely and raising it a little', () => {
   const every = z => ({ en: z, ru: z - 0.67, es: z, fr: z, de: z - 0.5, it: z, pt: z });
   // the same place in every language: 6.5 on the scale of English is 0, 1.0 is 100 (the rarest words of the lists

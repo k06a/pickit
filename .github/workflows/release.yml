@@ -77,4 +77,6 @@ jobs:
           git add index.html sw.js VERSION src/notes.json
           git commit -m "$version: $(printf '%s' "$SUBJECT" | head -n 1)"
           git tag -a "v$version" -m "PICKIT $version"
-          git push origin HEAD:main "v$version"
+          # both or neither: when main has moved meanwhile, the tag must not arrive without its commit (the next
+          # run would build the same version and stop at "tag already exists"); the run queued behind builds it
+          git push --atomic origin HEAD:main "v$version"

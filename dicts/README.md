@@ -8,6 +8,7 @@ Everything is UTF-8.
 - `<group>/<theme>/<age>.csv` — the concepts of one theme for one age. Example: `world/animals/7.csv`.
 - `themes.json` — the groups, themes and ages (what belongs to a theme is its `scope`). A new theme or group needs an entry here.
 - `rejected.txt` — words the editors turned down, one per line; they are never added again. Keep it.
+- `rarity-by-hand.csv` — the rarity numbers an editor set by hand (`cell,en,ru,rarity`); see Rarity below.
 - `README.md` — this description.
 
 ## A dictionary file
@@ -30,19 +31,25 @@ name for it).
 ## Rarity
 
 The last column, `rarity`, is a number of the concept, not a word: from 0 (the most common words of a language:
-"time", "year", "house") to 100 (a word no corpus knows), or `?` until it is counted. «мама» is 15, «кошка» 30,
-«вилка» 49, «катакомбы» 58, «эпистемология» 69, «спагеттификация» 95. The game cuts the concepts into twenty bands
-of about the same size by this number and groups them into five levels of difficulty: everyday (up to 45), familiar
-(46–56), uncommon (57–66), rare (67–74) and exotic (75 and more). The difficulty slider of the decks screen leaves
+"time", "year", "house") to 100 (a word no corpus knows), or `?` until it is counted. «мама» is 13, «кошка» 30,
+«вилка» 48, «катакомбы» 62, «эпистемология» 69, «спагеттификация» 94. The game cuts the concepts into twenty bands
+of about the same size by this number and groups them into five levels of difficulty: everyday (up to 44), familiar
+(45–55), uncommon (56–66), rare (67–75) and exotic (76 and more). The difficulty slider of the decks screen leaves
 out the levels the players do not want: the rare words for an easier game, the common ones for a harder one. By
-default the exotic words are out: 1% of the words for 7+, 7% for 13+, 15% for 16+ and half of the words for 25+.
+default the exotic words are out: none of the words for 7+, 3% for 10+, 6% for 13+, 14% for 16+ and half of the
+words for 25+.
 
 `node tools/rarity.mjs` counts it for the rows that have `?` (`--all` for every row; it needs python3 with
-`wordfreq`). The number comes from how often the word is met in texts in eleven languages (en, ru, es, fr, pt, it, de,
-uk, ar, zh, ja), brought to one scale; Russian is half of the answer. How exactly is written at the top of
-`tools/rarity.mjs`. It is a measure of written texts: a household word a child knows («прищепка», «точилка») reads
-rarer than it feels. A number may be corrected by hand; `--all` would count it again. A row that still has `?` is
-played as if it were as rare as the middle of its file.
+`pip install "wordfreq[cjk]"`). The number comes from how often the word is met in texts in fifteen languages (en, ru, es, fr, pt, it,
+de, uk, ar, zh, ja, tr, id, ko, pl), brought to one scale; Russian is half of the answer. How exactly is written at
+the top of `tools/rarity.mjs`. In the 7+ files a word the corpora know stops at 74, below the exotic level.
+
+It is a measure of written texts: a household word a child knows («прищепка», «точилка») reads rarer than it
+feels. Such a number is set by hand: write it into the row and add the row to `rarity-by-hand.csv`
+(`home.7,clothespin,прищепка,52`). A row listed there keeps its number when everything is counted again; a number
+changed in the row alone is lost at the next `--all`. A test checks that the two agree.
+
+A row that still has `?` is played as if it were as rare as the middle of its file.
 
 ## Rules for a word
 
