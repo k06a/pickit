@@ -2308,24 +2308,68 @@ function scrollsUnder(el) {
   return false;
 }
 let still = false;
+// A press on a screen that stands still is read here, where the browser will not tell of it with a "click":
+// - the move of the finger was cancelled (below). A thumb rolls a pixel or two while it presses; iOS Safari sends a
+//   "touchmove" for every such pixel, and after a cancelled one it sends no "click" at all: the button went down
+//   under the finger and nothing happened. (Chrome keeps the small moves of a tap to itself, so it was seen on
+//   iPhones only; after a longer slide along a button it sends no "click" either.)
+// - the screen was drawn again while the finger was down (the clock went into its last seconds): the button under
+//   the finger is a new one, and iOS Safari gives a "click" only to the element the finger landed on.
+// The rule is the one of a button of the phone itself: the finger went down on a control and came up on the same
+// one (or on the one drawn in its place), not far from where it landed. A tap that the browser does tell of is
+// left to it, and a "click" that still follows a press taken here is not a second press.
+const TAP_SLOP = 24; // px: further than this from where it landed the finger is dragging, not pressing
+const actKey = el => JSON.stringify(Object.entries(el.dataset).sort());
+let tap = null;     // { el, key, x, y, moved }: the control the finger went down on
+let tapTaken = 0;   // until this moment a "click" belongs to a press that has been taken already
+function tapEnd(e) {
+  const tp = tap, t = e.changedTouches[0];
+  tap = null;
+  if (!tp || e.touches.length || !t || Math.hypot(t.clientX - tp.x, t.clientY - tp.y) > TAP_SLOP) return;
+  const under = document.elementFromPoint(t.clientX, t.clientY), el = under && under.closest('[data-act]');
+  if (!el || !root.contains(el)) return;
+  // the same control and a cancelled move, or the control that was drawn in the place of the one that is gone
+  if (!(tp.el.isConnected ? el === tp.el && tp.moved : actKey(el) === tp.key)) return;
+  if (!act(el, e)) return;
+  tapTaken = performance.now() + 700;
+  if (e.cancelable) e.preventDefault(); // no "click" after it, where the browser was going to send one
+}
 document.addEventListener('touchstart', e => { // a listener of "touchstart" also enables :active in iOS Safari
   const a = document.activeElement;
   still = e.touches.length === 1 && !(a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) && !scrollsUnder(e.target);
+  const el = still && e.target.closest ? e.target.closest('[data-act]') : null, t = e.touches[0];
+  tap = el && root.contains(el) ? { el, key: actKey(el), x: t.clientX, y: t.clientY, moved: false } : null;
+  // the end of a touch is told to the element it began on, and to the page above it only while the element is
+  // still in the page: so it is listened for on the element itself
+  if (tap) e.target.addEventListener('touchend', tapEnd, { once: true, passive: false });
 }, { passive: true });
 // Nor does the page grow under two fingers: a zoomed page would stay zoomed on every screen that follows, with the
 // clock or the main button off the edge. (CSS "touch-action" on the page says the same; iOS Safari does not obey
 // "user-scalable=no" of the viewport, and tells of a pinch with its own "gesturestart".)
-document.addEventListener('touchmove', e => { if ((still || e.touches.length > 1) && e.cancelable) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => {
+  const stop = (still || e.touches.length > 1) && e.cancelable;
+  if (stop) e.preventDefault();
+  if (!tap) return;
+  const t = e.touches[0];
+  if (e.touches.length > 1 || Math.hypot(t.clientX - tap.x, t.clientY - tap.y) > TAP_SLOP) tap = null;
+  else if (stop) tap.moved = true;
+}, { passive: false });
+document.addEventListener('touchcancel', () => { tap = null; }, { passive: true });
 document.addEventListener('gesturestart', e => e.preventDefault());
 
-root.addEventListener('click', e => {
-  if (Date.now() < Swipe.mute) return;
-  const el = e.target.closest('[data-act]');
-  if (!el || el.disabled) return;
-  if (e.isTrusted && performance.now() < S.inputAt && el.dataset.act !== 'sound') return;
+// A control is pressed: true if the press was taken
+function act(el, e) {
+  if (Date.now() < Swipe.mute) return false;
+  if (!el || el.disabled) return false;
+  if (e.isTrusted && performance.now() < S.inputAt && el.dataset.act !== 'sound') return false;
   Snd.unlock();
   const fn = ACTIONS[el.dataset.act];
   if (fn) fn(el.dataset, el, e);
+  return true;
+}
+root.addEventListener('click', e => {
+  if (e.isTrusted && performance.now() < tapTaken) { tapTaken = 0; return; } // the press was taken when the finger came up
+  act(e.target.closest('[data-act]'), e);
 });
 root.addEventListener('input', e => {
   const el = e.target;
