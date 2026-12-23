@@ -817,6 +817,43 @@ try {
     const tap = await js(`visualViewport.scale`);
     check(`${scr}: two fingers moving apart and a double tap leave the page at its size`, pinch === 1 && tap === 1, `×${pinch} after the pinch, ×${tap} after the double tap`);
   }
+  // A press where the page holds the finger's moves. A thumb rolls a little while it presses: iOS Safari tells of
+  // every pixel with a "touchmove" and gives no "click" after one that was cancelled, Chrome does the same after a
+  // slide longer than a tap. The page reads such a press itself, once: no second word for the "click" of a browser.
+  {
+    const words = () => js(`window.__pickit.S.game.turn.log.length`);
+    const got = () => js(`(() => { const r = document.querySelector('[data-act="guess"]').getBoundingClientRect(); return [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)]; })()`);
+    const turn = async name => { await open(`${url}?press=${name}#demo=main&lang=ru`); await sleep(450); return got(); }; // a word that has just come up is deaf for a moment
+    const slide = async (x, y, steps) => { await touch('touchStart', [[x, y]]); for (const [dx, dy] of steps) { await touch('touchMove', [[x + dx, y + dy]]); await sleep(10); } await touch('touchEnd', []); await sleep(200); };
+    let [x, y] = await turn('tap');
+    await slide(x, y, []); await sleep(300); await slide(x, y, []);
+    check('"Got it": a tap is a word, two taps are two', await words() === 2, `${await words()}`);
+    [x, y] = await turn('slide');
+    await slide(x, y, [[5, 0], [10, 1], [15, 2], [20, 2]]);
+    check('…a finger that slid 20 px along the button and came up on it has pressed it, once', await words() === 1, `${await words()}`);
+    [x, y] = await turn('away');
+    await slide(x, y, [[0, -12], [0, -24], [0, -36], [0, -48], [0, -60]]);
+    await slide(x, y, [[10, 0], [20, 0], [30, 0], [20, 0], [10, 0], [0, 0]]);
+    check('…a finger that left the button, or went far along it and came back, has not', await words() === 0, `${await words()}`);
+    // what an iPhone sends: a move of two pixels, cancelled by the page, and then no "click"
+    const iphone = redraw => js(`(() => { const el = document.elementFromPoint(${x}, ${y});
+      const ev = (type, dx) => { const t = new Touch({ identifier: 1, target: el, clientX: ${x} + dx, clientY: ${y} }), on = type === 'touchend' ? [] : [t];
+        return new TouchEvent(type, { bubbles: true, cancelable: true, composed: true, touches: on, targetTouches: on, changedTouches: [t] }); };
+      el.dispatchEvent(ev('touchstart', 0));
+      let held = true;
+      if (${redraw}) window.__pickit.render(); else { const mv = ev('touchmove', 2); el.dispatchEvent(mv); held = mv.defaultPrevented; }
+      el.dispatchEvent(ev('touchend', ${redraw} ? 0 : 2));
+      return held; })()`);
+    [x, y] = await turn('roll');
+    const held = await iphone(false);
+    check('…a thumb that rolled two pixels (an iPhone tells of the move and, the move being held, of no click) has pressed it', held && await words() === 1, `held ${held}, words ${await words()}`);
+    [x, y] = await turn('redraw');
+    await iphone(true);
+    check('…and so has a finger under which the screen was drawn again (an iPhone gives no click to a button that is gone)', await words() === 1, `${await words()}`);
+    [x, y] = await turn('redraw-chrome');
+    await touch('touchStart', [[x, y]]); await sleep(30); await js(`window.__pickit.render()`); await sleep(30); await touch('touchEnd', []); await sleep(200);
+    check('…where the browser does give that click (Chrome) it is still one word, not two', await words() === 1, `${await words()}`);
+  }
   check('the page asks the phone not to zoom it: the viewport and "touch-action" of the page', await js(`/maximum-scale=1/.test(document.querySelector('meta[name=viewport]').content) && !/auto|manipulation|pinch-zoom/.test(getComputedStyle(document.documentElement).touchAction + getComputedStyle(document.body).touchAction)`));
   await send('Emulation.setTouchEmulationEnabled', { enabled: false });
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });

@@ -1,5 +1,151 @@
 [
  {
+  "v": "next",
+  "text": {
+   "en": [
+    "A button now works even if your finger moves a little while you press it. Before, such a press was sometimes lost."
+   ],
+   "ru": [
+    "Кнопка теперь срабатывает, даже если палец чуть сдвинулся при нажатии. Раньше такое нажатие иногда терялось."
+   ],
+   "ar": [
+    "يعمل الزر الآن حتى لو تحرّك إصبعك قليلًا أثناء الضغط. في السابق كانت هذه الضغطة تضيع أحيانًا."
+   ],
+   "be": [
+    "Кнопка цяпер спрацоўвае, нават калі палец крыху ссунуўся падчас націскання. Раней такое націсканне часам гублялася."
+   ],
+   "bn": [
+    "চাপ দেওয়ার সময় আঙুল একটু সরে গেলেও বোতাম এখন কাজ করে। আগে এমন চাপ কখনও কখনও হারিয়ে যেত।"
+   ],
+   "de": [
+    "Eine Taste reagiert jetzt auch, wenn der Finger beim Drücken leicht verrutscht. Bisher ging ein solcher Druck manchmal verloren."
+   ],
+   "es": [
+    "El botón ahora responde aunque el dedo se mueva un poco al pulsarlo. Antes, esa pulsación a veces se perdía."
+   ],
+   "fa": [
+    "دکمه اکنون حتی اگر انگشت هنگام فشردن کمی جابه‌جا شود کار می‌کند. پیش‌تر چنین فشردنی گاهی از دست می‌رفت."
+   ],
+   "fil": [
+    "Gumagana na ang button kahit bahagyang gumalaw ang daliri habang pinipindot. Dati, minsan ay hindi nababasa ang ganitong pindot."
+   ],
+   "fr": [
+    "Un bouton réagit désormais même si le doigt bouge un peu pendant l’appui. Avant, un tel appui était parfois perdu."
+   ],
+   "hi": [
+    "दबाते समय उँगली थोड़ी खिसक जाए तो भी बटन अब काम करता है। पहले ऐसा दबाना कभी-कभी छूट जाता था।"
+   ],
+   "id": [
+    "Tombol kini tetap berfungsi meski jari sedikit bergeser saat menekan. Sebelumnya, tekanan seperti itu kadang tidak terbaca."
+   ],
+   "it": [
+    "Ora un pulsante risponde anche se il dito si sposta un po’ mentre lo premi. Prima, un tocco così a volte andava perso."
+   ],
+   "ja": [
+    "押すときに指が少しずれても、ボタンが反応するようになりました。これまでは、そのような操作が無視されることがありました。"
+   ],
+   "ko": [
+    "누르는 동안 손가락이 조금 움직여도 이제 버튼이 작동합니다. 이전에는 이런 터치가 가끔 무시되었습니다."
+   ],
+   "mr": [
+    "दाबताना बोट थोडे सरकले तरी बटण आता काम करते. पूर्वी असा स्पर्श कधीकधी वाया जात असे."
+   ],
+   "pa": [
+    "ਦਬਾਉਂਦੇ ਸਮੇਂ ਉਂਗਲ ਥੋੜ੍ਹੀ ਹਿੱਲ ਜਾਵੇ ਤਾਂ ਵੀ ਬਟਨ ਹੁਣ ਕੰਮ ਕਰਦਾ ਹੈ। ਪਹਿਲਾਂ ਅਜਿਹਾ ਦਬਾਉਣਾ ਕਈ ਵਾਰ ਗੁਆਚ ਜਾਂਦਾ ਸੀ।"
+   ],
+   "pt": [
+    "O botão agora responde mesmo que o dedo se mova um pouco ao pressionar. Antes, esse toque às vezes se perdia."
+   ],
+   "sw": [
+    "Kitufe sasa hufanya kazi hata kidole kikisogea kidogo unapobonyeza. Awali, mbonyezo kama huo wakati mwingine ulipotea."
+   ],
+   "ta": [
+    "அழுத்தும்போது விரல் சற்று நகர்ந்தாலும் பொத்தான் இப்போது வேலை செய்கிறது. முன்பு அத்தகைய அழுத்தம் சில நேரங்களில் தவறிப்போனது."
+   ],
+   "te": [
+    "నొక్కేటప్పుడు వేలు కొంచెం కదిలినా బటన్ ఇప్పుడు పనిచేస్తుంది. ఇంతకుముందు అలాంటి నొక్కు కొన్నిసార్లు పనిచేయలేదు."
+   ],
+   "th": [
+    "ตอนนี้ปุ่มทำงานแม้นิ้วจะขยับเล็กน้อยขณะกด ก่อนหน้านี้การกดแบบนั้นบางครั้งไม่ติด"
+   ],
+   "tr": [
+    "Düğme artık basarken parmağınız biraz kaysa bile çalışıyor. Önceden böyle bir dokunuş bazen algılanmıyordu."
+   ],
+   "uk": [
+    "Кнопка тепер спрацьовує, навіть якщо палець трохи зсунувся під час натискання. Раніше таке натискання іноді губилося."
+   ],
+   "ur": [
+    "دباتے وقت انگلی تھوڑی سی سرک جائے تب بھی بٹن اب کام کرتا ہے۔ پہلے ایسا دبانا کبھی کبھی ضائع ہو جاتا تھا۔"
+   ],
+   "vi": [
+    "Nút giờ vẫn hoạt động ngay cả khi ngón tay xê dịch một chút lúc nhấn. Trước đây, thao tác nhấn như vậy đôi khi bị bỏ qua."
+   ],
+   "zh": [
+    "按下时手指稍有移动，按钮现在也能响应。以前这样的点按有时会失效。"
+   ],
+   "yue": [
+    "撳掣嗰陣手指郁咗少少，而家都撳得到。以前噉樣撳有時會冇反應。"
+   ],
+   "ha": [
+    "Yanzu maɓalli yana aiki ko da yatsa ya ɗan motsa yayin dannawa. A da, irin wannan dannawa wani lokaci ba ya aiki."
+   ],
+   "gu": [
+    "દબાવતી વખતે આંગળી થોડી ખસી જાય તો પણ બટન હવે કામ કરે છે. પહેલાં આવું દબાવવું ક્યારેક ચૂકી જતું હતું."
+   ],
+   "yo": [
+    "Bọ́tìnì ń ṣiṣẹ́ báyìí kódà tí ìka bá yí díẹ̀ nígbà tí o bá ń tẹ̀ ẹ́. Tẹ́lẹ̀, irú títẹ̀ bẹ́ẹ̀ máa ń sọnù nígbà míì."
+   ],
+   "kn": [
+    "ಒತ್ತುವಾಗ ಬೆರಳು ಸ್ವಲ್ಪ ಸರಿದರೂ ಬಟನ್ ಈಗ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಮೊದಲು ಅಂತಹ ಒತ್ತುವಿಕೆ ಕೆಲವೊಮ್ಮೆ ತಪ್ಪಿಹೋಗುತ್ತಿತ್ತು."
+   ],
+   "pl": [
+    "Przycisk działa teraz nawet wtedy, gdy palec lekko się przesunie podczas naciskania. Wcześniej takie naciśnięcie czasem przepadało."
+   ],
+   "ml": [
+    "അമർത്തുമ്പോൾ വിരൽ അല്പം നീങ്ങിയാലും ബട്ടൺ ഇപ്പോൾ പ്രവർത്തിക്കും. മുമ്പ് അത്തരം അമർത്തൽ ചിലപ്പോൾ നഷ്ടപ്പെടുമായിരുന്നു."
+   ],
+   "uz": [
+    "Tugma endi bosish paytida barmoq biroz siljisa ham ishlaydi. Avval bunday bosish ba’zan o‘tmay qolardi."
+   ],
+   "am": [
+    "ሲጫኑ ጣትዎ ትንሽ ቢንቀሳቀስም አዝራሩ አሁን ይሠራል። ከዚህ በፊት እንዲህ ያለ መጫን አንዳንዴ ይጠፋ ነበር።"
+   ],
+   "my": [
+    "နှိပ်နေစဉ် လက်ချောင်း အနည်းငယ် ရွေ့သွားလျှင်လည်း ခလုတ်သည် ယခု အလုပ်လုပ်ပါသည်။ ယခင်က ထိုသို့နှိပ်ခြင်းသည် တစ်ခါတစ်ရံ အလုပ်မလုပ်ခဲ့ပါ။"
+   ],
+   "ps": [
+    "تڼۍ اوس هغه وخت هم کار کوي چې د فشارولو پر مهال ګوته لږ وخوځېږي. پخوا داسې فشار کله ناکله له لاسه وتلو."
+   ],
+   "om": [
+    "Yeroo dhiibdan qubni xiqqoo yoo socho’ellee qabduun amma ni hojjeta. Dura dhiibbaan akkasii yeroo tokko tokko hin hojjetu ture."
+   ],
+   "or": [
+    "ଦବାଇବା ସମୟରେ ଆଙ୍ଗୁଠି ଟିକେ ଘୁଞ୍ଚିଗଲେ ମଧ୍ୟ ବଟନ୍ ଏବେ କାମ କରେ। ଆଗରୁ ଏପରି ଦବାଇବା ବେଳେବେଳେ ହଜିଯାଉଥିଲା।"
+   ],
+   "ms": [
+    "Butang kini berfungsi walaupun jari bergerak sedikit semasa menekan. Sebelum ini, tekanan sebegitu kadangkala tidak dikesan."
+   ],
+   "ig": [
+    "Bọtịnụ na-arụ ọrụ ugbu a ọbụna ma mkpịsị aka gị megharịa ntakịrị mgbe ị na-pị ya. Na mbụ, ụdị mpị ahụ na-efu mgbe ụfọdụ."
+   ],
+   "nl": [
+    "Een knop reageert nu ook als je vinger tijdens het indrukken iets verschuift. Eerder ging zo’n tik soms verloren."
+   ],
+   "ku": [
+    "Bişkok niha dixebite heta ku tilî di dema pêlkirinê de hinekî biliviya be jî. Berê pêlkirineke wiha carinan winda dibû."
+   ],
+   "ro": [
+    "Butonul răspunde acum chiar dacă degetul se mișcă puțin în timp ce apeși. Înainte, o astfel de apăsare se pierdea uneori."
+   ],
+   "az": [
+    "Düymə indi basarkən barmaq bir az sürüşsə belə işləyir. Əvvəllər belə toxunuş bəzən itirdi."
+   ],
+   "km": [
+    "ឥឡូវប៊ូតុងដំណើរការ ទោះបីម្រាមដៃរំកិលបន្តិចពេលចុចក៏ដោយ។ ពីមុនការចុចបែបនេះពេលខ្លះមិនដំណើរការទេ។"
+   ]
+  }
+ },
+ {
   "v": "0.1.31",
   "text": {
    "en": [
