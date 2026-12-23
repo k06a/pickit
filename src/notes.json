@@ -1,6 +1,6 @@
 [
  {
-  "v": "next",
+  "v": "0.1.34",
   "text": {
    "en": [
     "Word difficulty has been counted again: rare words no longer turn up among the easy ones."
