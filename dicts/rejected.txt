@@ -2308,4 +2308,5 @@
 юродивый
 ярмо
 ярус
-
+# a made-up word nobody says (скороход is used instead), 2026-12-23
+быстроног
