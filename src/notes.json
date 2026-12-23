@@ -1,5 +1,151 @@
 [
  {
+  "v": "next",
+  "text": {
+   "en": [
+    "Word difficulty has been counted again: rare words no longer turn up among the easy ones."
+   ],
+   "ru": [
+    "Сложность слов пересчитана: редкие слова больше не попадаются среди простых."
+   ],
+   "ar": [
+    "أُعيد حساب صعوبة الكلمات: لم تعد الكلمات النادرة تظهر بين الكلمات السهلة."
+   ],
+   "be": [
+    "Складанасць слоў пералічана: рэдкія словы больш не трапляюцца сярод простых."
+   ],
+   "bn": [
+    "শব্দের কঠিনতা নতুন করে হিসাব করা হয়েছে: বিরল শব্দ আর সহজ শব্দের মধ্যে আসে না।"
+   ],
+   "de": [
+    "Die Schwierigkeit der Wörter wurde neu berechnet: Seltene Wörter tauchen nicht mehr unter den leichten auf."
+   ],
+   "es": [
+    "La dificultad de las palabras se ha recalculado: las palabras raras ya no aparecen entre las fáciles."
+   ],
+   "fa": [
+    "دشواری واژه‌ها از نو حساب شده است: واژه‌های کمیاب دیگر میان واژه‌های آسان نمی‌آیند."
+   ],
+   "fil": [
+    "Muling binilang ang hirap ng mga salita: hindi na lumalabas ang mga bihirang salita kasama ng mga madali."
+   ],
+   "fr": [
+    "La difficulté des mots a été recalculée : les mots rares n’apparaissent plus parmi les mots faciles."
+   ],
+   "hi": [
+    "शब्दों की कठिनाई फिर से गिनी गई है: दुर्लभ शब्द अब आसान शब्दों के बीच नहीं आते।"
+   ],
+   "id": [
+    "Kesulitan kata dihitung ulang: kata-kata langka tidak lagi muncul di antara kata-kata mudah."
+   ],
+   "it": [
+    "La difficoltà delle parole è stata ricalcolata: le parole rare non compaiono più tra quelle facili."
+   ],
+   "ja": [
+    "単語の難易度を計算し直しました。珍しい単語が簡単な単語に混ざらなくなりました。"
+   ],
+   "ko": [
+    "단어 난이도를 다시 계산했습니다. 드문 단어가 더 이상 쉬운 단어 사이에 나오지 않습니다."
+   ],
+   "mr": [
+    "शब्दांचे काठिण्य पुन्हा मोजले आहे: दुर्मिळ शब्द आता सोप्या शब्दांमध्ये येत नाहीत."
+   ],
+   "pa": [
+    "ਸ਼ਬਦਾਂ ਦੀ ਔਖਾਈ ਮੁੜ ਗਿਣੀ ਗਈ ਹੈ: ਦੁਰਲੱਭ ਸ਼ਬਦ ਹੁਣ ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦੇ।"
+   ],
+   "pt": [
+    "A dificuldade das palavras foi recalculada: palavras raras não aparecem mais entre as fáceis."
+   ],
+   "sw": [
+    "Ugumu wa maneno umehesabiwa upya: maneno adimu hayatokei tena kati ya maneno rahisi."
+   ],
+   "ta": [
+    "சொற்களின் கடினம் மீண்டும் கணக்கிடப்பட்டது: அரிய சொற்கள் இனி எளிய சொற்களுக்கு இடையே வராது."
+   ],
+   "te": [
+    "పదాల కఠినతను మళ్లీ లెక్కించాం: అరుదైన పదాలు ఇకపై సులభమైన పదాల మధ్య రావు."
+   ],
+   "th": [
+    "คำนวณความยากของคำใหม่แล้ว คำหายากจะไม่ปนอยู่กับคำง่ายอีกต่อไป"
+   ],
+   "tr": [
+    "Kelimelerin zorluğu yeniden hesaplandı: nadir kelimeler artık kolay kelimelerin arasında çıkmıyor."
+   ],
+   "uk": [
+    "Складність слів перераховано: рідкісні слова більше не трапляються серед простих."
+   ],
+   "ur": [
+    "الفاظ کی دشواری دوبارہ شمار کی گئی ہے: نایاب الفاظ اب آسان الفاظ کے درمیان نہیں آتے۔"
+   ],
+   "vi": [
+    "Độ khó của từ đã được tính lại: từ hiếm không còn xuất hiện giữa các từ dễ nữa."
+   ],
+   "zh": [
+    "词语难度已重新计算：罕见词不再出现在简单词里。"
+   ],
+   "yue": [
+    "字詞難度重新計過：少見嘅字詞唔會再喺簡單字詞入面出現。"
+   ],
+   "ha": [
+    "An sake ƙididdige wuyar kalmomi: kalmomi masu wuya ba sa ƙara fitowa a cikin masu sauƙi."
+   ],
+   "gu": [
+    "શબ્દોની કઠિનતા ફરીથી ગણવામાં આવી છે: દુર્લભ શબ્દો હવે સહેલા શબ્દો વચ્ચે આવતા નથી."
+   ],
+   "yo": [
+    "A ti tún ìṣòro àwọn ọ̀rọ̀ ṣírò: àwọn ọ̀rọ̀ tó ṣọ̀wọ́n kò tún ń yọ láàárín àwọn tó rọrùn mọ́."
+   ],
+   "kn": [
+    "ಪದಗಳ ಕಠಿಣತೆಯನ್ನು ಮತ್ತೆ ಲೆಕ್ಕ ಹಾಕಲಾಗಿದೆ: ವಿರಳ ಪದಗಳು ಇನ್ನು ಸುಲಭ ಪದಗಳ ನಡುವೆ ಬರುವುದಿಲ್ಲ."
+   ],
+   "pl": [
+    "Trudność słów została przeliczona na nowo: rzadkie słowa nie trafiają już między łatwe."
+   ],
+   "ml": [
+    "വാക്കുകളുടെ കാഠിന്യം വീണ്ടും കണക്കാക്കി: അപൂർവ്വ വാക്കുകൾ ഇനി എളുപ്പമുള്ള വാക്കുകൾക്കിടയിൽ വരില്ല."
+   ],
+   "uz": [
+    "So‘zlarning qiyinligi qayta hisoblandi: noyob so‘zlar endi oson so‘zlar orasida chiqmaydi."
+   ],
+   "am": [
+    "የቃላት ክብደት እንደገና ተቆጥሯል፦ ብርቅ ቃላት ከእንግዲህ በቀላል ቃላት መካከል አይመጡም።"
+   ],
+   "my": [
+    "စကားလုံးများ၏ အခက်အခဲကို ပြန်လည်တွက်ချက်ထားပါသည်။ ရှားပါးစကားလုံးများသည် လွယ်ကူသော စကားလုံးများကြားတွင် မပေါ်တော့ပါ။"
+   ],
+   "ps": [
+    "د کلمو ستونزمنتیا بیا حساب شوې ده: کمیابه کلمې نور د اسانو کلمو په منځ کې نه راځي."
+   ],
+   "om": [
+    "Ulfaatinni jechootaa irra deebi’amee herregameera: jechoonni xiqqaan argaman kana booda jechoota salphaa gidduutti hin mul’atan."
+   ],
+   "or": [
+    "ଶବ୍ଦର କଠିନତା ପୁଣି ଗଣାଯାଇଛି: ଦୁର୍ଲଭ ଶବ୍ଦ ଆଉ ସହଜ ଶବ୍ଦ ମଧ୍ୟରେ ଆସେ ନାହିଁ।"
+   ],
+   "ms": [
+    "Kesukaran perkataan telah dikira semula: perkataan yang jarang tidak lagi muncul antara perkataan mudah."
+   ],
+   "ig": [
+    "A gụgharịala isi ike nke okwu: okwu ndị dị ụkọ anaghịzi apụta n’etiti ndị dị mfe."
+   ],
+   "nl": [
+    "De moeilijkheid van de woorden is opnieuw berekend: zeldzame woorden duiken niet meer op tussen de makkelijke."
+   ],
+   "ku": [
+    "Zehmetiya peyvan ji nû ve hat hesabkirin: peyvên kêm êdî di nav peyvên hêsan de dernakevin."
+   ],
+   "ro": [
+    "Dificultatea cuvintelor a fost recalculată: cuvintele rare nu mai apar printre cele ușoare."
+   ],
+   "az": [
+    "Sözlərin çətinliyi yenidən hesablandı: nadir sözlər artıq asan sözlərin arasında çıxmır."
+   ],
+   "km": [
+    "កម្រិតពិបាកនៃពាក្យត្រូវបានគណនាឡើងវិញ៖ ពាក្យកម្រលែងលេចឡើងក្នុងចំណោមពាក្យងាយទៀតហើយ។"
+   ]
+  }
+ },
+ {
   "v": "0.1.32",
   "text": {
    "en": [

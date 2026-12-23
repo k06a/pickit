@@ -1,0 +1,59 @@
+cell,en,ru,rarity
+nature.10,stalactite,сталактит,66
+nature.10,stalagmite,сталагмит,68
+nature.10,thundercloud,грозовая туча,54
+animals.7,brontosaurus,бронтозавр,66
+animals.7,joey,кенгурёнок,62
+animals.7,stegosaurus,стегозавр,66
+plants.10,date palm,финиковая пальма,62
+plants.10,evergreen plant,вечнозелёное растение,64
+plants.10,sundew,росянка,68
+food.7,condensed milk,сгущёнка,52
+food.7,meatball,тефтеля,55
+food.7,peanut butter,арахисовая паста,58
+food.7,pickle,соленье,60
+food.7,sprinkles,посыпка,62
+food.10,antonovka apple,антоновка,65
+food.10,cheburek,чебурек,54
+food.10,cheesemaker,сыровар,66
+food.10,crouton,гренка,56
+food.10,garlic press,чеснокодавилка,62
+food.10,pastila,пастила,58
+food.10,pearl barley,перловка,56
+food.10,potato masher,толкушка,60
+food.10,skimmer,шумовка,62
+food.10,vegetable peeler,овощечистка,60
+body.7,measuring cup,мензурка,68
+body.10,hand sanitizer,санитайзер,58
+home.7,bottle brush,ёршик,58
+home.7,bottle opener,открывалка,54
+home.7,clothespin,прищепка,52
+home.7,fly swatter,мухобойка,58
+home.7,ironing board,гладильная доска,54
+home.7,pepper shaker,перечница,56
+home.7,soap dish,мыльница,54
+home.10,curling iron,плойка,60
+home.10,garlic press,чеснокодавка,64
+home.10,pot holder,прихватка,58
+home.10,power screwdriver,шуруповёрт,56
+home.10,salad bowl,салатница,55
+home.10,scratching post,когтеточка,62
+home.10,sprinkler,разбрызгиватель,64
+home.10,travel mug,термокружка,58
+clothes.7,bootie,пинетка,60
+clothes.7,knee pad,наколенник,58
+family.7,bib,слюнявчик,54
+family.7,swaddle,пелёнка,52
+sport.7,exercise ball,фитбол,64
+sport.7,monkey bars,рукоход,62
+sport.7,rope swing,тарзанка,58
+sport.7,snow tubing,тюбинг,62
+games.7,slime,слайм,56
+games.7,squeaker,пищалка,58
+transport.7,hoverboard,гироскутер,62
+art.7,juggler,жонглёр,55
+art.7,squiggle,закорючка,62
+music.16,house,хаус,55
+school.7,sharpener,точилка,50
+games.16,go game,игра го,54
+games.25,go,го,65
