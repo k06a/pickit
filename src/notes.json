@@ -1,5 +1,151 @@
 [
  {
+  "v": "next",
+  "text": {
+   "en": [
+    "Made-up words that nobody says have been removed from the game."
+   ],
+   "ru": [
+    "Из игры убраны выдуманные слова, которых никто не говорит, вроде «музложки» и «кинопёс»."
+   ],
+   "ar": [
+    "أُزيلت من اللعبة الكلمات المختلَقة التي لا يقولها أحد."
+   ],
+   "be": [
+    "З гульні прыбраны выдуманыя словы, якіх ніхто не кажа."
+   ],
+   "bn": [
+    "যে বানানো শব্দগুলো কেউ বলে না, সেগুলো খেলা থেকে সরিয়ে দেওয়া হয়েছে।"
+   ],
+   "de": [
+    "Erfundene Wörter, die niemand sagt, wurden aus dem Spiel entfernt."
+   ],
+   "es": [
+    "Se han quitado del juego las palabras inventadas que nadie dice."
+   ],
+   "fa": [
+    "واژه‌های ساختگی که هیچ‌کس به کار نمی‌برد از بازی برداشته شده‌اند."
+   ],
+   "fil": [
+    "Inalis sa laro ang mga inimbentong salita na walang gumagamit."
+   ],
+   "fr": [
+    "Les mots inventés que personne ne dit ont été retirés du jeu."
+   ],
+   "hi": [
+    "बनावटी शब्द, जिन्हें कोई नहीं बोलता, खेल से हटा दिए गए हैं।"
+   ],
+   "id": [
+    "Kata-kata buatan yang tidak dipakai siapa pun telah dihapus dari permainan."
+   ],
+   "it": [
+    "Le parole inventate che nessuno dice sono state tolte dal gioco."
+   ],
+   "ja": [
+    "誰も使わない作り物の単語をゲームから取り除きました。"
+   ],
+   "ko": [
+    "아무도 쓰지 않는 지어낸 단어를 게임에서 뺐습니다."
+   ],
+   "mr": [
+    "कोणीही न बोलणारे बनावट शब्द खेळातून काढून टाकले आहेत."
+   ],
+   "pa": [
+    "ਬਣਾਉਟੀ ਸ਼ਬਦ, ਜਿਹੜੇ ਕੋਈ ਨਹੀਂ ਬੋਲਦਾ, ਖੇਡ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤੇ ਗਏ ਹਨ।"
+   ],
+   "pt": [
+    "As palavras inventadas que ninguém diz foram retiradas do jogo."
+   ],
+   "sw": [
+    "Maneno ya kubuni ambayo hakuna anayeyatumia yameondolewa kwenye mchezo."
+   ],
+   "ta": [
+    "யாரும் பயன்படுத்தாத செயற்கையான சொற்கள் விளையாட்டிலிருந்து நீக்கப்பட்டன."
+   ],
+   "te": [
+    "ఎవరూ వాడని కల్పిత పదాలను ఆట నుంచి తొలగించాం."
+   ],
+   "th": [
+    "นำคำที่แต่งขึ้นเองซึ่งไม่มีใครใช้ออกจากเกมแล้ว"
+   ],
+   "tr": [
+    "Kimsenin kullanmadığı uydurma kelimeler oyundan çıkarıldı."
+   ],
+   "uk": [
+    "З гри прибрано вигадані слова, яких ніхто не каже."
+   ],
+   "ur": [
+    "من گھڑت الفاظ، جو کوئی نہیں بولتا، کھیل سے ہٹا دیے گئے ہیں۔"
+   ],
+   "vi": [
+    "Những từ bịa ra mà không ai dùng đã được loại khỏi trò chơi."
+   ],
+   "zh": [
+    "已从游戏中删除没人说的生造词。"
+   ],
+   "yue": [
+    "冇人講嘅自創字詞已經喺遊戲入面刪走。"
+   ],
+   "ha": [
+    "An cire kalmomin ƙirƙira waɗanda ba wanda yake faɗa daga wasan."
+   ],
+   "gu": [
+    "કોઈ બોલતું નથી એવા બનાવટી શબ્દો રમતમાંથી કાઢી નાખવામાં આવ્યા છે."
+   ],
+   "yo": [
+    "A ti yọ àwọn ọ̀rọ̀ àhúsọ tí ẹnikẹ́ni kì í sọ kúrò nínú eré náà."
+   ],
+   "kn": [
+    "ಯಾರೂ ಬಳಸದ ಕೃತಕ ಪದಗಳನ್ನು ಆಟದಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ."
+   ],
+   "pl": [
+    "Z gry usunięto zmyślone słowa, których nikt nie używa."
+   ],
+   "ml": [
+    "ആരും ഉപയോഗിക്കാത്ത കൃത്രിമ വാക്കുകൾ കളിയിൽ നിന്ന് നീക്കി."
+   ],
+   "uz": [
+    "Hech kim ishlatmaydigan to‘qima so‘zlar o‘yindan olib tashlandi."
+   ],
+   "am": [
+    "ማንም የማይጠቀምባቸው የፈጠራ ቃላት ከጨዋታው ተወግደዋል።"
+   ],
+   "my": [
+    "မည်သူမျှ မသုံးသော အတုလုပ်ထားသည့် စကားလုံးများကို ဂိမ်းမှ ဖယ်ရှားထားပါသည်။"
+   ],
+   "ps": [
+    "هغه جوړې شوې کلمې چې هیڅوک یې نه وايي له لوبې لرې شوې دي."
+   ],
+   "om": [
+    "Jechoonni uumaman kan namni tokkollee hin fayyadamne tapha keessaa haqamaniiru."
+   ],
+   "or": [
+    "କେହି କହୁନଥିବା ମନଗଢ଼ା ଶବ୍ଦଗୁଡ଼ିକ ଖେଳରୁ ବାଦ ଦିଆଯାଇଛି।"
+   ],
+   "ms": [
+    "Perkataan rekaan yang tidak digunakan oleh sesiapa telah dibuang daripada permainan."
+   ],
+   "ig": [
+    "E wepụla okwu ndị a kpụrụ akpụ nke onye ọ bụla anaghị ekwu n’egwuregwu ahụ."
+   ],
+   "nl": [
+    "Verzonnen woorden die niemand zegt, zijn uit het spel gehaald."
+   ],
+   "ku": [
+    "Peyvên çêkirî yên ku kes nabêje ji lîstikê hatin rakirin."
+   ],
+   "ro": [
+    "Cuvintele inventate pe care nu le spune nimeni au fost scoase din joc."
+   ],
+   "az": [
+    "Heç kimin işlətmədiyi uydurma sözlər oyundan çıxarıldı."
+   ],
+   "km": [
+    "ពាក្យប្រឌិតដែលគ្មាននរណាប្រើ ត្រូវបានដកចេញពីហ្គេម។"
+   ]
+  }
+ },
+ {
   "v": "0.1.35",
   "text": {
    "en": [
