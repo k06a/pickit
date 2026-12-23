@@ -1,6 +1,6 @@
 [
  {
-  "v": "next",
+  "v": "0.1.35",
   "text": {
    "en": [
     "Buttons now behave as they do in phone apps: lift your finger on the button and the press counts, slide it off the button and the press is cancelled."
