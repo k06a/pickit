@@ -191,6 +191,7 @@ let js = [
   "const TEXT = uiTexts(cmSplit(base64ToBytes(document.getElementById('dz-ui').textContent.trim()), UI.langs.length), UI.langs, UI.keys);",
   strip(read('src/core.js')),
   strip(read('src/flip.js')),
+  strip(read('src/press.js')),
   read('src/i18n.js'),
   read('src/app.js'),
   '})();',

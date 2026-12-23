@@ -61,10 +61,11 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 .btn[disabled]{opacity:.45;pointer-events:none}
 .x[disabled]{opacity:.3;pointer-events:none}
 /* press: the button "sinks", the shadow disappears, the color darkens */
-.btn.pressed,.btn:active{transform:translateY(5px);box-shadow:0 0 0 transparent!important;filter:brightness(.88)}
-.btn.ok.pressed,.btn.ok:active,.btn.no.pressed,.btn.no:active{transform:translateY(7px)}
-.ic.pressed,.ic:active,.chip.pressed,.chip:active,.bx.pressed,.th.pressed,.agecol.pressed,.row.pressed,.x.pressed,.link.pressed,.clr.pressed,.ntag .tx.pressed,.ntag .xx.pressed,.del.pressed,.toast button.pressed,.lrow.pressed{transform:scale(.9);filter:brightness(.85)}
-.ic.pressed,.ic:active,.chip.pressed,.chip:active{background:rgba(127,127,127,.18)}
+/* "off": the finger has left the control it went down on (press.js), and the browser still calls it :active */
+.btn.pressed,.btn:active:where(:not(.off)){transform:translateY(5px);box-shadow:0 0 0 transparent!important;filter:brightness(.88)}
+.btn.ok.pressed,.btn.ok:active:where(:not(.off)),.btn.no.pressed,.btn.no:active:where(:not(.off)){transform:translateY(7px)}
+.ic.pressed,.ic:active:where(:not(.off)),.chip.pressed,.chip:active:where(:not(.off)),.bx.pressed,.th.pressed,.agecol.pressed,.row.pressed,.x.pressed,.link.pressed,.clr.pressed,.ntag .tx.pressed,.ntag .xx.pressed,.del.pressed,.toast button.pressed,.lrow.pressed{transform:scale(.9);filter:brightness(.85)}
+.ic.pressed,.ic:active:where(:not(.off)),.chip.pressed,.chip:active:where(:not(.off)){background:rgba(127,127,127,.18)}
 .lrow.pressed,.row.pressed{transform:scale(.98)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 /* another round with the same words: one button per way to explain */
@@ -657,7 +658,7 @@ html,body{overflow-x:hidden;overscroll-behavior:none} /* the page itself never m
 .scr.turn>.actions .btn.skip{font-size:16px}
 .scr.turn>.actions .btn.gold{box-shadow:0 7px 0 var(--gold-d)}
 .scr.turn>.actions .btn.ink{box-shadow:0 7px 0 rgba(20,18,26,.3)}
-.scr.turn>.actions .btn.gold.pressed,.scr.turn>.actions .btn.gold:active,.scr.turn>.actions .btn.ink.pressed,.scr.turn>.actions .btn.ink:active{transform:translateY(7px)}
+.scr.turn>.actions .btn.gold.pressed,.scr.turn>.actions .btn.gold:active:where(:not(.off)),.scr.turn>.actions .btn.ink.pressed,.scr.turn>.actions .btn.ink:active:where(:not(.off)){transform:translateY(7px)}
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
 .stage .circle{width:min(46vw,220px,28vh);height:auto;aspect-ratio:1;flex:none}
 .stage .circle svg{width:84%;height:84%}

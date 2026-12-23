@@ -93,7 +93,7 @@ points at 2×) and squeezed to a 256-colour palette and with Zopfli, about a thi
 ### Sources
 
 - `src/core.js` — game rules without UI: pair schedule, hat, timer, scoring, statistics, the analytics log
-- `src/app.js`, `src/style.css`, `src/template.html`, `src/flip.js`, `src/i18n.js` — the UI; `src/i18n/<lang>.json` — its texts in 47 languages
+- `src/app.js`, `src/style.css`, `src/template.html`, `src/flip.js`, `src/press.js`, `src/i18n.js` — the UI; `src/i18n/<lang>.json` — its texts in 47 languages
 - `src/notes.json` — what is new in every release, for the players, in all 47 languages (`tools/notes.mjs` reads and checks it)
 - `src/sw.js` — the worker that keeps the page for playing without a network; the build writes it next to the page as `sw.js`, with the version in it
 - `src/pack.js` — the coder of the data blocks: a context-mixing packer and unpacker of the dictionaries and of the UI texts (no dependency on what the browser offers)

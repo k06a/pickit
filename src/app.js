@@ -2308,28 +2308,48 @@ function scrollsUnder(el) {
   return false;
 }
 let still = false;
-// A press on a screen that stands still is read here, where the browser will not tell of it with a "click":
-// - the move of the finger was cancelled (below). A thumb rolls a pixel or two while it presses; iOS Safari sends a
-//   "touchmove" for every such pixel, and after a cancelled one it sends no "click" at all: the button went down
-//   under the finger and nothing happened. (Chrome keeps the small moves of a tap to itself, so it was seen on
-//   iPhones only; after a longer slide along a button it sends no "click" either.)
-// - the screen was drawn again while the finger was down (the clock went into its last seconds): the button under
-//   the finger is a new one, and iOS Safari gives a "click" only to the element the finger landed on.
-// The rule is the one of a button of the phone itself: the finger went down on a control and came up on the same
-// one (or on the one drawn in its place), not far from where it landed. A tap that the browser does tell of is
-// left to it, and a "click" that still follows a press taken here is not a second press.
-const TAP_SLOP = 24; // px: further than this from where it landed the finger is dragging, not pressing
+// A press on a screen that stands still is recognized here, the way a button of iOS does it (press.js): a finger
+// that went down on a control lights it and is followed; the light goes out when the finger leaves the control and
+// comes back when it returns; a finger that comes up on the control has pressed it, one that comes up off it has
+// not, however far it travelled in between.
+// The browser cannot be left to tell of it with its "click", because the moves of the finger are cancelled there
+// (below). A thumb rolls a pixel or two while it presses; iOS Safari sends a "touchmove" for every such pixel, and
+// after a cancelled one it sends no "click" at all: the button went down under the finger and nothing happened.
+// (Chrome keeps the small moves of a tap to itself, and sends no "click" after a longer slide.) Nor does a "click"
+// come on an iPhone when the screen was drawn again under the finger (the clock went into its last seconds): the
+// button under the finger is a new one, and the "click" belongs to the one the finger landed on. That press goes
+// to the control drawn in its place, if it is the same control.
+// A finger that did not move at all leaves the press to the "click" of the browser, as it always was; and a "click"
+// that still follows a press taken here is not a second press. A list that scrolls is not touched: there the browser
+// decides between a tap and a scroll, as a list of the phone does.
 const actKey = el => JSON.stringify(Object.entries(el.dataset).sort());
-let tap = null;     // { el, key, x, y, moved }: the control the finger went down on
+let tap = null;     // { el, key, lit, press, moved }: the control the finger went down on, and its press (press.js)
 let tapTaken = 0;   // until this moment a "click" belongs to a press that has been taken already
+// The light of the control under the finger: the class "pressed" that "pointerdown" gave it (to "lit": nothing if
+// the touch came too soon after a new screen), and ":active" of the browser, which "off" switches off
+function tapLight(on) {
+  if (!tap) return;
+  tap.el.classList.toggle('off', !on);
+  if (tap.lit) tap.lit.classList.toggle('pressed', on);
+}
+function tapDrop() {
+  if (!tap) return;
+  tap.el.classList.remove('off'); // ("pressed" goes out by itself a moment after the finger is up: see unpress)
+  tap = null;
+}
 function tapEnd(e) {
   const tp = tap, t = e.changedTouches[0];
-  tap = null;
-  if (!tp || e.touches.length || !t || Math.hypot(t.clientX - tp.x, t.clientY - tp.y) > TAP_SLOP) return;
-  const under = document.elementFromPoint(t.clientX, t.clientY), el = under && under.closest('[data-act]');
-  if (!el || !root.contains(el)) return;
-  // the same control and a cancelled move, or the control that was drawn in the place of the one that is gone
-  if (!(tp.el.isConnected ? el === tp.el && tp.moved : actKey(el) === tp.key)) return;
+  if (!tp) return;
+  const up = e.touches.length || !t ? pressCancel(tp.press) : pressUp(tp.press, t.clientX, t.clientY);
+  tapDrop();
+  let el = tp.el;
+  if (el.isConnected) {
+    if (up !== 'touchUpInside' || !tp.moved) return; // not a press, or one that the browser tells of itself
+  } else { // the control is gone: the one drawn in its place, under the finger
+    const under = t && !e.touches.length && document.elementFromPoint(t.clientX, t.clientY);
+    el = under && under.closest('[data-act]');
+    if (!el || !root.contains(el) || actKey(el) !== tp.key) return;
+  }
   if (!act(el, e)) return;
   tapTaken = performance.now() + 700;
   if (e.cancelable) e.preventDefault(); // no "click" after it, where the browser was going to send one
@@ -2337,11 +2357,13 @@ function tapEnd(e) {
 document.addEventListener('touchstart', e => { // a listener of "touchstart" also enables :active in iOS Safari
   const a = document.activeElement;
   still = e.touches.length === 1 && !(a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) && !scrollsUnder(e.target);
-  const el = still && e.target.closest ? e.target.closest('[data-act]') : null, t = e.touches[0];
-  tap = el && root.contains(el) ? { el, key: actKey(el), x: t.clientX, y: t.clientY, moved: false } : null;
+  if (tap) { pressCancel(tap.press); tapDrop(); } // a second finger, or a touch whose end was never told
+  const el = still && e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el || !root.contains(el)) return;
+  tap = { el, key: actKey(el), lit: pressed && (pressed.contains(el) || el.contains(pressed)) ? pressed : null, press: pressDown(el.getBoundingClientRect()), moved: false };
   // the end of a touch is told to the element it began on, and to the page above it only while the element is
   // still in the page: so it is listened for on the element itself
-  if (tap) e.target.addEventListener('touchend', tapEnd, { once: true, passive: false });
+  e.target.addEventListener('touchend', tapEnd, { once: true, passive: false });
 }, { passive: true });
 // Nor does the page grow under two fingers: a zoomed page would stay zoomed on every screen that follows, with the
 // clock or the main button off the edge. (CSS "touch-action" on the page says the same; iOS Safari does not obey
@@ -2350,11 +2372,13 @@ document.addEventListener('touchmove', e => {
   const stop = (still || e.touches.length > 1) && e.cancelable;
   if (stop) e.preventDefault();
   if (!tap) return;
-  const t = e.touches[0];
-  if (e.touches.length > 1 || Math.hypot(t.clientX - tap.x, t.clientY - tap.y) > TAP_SLOP) tap = null;
-  else if (stop) tap.moved = true;
+  // two fingers, or a saved game that is being dragged aside to delete it: not a press
+  if (e.touches.length > 1 || (Swipe.el && Swipe.mode === 'h')) { pressCancel(tap.press); tapDrop(); return; }
+  if (stop) tap.moved = true;
+  const t = e.touches[0], ev = pressMove(tap.press, t.clientX, t.clientY);
+  if (ev) tapLight(ev === 'dragEnter');
 }, { passive: false });
-document.addEventListener('touchcancel', () => { tap = null; }, { passive: true });
+document.addEventListener('touchcancel', () => { if (tap) { pressCancel(tap.press); tapDrop(); } }, { passive: true });
 document.addEventListener('gesturestart', e => e.preventDefault());
 
 // A control is pressed: true if the press was taken
