@@ -1,5 +1,151 @@
 [
  {
+  "v": "next",
+  "text": {
+   "en": [
+    "Buttons now behave as they do in phone apps: lift your finger on the button and the press counts, slide it off the button and the press is cancelled."
+   ],
+   "ru": [
+    "Кнопки теперь ведут себя как в приложениях телефона: отпустили палец на кнопке, и нажатие засчитано; увели палец с кнопки, и оно отменено."
+   ],
+   "ar": [
+    "تعمل الأزرار الآن كما في تطبيقات الهاتف: ارفع إصبعك وهو على الزر فتُحتسب الضغطة، واسحبه خارج الزر فتُلغى."
+   ],
+   "be": [
+    "Кнопкі цяпер паводзяць сябе як у праграмах тэлефона: адпусцілі палец на кнопцы, і націсканне залічана; звялі палец з кнопкі, і яно скасавана."
+   ],
+   "bn": [
+    "বোতাম এখন ফোনের অ্যাপের মতো কাজ করে: বোতামের ওপর আঙুল তুললে চাপ গণ্য হয়, আঙুল বোতামের বাইরে সরিয়ে নিলে চাপ বাতিল হয়।"
+   ],
+   "de": [
+    "Tasten verhalten sich jetzt wie in Handy-Apps: Hebst du den Finger auf der Taste, zählt der Druck; ziehst du ihn von der Taste weg, wird er abgebrochen."
+   ],
+   "es": [
+    "Los botones ahora se comportan como en las apps del teléfono: si levantas el dedo sobre el botón, la pulsación cuenta; si lo deslizas fuera del botón, se cancela."
+   ],
+   "fa": [
+    "دکمه‌ها اکنون مانند برنامه‌های تلفن کار می‌کنند: اگر انگشت را روی دکمه بردارید فشردن حساب می‌شود و اگر آن را از روی دکمه بیرون بکشید لغو می‌شود."
+   ],
+   "fil": [
+    "Kumikilos na ang mga button gaya ng sa mga app ng telepono: iangat ang daliri habang nasa button at bibilangin ang pindot; ialis ang daliri sa button at makakansela ito."
+   ],
+   "fr": [
+    "Les boutons se comportent désormais comme dans les applis du téléphone : si vous levez le doigt sur le bouton, l’appui compte ; si vous le faites glisser hors du bouton, il est annulé."
+   ],
+   "hi": [
+    "बटन अब फ़ोन के ऐप्स की तरह काम करते हैं: बटन पर उँगली उठाएँ तो दबाना गिना जाता है, उँगली बटन से बाहर खिसका दें तो वह रद्द हो जाता है।"
+   ],
+   "id": [
+    "Tombol kini berperilaku seperti di aplikasi ponsel: angkat jari di atas tombol dan tekanan dihitung; geser jari keluar dari tombol dan tekanan dibatalkan."
+   ],
+   "it": [
+    "I pulsanti ora si comportano come nelle app del telefono: se sollevi il dito sul pulsante, il tocco conta; se lo fai scorrere fuori dal pulsante, viene annullato."
+   ],
+   "ja": [
+    "ボタンがスマホアプリと同じ動きになりました。ボタンの上で指を離すと押したことになり、指をボタンの外へずらすとキャンセルされます。"
+   ],
+   "ko": [
+    "버튼이 이제 휴대폰 앱처럼 동작합니다. 버튼 위에서 손가락을 떼면 눌린 것으로 처리되고, 손가락을 버튼 밖으로 옮기면 취소됩니다."
+   ],
+   "mr": [
+    "बटणे आता फोनच्या ॲप्ससारखी काम करतात: बटणावर बोट उचलले तर दाब मोजला जातो, बोट बटणाबाहेर सरकवले तर तो रद्द होतो."
+   ],
+   "pa": [
+    "ਬਟਨ ਹੁਣ ਫ਼ੋਨ ਦੀਆਂ ਐਪਾਂ ਵਾਂਗ ਕੰਮ ਕਰਦੇ ਹਨ: ਬਟਨ ਉੱਤੇ ਉਂਗਲ ਚੁੱਕੋ ਤਾਂ ਦਬਾਉਣਾ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ, ਉਂਗਲ ਬਟਨ ਤੋਂ ਬਾਹਰ ਖਿਸਕਾ ਦਿਓ ਤਾਂ ਇਹ ਰੱਦ ਹੋ ਜਾਂਦਾ ਹੈ।"
+   ],
+   "pt": [
+    "Os botões agora se comportam como nos apps do telefone: levante o dedo sobre o botão e o toque conta; deslize o dedo para fora do botão e ele é cancelado."
+   ],
+   "sw": [
+    "Vitufe sasa hufanya kazi kama kwenye programu za simu: inua kidole kikiwa juu ya kitufe na mbonyezo unahesabiwa; telezesha kidole nje ya kitufe na unaghairiwa."
+   ],
+   "ta": [
+    "பொத்தான்கள் இப்போது தொலைபேசி செயலிகளில் உள்ளதுபோல் செயல்படுகின்றன: பொத்தானின் மேல் விரலை எடுத்தால் அழுத்தம் கணக்கிடப்படும்; விரலைப் பொத்தானுக்கு வெளியே நகர்த்தினால் அது ரத்தாகும்."
+   ],
+   "te": [
+    "బటన్లు ఇప్పుడు ఫోన్ యాప్‌లలో లాగా పనిచేస్తాయి: బటన్‌పై వేలు ఎత్తితే నొక్కు లెక్కలోకి వస్తుంది; వేలును బటన్ బయటికి జరిపితే అది రద్దవుతుంది."
+   ],
+   "th": [
+    "ตอนนี้ปุ่มทำงานเหมือนในแอปบนโทรศัพท์: ยกนิ้วขณะอยู่บนปุ่ม การกดจะถูกนับ เลื่อนนิ้วออกนอกปุ่ม การกดจะถูกยกเลิก"
+   ],
+   "tr": [
+    "Düğmeler artık telefon uygulamalarındaki gibi çalışıyor: parmağınızı düğmenin üzerinde kaldırırsanız basış sayılır, düğmenin dışına kaydırırsanız iptal edilir."
+   ],
+   "uk": [
+    "Кнопки тепер поводяться як у застосунках телефона: відпустили палець на кнопці, і натискання зараховано; відвели палець з кнопки, і його скасовано."
+   ],
+   "ur": [
+    "بٹن اب فون کی ایپس کی طرح کام کرتے ہیں: بٹن پر انگلی اٹھائیں تو دبانا شمار ہوتا ہے، انگلی بٹن سے باہر سرکا دیں تو وہ منسوخ ہو جاتا ہے۔"
+   ],
+   "vi": [
+    "Các nút giờ hoạt động như trong ứng dụng điện thoại: nhấc ngón tay khi còn trên nút thì lần nhấn được tính; trượt ngón tay ra khỏi nút thì lần nhấn bị hủy."
+   ],
+   "zh": [
+    "按钮现在和手机应用里的一样：手指在按钮上抬起，就算按下；手指滑出按钮，就取消。"
+   ],
+   "yue": [
+    "啲掣而家同手機 app 一樣：手指喺掣上面放開，就當撳咗；手指滑出個掣，就取消。"
+   ],
+   "ha": [
+    "Maɓallai yanzu suna aiki kamar na manhajojin waya: ɗaga yatsa a kan maɓalli, an ƙidaya dannawa; zame yatsa daga kan maɓalli, an soke shi."
+   ],
+   "gu": [
+    "બટન હવે ફોનની ઍપ્સની જેમ કામ કરે છે: બટન પર આંગળી ઉઠાવો તો દબાવવું ગણાય છે, આંગળી બટનની બહાર ખસેડો તો તે રદ થાય છે."
+   ],
+   "yo": [
+    "Àwọn bọ́tìnì ń ṣiṣẹ́ báyìí bíi ti àwọn ohun èlò fóònù: gbé ìka sókè lórí bọ́tìnì, a ó ka títẹ̀ náà; yọ ìka kúrò lórí bọ́tìnì, a ó fagi lé e."
+   ],
+   "kn": [
+    "ಬಟನ್‌ಗಳು ಈಗ ಫೋನ್ ಆ್ಯಪ್‌ಗಳಂತೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ: ಬಟನ್ ಮೇಲೆ ಬೆರಳು ಎತ್ತಿದರೆ ಒತ್ತುವಿಕೆ ಎಣಿಕೆಯಾಗುತ್ತದೆ; ಬೆರಳನ್ನು ಬಟನ್‌ನಿಂದ ಹೊರಗೆ ಸರಿಸಿದರೆ ಅದು ರದ್ದಾಗುತ್ತದೆ."
+   ],
+   "pl": [
+    "Przyciski działają teraz jak w aplikacjach telefonu: jeśli podniesiesz palec na przycisku, naciśnięcie się liczy; jeśli zsuniesz palec poza przycisk, zostaje anulowane."
+   ],
+   "ml": [
+    "ബട്ടണുകൾ ഇപ്പോൾ ഫോൺ ആപ്പുകളിലേതുപോലെ പ്രവർത്തിക്കുന്നു: ബട്ടണിന് മുകളിൽ വിരൽ ഉയർത്തിയാൽ അമർത്തൽ കണക്കാക്കും; വിരൽ ബട്ടണിന് പുറത്തേക്ക് നീക്കിയാൽ അത് റദ്ദാകും."
+   ],
+   "uz": [
+    "Tugmalar endi telefon ilovalaridagidek ishlaydi: barmoqni tugma ustida ko‘tarsangiz, bosish hisobga olinadi; barmoqni tugmadan tashqariga sursangiz, bekor qilinadi."
+   ],
+   "am": [
+    "አዝራሮች አሁን እንደ ስልክ መተግበሪያዎች ይሠራሉ፦ ጣትዎን በአዝራሩ ላይ ካነሱ መጫኑ ይቆጠራል፤ ጣትዎን ከአዝራሩ ውጭ ካንሸራተቱ ይሰረዛል።"
+   ],
+   "my": [
+    "ခလုတ်များသည် ယခု ဖုန်းအက်ပ်များကဲ့သို့ အလုပ်လုပ်ပါသည်။ ခလုတ်ပေါ်တွင် လက်ချောင်းကို ကြွလိုက်လျှင် နှိပ်ခြင်းကို ရေတွက်ပြီး၊ လက်ချောင်းကို ခလုတ်အပြင်သို့ ရွှေ့လိုက်လျှင် ပယ်ဖျက်ပါသည်။"
+   ],
+   "ps": [
+    "تڼۍ اوس د تلیفون د اپلیکېشنونو په څېر کار کوي: که ګوته د تڼۍ پر سر پورته کړئ فشار شمېرل کېږي، او که ګوته له تڼۍ بهر وښویوئ لغوه کېږي."
+   ],
+   "om": [
+    "Qabduuwwan amma akka appii bilbilaatti hojjetu: quba qabduu irratti yoo kaaftan dhiibbaan ni lakkaa’ama; quba qabduu irraa yoo baaftan ni haqama."
+   ],
+   "or": [
+    "ବଟନ୍‌ଗୁଡ଼ିକ ଏବେ ଫୋନ୍ ଆପ୍ ପରି କାମ କରେ: ବଟନ୍ ଉପରେ ଆଙ୍ଗୁଠି ଉଠାଇଲେ ଦବାଇବା ଗଣାଯାଏ, ଆଙ୍ଗୁଠି ବଟନ୍ ବାହାରକୁ ଘୁଞ୍ଚାଇଲେ ତାହା ବାତିଲ୍ ହୁଏ।"
+   ],
+   "ms": [
+    "Butang kini berfungsi seperti dalam aplikasi telefon: angkat jari di atas butang dan tekanan dikira; luncurkan jari keluar dari butang dan tekanan dibatalkan."
+   ],
+   "ig": [
+    "Bọtịnụ na-arụ ọrụ ugbu a dị ka nke ngwa ekwentị: welie mkpịsị aka gị n’elu bọtịnụ, a gụọ mpị ahụ; wepụ mkpịsị aka gị na bọtịnụ, a kagbuo ya."
+   ],
+   "nl": [
+    "Knoppen werken nu zoals in telefoon-apps: til je vinger op terwijl hij op de knop is en de tik telt; schuif je vinger van de knop af en de tik wordt geannuleerd."
+   ],
+   "ku": [
+    "Bişkok niha wek di sepanên telefonê de dixebitin: tiliya xwe li ser bişkokê rakin, pêlkirin tê hesibandin; tiliya xwe ji bişkokê derxin, ew tê betalkirin."
+   ],
+   "ro": [
+    "Butoanele se comportă acum ca în aplicațiile de pe telefon: dacă ridici degetul pe buton, apăsarea contează; dacă îl tragi în afara butonului, este anulată."
+   ],
+   "az": [
+    "Düymələr indi telefon tətbiqlərindəki kimi işləyir: barmağı düymənin üstündə qaldırsanız basma sayılır, barmağı düymədən kənara sürüşdürsəniz ləğv olunur."
+   ],
+   "km": [
+    "ឥឡូវប៊ូតុងដំណើរការដូចក្នុងកម្មវិធីទូរស័ព្ទ៖ លើកម្រាមដៃនៅលើប៊ូតុង ការចុចត្រូវបានរាប់ បើរំកិលម្រាមដៃចេញពីប៊ូតុង ការចុចត្រូវបានបោះបង់។"
+   ]
+  }
+ },
+ {
   "v": "0.1.34",
   "text": {
    "en": [

@@ -817,24 +817,46 @@ try {
     const tap = await js(`visualViewport.scale`);
     check(`${scr}: two fingers moving apart and a double tap leave the page at its size`, pinch === 1 && tap === 1, `×${pinch} after the pinch, ×${tap} after the double tap`);
   }
-  // A press where the page holds the finger's moves. A thumb rolls a little while it presses: iOS Safari tells of
+  // A press where the page holds the finger's moves, recognized as a button of iOS recognizes it (src/press.js): the
+  // finger went down on a control and came up on it. A thumb rolls a little while it presses: iOS Safari tells of
   // every pixel with a "touchmove" and gives no "click" after one that was cancelled, Chrome does the same after a
-  // slide longer than a tap. The page reads such a press itself, once: no second word for the "click" of a browser.
+  // slide longer than a tap. The page takes such a press itself, once: no second word for the "click" of a browser.
   {
     const words = () => js(`window.__pickit.S.game.turn.log.length`);
     const got = () => js(`(() => { const r = document.querySelector('[data-act="guess"]').getBoundingClientRect(); return [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)]; })()`);
     const turn = async name => { await open(`${url}?press=${name}#demo=main&lang=ru`); await sleep(450); return got(); }; // a word that has just come up is deaf for a moment
-    const slide = async (x, y, steps) => { await touch('touchStart', [[x, y]]); for (const [dx, dy] of steps) { await touch('touchMove', [[x + dx, y + dy]]); await sleep(10); } await touch('touchEnd', []); await sleep(200); };
+    const drag = async (x, y, steps) => { for (const [dx, dy] of steps) { await touch('touchMove', [[x + dx, y + dy]]); await sleep(10); } };
+    const slide = async (x, y, steps) => { await touch('touchStart', [[x, y]]); await drag(x, y, steps); await touch('touchEnd', []); await sleep(200); };
+    const lit = () => js(`(() => { const b = document.querySelector('[data-act="guess"]'); return (b.classList.contains('pressed') ? 'lit' : 'dark') + (b.classList.contains('off') ? ' off' : ''); })()`);
     let [x, y] = await turn('tap');
     await slide(x, y, []); await sleep(300); await slide(x, y, []);
     check('"Got it": a tap is a word, two taps are two', await words() === 2, `${await words()}`);
     [x, y] = await turn('slide');
     await slide(x, y, [[5, 0], [10, 1], [15, 2], [20, 2]]);
     check('…a finger that slid 20 px along the button and came up on it has pressed it, once', await words() === 1, `${await words()}`);
+    [x, y] = await turn('far');
+    await slide(x, y, [[20, 0], [40, 0], [60, 0], [80, 0], [100, 0], [60, 0]]);
+    check('…and so has one that went a hundred along it: how far does not matter, only where it comes up', await words() === 1, `${await words()}`);
     [x, y] = await turn('away');
-    await slide(x, y, [[0, -12], [0, -24], [0, -36], [0, -48], [0, -60]]);
-    await slide(x, y, [[10, 0], [20, 0], [30, 0], [20, 0], [10, 0], [0, 0]]);
-    check('…a finger that left the button, or went far along it and came back, has not', await words() === 0, `${await words()}`);
+    const up = [[0, -15], [0, -30], [0, -45], [0, -60], [0, -75], [0, -90]];
+    await touch('touchStart', [[x, y]]);
+    const l0 = await lit();
+    await drag(x, y, up);
+    const l1 = await lit();
+    await touch('touchEnd', []); await sleep(200);
+    check('…a finger that left the button has not: the button was lit under it and went dark when it left', await words() === 0 && l0 === 'lit' && l1 === 'dark off', `${await words()} words, ${l0} → ${l1}`);
+    check('…and nothing is left of that touch on the button', await lit() === 'dark', await lit());
+    await touch('touchStart', [[x, y]]);
+    await drag(x, y, up);
+    await drag(x, y, [...up].reverse().concat([[0, 0]]));
+    const l2 = await lit();
+    await touch('touchEnd', []); await sleep(200);
+    check('…a finger that left and came back has: the button lit up again under it', await words() === 1 && l2 === 'lit', `${await words()} words, ${l2}`);
+    [x, y] = await turn('two');
+    await touch('touchStart', [[x, y]]); await sleep(20);
+    await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 0 }, { x: x - 60, y: y - 300, id: 1 }] }); await sleep(20);
+    await touch('touchEnd', []); await sleep(200);
+    check('…a second finger takes the press away', await words() === 0, `${await words()}`);
     // what an iPhone sends: a move of two pixels, cancelled by the page, and then no "click"
     const iphone = redraw => js(`(() => { const el = document.elementFromPoint(${x}, ${y});
       const ev = (type, dx) => { const t = new Touch({ identifier: 1, target: el, clientX: ${x} + dx, clientY: ${y} }), on = type === 'touchend' ? [] : [t];
